@@ -45,21 +45,19 @@
 
 ### 5. **Subagents** 是契约，不是建议
 
-- playbook 步骤里派出的 subagent 用 `poteto-agent`；但 `how`、`why`、`interrogate`、`reflect`、`swarm` 自带 `subagent_type`，不被覆盖。
-- 每次派发的默认值：后台运行、agent 模式（只读会剥掉 MCP）、给文件指针而不内联内容、按角色指定模型。
-- 模型从角色行或默认值起步，再按任务调：最难或最微妙的升一档，判断类降一档，例行工作降两档以上；只有 CI 或主干红了、有人正被堵住时才用 fast；验证是例外，固定用 `swarm workers` 的模型与速度。
-- 默认用新 subagent，并给它合并后的范围：原始 brief、后续每条指令、上一个 agent 的报告和分支。只有新工作确实依赖旧 agent 里的状态（本地 checkout、未提交改动、还在跑的进程）时才续用。
-- 父 agent 拥有每个 subagent 的产出：自己看 diff、自己写摘要，不转述。
+这一节给每条派发定默认值：后台运行、agent 模式（只读会剥掉 MCP）、给文件指针而不内联内容、按角色指定模型。模型从角色行或默认值起步，再按任务调：最难或最微妙的升一档，判断类降一档，例行工作降两档以上；只有 CI 或主干红了、有人正被堵住时才用 fast；验证是例外，固定用 `swarm workers` 的模型与速度。父 agent 拥有每个 subagent 的产出，自己看 diff、自己写摘要，不转述。
+
+有两处边界值得单记。带 `subagent_type` 的 skill 不被 `poteto-agent` 覆盖。默认派新 subagent 并给它合并后的范围，只有新工作确实依赖旧 agent 里的状态（本地 checkout、未提交改动、还在跑的进程）时才续用。字段与拓扑见 [Subagent 与 brief](../patterns/subagent-topology.md)。
 
 ### 6. **Writing the reply** 规定交付的文体
 
 短句，一句一个意思；不出现长破折号；句中不用冒号连接；但内容不能因为短而变少。每条主张在同一句里带证据或标签：实测、推断、猜测。不编造链接、引用或 transcript。先讲对使用者和维护者的影响，再讲实现细节。
 
-**Comments** 沿用同一套规则，并要求写的时候就写干净。验证脚本里不写叙述阶段的注释，用断言字符串记录步骤。
+**Comments** 沿用同一套规则，并要求写的时候就写干净。验证脚本里不写叙述阶段的注释，用断言字符串记录步骤。规则清单在 [unslop 与 technical-writing](../patterns/prose-discipline.md)。
 
 ### 7. **Harness** 承认自己是 Cursor 优先
 
-`Task`、`AskQuestion`、transcript 路径、skill 目录、模型设置文件都给了其他 harness 的映射；`poteto-agent` 未注册时，退化为"先读这个文件的绝对路径"的通用 subagent；没有 subagent 工具时自己按顺序做每个委派步骤；`deslop` 缺失时自己重读 diff 删 AI 痕迹，`control-cli`、`control-ui` 缺失时用现有自动化补（Playwright/CDP、tmux/PTY）。
+`Task`、`AskQuestion`、transcript 路径、skill 目录、模型设置文件都给了其他 harness 的映射。逐项对照表只在 [poteto-mode 的 Harness](../patterns/harness-portability.md) 维护，本页不重复。
 
 ## 设计意图
 

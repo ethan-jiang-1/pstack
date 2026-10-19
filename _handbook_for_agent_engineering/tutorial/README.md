@@ -2,7 +2,7 @@
 
 教程从一条 prompt 开始，走一遍 pstack 的实际流程：prompt 五项 → mode/playbook → todo → data shape → `architect` → 切片 → `tdd` → brief → verdict → `interrogate` → `shipping` → `correct` / `reflect`。每页只处理一个机制，并给源码位置。
 
-> 状态：严格重写完成（2026-10-19）。只使用 pstack 的 skill、playbook、字段、角色与状态；没有 pstack 依据的概念不写。结构见 [PLAN.md](../PLAN.md)，术语见 [CONTEXT.md](../CONTEXT.md)。
+> 只使用 pstack 的 skill、playbook、字段、角色与状态；没有 pstack 依据的概念不写。结构见 [PLAN.md](../PLAN.md)，术语见 [CONTEXT.md](../CONTEXT.md)。
 
 ## 一条连续的路径
 
@@ -53,3 +53,5 @@
 ## 与手册的关系
 
 教程给一条连续路径；手册按机制给完整字段、例外和源码位置。卡住时，从 [手册目录](../manual/README.md) 的卡点表进入。
+
+教程只走一条路。想先看系统全貌再决定读不读，去 [系统总览](../../_digest/system/README.md)；想按"我现在该怎么办"直接拿结论，去 [FAQ](../../_faq_on_digest/README.md)。

@@ -2,14 +2,14 @@
 
 手册按 pstack 的机制组织。不要顺读；从你卡住的地方进入，拿到一个 skill、playbook 或字段，再回到工作。
 
-> 状态：严格重写完成（2026-10-19）。只保留 pstack 的 skill、playbook、字段、角色与状态；没有 pstack 依据的章节不建。结构见 [PLAN.md](../PLAN.md)，术语见 [CONTEXT.md](../CONTEXT.md)。
+> 只使用 pstack 的 skill、playbook、字段、角色与状态；没有 pstack 依据的章节不建。结构见 [PLAN.md](../PLAN.md)，术语见 [CONTEXT.md](../CONTEXT.md)。
 
 ## 按卡点进入
 
 | 你现在的感觉 | 先读 | 你会拿到 |
 |---|---|---|
 | 请求说不清，不知道 prompt 写什么 | [1.1 prompt 的五项](./define.md) | 一条能进 mode 的 prompt |
-| 不知道用 mode 还是单 skill | [1.2 mode、playbook 与 todo](./define.md) | 入口选择、todo 与 skip |
+| 不知道这是哪个 playbook，步骤散在聊天里 | [1.2 mode、playbook 与 todo](./define.md) | 入口选择、todo 与 skip |
 | 不知道该不该问人 | [1.3 AskQuestion 分类](./define.md) | 问 / 不问的判断 |
 | 写代码前不知道 data shape | [2.1 先给数据一个形状](./design-and-plan.md) | 输入、输出、失败出口 |
 | 代码跨函数边界，不知道接口怎么定 | [2.2 architect Phase B](./design-and-plan.md) | public surface 与 `not implemented` 草图 |
@@ -76,3 +76,4 @@
 2. 读对应单元，拿走 skill 名、字段或判断规则。
 3. 只有需要完整机制、例外或源码位置时，再读同章其他单元。
 4. 教程是另一条读法，见 [教程地图](../tutorial/README.md)。
+5. 需要机制层解释（为什么这样拆、源码位置、代价）时，去 [系统总览](../../_digest/system/README.md) 与 [机制索引](../../_digest/patterns/README.md)；需要按当下情境做决定时，去 [FAQ](../../_faq_on_digest/README.md)。手册只讲 pstack 的概念与用法，不重复这两层。

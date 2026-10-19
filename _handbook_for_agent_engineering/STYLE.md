@@ -1,4 +1,4 @@
-# 严格重写约束
+# 写作约束
 
 目标：手册只使用 pstack 自身的概念。没有 pstack 对应物的方法元素，删除或降级为普通说明，不再发明名字。
 
@@ -6,7 +6,7 @@
 
 - mode、`poteto-mode`
 - playbook、`investigation`、`bug fix`、`feature`、`refactoring`、`multi-phase plan`、`prototype`、`visual parity`、`perf issue`、`hillclimb`、`runtime forensics`、`trace forensics`、`eval`、`babysit`、`shipping`、`autonomous run`、`orchestrate`、`autopilot-full`、`autopilot-stack`、`session pickup`、`pause safely`、`opening a PR`、`worktree cleanup`、`authoring a skill`
-- skill、`architect`、`arena`、`swarm`、`interrogate`、`how`、`why`、`teach`、`recall`、`ketchup`、`sharpen`、`in-your-own-words`、`tdd`、`prove-it-works`、`benchmark-checklist`、`show-me-your-work`、`figure-it-out`、`correct`、`reflect`、`encode-lessons-in-structure`、`create-verification-skill`、`maintain-verification-skill`、`setup-pstack`、`unslop`、`technical-writing`、`no-comments`、`poteto-help`、`automate-me`、`blast-radius`、`make-bot-ui`
+- skill、`architect`、`arena`、`swarm`、`interrogate`、`how`、`why`、`teach`、`recall`、`ketchup`、`sharpen`、`in-your-own-words`、`tdd`、`prove-it-works`、`benchmark-checklist`、`show-me-your-work`、`figure-it-out`、`correct`、`reflect`、`encode-lessons-in-structure`、`create-verification-skill`、`maintain-verification-skill`、`setup-pstack`、`unslop`、`technical-writing`、`no-comments`、`poteto-help`、`automate-me`、`blast-radius`、`make-bot-ui`、`bro`、`typescript-best-practices`
 - principle、24 个 `principle-*`
 - subagent、`poteto-agent`、`comment-sicko`
 - brief、GOAL / SCOPE / CONTEXT / ACCEPTANCE / VERIFY / TIMEBOX / FORBIDDEN / REPORT / STANDING

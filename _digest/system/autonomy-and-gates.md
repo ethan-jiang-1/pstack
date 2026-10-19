@@ -13,6 +13,7 @@ pstack 的自主写在 `poteto-mode` 的两处：**Autonomy** 规定可逆工作
 | **operator-only calls** | 只有 operator 能做的选择。没有 grant 时仍要等 operator；在 grant 下用一个默认值推进，完整报告，并说明 operator 可以让你改成什么。 | `#Non-negotiables` |
 | **named gates** | operator 明确点名的 gate，即使有 grant 也要等。例：`multi-phase-plan` 的 review gate；`Autopilot-full` 里 operator 声明属于自己的 item。 | `playbooks/multi-phase-plan.md`、`playbooks/autopilot-full.md` |
 | **Always pause** | 不可逆写入：force-push 到共享分支、部署、删除数据、给客户发消息。 | `SKILL.md#Autonomy` |
+| **merge 授权** | 合并默认不在授权内，只有两种情况例外：明确要求 merge / land / ship / merge when ready，或 grant 覆盖合并（`Autopilot-full` 与 `Orchestrate` 会合并，`Autopilot-stack` 不会）。 | `#Non-negotiables`、`playbooks/autopilot-full.md`、`playbooks/autopilot-stack.md` |
 
 grant 不覆盖的 call 按 product/preference call、operator-only call、named gate 或 `Always pause` 处理。还有一类不是人的问题：跑一下就能观察的事实（行为、时序、布局、输出、性能、eval 是否分得开）。它归 `Prototype` playbook，或用 `Investigation` 直接回答，不走提问。只读 Investigation 的交付物是带引用的答案，不做探针。
 

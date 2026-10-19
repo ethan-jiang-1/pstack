@@ -1,6 +1,8 @@
-# pstack 手册：结构与进度
+# pstack 手册：结构
 
-> **状态：严格重写完成（2026-10-19），spot REVIEW 的 4 条 findings 已修正。** 目标不是写一本独立方法书，而是把 pstack 自己的概念讲清楚。没有 pstack 出处的章节删除；没有 pstack 对应物的名字不再发明。写作约束见 [`STYLE.md`](./STYLE.md)，术语见 [`CONTEXT.md`](./CONTEXT.md)。
+> 目标不是写一本独立方法书，而是把 pstack 自己的概念讲清楚。没有 pstack 出处的章节不建；没有 pstack 对应物的名字不发明。写作约束见 [`STYLE.md`](./STYLE.md)，术语见 [`CONTEXT.md`](./CONTEXT.md)，逐单元源码映射见 [`PROVENANCE.md`](./PROVENANCE.md)。
+>
+> 本文件描述手册**现在长什么样**，不记录写作过程。哪一页的断言对不上源码，就改那一页，不在这里记进度。
 
 ## 教程：12 步
 
@@ -36,13 +38,12 @@
 
 pstack 不写 spec，不做发布 / 灰度 / 回滚 / 发布后监控。它停在 verified landing；部署只是 **Always pause** 里的一个不可逆动作。这些话题不建章节。
 
-## 进度
+## 结构约束
 
-- [x] `STYLE.md`、`CONTEXT.md`、`README.md`
-- [x] tutorial 00–11 与 after-tutorial（已重写，逐页验收）
-- [x] manual 1–6（已重写，逐页验收）
-- [x] 32 张图：全部依赖自造标签，已删除；手册改为纯文本
-- [x] `PROVENANCE.md`：逐单元源码映射，去掉 EXTENSION 分类
-- [x] handbook 全量术语扫描：禁止词 0 命中（`STYLE.md` 的约束清单除外）
-- [x] 链接、锚点、SVG、计数检查（636 条链接，0 真实断链；2 张 SVG）
-- [x] 独立 spot review 并即时修正（4 条 findings，已修）
+这些是手册的硬约束，改页时按它检查，不用进度表：
+
+1. **只用 pstack 的词。** 允许与禁止的术语见 [`STYLE.md`](./STYLE.md)，`principle-*` 一律视为允许。
+2. **纯文本，不配图。** 手册不放 SVG 或图片；需要图示时用文字把顺序写清楚。
+3. **每节末尾给源码位置。** 路径形如 `skills/<name>/SKILL.md`、`skills/poteto-mode/playbooks/<name>.md`、`agents/<name>.md`、`docs/guide/<n>.md`。
+4. **链接与锚点必须解析。** 检查脚本见 [`_digest/tools/check_docs.py`](../_digest/tools/check_docs.py)，把链接、锚点、术语和计数一起验。
+5. **不写日期。** 页面只描述当前行为；某个说法随上游变化时改页面，不保留"某日已完成"的记录。

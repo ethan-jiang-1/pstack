@@ -6,6 +6,8 @@
 
 跑一次 `/setup-pstack`，让它探测当前 harness 真正可用的 slug，预算先用 `large`（xhigh），角色保持"代码用快模型、判断与文字用强模型"的分工。判断型面板（`interrogate`、设计比较）尽量保留至少两个不同家族；生成型 `arena` 可以同模型跑 N 次。
 
+> **哪条是规则，哪条是建议。** 跨模型家族在源码里有硬要求的地方只有两处：`arena` 的 cross-judge 要尽量选与父模型不同家族，`orchestrate` 的 verifier 要与其 worker 不同家族。`interrogate` 的 reviewers、`arena` 的 runners 没有这条硬要求，源码给的是默认值（`claude-opus-5-5-xhigh`、`grok-4.7-xhigh-fast`），并明确说生成型任务可以同模型跑 N 次。上面那句"尽量保留两个家族"是据此给出的建议，不是规则。源码：`skills/arena/SKILL.md` 第 3 步与 Phase C、`skills/poteto-mode/playbooks/orchestrate.md#The brief`。
+
 ## 第一步：让它探测，不要手写
 
 `setup-pstack` 的第一步是枚举当前会话能传给 subagent 的模型 slug。它能检测到时，以检测结果为准；检测不到时才让你粘贴。不要写一个你没有确认可用的 slug，否则每次 spawn 都会走降级。

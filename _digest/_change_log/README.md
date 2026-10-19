@@ -38,7 +38,8 @@ NNNN-{descriptor}.md
 _change_log/
 ├── README.md
 ├── _TEMPLATE.md
-├── 0001-baseline.md     # 消化层建立时的上游基线
+├── 0001-baseline.md              # 消化层建立时的上游基线
+├── 0002-0.15.25-validation.md    # 0.15.25 消化层自检
 └── 后续每次同步按编号递增
 ```
 
@@ -69,7 +70,13 @@ _change_log/
 
 5. 按影响矩阵更新 `_digest/`、`_faq_on_digest/`、`_handbook_for_agent_engineering/`。先改索引与路由页，再改单页。
 
-6. 一致性检查：相对链接、skill/playbook/principle 计数、`plugin.json` 版本、`README.md` 依赖表。
+6. 一致性检查，跑一次脚本而不是逐页目测：
+
+   ```bash
+   python3 _digest/tools/check_docs.py
+   ```
+
+   它检查相对链接、锚点、skill/playbook/principle 计数、模型 slug 与 role 名、页面必备小节、手册禁止词，以及三个下划线目录以外的文件是否被误改。退出码 0 才能提交。
 
 7. 提交并推送：
 
@@ -83,3 +90,4 @@ _change_log/
 - 影响矩阵里每个 🔴/🟡 都要写"需要改什么"，不能只标颜色。
 - 不涉及也要写"核对过哪里"，避免下次重复判断。
 - 删除或重命名的 skill，要在影响矩阵里单独列一行，并检查所有 `../<name>/SKILL.md` 引用。
+- 没有上游变更、只改消化层的批次（例如 `0002`）也写一条记录：写清改了什么规则、为什么，避免下一个人重新推导。

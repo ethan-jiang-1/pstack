@@ -11,7 +11,7 @@
 | verdict、patch-id 与 decision trail | [验证与 verdict](./evidence-first.md) | [`shipping.md`](../../skills/poteto-mode/playbooks/shipping.md) |
 | `unslop`、`technical-writing` 与回复的写法 | [unslop 与 technical-writing](./prose-discipline.md) | [`unslop`](../../skills/unslop/SKILL.md) |
 | `correct`、`reflect` 与项目本地的 verification skill | [correct、reflect 与验证 skill](./correct-reflect-verification.md) | [`correct`](../../skills/correct/SKILL.md) |
-| Harness 一节的跨 harness 映射 | [poteto-mode 的 Harness](./harness-portability.md) | [`SKILL.md#harness`](../../skills/poteto-mode/SKILL.md#harness) |
+| Harness 一节的跨 harness 映射（对照表只在此维护） | [poteto-mode 的 Harness](./harness-portability.md) | [`SKILL.md#harness`](../../skills/poteto-mode/SKILL.md#harness) |
 
 ## 按问题找
 
@@ -28,9 +28,10 @@
 
 ## 读这些页时的约定
 
+- **`system/` 与 `patterns/` 的分工**：`system/` 回答"系统由哪些部分组成、每部分的范围和代价是什么"，`patterns/` 回答"这个机制为什么这样设计、具体怎么运作"。同一张表、同一份清单只在一个地方维护，另一处只留索引和判断。
 - 每个机制段落末尾给源码位置。事实以源码为准，页面只解释为什么这样拆。
 - 页面里的名字只有 skill、playbook、字段、role 和状态，没有为方便叙述另起的名字。
-- 计数会变。skill 数、playbook 数、模型 slug 以 `plugin.json` 和源码为准，这里不重复维护。
+- 计数会变，但**只有一个维护点**：`system/`、`skills/`、`playbooks/`、`principles/` 的索引与概览页写带版本的计数（当前基线 `0.15.25`，2026-10-19），机制页只写"多个"或直接指向索引页。所有写出的计数由 [`tools/check_docs.py`](../tools/check_docs.py) 对源码现算校验，不一致即失败。
 
 ## 相关入口
 

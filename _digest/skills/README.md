@@ -4,6 +4,8 @@
 
 标记说明：**U** = user-invoked，只有人显式触发；**M** = model-invoked，人和模型都可触发。pstack 里 53/54 是 **U**，唯一没有设置 `disable-model-invocation` 的是 `setup-pstack`。
 
+> 这些计数由 [`tools/check_docs.py`](../tools/check_docs.py) 对 `skills/` 与 `playbooks/` 现算，不靠人工维护。数字变化时先修页面，不是改脚本。
+
 > 基线：本目录的计数与默认模型 slug 以 pstack `0.15.25`（2026-10-19）为准；这些值会随版本变化，页面里的具体 slug 是快照。
 
 ## 我现在该从哪里开始

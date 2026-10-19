@@ -28,3 +28,5 @@
 - [手册目录](../manual/README.md)
 - [pstack 术语表](../CONTEXT.md)
 - [源码映射](../PROVENANCE.md)
+- [系统导读](../../_digest/README.md)：机制、代价与源码位置
+- [pstack FAQ](../../_faq_on_digest/README.md)：按当下情境做决定

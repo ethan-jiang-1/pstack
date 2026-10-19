@@ -64,7 +64,19 @@ playbook 步骤里的委派默认用 `poteto-agent`；`how`、`why`、`interroga
 
 ## 系统页
 
-其它系统页见 [系统页索引](./system-map.md)。
+本目录每一页回答系统的一个部件"范围是什么、代价在哪"。按阅读顺序：
+
+| 页面 | 回答什么 |
+|---|---|
+| [mode 与 playbook](./mode-and-playbooks.md) | 请求怎样匹配到一个 playbook，gate 写在哪一步 |
+| [调用模型](./invocation-model.md) | 谁可以触发 skill，哪一类只由人触发 |
+| [SKILL.md 结构](./skill-anatomy.md) | 一个 skill 目录里有什么，references 与 scripts 怎样用 |
+| [role line 与模型设置](./model-panel.md) | `setup-pstack` 写什么，subagent 怎样选模型 |
+| [harness 可移植性](./harness-portability.md) | 换 harness 要替换哪些工具、路径与插件 |
+| [Autonomy 与 gate](./autonomy-and-gates.md) | 什么时候直接做、问人、停下，decision trail 记什么 |
+| [分发与安装](./distribution.md) | pstack 装到哪里，部分安装会断在哪 |
+
+机制层（为什么这样设计、具体怎样运作）在 [机制索引](../patterns/README.md)。
 
 ## 源码
 

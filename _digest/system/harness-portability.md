@@ -6,32 +6,15 @@ pstack 按 Cursor 的模型写成，但在 `poteto-mode` 的 **Harness** 一节�
 
 ## 映射
 
-| 能力 | Cursor | 其他 harness |
-|---|---|---|
-| subagent 工具 | `Task` | Claude Code `Agent`（`subagent_type: general-purpose`）；OpenCode `task`（`general`）；Codex `spawn_agent` |
-| 云端 agent | `environment: "cloud"` | 本地独立 worktree |
-| `poteto-agent` | 已注册的子代理类型 | 未注册时派通用 subagent，prompt 第一句要求先读 `poteto-mode/SKILL.md` 全文 |
-| 模型设置 | `~/.cursor/rules/pstack-models.mdc` | `~/.agents/pstack-models.md` |
-| 推理档位与速度 | 编码在 slug 里（`-xhigh`、`-fast`） | 用 subagent 工具的 effort 选项；工具没有就跳过 |
-| 会话记录 | system prompt 指定的 `agent-transcripts/` | Claude Code `~/.claude/projects/<slug>/`；Pi `~/.pi/agent/sessions/--<slug>--/`；Codex `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl`；OpenCode `~/.local/share/opencode/storage/` |
-| 项目 skill 目录 | `.cursor/skills/` | `.claude/skills/`、`.pi/skills/`、`.agents/skills/` |
-| 用户 skill 目录 | `~/.cursor/skills/` | `~/.claude/skills/`、`~/.pi/agent/skills/`、`~/.codex/skills/`、`~/.agents/skills/` |
-| 结构化提问 | `AskQuestion` | Claude Code `AskUserQuestion`；OpenCode `question`；都没有时在聊天里给编号选项 |
-| 无 subagent 工具 | 不适用 | Pi 无扩展时，按顺序自己做完每个委派步骤 |
+逐项的对照表在 [poteto-mode 的 Harness](../patterns/harness-portability.md)，只在那里维护。本页只记这张表的范围和它的代价，不复制表格，避免两处各自漂移。
+
+覆盖的七类：subagent 工具（`Task` → `Agent` / `task` / `spawn_agent`）、云端 agent、`poteto-agent` 的替代、模型设置文件、推理档位与速度、会话记录路径、skill 目录与结构化提问。
 
 `arena` 和 `architect` 不重复这张表：它们只写设置文件路径，并复用 `arena` 的 runner 规则。
 
 ## 缺生态插件时的替代
 
-| 缺什么 | 替代 |
-|---|---|
-| `create-skill`（Cursor 内置） | Anthropic 的 `skill-creator`，或按 agentskills.io 的 Agent Skills 格式手写 |
-| `deslop`（cursor-team-kit） | commit 前自己重读 diff，按 `unslop` 删 AI 痕迹 |
-| `control-cli` / `control-ui`（cursor-team-kit） | Web/Electron 用 Playwright 或 CDP；CLI/TUI 用 tmux 或 PTY |
-| `/loop`（Cursor / Claude Code 内置） | 用定时 shell 命令等待，再检查 |
-| Cursor cloud agent | 在本地 worktree 中运行 |
-
-替代方案不是等价物。云端 agent 的隔离性、control skill 的覆盖面、`/loop` 的唤醒语义，都会影响流程的可靠性。pstack 的处理方式是明说降级，而不是假装能力仍在。
+缺什么、用什么代替，同样记在 [poteto-mode 的 Harness](../patterns/harness-portability.md)。这里只留判断：替代方案不是等价物。云端 agent 的隔离性、control skill 的覆盖面、`/loop` 的唤醒语义，都会影响流程的可靠性。pstack 的处理方式是明说降级，而不是假装能力仍在。
 
 ## 为什么写在正文里
 
@@ -50,7 +33,7 @@ slug 不被接受时，用同家族最近的 slug，并说明。
 - **"能跑"与"等价"不是一回事。** 没有云端 agent 时，`swarm` 的隔离假设变了；没有 control skill 时，`shipping` 的独立验证只能靠现有自动化或人工。
 - **模型 slug 是最不可移植的部分。** 各 harness 的模型目录不同，pstack 只能用"同家族降级 + 说明"兜底。
 - **`disable-model-invocation` 的执行方式仓库没有说明。** 见 [调用模型](./invocation-model.md)。
-- **重复的映射段会漂移。** 修一处不等于修全部，这是当前结构的已知成本。
+- **重复的映射段会漂移。** 修一处不等于修全部，这是当前结构的已知成本。本目录内的重复已收敛到 `patterns/harness-portability.md` 一处，上游正文里的重复仍在。
 
 ## 关键洞察
 

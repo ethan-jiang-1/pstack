@@ -1,0 +1,340 @@
+#!/usr/bin/env python3
+"""Consistency checker for the three fork-owned doc trees.
+
+Checks, in order:
+  1. guard       non-underscore paths match origin/main
+  2. links       every relative link resolves
+  3. anchors     every '#fragment' exists in its target (markdown + html id)
+  4. counts      skill / principle / playbook / invocation counts quoted in docs
+  5. facts       model slugs and role names quoted in docs exist in the source
+  6. contract    page section contracts from _digest/MAINTAINING.md
+  7. terms       handbook banned terms from _handbook_for_agent_engineering/STYLE.md
+  8. cross       handbook links into _digest and _faq_on_digest
+
+Usage: python3 _digest/tools/check_docs.py [--no-git]
+Exit code 0 means every check passed. Each finding prints as
+'<check> <path>:<line> <message>'.
+"""
+
+from __future__ import annotations
+
+import argparse
+import glob
+import os
+import re
+import subprocess
+import sys
+from urllib.parse import unquote
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+DOC_ROOTS = ["_digest", "_faq_on_digest", "_handbook_for_agent_engineering"]
+GENERATED = {"_digest/tools/check_docs.py"}
+
+findings: list[str] = []
+
+
+def add(check: str, path: str, line: int | str, msg: str) -> None:
+    findings.append(f"{check} {path}:{line} {msg}")
+
+
+def rel(p: str) -> str:
+    return os.path.relpath(p, ROOT)
+
+
+def doc_files():
+    for root in DOC_ROOTS:
+        for p in sorted(glob.glob(os.path.join(ROOT, root, "**", "*.md"), recursive=True)):
+            yield p
+
+
+def read(p: str) -> str:
+    with open(p, encoding="utf-8") as f:
+        return f.read()
+
+
+def repo_text(paths):
+    """Concatenated text of source files, for fact checks."""
+    out = []
+    for pat in paths:
+        for p in glob.glob(os.path.join(ROOT, pat), recursive=True):
+            if os.path.isfile(p):
+                out.append(read(p))
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- 1. guard
+def check_guard(no_git: bool) -> None:
+    if no_git:
+        return
+    try:
+        out = subprocess.run(
+            ["git", "diff", "--name-only", "origin/main"],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        ).stdout.split()
+        out += subprocess.run(
+            ["git", "ls-files", "--others", "--exclude-standard"],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        ).stdout.split()
+    except subprocess.CalledProcessError as e:  # pragma: no cover - needs origin/main
+        add("guard", "git", "-", f"cannot diff against origin/main: {e.stderr.strip()}")
+        return
+    for name in out:
+        if not any(name.startswith(r + "/") for r in DOC_ROOTS):
+            add("guard", name, "-", "non-underscore path differs from origin/main")
+
+
+# ---------------------------------------------------------------- anchors
+def slug(heading: str) -> str:
+    h = heading.strip()
+    h = re.sub(r"`", "", h)
+    h = re.sub(r"<[^>]+>", "", h)
+    h = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", h)
+    h = re.sub(r"[*_~]", "", h)
+    h = re.sub(r"[^\w\u4e00-\u9fff\- ]", "", h)
+    return h.strip().lower().replace(" ", "-")
+
+
+def anchors(p: str) -> set[str]:
+    text = read(p)
+    out = set()
+    for line in text.splitlines():
+        if line.startswith("#"):
+            out.add(slug(line.lstrip("#")))
+    for m in re.finditer(r"""(?:id|name)=["']([^"']+)["']""", text):
+        out.add(m.group(1))
+    return out
+
+
+LINK = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)\)")
+
+
+def check_links_and_anchors() -> None:
+    cache: dict[str, set[str]] = {}
+    for p in doc_files():
+        fenced = False
+        for i, line in enumerate(read(p).splitlines(), 1):
+            if line.lstrip().startswith("```"):
+                fenced = not fenced
+                continue
+            if fenced:
+                continue
+            for m in LINK.finditer(line):
+                target = m.group(1)
+                if target.startswith(("http://", "https://", "mailto:")):
+                    continue
+                if "<" in target or "{" in target:
+                    continue  # template placeholders are checked by hand
+                path, _, frag = target.partition("#")
+                path = unquote(path)
+                tgt = os.path.normpath(os.path.join(os.path.dirname(p), path)) if path else p
+                if not os.path.exists(tgt):
+                    add("links", rel(p), i, f"missing target {target}")
+                    continue
+                if frag and tgt.endswith(".md"):
+                    if tgt not in cache:
+                        cache[tgt] = anchors(tgt)
+                    if frag not in cache[tgt]:
+                        add("anchors", rel(p), i, f"no anchor '#{frag}' in {rel(tgt)}")
+
+
+# ---------------------------------------------------------------- 4. counts
+def count_skills() -> tuple[int, int, int, int]:
+    dirs = [d for d in glob.glob(os.path.join(ROOT, "skills", "*")) if os.path.isdir(d)]
+    principles = [d for d in dirs if os.path.basename(d).startswith("principle-")]
+    model_invoked = [
+        d for d in dirs
+        if "disable-model-invocation: true" not in read(os.path.join(d, "SKILL.md"))
+    ]
+    playbooks = glob.glob(os.path.join(ROOT, "skills", "poteto-mode", "playbooks", "*.md"))
+    return len(dirs), len(principles), len(model_invoked), len(playbooks)
+
+
+COUNT_PATTERNS = [
+    (r"(\d+) 个 skill", "skills"),
+    (r"(\d+) 个非 principle skill", "nonprinciple"),
+    (r"(\d+) 个 `principle-\*`", "principles"),
+    (r"(\d+) 个 `principle-\*` skill", "principles"),
+    (r"(\d+) 个 playbook", "playbooks"),
+]
+
+# 'N/M' pairs count either model-invoked or (its complement) user-invoked.
+FRACTIONS = [
+    ("model_invoked", "skills"),
+    ("user_invoked", "skills"),
+]
+
+
+def check_counts() -> None:
+    total, principles, model_invoked, playbooks = count_skills()
+    expected = {
+        "skills": total,
+        "nonprinciple": total - principles,
+        "principles": principles,
+        "playbooks": playbooks,
+        "model_invoked": model_invoked,
+        "user_invoked": total - model_invoked,
+    }
+    for p in doc_files():
+        if "/_change_log/" in rel(p):
+            continue
+        for i, line in enumerate(read(p).splitlines(), 1):
+            for pat, key in COUNT_PATTERNS:
+                for m in re.finditer(pat, line):
+                    n = int(m.group(1))
+                    okay = {expected[key]}
+                    if key == "skills":
+                        # 53 of 54 is the user-invoked subset, a legitimate claim.
+                        okay |= {expected["user_invoked"], expected["model_invoked"]}
+                    if n not in okay:
+                        add("counts", rel(p), i, f"'{m.group(0)}' but repo has {expected[key]} {key}")
+            for m in re.finditer(r"(?<![\w.])(\d+)\s*/\s*(\d+)(?![\w.])", line):
+                n, d = int(m.group(1)), int(m.group(2))
+                if d != total or not 0 <= n <= d:
+                    continue
+                if not any(n == expected[k] for k, unit in FRACTIONS if unit == "skills"):
+                    add("counts", rel(p), i, f"'{m.group(0)}' is neither {model_invoked}/{total} model-invoked nor {total - model_invoked}/{total} user-invoked")
+            for rx, label in (
+                (r"(\d+)\s*个(?:的 frontmatter )?写了(?:它| `disable-model-invocation: true`)", "user-invoked"),
+                (r"(\d+)\s*个的 frontmatter 省略了它", "model-invoked"),
+                (r"只有 `setup-pstack` (?:省略|例外)", "model-invoked"),
+            ):
+                for m in re.finditer(rx, line):
+                    if m.groups() and int(m.group(1)) != expected["user_invoked"]:
+                        add("counts", rel(p), i, f"'{m.group(0)}' but {expected['user_invoked']} skills are {label}")
+
+
+# ---------------------------------------------------------------- 5. facts
+def check_facts() -> None:
+    setup = read(os.path.join(ROOT, "skills/setup-pstack/SKILL.md"))
+    defaults = set(re.findall(r"[a-z]-?[a-z0-9.\-]*(?:claude|grok)-[a-z0-9.\-]+|\b(?:claude|grok)-[a-z0-9.\-]+", setup))
+    source = setup + "\n" + repo_text(["skills/*/SKILL.md", "skills/*/references/*.md"])
+    known_slugs = set(re.findall(r"\b(?:claude|grok)-[a-z0-9.\-]+", setup))
+    # Slugs the setup budget table produces (e.g. `small` turns the default into medium).
+    families = sorted({re.sub(r"-(?:xhigh|high|medium|low|max)(?:-fast)?$", "", s) for s in list(known_slugs)})
+    for fam in families:
+        for effort in ("max", "xhigh", "high", "medium", "low"):
+            known_slugs.add(f"{fam}-{effort}")
+            known_slugs.add(f"{fam}-{effort}-fast")
+    slug_re = re.compile(r"`(claude-[a-z0-9.\-]+|grok-[a-z0-9.\-]+)`")
+    for p in doc_files():
+        if "/_change_log/" in rel(p):
+            continue
+        for i, line in enumerate(read(p).splitlines(), 1):
+            for m in slug_re.finditer(line):
+                if m.group(1) not in known_slugs:
+                    add("facts", rel(p), i, f"unknown model slug '{m.group(1)}'")
+    # role names quoted as `x` or in the role table must appear in setup-pstack.
+    role_re = re.compile(r"`([a-z][a-z ,'\-]+)`")
+    for p in doc_files():
+        for i, line in enumerate(read(p).splitlines(), 1):
+            if "| `" in line or re.search(r"role line|角色行|面板角色", line):
+                for m in role_re.finditer(line):
+                    name = m.group(1)
+                    if "," not in name and " " not in name:
+                        continue
+                    if name in known_slugs or name in source:
+                        continue
+                    # only flag names that look like roles (contain a known role word)
+                    if re.search(r"runners|reviewers|workers|judge|explainer|investigators|synthesizer|tooling|explorer|prose|hardest", name):
+                        add("facts", rel(p), i, f"unknown role '{name}'")
+
+
+# ---------------------------------------------------------------- 6. contract
+SKILL_PAGE_REQUIRED = ["一句话", "它解决什么", "核心机制", "设计意图", "依赖关系", "使用边界", "关键洞察"]
+SYSTEM_PAGE_REQUIRED = ["一句话", "关键洞察", "源码"]
+INDEX_PAGES = {"README.md"}
+FAQ_ANSWERS_REQUIRED = ["直接回答", "继续阅读"]
+
+
+def headings(p: str) -> list[str]:
+    return [re.sub(r"^#+\s*", "", l).strip() for l in read(p).splitlines() if l.startswith("## ")]
+
+
+def check_contract() -> None:
+    for p in doc_files():
+        r = rel(p)
+        hs = headings(p)
+        if r.startswith("_digest/skills/") and not r.endswith("README.md"):
+            missing = [h for h in SKILL_PAGE_REQUIRED if h not in hs]
+            if missing:
+                add("contract", r, "-", f"skill page missing sections {missing}")
+        if r.startswith("_digest/system/") and os.path.basename(p) not in INDEX_PAGES:
+            missing = [h for h in SYSTEM_PAGE_REQUIRED if h not in hs]
+            if missing:
+                add("contract", r, "-", f"system page missing sections {missing}")
+        if "_change_log/" in r and os.path.basename(p) == "0001-baseline.md":
+            continue
+        if r.startswith("_faq_on_digest/") and r.endswith("answer.md"):
+            missing = [h for h in FAQ_ANSWERS_REQUIRED if h not in hs]
+            if missing:
+                add("contract", r, "-", f"FAQ answer missing sections {missing}")
+
+
+# ---------------------------------------------------------------- 7. terms
+def banned_terms() -> str:
+    style = read(os.path.join(ROOT, "_handbook_for_agent_engineering", "STYLE.md"))
+    m = re.search(r"## 禁止的术语（不再使用）\n\n(.+?)\n\n", style, re.S)
+    if not m:
+        return ""
+    terms = [t.strip() for t in m.group(1).split("、") if t.strip()]
+    return "|".join(re.escape(t) for t in terms)
+
+
+def check_terms() -> None:
+    pat = banned_terms()
+    if not pat:
+        add("terms", "STYLE.md", "-", "cannot parse banned-term list")
+        return
+    rx = re.compile(pat, re.I)
+    for p in doc_files():
+        if os.path.basename(p) == "STYLE.md":
+            continue
+        for i, line in enumerate(read(p).splitlines(), 1):
+            for m in rx.finditer(line):
+                add("terms", rel(p), i, f"banned term '{m.group(0)}'")
+
+
+# ---------------------------------------------------------------- 8. cross
+ENTRY_PAGES = {
+    "_handbook_for_agent_engineering/README.md",
+    "_handbook_for_agent_engineering/tutorial/README.md",
+    "_handbook_for_agent_engineering/manual/README.md",
+    "_handbook_for_agent_engineering/tutorial/after-tutorial.md",
+}
+
+
+def check_cross() -> None:
+    for p in doc_files():
+        r = rel(p)
+        if r in ENTRY_PAGES and not relinks(read(p)):
+            add("cross", r, "-", "entry page has no link into _digest or _faq_on_digest")
+
+
+def relinks(text: str) -> bool:
+    return bool(re.search(r"\]\([^)]*_digest/", text) or re.search(r"\]\([^)]*_faq_on_digest/", text))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--no-git", action="store_true", help="skip the origin/main guard")
+    args = ap.parse_args()
+    check_guard(args.no_git)
+    check_links_and_anchors()
+    check_counts()
+    check_facts()
+    check_contract()
+    check_terms()
+    check_cross()
+    for f in findings:
+        print(f)
+    total, principles, model_invoked, playbooks = count_skills()
+    print(
+        f"\nrepo counts: {total} skills, {principles} principles, "
+        f"{total - principles} non-principle, {model_invoked} model-invoked, {playbooks} playbooks"
+    )
+    print(f"{len(findings)} finding(s)")
+    return 1 if findings else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

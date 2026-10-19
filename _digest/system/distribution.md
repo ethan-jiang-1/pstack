@@ -57,13 +57,13 @@ pstack 的安装单位是**一个 skill 目录**，不是一整个插件。但 `
 
 - **插件**：由 harness 管理版本，`plugin.json` 的 `version` 是更新信号。
 - **skills CLI**：重新运行 `npx skills add <owner>/pstack`，按目录重新安装（仓库只给出 `add` 这一条命令）。
-- **本仓库镜像**：`main` 跟随上游，`ethan` 在 main 上叠加消化层。同步步骤见 [`_digest/_change_log/README.md`](../_change_log/README.md) 与 [`MIRROR.md`](../../MIRROR.md)。
+- **本仓库镜像**：`main` 跟随上游，`ethan` 在 main 上叠加消化层。同步步骤见 [`MIRROR.md`](../../MIRROR.md)（镜像内容）与 [`_change_log/README.md`](../_change_log/README.md)（消化层影响）。
 
 ## 值得注意
 
 - **没有版本锁定。** skill 目录不带版本，安装多个来源时无法声明"我要 0.15.25 的 `how` 配 0.14 的 `unslop`"。跨版本混装靠自觉。
 - **依赖表与 `poteto-mode` 的实际要求可能不同步。** 以正文中的路径引用为准，表只作入口。
-- **镜像仓库的 README 顶部是本地编辑。** 同步上游时不要覆盖 `mirror:start`/`mirror:end` 之间那段，见 `MIRROR.md`。
+- **镜像仓库的 `README.md` 顶部在 `mirror:start` 与 `mirror:end` 之间，是本地编辑。** 同步上游时这段必须保留；`MIRROR.md` 要求先在 `upstream` 分支整份 `rsync`，再 merge 进 `main`，冲突时保留上游新语义再重放本地措辞。
 
 ## 关键洞察
 
@@ -71,4 +71,9 @@ pstack 的安装单位是**一个 skill 目录**，不是一整个插件。但 `
 2. **物理路径引用让"自包含目录"只在小范围内成立。** 单个 skill 目录自包含，但一组 skill 要一起搬。
 3. **设置文件是运行时的第二个安装面。** 装好 skill 但没有模型配置，系统仍能跑，只是跑在默认值上。
 
-> 源码：[`plugin.json`](../../plugin.json)、[`README.md`](../../README.md)、[`poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md)（Harness）。
+## 源码
+
+- [`plugin.json`](../../plugin.json)：版本号与插件元数据
+- [`README.md`](../../README.md)：skill 清单与"哪些可以单装"的依赖表
+- [`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md)（**Harness** 一节）：跨 harness 的路径映射
+- [`MIRROR.md`](../../MIRROR.md)：本镜像的四步同步流程

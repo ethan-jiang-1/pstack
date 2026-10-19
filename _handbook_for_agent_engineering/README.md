@@ -2,7 +2,7 @@
 
 这是一份讲 pstack 自身概念的手册：`poteto-mode` 怎样把请求匹配到 playbook，brief 怎样写，verdict 怎样产生，`shipping` 在哪里停下，`correct` 与 `reflect` 怎样改环境。它不发明 pstack 之外的方法名，也不把外部方法映射成 pstack 的机制。
 
-> **状态：严格重写完成（2026-10-19），spot REVIEW 的 4 条 findings 已修正。** 教程与手册只保留 pstack 的 skill、playbook、字段、角色与状态；没有 pstack 依据的章节已删除，32 张依赖自造标签的图已删除。结构见 [PLAN.md](./PLAN.md)，术语见 [CONTEXT.md](./CONTEXT.md)。
+> 教程与手册只使用 pstack 的 skill、playbook、字段、角色与状态。没有 pstack 依据的章节不建，没有 pstack 对应物的名字不发明。结构见 [PLAN.md](./PLAN.md)，术语见 [CONTEXT.md](./CONTEXT.md)，写作约束见 [STYLE.md](./STYLE.md)。
 
 ## 两种读法
 
@@ -44,3 +44,14 @@
 - 写不出 pstack 出处的段落，删除或改成一句"pstack 不覆盖这个"。
 
 术语表：[`CONTEXT.md`](./CONTEXT.md) · 写作约束：[`STYLE.md`](./STYLE.md) · 结构计划：[`PLAN.md`](./PLAN.md) · 源码映射：[`PROVENANCE.md`](./PROVENANCE.md)。
+
+## 读完了还缺什么
+
+手册只讲概念与用法。要查机制、要做一个决定时，换到另外两棵树：
+
+| 你想知道 | 去哪里 |
+|---|---|
+| 系统为什么这样组织、每个机制在源码的哪个位置 | [系统总览](../_digest/system/README.md)、[机制索引](../_digest/patterns/README.md) |
+| 某个 skill / playbook / principle 的逐页解读 | [技能索引](../_digest/skills/README.md)、[playbook 索引](../_digest/playbooks/README.md)、[principles 索引](../_digest/principles/README.md) |
+| 此刻该用 mode 还是单 skill、能否只装几个、自主到什么程度 | [FAQ](../_faq_on_digest/README.md) |
+| 上游更新后这些解读怎么跟上 | [维护约定](../_digest/MAINTAINING.md)、[Change Log](../_digest/_change_log/README.md) |

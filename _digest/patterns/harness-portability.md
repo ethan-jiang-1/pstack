@@ -2,6 +2,8 @@
 
 `poteto-mode` 为 Cursor 写成。它的 Harness 一节逐项给出换 harness 时读 Cursor 专用指令的映射：子代理工具、`poteto-agent`、模型设置、会话记录、skill 目录、提问工具、生态插件。判断自己在哪个 harness，看这些路径哪个存在。
 
+**这张映射只在本页维护。** [`system/harness-portability.md`](../system/harness-portability.md) 是它的索引条目，只写范围、代价与源码位置，不重复对照表。
+
 ## 映射
 
 ### 子代理

@@ -57,7 +57,7 @@
 | `principles/README.md` | 🔴 新建 | 24 条分组索引 |
 | `playbooks/README.md` | 🔴 新建 | 23 个流程的选择树与逐项说明 |
 | `skills/README.md` + 30 页 | 🔴 新建 | 非 principle skill 的单页解读 |
-| `figures/*.svg`（8 张） | 🔴 新建 | 系统图与模式图 |
+| `figures/*.svg`（当时新建） | 🔴 新建 | 系统图与模式图。后续精简到 2 张：`figures/mode-routing.svg`、`figures/model-panel.svg` |
 | `_change_log/` | 🔴 新建 | 本记录、模板与维护流程 |
 
 ## 对 `_faq_on_digest/` 的影响
