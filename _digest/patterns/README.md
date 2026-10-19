@@ -2,6 +2,8 @@
 
 这一组页面按 pstack 的机制组织，不按 skill 逐条罗列。每页对准一个可以指认的位置：一节 SKILL.md、一份 playbook、一个字段，或设置文件里的一行 role。
 
+playbook 与 principle 这两个机制各自有足够的内容，单独放在 [`../playbooks/`](../playbooks/README.md) 与 [`../principles/`](../principles/README.md)；下表只留入口。
+
 | 机制 | 页面 | 源码 |
 |---|---|---|
 | Playbooks 一节把请求匹配到 23 份步骤协议 | [为什么会有 playbook 这个类别](../playbooks/why-playbooks.md) | [`SKILL.md#playbooks`](../../skills/poteto-mode/SKILL.md#playbooks) |

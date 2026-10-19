@@ -56,9 +56,8 @@
 
 ## 边界
 
-- **`opening-a-pr` 是片段，不是流程。** 它是别的 playbook 步骤里调用的共享收尾。
-- **`babysit` 没有 `Reply` 段。** 交付面写在它自己的循环与停止条件里。
-- **不是所有 playbook 都开 PR。** Investigation 与 Pause safely 明确不开；两份 forensics 只做诊断。
+骨架的三个例外（`worktree-cleanup` 无 `You own`、`babysit` 无 `Reply`、`opening-a-pr` 是片段）与"哪些流程最后开 PR"，只在 [一份 playbook 的解剖](./anatomy.md) 维护。
+
 - **playbook 依赖 `poteto-mode` 的上下文。** 单独读能懂步骤，但"逐字复制进 todo"、"按角色选模型"、"回复按 unslop"写在 `poteto-mode` 里。
 
 源码：[`skills/poteto-mode/SKILL.md#playbooks`](../../skills/poteto-mode/SKILL.md#playbooks)、[`playbooks/`](../../skills/poteto-mode/playbooks/)。
