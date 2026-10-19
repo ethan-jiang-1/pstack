@@ -31,10 +31,10 @@ use laziness protocol here. this refactor doesn't need the abstraction.
 | Core | 10 | 该建多少、何时重想 |
 | Architecture | 6 | 状态、验证、兼容放在哪 |
 | Verification | 5 | 什么算证明 |
-| Delegation | 2 | 并行时怎样不互相污染 |
+| Delegation | 2 | 并行时不互相污染、不空等人类 |
 | Meta | 1 | 让环境自己变好 |
 
-**24 条里有 21 条关于"一个 agent 做一次改动"。** 只有 2 条关于并行，1 条关于元层面。
+**24 条里有 21 条关于"一个 agent 做一次改动"。** 只有 2 条关于委派与自主，1 条关于元层面。
 
 这个分布是刻意的分工。并行、自治、多 agent 编排这些事，pstack 放在 playbook 和 skill 里（`orchestrate`、`swarm`、`autopilot-*`）；principle 管的是**单次判断的质量**。
 
@@ -50,7 +50,7 @@ use laziness protocol here. this refactor doesn't need the abstraction.
 Core            决定建多少、要不要重想       ← 动手前
 Architecture    状态与边界放在哪里            ← 动手时
 Verification    什么算证明                    ← 收口时
-Delegation      并行时别互相污染              ← 分头做时
+Delegation      并行不互相污染、不空等人类    ← 分头做时
 Meta            让下一次起步更好              ← 做完之后
 ```
 

@@ -42,7 +42,7 @@
 | [`test-behavior-not-implementation`](../../skills/principle-test-behavior-not-implementation/SKILL.md) | 写、改或保留测试 | 断言用户可观察的行为，内部改变时测试仍应通过 |
 | [`explain-the-number`](../../skills/principle-explain-the-number/SKILL.md) | 信任、报告或依据一个测得的数字之前 | 找出它的限制，并排除"测的不是你以为的工作" |
 
-## Delegation：并行时怎样不互相污染
+## Delegation：并行与自主
 
 | Principle | 何时触发 | 一句话 |
 |---|---|---|
