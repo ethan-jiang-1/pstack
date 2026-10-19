@@ -29,11 +29,11 @@
 
 ## 问题的边界
 
-每个问题都有自己的前提和不在范围内的事情，写在各自的 `question.md` 里。要点如下：
+每个问题都在自己的 `question.md` 里写清前提与不在范围内的事。下表是这些边界的摘要，**以各自的 `question.md` 为准**：
 
 - **01** [用 mode 还是单 skill？](./01_mode-or-single-skill/question.md)：比较一次任务的开场选择，不讨论长任务的编排。
 - **02** [单模型、无子代理时的可用性](./02_single-model-no-subagents/question.md)：假设只有一个模型、没有 subagent 工具，不讨论如何获取更多模型。
-- **03** [principle 的用法](./03_do-i-need-to-memorize-principles/question.md)：怎么按需调用 24 条 principle，不评价单条 principle 的好坏。
+- **03** [principle 的用法](./03_do-i-need-to-memorize-principles/question.md)：怎么按需调用 24 条 principle；完整正文在各 leaf skill 里，本文不逐条重述。
 - **04** [role line 与预算](./04_model-panel-and-budget/question.md)：角色怎么分、预算怎么选，不涉及具体 agent 的任务委派。
 - **05** [安装范围与依赖](./05_which-skills-to-install/question.md)：装哪些目录、依赖怎么跟，不涉及模型配置。
 - **06** [自主边界与审计](./06_how-much-autonomy-is-safe/question.md)：可以授权到哪一步、事后怎么审，不讨论具体代码质量。
