@@ -4,6 +4,16 @@ pstack 不把模型写死在 skill 里。每个 skill 声明自己需要哪些�
 
 ![role line 与模型设置：角色、默认模型与预算](../figures/model-panel.svg)
 
+## 为什么必须换家族
+
+换模型的目的是让错误不相关。
+
+同一个模型家族的错误是相关的：相同的训练分布、相同的先验、相同的盲区。给它同一份 diff 看两遍，第二遍几乎必然同意第一遍，成本翻倍而信息量不增加。所以源码里真正要求换家族的场合，都是"需要第二个独立信号"的场合：`show-me-your-work` 交回前的轨迹复查、`eval` 的盲评 judge、以及启用专用 verifier 时的 `orchestrate`。
+
+反过来说，**同模型跑多次仍然是有用的**——但用途不同：它买的是覆盖率和稳定性，不是独立意见。`arena` 的候选、`swarm` 的 worker 属于这一类。
+
+这条区分解释了 `arena` 的 cross-judge 为什么只是 prefer：裁判的价值来自 rubric 与候选的分离，家族只是加分项；而轨迹复查没有 rubric 可依，只能靠"换一个没参与过的人"。
+
 ## 角色行
 
 这里的判断是：**列表值本身就是 fan-out 开关**。一个角色填几个 slug，`arena`、`architect`、`interrogate` 就各跑几个 subagent，不需要另外声明并行数量。字段语义与默认值只在 [role line](../system/model-panel.md#设置文件) 维护，本节不重复。

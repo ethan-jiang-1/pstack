@@ -4,6 +4,16 @@
 
 ![什么时候值得派 subagent](../figures/delegate-decision.svg)
 
+## 为什么 brief 是唯一的接口
+
+subagent 看不到 sibling，看不到你的 chat，也看不到你的意图。对它来说，**brief 之外的世界不存在**。
+
+这句话把"字段"的性质变了。九个字段不是一份待办清单，而是唯一的输入通道。缺一个字段不等于"这次疏忽了"，等于**执行者必须自己发明那一部分**，而且发明得越自信，回来时越难发现问题。
+
+这也解释了为什么源码把填不满的字段当成 refuse-to-spawn 条件，而不是"先派出去看看"：派出去之后，那个空白会被一个猜测填上，而你会把它当成你的决定。
+
+同一条推理给出"默认 fresh"的理由。resume 一条旧链路，等于假设那个 agent 仍然记得未被重申的部分；而它只记得被写进它上下文的东西。interrupt 过的 resume 会静默丢指令，正是因为那些指令没有再进过一次 brief。
+
 ## `poteto-mode` 的 Subagents
 
 - playbook 步骤里派的 subagent 用 `subagent_type: "poteto-agent"`。`how`、`why`、`interrogate`、`reflect`、`swarm` 自带 `subagent_type`，按 skill 写的来，不覆盖成 `poteto-agent`。
