@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-label="什么时候派 subagent">
+  <defs>
+    <marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11.5px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
+    </style>
+  </defs>
+  <rect width="960" height="620" fill="#ffffff"/>
+  <text x="480" y="36" text-anchor="middle" class="t h">什么时候值得派 subagent</text>
+  <text x="480" y="60" text-anchor="middle" class="t s">派的真实成本不是 spawn，是你要读回它的成果并为它负责</text>
+
+  <!-- left: worth it -->
+  <rect x="40" y="84" width="420" height="228" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="60" y="112" class="t bt" style="fill:#15803d">值得派：四种情况</text>
+  <text x="60" y="142" class="t bs">真并行</text>
+  <text x="60" y="162" class="t mono">几份互不依赖的工作同时推进</text>
+  <text x="60" y="192" class="t bs">上下文会被撑爆</text>
+  <text x="60" y="212" class="t mono">大输出 / 长文件 / 重复读取</text>
+  <text x="60" y="242" class="t bs">要独立判断</text>
+  <text x="60" y="262" class="t mono">换家族复查、盲评，才有第二个信号</text>
+  <text x="60" y="292" class="t bs">粗活并行</text>
+  <text x="60" y="312" class="t mono">机械改动按片处理，便宜模型够用</text>
+
+  <!-- right: not worth it -->
+  <rect x="500" y="84" width="420" height="228" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="520" y="112" class="t bt" style="fill:#b91c1c">不值得派：三种情况</text>
+  <text x="520" y="142" class="t bs">只有一个下一步</text>
+  <text x="520" y="162" class="t mono">派出去只是多一次交接</text>
+  <text x="520" y="192" class="t bs">需要边做边判断</text>
+  <text x="520" y="212" class="t mono">派出去就失去了即时反馈</text>
+  <text x="520" y="242" class="t bs">你自己还没想清楚</text>
+  <text x="520" y="262" class="t mono">brief 写不出来，说明你还没定</text>
+
+  <!-- brief -->
+  <rect x="40" y="332" width="880" height="128" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="64" y="360" class="t bt">派之前：brief 的九个字段</text>
+  <text x="64" y="384" class="t mono">GOAL  SCOPE  CONTEXT  ACCEPTANCE  VERIFY  TIMEBOX  FORBIDDEN  REPORT  STANDING</text>
+  <text x="64" y="410" class="t bs">填不满的字段意味着这个 unit 还没 scope 清楚。缺字段是拒绝 spawn 的条件，不是"先派出去看看"。</text>
+  <text x="64" y="434" class="t bs">ACCEPTANCE 与 VERIFY 分开：前者是"什么算对"，后者是"用什么命令证明"。只有后者，会得到一个能跑但不对的结果。</text>
+  <text x="64" y="454" class="t bs">默认 fresh，不 resume。interrupt 过的 resume 会静默丢指令。</text>
+
+  <!-- own it -->
+  <rect x="40" y="476" width="880" height="52" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="64" y="500" class="t bt">收回来：你拥有它的成果</text>
+  <text x="64" y="519" class="t bs">读 diff，不看它的 summary；自己写总结，不 pass-through。"跑偏"的真正定义不是它做错了，而是你没有为它负责。</text>
+
+  <!-- fix table -->
+  <rect x="40" y="540" width="880" height="62" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="64" y="564" class="t bt">跑偏了：先查 brief，不要重派一次了事</text>
+  <text x="64" y="586" class="t bs">改 scope 外 → 缺 SCOPE　·　没法验证 → 缺 VERIFY　·　报告看不懂 → 缺 REPORT　·　反复丢指令 → 用了 resume　·　方向对质量差 → 模型档位不匹配</text>
+</svg>

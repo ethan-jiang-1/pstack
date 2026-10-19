@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="pstack 系统总览">
+  <defs>
+    <marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11.5px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
+      .n { font-size: 20px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="960" height="600" fill="#ffffff"/>
+  <text x="480" y="36" text-anchor="middle" class="t h">pstack 系统总览</text>
+  <text x="480" y="60" text-anchor="middle" class="t s">一个入口选路，三类材料支撑：流程、词汇、能力；证据在末端收口</text>
+
+  <!-- entry -->
+  <rect x="330" y="82" width="300" height="52" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="350" y="106" class="t bt">poteto-mode</text>
+  <text x="350" y="124" class="t bs">唯一入口：读请求，匹配一份 playbook</text>
+
+  <!-- three layers -->
+  <line x1="480" y1="134" x2="480" y2="152" stroke="#475569" stroke-width="1.6" marker-end="url(#a7)"/>
+
+  <rect x="40" y="158" width="290" height="120" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="60" y="184" class="t bt">playbooks/</text>
+  <text x="310" y="186" text-anchor="end" class="t n" style="fill:#15803d">23</text>
+  <text x="60" y="208" class="t bs">先做什么、什么算做完</text>
+  <text x="60" y="230" class="t mono">带门的步骤协议，逐字进 todo</text>
+  <text x="60" y="252" class="t mono">每份：You own · steps · Reply</text>
+  <text x="60" y="270" class="t bs" style="fill:#64748b">没有合适的 → figure-it-out</text>
+
+  <rect x="335" y="158" width="290" height="120" rx="10" fill="#faf5ff" stroke="#e9d5ff"/>
+  <text x="355" y="184" class="t bt">principle-*</text>
+  <text x="605" y="186" text-anchor="end" class="t n" style="fill:#7e22ce">24</text>
+  <text x="355" y="208" class="t bs">可点名的判断词汇</text>
+  <text x="355" y="230" class="t mono">五个分组 = 一次改动的生命周期</text>
+  <text x="355" y="252" class="t mono">引用义务：说清改变了哪个决定</text>
+  <text x="355" y="270" class="t bs" style="fill:#64748b">全部 disable-model-invocation</text>
+
+  <rect x="630" y="158" width="290" height="120" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="650" y="184" class="t bt">skills/ 非 principle</text>
+  <text x="900" y="186" text-anchor="end" class="t n" style="fill:#b45309">30</text>
+  <text x="650" y="208" class="t bs">一种能力，被步骤点名后加载</text>
+  <text x="650" y="230" class="t mono">how · why · architect · tdd · arena</text>
+  <text x="650" y="252" class="t mono">unslop · interrogate · reflect …</text>
+  <text x="650" y="270" class="t bs" style="fill:#64748b">54 个 skill = 24 + 30</text>
+
+  <!-- execution -->
+  <line x1="480" y1="278" x2="480" y2="296" stroke="#475569" stroke-width="1.6" marker-end="url(#a7)"/>
+  <rect x="120" y="302" width="720" height="90" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="144" y="328" class="t bt">执行：subagent 与 role line</text>
+  <text x="144" y="352" class="t bs">agents/poteto-agent 是 playbook 步骤里默认的委派；how、why、interrogate、reflect、swarm 各自指定 subagent_type</text>
+  <text x="144" y="374" class="t mono">~/.cursor/rules/pstack-models.mdc 或 ~/.agents/pstack-models.md 决定每个角色的模型与 effort</text>
+
+  <!-- evidence -->
+  <line x1="480" y1="392" x2="480" y2="410" stroke="#475569" stroke-width="1.6" marker-end="url(#a7)"/>
+  <rect x="120" y="416" width="720" height="92" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="144" y="442" class="t bt">收口：证据决定能不能说"完成"</text>
+  <text x="144" y="466" class="t mono">tdd red-green　·　prove-it-works 真实产物　·　benchmark-checklist 七问　·　shipping 非作者 verdict</text>
+  <text x="144" y="488" class="t bs">绿 CI 与 bot approve 都不是 verdict。decision trail 另管"这次运行有没有偷偷跳过什么"。</text>
+
+  <!-- environment -->
+  <rect x="120" y="522" width="720" height="56" rx="10" fill="#0f172a"/>
+  <text x="144" y="546" class="t bt" style="fill:#f8fafc">让环境自己变好：correct 修这一次，reflect 问为什么反复出现，authoring-a-skill 动 SKILL.md</text>
+  <text x="144" y="568" class="t bs" style="fill:#cbd5e1">判据不是改动规模，是"这件事会不会再发生"</text>
+</svg>

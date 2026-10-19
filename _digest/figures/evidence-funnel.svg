@@ -20,13 +20,13 @@
     <text x="56" y="112" class="t bt">tdd</text>
     <text x="56" y="132" class="t mono">red-green</text>
     <line x1="56" y1="144" x2="229" y2="144" stroke="#bfdbfe"/>
-    <text x="56" y="168" class="t lb" fill="#15803d">证明</text>
+    <text x="56" y="168" class="t lb" style="fill:#15803d">证明</text>
     <text x="56" y="190" class="t bs">这条行为有检查</text>
     <text x="56" y="208" class="t bs">且检查真的会失败</text>
-    <text x="56" y="240" class="t lb" fill="#b91c1c">不证明</text>
+    <text x="56" y="240" class="t lb" style="fill:#b91c1c">不证明</text>
     <text x="56" y="262" class="t bs">检查写的是用户</text>
     <text x="56" y="280" class="t bs">会感知的行为</text>
-    <text x="56" y="312" class="t bs" fill="#64748b">漏洞：测内部实现</text>
+    <text x="56" y="312" class="t bs" style="fill:#64748b">漏洞：测内部实现</text>
   </g>
 
   <g>
@@ -34,12 +34,12 @@
     <text x="277" y="112" class="t bt">prove-it-works</text>
     <text x="277" y="132" class="t mono">真实产物</text>
     <line x1="277" y1="144" x2="450" y2="144" stroke="#bbf7d0"/>
-    <text x="277" y="168" class="t lb" fill="#15803d">证明</text>
+    <text x="277" y="168" class="t lb" style="fill:#15803d">证明</text>
     <text x="277" y="190" class="t bs">这条路径在真实</text>
     <text x="277" y="208" class="t bs">表面上跑通了</text>
-    <text x="277" y="240" class="t lb" fill="#b91c1c">不证明</text>
+    <text x="277" y="240" class="t lb" style="fill:#b91c1c">不证明</text>
     <text x="277" y="262" class="t bs">其他路径没坏</text>
-    <text x="277" y="312" class="t bs" fill="#64748b">漏洞：相邻路径</text>
+    <text x="277" y="312" class="t bs" style="fill:#64748b">漏洞：相邻路径</text>
   </g>
 
   <g>
@@ -47,12 +47,12 @@
     <text x="498" y="112" class="t bt">benchmark-checklist</text>
     <text x="498" y="132" class="t mono">七问</text>
     <line x1="498" y1="144" x2="671" y2="144" stroke="#fde68a"/>
-    <text x="498" y="168" class="t lb" fill="#15803d">证明</text>
+    <text x="498" y="168" class="t lb" style="fill:#15803d">证明</text>
     <text x="498" y="190" class="t bs">这个数字可信</text>
     <text x="498" y="208" class="t bs">且说明它测的是什么</text>
-    <text x="498" y="240" class="t lb" fill="#b91c1c">不证明</text>
+    <text x="498" y="240" class="t lb" style="fill:#b91c1c">不证明</text>
     <text x="498" y="262" class="t bs">这个数字值得优化</text>
-    <text x="498" y="312" class="t bs" fill="#64748b">漏洞：优化错指标</text>
+    <text x="498" y="312" class="t bs" style="fill:#64748b">漏洞：优化错指标</text>
   </g>
 
   <g>
@@ -60,12 +60,12 @@
     <text x="719" y="112" class="t bt">shipping verdict</text>
     <text x="719" y="132" class="t mono">非作者 + patch-id</text>
     <line x1="719" y1="144" x2="904" y2="144" stroke="#e9d5ff"/>
-    <text x="719" y="168" class="t lb" fill="#15803d">证明</text>
+    <text x="719" y="168" class="t lb" style="fill:#15803d">证明</text>
     <text x="719" y="190" class="t bs">一个没写这代码</text>
     <text x="719" y="208" class="t bs">的人独立跑过</text>
-    <text x="719" y="240" class="t lb" fill="#b91c1c">不证明</text>
+    <text x="719" y="240" class="t lb" style="fill:#b91c1c">不证明</text>
     <text x="719" y="262" class="t bs">部署后不会出问题</text>
-    <text x="719" y="312" class="t bs" fill="#64748b">漏洞：作者自证偏差</text>
+    <text x="719" y="312" class="t bs" style="fill:#64748b">漏洞：作者自证偏差</text>
   </g>
 
   <!-- why not replaceable -->

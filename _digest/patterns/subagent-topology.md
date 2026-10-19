@@ -2,6 +2,8 @@
 
 `poteto-mode` 的 Subagents 一节定基本约束，`orchestrate` 的 brief 定输入，两者合起来才是一次委派。父 agent 保留 playbook、todo 和最终判断；subagent 是输入输出封闭的执行单元。
 
+![什么时候值得派 subagent](../figures/delegate-decision.svg)
+
 ## `poteto-mode` 的 Subagents
 
 - playbook 步骤里派的 subagent 用 `subagent_type: "poteto-agent"`。`how`、`why`、`interrogate`、`reflect`、`swarm` 自带 `subagent_type`，按 skill 写的来，不覆盖成 `poteto-agent`。

@@ -21,7 +21,7 @@
   <rect x="40" y="92" width="380" height="250" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
   <text x="60" y="122" class="t bt">skill</text>
   <text x="60" y="142" class="t bs">回答：这件事怎么做好</text>
-  <text x="392" y="126" text-anchor="end" class="t num" fill="#1d4ed8">54</text>
+  <text x="392" y="126" text-anchor="end" class="t num" style="fill:#1d4ed8">54</text>
   <text x="60" y="176" class="t mono">how      读代码的运行机制</text>
   <text x="60" y="198" class="t mono">why      追一条决策的动机</text>
   <text x="60" y="220" class="t mono">architect  画 public surface</text>
@@ -34,7 +34,7 @@
   <rect x="540" y="92" width="380" height="250" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
   <text x="560" y="122" class="t bt">playbook</text>
   <text x="560" y="142" class="t bs">回答：先做什么、什么算做完</text>
-  <text x="892" y="126" text-anchor="end" class="t num" fill="#15803d">23</text>
+  <text x="892" y="126" text-anchor="end" class="t num" style="fill:#15803d">23</text>
   <text x="560" y="176" class="t mono">bug-fix    先复现，再规划修复</text>
   <text x="560" y="198" class="t mono">feature    先定数据形状</text>
   <text x="560" y="220" class="t mono">shipping   非作者 verdict 才落地</text>

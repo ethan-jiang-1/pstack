@@ -25,7 +25,7 @@
   <rect x="60" y="176" width="250" height="96" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
   <circle cx="72" cy="150" r="7" fill="#1d4ed8"/>
   <text x="76" y="204" class="t bt">Core</text>
-  <text x="298" y="204" text-anchor="end" class="t n" fill="#1d4ed8">10</text>
+  <text x="298" y="204" text-anchor="end" class="t n" style="fill:#1d4ed8">10</text>
   <text x="76" y="230" class="t bs">动手前：该建多少、何时重想</text>
   <text x="76" y="252" class="t mono">laziness · subtract · redesign</text>
 
@@ -33,7 +33,7 @@
   <rect x="320" y="176" width="175" height="96" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
   <circle cx="332" cy="150" r="7" fill="#15803d"/>
   <text x="336" y="204" class="t bt">Architecture</text>
-  <text x="483" y="204" text-anchor="end" class="t n" fill="#15803d">6</text>
+  <text x="483" y="204" text-anchor="end" class="t n" style="fill:#15803d">6</text>
   <text x="336" y="230" class="t bs">动手时：状态放哪</text>
   <text x="336" y="252" class="t mono">domain · boundary</text>
 
@@ -41,7 +41,7 @@
   <rect x="505" y="176" width="150" height="96" rx="10" fill="#fffbeb" stroke="#fde68a"/>
   <circle cx="517" cy="150" r="7" fill="#b45309"/>
   <text x="521" y="204" class="t bt">Verification</text>
-  <text x="643" y="204" text-anchor="end" class="t n" fill="#b45309">5</text>
+  <text x="643" y="204" text-anchor="end" class="t n" style="fill:#b45309">5</text>
   <text x="521" y="230" class="t bs">收口：什么算证明</text>
   <text x="521" y="252" class="t mono">prove · explain number</text>
 
@@ -49,7 +49,7 @@
   <rect x="665" y="176" width="130" height="96" rx="10" fill="#faf5ff" stroke="#e9d5ff"/>
   <circle cx="677" cy="150" r="7" fill="#7e22ce"/>
   <text x="681" y="204" class="t bt">Delegation</text>
-  <text x="783" y="204" text-anchor="end" class="t n" fill="#7e22ce">2</text>
+  <text x="783" y="204" text-anchor="end" class="t n" style="fill:#7e22ce">2</text>
   <text x="681" y="230" class="t bs">分头做时</text>
   <text x="681" y="252" class="t mono">context · block</text>
 
@@ -57,7 +57,7 @@
   <rect x="805" y="176" width="90" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
   <circle cx="817" cy="150" r="7" fill="#475569"/>
   <text x="821" y="204" class="t bt">Meta</text>
-  <text x="883" y="204" text-anchor="end" class="t n" fill="#475569">1</text>
+  <text x="883" y="204" text-anchor="end" class="t n" style="fill:#475569">1</text>
   <text x="821" y="230" class="t bs">做完之后</text>
   <text x="821" y="252" class="t mono">encode</text>
 

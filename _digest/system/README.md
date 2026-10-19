@@ -1,5 +1,7 @@
 # 系统总览
 
+![pstack 系统总览](../figures/system-overview.svg)
+
 ## 一句话
 
 pstack 的主入口是 `poteto-mode`。它把请求匹配到 23 个 playbook 之一，把该 playbook 的步骤逐字复制进 todo，再按步骤调用 skill、派 subagent。模型从设置文件里的 role line 开始，每个 spawn 前再按任务调整；完成的依据是 `verdict`、`benchmark-checklist` 和 `show-me-your-work` 的 decision trail。以下计数取自 plugin `0.15.25`（2026-10-19）：54 个 skill（其中 24 个 `principle-*`）和 23 个 playbook。
