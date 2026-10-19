@@ -484,6 +484,22 @@ ENTRY_PAGES = {
 }
 
 
+def check_orphans() -> None:
+    """Every digest page outside an index must be reachable by a relative link."""
+    linked: set[str] = set()
+    for p in doc_files():
+        for m in LINK.finditer(read(p)):
+            t = m.group(1).split("#")[0]
+            if t.endswith(".md"):
+                linked.add(os.path.normpath(os.path.join(os.path.dirname(p), t)))
+    for p in doc_files():
+        r = rel(p)
+        if not r.startswith("_digest/") or os.path.basename(p) == "README.md":
+            continue
+        if os.path.normpath(p) not in linked:
+            add("cross", r, "-", "digest page is not linked from anywhere")
+
+
 def check_cross() -> None:
     for p in doc_files():
         r = rel(p)
@@ -511,6 +527,7 @@ def main() -> int:
     check_facts()
     check_contract()
     check_terms()
+    check_orphans()
     check_cross()
     for f in findings:
         print(f)
