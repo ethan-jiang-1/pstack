@@ -20,6 +20,8 @@ use laziness protocol here. this refactor doesn't need the abstraction.
 
 这是词汇的价值，不是命令的价值。词汇让争论变便宜。
 
+源码：[`docs/guide/08-principles.md`](../../docs/guide/08-principles.md)、[`skills/poteto-mode/SKILL.md#principles`](../../skills/poteto-mode/SKILL.md#principles)。
+
 ## 21/24 只关心一次改动
 
 把 24 条按分组数一遍，会看到一个不太显然的事实：
@@ -38,6 +40,8 @@ use laziness protocol here. this refactor doesn't need the abstraction.
 
 所以别指望 principles 教你怎样组织一场多天的 program——那不是它的职责。它的职责是：当你要决定"这里要不要加一层"时，有一个名字能把这个决定拉回到一条共同的规则上。
 
+源码：[`skills/poteto-mode/SKILL.md#principles`](../../skills/poteto-mode/SKILL.md#principles)（五个分组的原始顺序）。
+
 ## 五个分组是一条时间线
 
 分组顺序不是主题分类，是**一次改动的生命周期**：
@@ -53,6 +57,8 @@ Meta            让下一次起步更好              ← 做完之后
 按这个顺序读，24 条会变成一条时间线，而不是一张需要背的表。找某条 principle 时，先问"我现在处在哪一段"，范围立刻缩小到 5–10 条。
 
 这也解释了一个常见的误用：拿 `encode-lessons-in-structure`（Meta，做完之后）去指导动手前的设计，或者拿 `laziness-protocol`（动手前）去否决一次本该做的重构。**名字对，阶段错**，比不知道更糟。
+
+源码：[`skills/poteto-mode/SKILL.md#principles`](../../skills/poteto-mode/SKILL.md#principles)。
 
 ## 名字比规则少做一件事
 
@@ -80,7 +86,9 @@ Meta            让下一次起步更好              ← 做完之后
 
 合起来，这是在**为品味建审计轨迹**。品味本身没法写进规则，但它可以被要求"说清楚你改变了什么"，然后被逐条核对。
 
-源码里有一句很锋利的话：一次没有决定支撑的 principle 引用，正是"喊口号而不是应用"的破绽。**这句话是在教评审怎么识破自己人。**
+`docs/guide/08-principles.md` 里有一句很锋利的话：一次没有决定支撑的 principle 引用，正是"喊口号而不是应用"的破绽。**这句话是在教评审怎么识破自己人。**
+
+源码：[`docs/guide/08-principles.md`](../../docs/guide/08-principles.md)、[`skills/poteto-mode/SKILL.md#non-negotiables`](../../skills/poteto-mode/SKILL.md#non-negotiables)。
 
 ## `disable-model-invocation`：判断是被调用的，不是常驻的
 
@@ -93,6 +101,8 @@ Meta            让下一次起步更好              ← 做完之后
 
 判断不该是环境常量，应该是被调用的动作。这条配置就是那句话的落盘形式。
 
+源码：[`skills/principle-*/SKILL.md`](../../skills/) 的 frontmatter、[`_digest/system/invocation-model.md`](../system/invocation-model.md)。
+
 ## 冲突是设计出来的
 
 `laziness-protocol` 倾向"最小改动、偏向删除"；`redesign-from-first-principles` 倾向"假设它从第一天就存在，重新设计"。两者经常对立，而且都可能在同一个决定上被合法引用。
@@ -100,6 +110,8 @@ Meta            让下一次起步更好              ← 做完之后
 这看起来像缺陷，其实是这套设计里最像"思考"的部分。一个内部无张力的规则集，用起来不需要思考：查表、命中、执行。有张力才逼出判断——你必须说清这次为什么选了一条，另一条在这个上下文里为什么不适用。
 
 **冲突不是要被消解的 bug，是制造判断的装置。**
+
+源码：[`principle-laziness-protocol`](../../skills/principle-laziness-protocol/SKILL.md)、[`principle-redesign-from-first-principles`](../../skills/principle-redesign-from-first-principles/SKILL.md)。
 
 ## 怎么用
 

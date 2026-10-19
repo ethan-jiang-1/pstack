@@ -17,6 +17,8 @@ pstack 有 54 个 skill，却只有 23 个 playbook，而且这 23 个被单独�
 
 这也解释了为什么步骤里写的是"用 `how` 做 X"而不是把 `how` 的内容抄进来。playbook 固定顺序，skill 提供方法；两者混合，就既没有可读的顺序，也没有可维护的方法。
 
+源码：[`skills/poteto-mode/SKILL.md#playbooks`](../../skills/poteto-mode/SKILL.md#playbooks)。
+
 ## 为什么瓶颈是顺序
 
 看一份具体 playbook 的门，比看抽象论断更清楚。`bug-fix` 的第二步要求"存活的机制有运行时证据"，不是"想清楚了"；`shipping` 要求每个 PR 有一个没写这份代码的 verifier 给出 `PASS`，不是"CI 绿了"。这些都是**顺序上的约束**：不满足就不能进下一步。
@@ -27,6 +29,8 @@ pstack 有 54 个 skill，却只有 23 个 playbook，而且这 23 个被单独�
 2. **停止条件缺位。** 只要有 `build` 通过就可以说完成。所以 `prove-it-works` 要求跑真实产物，`shipping` 要求非作者 verdict。
 
 这两件事都不是知识问题，是**纪律问题**。知识可以用文档传递，纪律必须用协议约束。playbook 是 pstack 对"纪律怎么传给一个没有记忆的执行者"的回答。
+
+源码：[`playbooks/bug-fix.md`](../../skills/poteto-mode/playbooks/bug-fix.md)、[`playbooks/shipping.md`](../../skills/poteto-mode/playbooks/shipping.md)、[`principle-prove-it-works`](../../skills/principle-prove-it-works/SKILL.md)。
 
 ## 一份 playbook 由三样东西构成
 
@@ -52,6 +56,8 @@ N. Run **Opening a PR**.   ← 只读或不再交付改动的流程以 Reply 结
 
 三者缺一，playbook 就退化成一份提示词建议。这也是为什么它值得单独成一个类别：**只有同时具备责任、顺序、交付面三者的文本，才真的能约束执行。**
 
+源码：[`playbooks/feature.md`](../../skills/poteto-mode/playbooks/feature.md)（`You own` + 步骤 + `Reply` 的典型形态）。
+
 ## `skip` 是这个设计里最深的一步
 
 源码的原话是：不做的步骤留在 todo 里，写一行 `skip: <reason>`。
@@ -65,6 +71,8 @@ N. Run **Opening a PR**.   ← 只读或不再交付改动的流程以 Reply 结
 - 事后复盘读 todo 就能看出哪一步被放弃了、当时怎么想的。
 
 这是**对"可归责的省略"的设计**。它承认了一个事实：真实的工程从来不是把清单全做完，而是有理由地不做一部分。系统要么给这件事一个表达方式，要么就只能假装它没发生。
+
+源码：[`skills/poteto-mode/SKILL.md#playbooks`](../../skills/poteto-mode/SKILL.md#playbooks)（"A step you choose not to do stays in the list with a one-line `skip: <reason>`"）。
 
 ## 23 份的切法不是按领域
 
@@ -83,6 +91,8 @@ N. Run **Opening a PR**.   ← 只读或不再交付改动的流程以 Reply 结
 
 所以判断该用哪份 playbook，问的不是"我在做什么方向"，而是"**什么东西一旦拿到，这件事就算完了**"。这个问题答对了，playbook 基本就定了；答错了，后面每一步都会歪。
 
+源码：[`playbooks/runtime-forensics.md`](../../skills/poteto-mode/playbooks/runtime-forensics.md)、[`playbooks/trace-forensics.md`](../../skills/poteto-mode/playbooks/trace-forensics.md)（两份 forensics 的分界是证据形态，不是症状）。
+
 ## `figure-it-out` 证明这是一份缓存
 
 如果 23 份是完整分类学，那"没有合适的 playbook"就意味着系统失灵。但源码写得很明确：没有自带的 playbook 覆盖时，走 `figure-it-out`，它**现场设计一份定制的、严格的 playbook**。
@@ -90,6 +100,8 @@ N. Run **Opening a PR**.   ← 只读或不再交付改动的流程以 Reply 结
 这个逃生口的存在改变了 23 份的性质：它们不是对工作的穷举，而是**一份已经解决过的题型缓存**。命中就省一次设计，没命中就现设计一份——两条路的质量要求相同，只是成本不同。
 
 一个只有固定菜单、没有出口的系统会变成笼子：遇到菜单外的任务，执行者要么硬塞进最像的那一项，要么自己发明流程且无人约束。pstack 把出口做成了一个 skill，于是"菜单外"也是一个被设计过的状态。
+
+源码：[`skills/figure-it-out/SKILL.md`](../../skills/figure-it-out/SKILL.md)、[`skills/poteto-mode/SKILL.md#playbooks`](../../skills/poteto-mode/SKILL.md#playbooks)。
 
 ## 逐字复制：协议为什么抵抗转述
 
@@ -100,6 +112,8 @@ N. Run **Opening a PR**.   ← 只读或不再交付改动的流程以 Reply 结
 自然语言的压缩会稳定地销毁承诺。凡是"谁做、在哪做、做到什么程度"这类约束，都活不过一次转述。所以这份协议抵抗压缩：宁可复制得笨重，也不让约束在传递中蒸发。
 
 这也带来一个真实的代价：没有脚本比对 todo 与 playbook，"逐字"完全靠执行者遵守。见下面的代价一节。
+
+源码：[`skills/poteto-mode/SKILL.md#playbooks`](../../skills/poteto-mode/SKILL.md#playbooks)（"Copy its steps in verbatim"）、[`playbooks/bug-fix.md`](../../skills/poteto-mode/playbooks/bug-fix.md)。
 
 ## 代价
 
