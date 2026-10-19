@@ -29,7 +29,7 @@
 
 ## 问题的边界
 
-每个问题都在自己的 `question.md` 里写清前提与不在范围内的事。下表是这些边界的摘要，**以各自的 `question.md` 为准**：
+每个问题都在自己的 `question.md` 里写清前提与不在范围内的事。下面逐条是这些边界的摘要，**以各自的 `question.md` 为准**：
 
 - **01** [用 mode 还是单 skill？](./01_mode-or-single-skill/question.md)：比较一次任务的开场选择，不讨论长任务的编排。
 - **02** [单模型、无子代理时的可用性](./02_single-model-no-subagents/question.md)：假设只有一个模型、没有 subagent 工具，不讨论如何获取更多模型。

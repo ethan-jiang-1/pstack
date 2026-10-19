@@ -41,6 +41,8 @@ playbook 步骤里的委派默认用 `poteto-agent`；`how`、`why`、`interroga
 | 环境反复出同一种错 | `correct` / `reflect` | 结构性检查 / 写回 skill 的改进 |
 | 想把个人习惯变成 skill | `automate-me` | 一个定制的 `-mode` skill |
 
+走 mode 时的主流程只有一条：请求 → 匹配一个 playbook → 步骤逐字复制进 todo → 步骤内调用 skill 或派 subagent → 在真实表面上验证 → 需要时由 `Opening a PR` 收尾。上表是这条流程之外的入口。
+
 这些入口里，`how` 和 `why` 会被 mode 的步骤点名；`ketchup` 出现在 `Autopilot-full` 与 `Autopilot-stack` 的 Reply 里；Session pickup 是 playbook；其余是独立入口，不需要先跑 mode。
 
 ## 人和 agent 的分工

@@ -59,11 +59,13 @@ pstack 的安装单位是**一个 skill 目录**，不是一整个插件。但 `
 - **skills CLI**：重新运行 `npx skills add <owner>/pstack`，按目录重新安装（仓库只给出 `add` 这一条命令）。
 - **本仓库镜像**：`main` 跟随上游，`ethan` 在 main 上叠加消化层。同步步骤见 [`MIRROR.md`](../../MIRROR.md)（镜像内容）与 [`_change_log/README.md`](../_change_log/README.md)（消化层影响）。
 
-## 值得注意
+## 边界
 
+- **装齐不等于能用。** 模型设置文件是第二个安装面；缺了它，subagent 跑在 skill 内默认值上。
+- **依赖靠物理路径。** 目录被拆开移动，`../<name>/SKILL.md` 引用就失效。
 - **没有版本锁定。** skill 目录不带版本，安装多个来源时无法声明"我要 0.15.25 的 `how` 配 0.14 的 `unslop`"。跨版本混装靠自觉。
 - **依赖表与 `poteto-mode` 的实际要求可能不同步。** 以正文中的路径引用为准，表只作入口。
-- **镜像仓库的 `README.md` 顶部在 `mirror:start` 与 `mirror:end` 之间，是本地编辑。** 同步上游时这段必须保留；`MIRROR.md` 要求先在 `upstream` 分支整份 `rsync`，再 merge 进 `main`，冲突时保留上游新语义再重放本地措辞。
+- **镜像仓库的 `README.md` 顶部在 `mirror:start` 与 `mirror:end` 之间，是本地编辑。** 同步上游时这段必须保留，冲突时保留上游新语义再重放本地措辞。[`MIRROR.md`](../../MIRROR.md) 的 `upstream` 分支步骤是它设计时的拓扑，仓库现在没有这条分支，规则仍然适用、命令不适用。
 
 ## 关键洞察
 

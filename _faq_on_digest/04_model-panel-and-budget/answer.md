@@ -6,7 +6,7 @@
 
 跑一次 `/setup-pstack`，让它探测当前 harness 真正可用的 slug，预算先用 `large`（xhigh），角色保持"代码用快模型、判断与文字用强模型"的分工。判断型面板（`interrogate`、设计比较）尽量保留至少两个不同家族；生成型 `arena` 可以同模型跑 N 次。
 
-> **哪条是规则，哪条是建议。** 跨模型家族在源码里有硬要求的地方只有两处：`arena` 的 cross-judge 要尽量选与父模型不同家族，`orchestrate` 的 verifier 要与其 worker 不同家族。`interrogate` 的 reviewers、`arena` 的 runners 没有这条硬要求，源码给的是默认值（`claude-opus-5-5-xhigh`、`grok-4.7-xhigh-fast`），并明确说生成型任务可以同模型跑 N 次。上面那句"尽量保留两个家族"是据此给出的建议，不是规则。源码：`skills/arena/SKILL.md` 第 3 步与 Phase C、`skills/poteto-mode/playbooks/orchestrate.md#The brief`。
+> **哪条是规则，哪条是建议。** 源码明确要求换家族的只有三处：`show-me-your-work` 交回前，必须派一个与干活者不同家族的 subagent 复查 decision trail；`eval` 的第 5 步，盲评 judge 要用不同家族；`orchestrate` 一旦启用专用 verifier，它要与其 worker 不同家族（单条便宜命令由 worker 自己跑，不派 verifier）。`arena` 的 cross-judge 只是 prefer，不是要求；`interrogate` 的 reviewers 与 `arena` 的 runners 没有这条要求，源码给的只是默认值（`claude-opus-5-5-xhigh`、`grok-4.7-xhigh-fast`）。上面那句"尽量保留两个家族"是据此给出的建议，不是规则。源码：`skills/show-me-your-work/SKILL.md#Cross-model review of the trail`、`skills/poteto-mode/playbooks/eval.md` 第 5 步、`skills/poteto-mode/playbooks/orchestrate.md#verification`、`skills/arena/SKILL.md` Phase C。
 
 ## 第一步：让它探测，不要手写
 
@@ -14,17 +14,12 @@
 
 ## budget 怎么选
 
-| 预算 | 目标 effort | 适合 |
-|---|---|---|
-| `unlimited` | max | 最难的设计、并发、微妙算法；成本最高 |
-| `large` | xhigh | 默认；与 skill 内默认值一致 |
-| `medium` | high | 日常判断类工作 |
-| `small` | medium | 例行、机械、成本敏感 |
+四个档位的 effort 映射与默认值见 [role line 的预算一节](../../_digest/system/model-panel.md#预算)。选法：不确定就用 `large`（与 skill 内默认值一致）；最难的设计、并发、微妙算法用 `unlimited`，但成本最高；日常判断用 `medium`；例行、机械、成本敏感的活才降到 `small`。
 
 两个细节：
 
 - 预算是**全局起点**，不是每个角色的最终值。每次 spawn 前仍会按任务升档或降档。
-- 目标档位在某个家族不存在时，取同家族不高于目标的最高档。Grok 目前最高到 `xhigh`，所以 `unlimited` 不会把它变成 `max`。
+- 目标档位在某个家族不存在时，取同家族不高于目标的最高档（`grok` 目前最高到 `xhigh`，所以 `unlimited` 不会把它变成 `max`）。
 
 ## 角色不是按 skill 分
 

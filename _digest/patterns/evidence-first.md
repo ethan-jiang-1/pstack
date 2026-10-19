@@ -34,8 +34,9 @@ pstack 不把"做完了"当一句话。它把完成拆成几种可检查的东�
 | 这个 PR 可以落地 | 非作者 verifier 的 `PASS` / `PASS+NOTES`；patch-id 覆盖当前 head | `shipping` |
 | 这次长任务可审计 | decision trail + transcript 审计 + 跨模型复查 | `show-me-your-work` |
 
-## 边界
+## 代价
 
+- **每一层证据都要有人付账。** red-green 要在真实表面写检查，verdict 要另一个 agent 跑一遍，decision trail 要逐行写；三者叠加是这套流程最直接的慢因。
 - **证据有范围。** 一次通过只证明跑过的那条路径；`create-verification-skill` 的 feature map 记录覆盖到哪些 feature，没覆盖的要写出来。
 - **verdict 需要另一个 agent。** `shipping` 的每个 PR 都要一个非作者 verifier，成本随栈长度增长。
 - **decision trail 可能自报。** 所以有 transcript 审计和跨模型复查；单靠 TSV 不能证明 TSV。

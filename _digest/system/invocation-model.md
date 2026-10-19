@@ -45,15 +45,16 @@ pstack 不用调用名做符号引用，而是用正文点名加物理路径：
 
 它没有写 `disable-model-invocation`。从行为看，这说得通：配置模型是低频、可逆、经常在"第一次用"时被建议的动作。但源码没有解释这个例外，所以这里只把它记为观察，不当作设计意图。
 
-## 跨 harness 的差异
+## 边界
 
-仓库没有说明 `disable-model-invocation` 在各 harness 里的执行方式；能确认的只有 53 个 skill 写了它。以下是常见 harness 的一般性观察，不是仓库的承诺：
+- **约束力随 harness 变。** 仓库没有说明 `disable-model-invocation` 在各 harness 里怎样执行；能确认的只有 53 个 skill 写了它。以下是常见 harness 的一般性观察，不是仓库的承诺：
 
-- 在 Claude Code 里，模型无法通过 Skill 工具调用这些 skill，"只能人来触发"是硬约束。
-- 在 Cursor 里，用户通过 `/` 菜单附着 skill；"不能隐式调用"更多是产品行为，不是同一条代码路径。
-- 在没有 Skill 工具的 harness 里，正文点名会退化成读文件，约束力来自指令遵循，不是访问控制。
+  - 有 Skill 工具的 harness（如 Claude Code）：模型无法通过该工具调用这些 skill，"只能人来触发"是硬约束。
+  - Cursor：用户通过 `/` 菜单附着 skill；"不能隐式调用"更多是产品行为，不是同一条代码路径。
+  - 没有 Skill 工具的 harness：正文点名会退化成读文件，约束力来自指令遵循，不是访问控制。
 
-这也是 [harness 可移植性](./harness-portability.md) 要单独写一页的原因：调用语义不是一个跨 harness 常量。
+  逐 harness 的路径与替代物只在 [harness 可移植性](../patterns/harness-portability.md#映射) 维护。
+- **调用语义不是一个跨 harness 常量。** 这是 [harness 可移植性](./harness-portability.md) 要单独写一页的原因。
 
 ## 关键洞察
 

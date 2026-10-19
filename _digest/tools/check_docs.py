@@ -108,16 +108,42 @@ def anchors(p: str) -> set[str]:
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)\)")
 
 
+REF_DEF = re.compile(r"^\s*\[[^\]]+\]:\s*(\S+)", re.M)
+REF_USE = re.compile(r"\[[^\]]*\]\[([^\]]*)\]")
+
+
 def check_links_and_anchors() -> None:
     cache: dict[str, set[str]] = {}
     for p in doc_files():
+        text = read(p)
+        # Reference definitions are real link targets: verify each one resolves.
+        ref_defs: dict[str, str] = {}
+        for m in REF_DEF.finditer(text):
+            label = m.group(0).split("]:")[0].strip().lstrip("[").strip().lower()
+            ref_defs[label] = m.group(1)
+        for label, target in ref_defs.items():
+            if target.startswith(("http://", "https://", "mailto:")):
+                continue
+            path = unquote(target.partition("#")[0])
+            if not path:
+                continue
+            tgt = os.path.normpath(os.path.join(os.path.dirname(p), path))
+            if not os.path.exists(tgt):
+                add("links", rel(p), "-", f"reference definition [{label}] -> missing target {target}")
+        known_labels = set(ref_defs) | {" "}
         fenced = False
-        for i, line in enumerate(read(p).splitlines(), 1):
+        for i, line in enumerate(text.splitlines(), 1):
             if line.lstrip().startswith("```"):
                 fenced = not fenced
                 continue
             if fenced:
                 continue
+            for m in REF_USE.finditer(line):
+                label = m.group(1).strip().lower()
+                if not label:
+                    continue  # [text][] collapses to [text]; inline form handled below
+                if label not in known_labels:
+                    add("links", rel(p), i, f"reference link [{label}] has no definition")
             for m in LINK.finditer(line):
                 target = m.group(1)
                 if target.startswith(("http://", "https://", "mailto:")):
@@ -149,12 +175,14 @@ def count_skills() -> tuple[int, int, int, int]:
     return len(dirs), len(principles), len(model_invoked), len(playbooks)
 
 
+N = r"\**\s*(\d+)\s*\**"  # tolerate **54** and spacing variants
 COUNT_PATTERNS = [
-    (r"(\d+) 个 skill", "skills"),
-    (r"(\d+) 个非 principle skill", "nonprinciple"),
-    (r"(\d+) 个 `principle-\*`", "principles"),
-    (r"(\d+) 个 `principle-\*` skill", "principles"),
-    (r"(\d+) 个 playbook", "playbooks"),
+    (rf"{N}\s*个\s*skill", "skills"),
+    (rf"{N}\s*skills\b", "skills"),
+    (rf"{N}\s*个\s*非\s*`?principle", "nonprinciple"),
+    (rf"{N}\s*个\s*`principle-\*`", "principles"),
+    (rf"{N}\s*个\s*playbook", "playbooks"),
+    (rf"{N}\s*playbooks\b", "playbooks"),
 ]
 
 # 'N/M' pairs count either model-invoked or (its complement) user-invoked.
@@ -182,8 +210,9 @@ def check_counts() -> None:
                 for m in re.finditer(pat, line):
                     n = int(m.group(1))
                     okay = {expected[key]}
-                    if key == "skills":
-                        # 53 of 54 is the user-invoked subset, a legitimate claim.
+                    if key == "skills" and re.search(r"里|中有|其中", line):
+                        # "54 个 skill 里 53 个…" — only inside such a sentence is a
+                        # subset count legitimate. A bare "30 个 skill" is not.
                         okay |= {expected["user_invoked"], expected["model_invoked"]}
                     if n not in okay:
                         add("counts", rel(p), i, f"'{m.group(0)}' but repo has {expected[key]} {key}")
@@ -215,7 +244,11 @@ def check_facts() -> None:
         for effort in ("max", "xhigh", "high", "medium", "low"):
             known_slugs.add(f"{fam}-{effort}")
             known_slugs.add(f"{fam}-{effort}-fast")
+    # Strict set: only slugs that actually appear in the plugin sources.
+    strict_slugs = set(re.findall(r"\b(?:claude|grok)-[a-z0-9.\-]+", source))
     slug_re = re.compile(r"`(claude-[a-z0-9.\-]+|grok-[a-z0-9.\-]+)`")
+    # Unbackticked slugs (settings-file examples inside fenced blocks) must also be real.
+    bare_slug_re = re.compile(r"(?<![\w`])((?:claude|grok)-[a-z0-9.\-]+)(?![\w`])")
     for p in doc_files():
         if "/_change_log/" in rel(p):
             continue
@@ -223,6 +256,9 @@ def check_facts() -> None:
             for m in slug_re.finditer(line):
                 if m.group(1) not in known_slugs:
                     add("facts", rel(p), i, f"unknown model slug '{m.group(1)}'")
+            for m in bare_slug_re.finditer(line):
+                if m.group(1) not in strict_slugs and m.group(1) not in known_slugs:
+                    add("facts", rel(p), i, f"slug '{m.group(1)}' appears in no plugin source")
     # Every role line written in a doc table must match setup-pstack's value.
     setup_roles: dict[str, str] = {}
     block = setup[setup.index("feature, refactoring:") :]
@@ -235,16 +271,35 @@ def check_facts() -> None:
         if "/_change_log/" in rel(p):
             continue
         for i, line in enumerate(read(p).splitlines(), 1):
-            if not line.startswith("| `"):
+            if not line.startswith("|"):
+                continue
+            # Only tables whose neighbouring rows talk about models are role tables;
+            # a capability table can also have a `skill` cell in the first column.
+            window = "\n".join(read(p).splitlines()[max(0, i - 6) : i + 2])
+            if not re.search(r"role|角色|默认|模型|slug|model", window):
                 continue
             cells = [c.strip() for c in line.strip("|").split("|")]
             if len(cells) < 2:
                 continue
-            role = cells[0].strip("`")
+            role_cell = cells[0].replace("`", "")
+            roles = [r.strip() for r in role_cell.split("/") if r.strip()]
+            got = cells[1].replace("`", "").strip()
+            got = re.sub(r"（[^）]*）|（|）", "", got).strip()
+            for role in roles:
+                if role not in setup_roles and re.search(
+                    r"runners|reviewers|workers|judge|explainer|investigators|synthesizer|tooling|explorer|prose|hardest|refactoring|task",
+                    role,
+                ):
+                    add("facts", rel(p), i, f"unknown role '{role}' (setup-pstack has no such line)")
+            role = role_cell
             expected = setup_roles.get(role)
+            if expected is None and len(roles) > 1:
+                # a combined row is fine when every named role shares one value set
+                vals = [setup_roles[r] for r in roles if r in setup_roles]
+                if vals and len(set(vals)) == 1:
+                    expected = vals[0]
             if expected is None:
                 continue
-            got = cells[1].strip("`")
             if got.startswith(("claude-", "grok-")):
                 if got not in [x.strip() for x in expected.split(",")]:
                     add("facts", rel(p), i, f"role '{role}' is {got} here, setup-pstack says {expected}")
@@ -273,7 +328,11 @@ def check_facts() -> None:
 
 # ---------------------------------------------------------------- 6. contract
 SKILL_PAGE_REQUIRED = ["一句话", "它解决什么", "核心机制", "设计意图", "依赖关系", "使用边界", "关键洞察"]
-SYSTEM_PAGE_REQUIRED = ["一句话", "关键洞察", "源码"]
+# MAINTAINING.md 的页面契约: 系统页与机制页都固定回答这四件事.
+SYSTEM_PAGE_REQUIRED = ["一句话", "边界", "关键洞察", "源码"]
+PATTERN_PAGE_REQUIRED = ["代价", "关键洞察"]
+# A mechanism page may call its cost section 代价; a system page may call the same idea 边界.
+COST_HEADINGS = {"边界", "代价", "使用边界"}
 INDEX_PAGES = {"README.md"}
 FAQ_ANSWERS_REQUIRED = ["直接回答", "继续阅读"]
 
@@ -294,6 +353,12 @@ def check_contract() -> None:
             missing = [h for h in SYSTEM_PAGE_REQUIRED if h not in hs]
             if missing:
                 add("contract", r, "-", f"system page missing sections {missing}")
+        if r.startswith("_digest/patterns/") and os.path.basename(p) not in INDEX_PAGES:
+            missing = [h for h in PATTERN_PAGE_REQUIRED if h not in hs]
+            if not COST_HEADINGS & set(hs):
+                missing.append("代价/边界")
+            if missing:
+                add("contract", r, "-", f"pattern page missing sections {missing}")
         if "_change_log/" in r and os.path.basename(p) == "0001-baseline.md":
             continue
         if r.startswith("_faq_on_digest/") and r.endswith("answer.md"):
@@ -309,7 +374,12 @@ def banned_terms() -> str:
     if not m:
         return ""
     terms = [t.strip() for t in m.group(1).split("、") if t.strip()]
-    return "|".join(re.escape(t) for t in terms)
+    # "控制面（用于父 agent 的委派控制时）" should ban the term itself, not the gloss.
+    terms = [re.sub(r"（[^）]*）", "", t).strip() for t in terms]
+    terms = [t for t in terms if len(t) >= 2]
+    # Hyphen/space variants ("promise to evidence map" vs "promise-to-evidence map").
+    pats = [r"[- ]".join(re.escape(w) for w in t.replace("-", " ").split()) for t in terms]
+    return "|".join(pats)
 
 
 def check_terms() -> None:
@@ -348,9 +418,15 @@ def relinks(text: str) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--no-git", action="store_true", help="skip the origin/main guard")
+    ap.add_argument(
+        "--no-git",
+        action="store_true",
+        help="skip the origin/main guard; exits 2 on success so a skipped guard is never mistaken for a clean run",
+    )
     args = ap.parse_args()
     check_guard(args.no_git)
+    if args.no_git:
+        print("! guard skipped (--no-git): non-underscore paths were NOT compared to origin/main")
     check_links_and_anchors()
     check_counts()
     check_facts()
@@ -365,7 +441,9 @@ def main() -> int:
         f"{total - principles} non-principle, {model_invoked} model-invoked, {playbooks} playbooks"
     )
     print(f"{len(findings)} finding(s)")
-    return 1 if findings else 0
+    if findings:
+        return 1
+    return 2 if args.no_git else 0
 
 
 if __name__ == "__main__":

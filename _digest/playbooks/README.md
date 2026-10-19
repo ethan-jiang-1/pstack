@@ -1,6 +1,6 @@
 # Playbook 索引
 
-23 个 playbook 是 `poteto-mode` 的流程库。每个文件是一份步骤协议；多数以"你拥有什么"开头、以 Reply 结尾，两个例外：`babysit` 只给循环规则和停止条件，`opening a PR` 是共享收尾片段。
+23 个 playbook 是 `poteto-mode` 的流程库。每个文件是一份步骤协议。其中 21 个以 `You own …` 开头，另一个开头是 `worktree-cleanup`（只给审计与清理步骤）；21 个以 `**Reply:**` 结尾，缺的是 `babysit` 与 `opening a PR`。`opening a PR` 本身是别的 playbook 步骤里调用的共享收尾片段，不是独立流程；`babysit` 的交付面写在它自己的循环与停止条件里。
 
 > 不要从这里直接"挑一个跑"。playbook 由 `poteto-mode` 匹配；这一页是给已经知道要做什么、但想确认边界的人看的。
 

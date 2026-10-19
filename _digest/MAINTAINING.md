@@ -30,7 +30,7 @@
 
 ## 分支拓扑
 
-本仓库只有两条线，**没有 `upstream` 分支**。上游内容已经在历史里，通过提交进入 `main`：
+本仓库当前只有两条线，**`upstream` 分支不存在**（`git branch -a` 只有 `main` 与 `ethan`）。上游内容通过提交进入 `main`：
 
 ```text
 origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编辑
@@ -39,6 +39,8 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
         │
         └── ethan       main + 三个下划线目录（digest / FAQ / handbook）
 ```
+
+> [`MIRROR.md`](../MIRROR.md) 仍按 `upstream` 分支写同步步骤，那是它设计时的拓扑，与现在仓库里的分支不符。读它的**规则**（不要直接把上游文件覆盖到 `main`、冲突时保留上游新语义再重放本地措辞、刷新 `comment-sicko` 后再扫一遍 Cursor-only 指令），不要照抄其中的 `git switch upstream`。实际做法是本仓库 `main` 上的同步提交。
 
 - `main` 上不写消化层。它要能随时快进或合并到上游的新版本。
 - `ethan` 上不直接抄上游文件。上游更新一律先落到 `main`，再 merge 进 `ethan`。
@@ -79,7 +81,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
    python3 _digest/tools/check_docs.py
    ```
 
-   退出码 0 才能提交。脚本检查八件事：下划线守卫、相对链接、锚点、计数、模型 slug 与 role 名、页面必备小节、手册禁止词、手册到另两层的连线。详见 [`_change_log/0002-0.15.25-validation.md`](./_change_log/0002-0.15.25-validation.md#新增的检查脚本)。
+   退出码 0 才能提交。脚本检查八类：下划线守卫、链接（含引用式）、锚点、计数、事实（模型 slug 与 role line 取值）、页面必备小节、手册禁止词、手册到另两层的连线。`--no-git` 会跳过守卫并以退出码 2 结束，避免"跳过了守卫"被误当成通过。详见 [`_change_log/0002-0.15.25-validation.md`](./_change_log/0002-0.15.25-validation.md#新增的检查脚本)。
 
 7. 提交并推送两条线。
 
@@ -153,6 +155,6 @@ FAQ 首页同时承担两件事，两者不能重复：表格给每个问题的*
 3. FAQ 与 digest 不互相抄结论：FAQ 负责决策，digest 负责机制。
 4. handbook 只讲 pstack 自身的概念，不引入外部方法。
 5. 新增或删除非 principle 的 pstack skill 时，三处必须同时改：`_digest/skills/README.md`、对应单页、`_change_log` 的最新记录；`principle-*` 没有单页，改 `_digest/principles/README.md` 和 change-log 计数。
-6. 所有相对链接与锚点在提交前由 `tools/check_docs.py` 验过，不靠人工点开。
+6. 所有相对链接与锚点在提交前由 `tools/check_docs.py` 验过，不靠人工点开。系统页要有"一句话 / 边界 / 关键洞察 / 源码"，机制页要有"代价（或边界）/ 关键洞察"，脚本会拦。
 7. 手册的入口页（`README.md`、`tutorial/README.md`、`manual/README.md`、`tutorial/after-tutorial.md`）至少各有一条指向 `_digest` 或 `_faq_on_digest` 的链接。
 8. 页面只描述当前状态，不写"某日已完成""评审已修正"这类写作过程记录；过程放 `_change_log`。
