@@ -339,6 +339,30 @@ def check_facts() -> None:
                 if val is not None and val != len(brief_fields):
                     add("facts", rel(p), "-", f"'{m.group(0)}' but brief has {len(brief_fields)} fields")
 
+    # Every system/ and patterns/ page must explain WHY the thing exists,
+    # either in place or by linking a page that does.
+    why_re = re.compile(r"^## .*(为什么|背后的)", re.M)
+    why_pages = {os.path.normpath(p) for p in doc_files() if why_re.search(read(p))}
+    for p in doc_files():
+        r = rel(p)
+        if not (r.startswith("_digest/system/") or r.startswith("_digest/patterns/")):
+            continue
+        if os.path.basename(p) == "README.md":
+            continue
+        if why_re.search(read(p)):
+            continue
+        linked_why = False
+        for m in LINK.finditer(read(p)):
+            t = m.group(1).split("#")[0]
+            if not t.endswith(".md"):
+                continue
+            tgt = os.path.normpath(os.path.join(os.path.dirname(p), t))
+            if tgt in why_pages:
+                linked_why = True
+                break
+        if not linked_why:
+            add("contract", r, "-", "no 为什么/背后的 section and no link to one")
+
     # Each manual chapter must carry a "背后的判断" insight section.
     for p in sorted(glob.glob(os.path.join(ROOT, "_handbook_for_agent_engineering", "manual", "*.md"))):
         if os.path.basename(p) in {"README.md"}:

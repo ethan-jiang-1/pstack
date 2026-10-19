@@ -2,6 +2,8 @@
 
 ## 一句话
 
+为什么 pstack 需要"流程"这个独立类别、`skip` 与 `figure-it-out` 各解决什么，见 [为什么会有 playbook 这个类别](../playbooks/why-playbooks.md)。
+
 `poteto-mode` 同时是路由器和执行者：它读请求，匹配 23 个 playbook 之一，把步骤逐字复制进 todo，再按步骤调用其他 skill 和 subagent。流程由 playbook 决定，不由模型的临场发挥决定。
 
 ## 一次运行

@@ -2,6 +2,8 @@
 
 ## 一句话
 
+为什么把模型放进设置文件而不是 skill 正文、为什么换家族才有独立信号，见 [模型角色](../patterns/model-diversity.md)。
+
 `setup-pstack` 把"哪个 role 用哪个模型"写进一份设置文件，一行一个 role。skill 派 subagent 时先读这份文件；role line 缺失时，退回该 skill 内写的默认值。0.15.25 的默认分工是代码 role 用快模型，判断与文字 role 用强模型。
 
 ## 设置文件

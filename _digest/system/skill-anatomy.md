@@ -4,6 +4,14 @@
 
 一个 skill 是 `skills/<name>/` 目录：`SKILL.md` 定义 frontmatter 和执行协议，可选 `references/`、`playbooks/`、`scripts/`。`agents/` 在仓库根目录，放 subagent 定义。没有额外的 Codex 元数据文件；harness 差异写在正文的 **Harness** 或 **Other harnesses** 段里。
 
+## 为什么形态是"一份文本"
+
+因为 skill 是写给 agent 读的，不是给编译器读的。
+
+这决定了它的约束方式。代码可以靠类型系统和测试强制，文本不能——所以 pstack 把能强制的东西挪到结构里：`description` 决定它什么时候会被读到，frontmatter 的 `disable-model-invocation` 决定谁能触发它，目录里的 `references/` 决定大块材料按需加载而不是常驻。
+
+同一条推理也解释了它没有的东西。没有构建步骤、没有元数据清单、没有版本字段——因为任何"编译期"机制都需要一个知道自己在读什么的东西，而读它的是一次对话。代价是拼错、断链、缺字段都不会在提交时被拦住；这一层只能靠外部检查补（本仓库的做法是 `tools/check_docs.py`，但那检查的是解读，不是上游 skill）。
+
 ## 目录
 
 ```text
