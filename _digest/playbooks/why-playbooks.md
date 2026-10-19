@@ -1,4 +1,4 @@
-# playbook：把顺序做成协议
+# 为什么会有 playbook 这个类别
 
 pstack 有 54 个 skill，却只有 23 个 playbook，而且这 23 个被单独放在一个目录、单列一节、由 `poteto-mode` 专门匹配。为什么"技能"之外还要多出"流程"这一个类别？
 
@@ -31,32 +31,6 @@ pstack 有 54 个 skill，却只有 23 个 playbook，而且这 23 个被单独�
 这两件事都不是知识问题，是**纪律问题**。知识可以用文档传递，纪律必须用协议约束。playbook 是 pstack 对"纪律怎么传给一个没有记忆的执行者"的回答。
 
 源码：[`playbooks/bug-fix.md`](../../skills/poteto-mode/playbooks/bug-fix.md)、[`playbooks/shipping.md`](../../skills/poteto-mode/playbooks/shipping.md)、[`principle-prove-it-works`](../../skills/principle-prove-it-works/SKILL.md)。
-
-## 一份 playbook 由三样东西构成
-
-23 份里有 20 份是同一个骨架（例外见代价一节）：
-
-```text
-### <Title>
-
-**You own <something>. <一句边界>.**
-
-1. 步骤（带可检查条件与失败出口）
-...
-N. Run **Opening a PR**.   ← 只读或不再交付改动的流程以 Reply 结束，不执行这一步
-
-**Reply:** 这次交付必须包含的文本形状。
-```
-
-三样东西各自解决一个问题：
-
-- **`You own` 定义责任。** 不是摘要，是责任声明。agent 的默认失败是责任在步骤之间扩散——每一步都做了，没人负责结果。一行 `You own` 把结果钉在一个人身上。
-- **步骤定义顺序与失败出口。** 每一步都写"做到什么算过、过不了往哪走"，而不是只写动作。
-- **`Reply` 定义交付面。** 交付不是"做完了"，是"按这个形状说清楚"。
-
-三者缺一，playbook 就退化成一份提示词建议。这也是为什么它值得单独成一个类别：**只有同时具备责任、顺序、交付面三者的文本，才真的能约束执行。**
-
-源码：[`playbooks/feature.md`](../../skills/poteto-mode/playbooks/feature.md)（`You own` + 步骤 + `Reply` 的典型形态）。
 
 ## `skip` 是这个设计里最深的一步
 
@@ -111,9 +85,15 @@ N. Run **Opening a PR**.   ← 只读或不再交付改动的流程以 Reply 结
 
 自然语言的压缩会稳定地销毁承诺。凡是"谁做、在哪做、做到什么程度"这类约束，都活不过一次转述。所以这份协议抵抗压缩：宁可复制得笨重，也不让约束在传递中蒸发。
 
-这也带来一个真实的代价：没有脚本比对 todo 与 playbook，"逐字"完全靠执行者遵守。见下面的代价一节。
+这也带来一个真实的代价：没有脚本比对 todo 与 playbook，"逐字"完全靠执行者遵守。
 
 源码：[`skills/poteto-mode/SKILL.md#playbooks`](../../skills/poteto-mode/SKILL.md#playbooks)（"Copy its steps in verbatim"）、[`playbooks/bug-fix.md`](../../skills/poteto-mode/playbooks/bug-fix.md)。
+
+## 一个反直觉的推论
+
+如果上面这段成立，那么**读进更多 playbook，不等于执行得更好**。23 份一起读，得到的是一张菜单；真正起作用的是当下被选中的那**一份**的细节——它的门、它的失败出口、它的 Reply 形状。
+
+这也解释了为什么 `poteto-mode` 的匹配是"选一份、复制它"，而不是"参考若干份、综合着做"。综合会把门稀释掉：两套门的交集往往是两边都不严格执行。
 
 ## 代价
 
@@ -121,7 +101,7 @@ N. Run **Opening a PR**.   ← 只读或不再交付改动的流程以 Reply 结
 - **选错会放大。** 长流程里选错一份，代价远大于一次普通回答选错，而且往往到中段才发现。
 - **"逐字复制"没有机械校验。** 靠执行者遵守，没有脚本比对 todo 与 playbook 文本。
 - **缺工具时的 fallback 要自己补。** 缺 `deslop`、`control-cli`、`control-ui` 时按 Harness 一节替代，而不是假设它们都在。
-- **骨架不统一。** 21 份有 `You own`、21 份有 `Reply`，例外是 `worktree-cleanup`（无 `You own`）、`babysit`（无 `Reply`）与 `opening-a-pr`（共享收尾片段，两者都没有）。读的时候要认得出哪些是片段、哪些是完整协议。
+- **骨架不统一。** 20 份有完整的 `You own` + `Reply`，例外是 `worktree-cleanup`（无 `You own`）、`babysit`（无 `Reply`）与 `opening-a-pr`（共享收尾片段，两者都没有）。
 
 ## 关键洞察
 
@@ -130,3 +110,4 @@ N. Run **Opening a PR**.   ← 只读或不再交付改动的流程以 Reply 结
 3. **分类轴是证据，不是领域。** 该用哪份 playbook，取决于什么证据能结案，不取决于你在做哪个方向。
 4. **`figure-it-out` 说明这 23 份是缓存。** 有出口的菜单才是协议，没出口的菜单只是笼子。
 5. **协议必须抵抗转述。** 约束活不过概括，所以宁可逐字复制。
+6. **读得多不如选得对。** 综合多份会把门稀释掉，一份的门才是有效约束。

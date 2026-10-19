@@ -1,6 +1,11 @@
-# Playbook 索引
+# Playbook
 
-23 份步骤协议的**跳转页**。为什么会有 playbook 这个类别、一份协议由什么构成、代价在哪，见 [playbook：把顺序做成协议](../patterns/playbooks-as-protocol.md)。
+23 份步骤协议。这一页只做**跳转**，深度内容在本目录另外两页：
+
+| 想知道 | 读 |
+|---|---|
+| pstack 为什么会冒出 playbook 这个类别？背后的设计洞察是什么？ | [为什么会有 playbook 这个类别](./why-playbooks.md) |
+| 一份 playbook 长什么样、该按什么顺序读、有哪些例外？ | [一份 playbook 的解剖](./anatomy.md) |
 
 > 不要从这里直接"挑一个跑"。playbook 由 `poteto-mode` 匹配；这一页是给已经知道要做什么、但想确认边界的人看的。
 

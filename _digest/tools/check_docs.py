@@ -426,6 +426,12 @@ def check_contract() -> None:
             missing = [h for h in SYSTEM_PAGE_REQUIRED if h not in hs]
             if missing:
                 add("contract", r, "-", f"system page missing sections {missing}")
+        if r.startswith(("_digest/playbooks/", "_digest/principles/")) and os.path.basename(p) not in INDEX_PAGES:
+            missing = [h for h in PATTERN_PAGE_REQUIRED if h not in hs]
+            if not COST_HEADINGS & set(hs):
+                missing.append("代价/边界")
+            if missing:
+                add("contract", r, "-", f"deep page missing sections {missing}")
         if r.startswith("_digest/patterns/") and os.path.basename(p) not in INDEX_PAGES:
             missing = [h for h in PATTERN_PAGE_REQUIRED if h not in hs]
             if not COST_HEADINGS & set(hs):

@@ -57,4 +57,4 @@ agent 应该：
 
 - [当前行为的源码](../../skills/poteto-mode/SKILL.md)（**Principles** 一节）
 - [principles 索引](../../_digest/principles/README.md)
-- [principle：把判断做成词汇](../../_digest/patterns/principles-as-vocabulary.md)
+- [为什么会有 principle 这个类别](../../_digest/principles/why-principles.md)

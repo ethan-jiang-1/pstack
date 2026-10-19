@@ -1,4 +1,4 @@
-# principle：把判断做成词汇
+# 为什么会有 principle 这个类别
 
 `pstack` 把 24 条工程判断做成 24 个 `principle-*` skill。它们不能被执行，只能被**点名**。
 
@@ -101,7 +101,7 @@ Meta            让下一次起步更好              ← 做完之后
 
 判断不该是环境常量，应该是被调用的动作。这条配置就是那句话的落盘形式。
 
-源码：[`skills/principle-*/SKILL.md`](../../skills/) 的 frontmatter、[`_digest/system/invocation-model.md`](../system/invocation-model.md)。
+源码：[`skills/principle-*/SKILL.md`](../../skills/) 的 frontmatter、[调用模型](../system/invocation-model.md)。
 
 ## 冲突是设计出来的
 
@@ -113,18 +113,13 @@ Meta            让下一次起步更好              ← 做完之后
 
 源码：[`principle-laziness-protocol`](../../skills/principle-laziness-protocol/SKILL.md)、[`principle-redesign-from-first-principles`](../../skills/principle-redesign-from-first-principles/SKILL.md)。
 
-## 怎么用
+## 一个反直觉的推论
 
-四个真实用法，都在 `docs/guide/08-principles.md` 里：
+如果名字的价值在于"把判断拉回一条共同规则"，那么**引用越多不等于越严谨**。一次回复里点名十条，等于宣告判断分散在十个方向上，评审无法逐条核对。
 
-| 场景 | 说法 |
-|---|---|
-| 要加适配器之前 | `use subtract before you add. delete the obsolete adapters first.` |
-| 只有 build 通过就想宣布完成 | `apply prove it works. run the real import flow and show me the written records.` |
-| 两个并行尝试要写同一个分支 | `separate before serializing shared state. give each attempt its own worktree.` |
-| 同类错误反复出现 | `encode lessons in structure.` 把它变成 lint 或检查，而不是再写一段提醒 |
+`docs/guide/08-principles.md` 的建议是"通常只用少数几条"。这和组织原则是一致的：**能点名的那一条，必须真的改变了某个决定**；改不动的名字，本来就该沉默。
 
-共同点：每句都同时给了**名字**和**这次的具体动作**。只给名字是喊口号，只给动作是普通指令——名字让这个动作可以被下一次复用。
+源码：[`docs/guide/08-principles.md`](../../docs/guide/08-principles.md)。
 
 ## 代价
 

@@ -4,8 +4,8 @@
 
 | 机制 | 页面 | 源码 |
 |---|---|---|
-| Playbooks 一节把请求匹配到 23 份步骤协议 | [playbook：把顺序做成协议](./playbooks-as-protocol.md) | [`SKILL.md#playbooks`](../../skills/poteto-mode/SKILL.md#playbooks) |
-| 24 个 `principle-*` 在回复里被点名 | [principle：把判断做成词汇](./principles-as-vocabulary.md) | [`SKILL.md#principles`](../../skills/poteto-mode/SKILL.md#principles) |
+| Playbooks 一节把请求匹配到 23 份步骤协议 | [为什么会有 playbook 这个类别](../playbooks/why-playbooks.md) | [`SKILL.md#playbooks`](../../skills/poteto-mode/SKILL.md#playbooks) |
+| 24 个 `principle-*` 在回复里被点名 | [为什么会有 principle 这个类别](../principles/why-principles.md) | [`SKILL.md#principles`](../../skills/poteto-mode/SKILL.md#principles) |
 | role line 与列表长度决定模型和 fan-out | [模型角色](./model-diversity.md) | [`setup-pstack`](../../skills/setup-pstack/SKILL.md) |
 | `poteto-agent` 与 `orchestrate` 的 brief 字段 | [Subagent 与 brief](./subagent-topology.md) | [`orchestrate.md#the-brief`](../../skills/poteto-mode/playbooks/orchestrate.md#the-brief) |
 | verdict、patch-id 与 decision trail | [验证与 verdict](./evidence-first.md) | [`shipping.md`](../../skills/poteto-mode/playbooks/shipping.md) |
@@ -17,8 +17,8 @@
 
 | 你想知道 | 先读 | 接着读 |
 |---|---|---|
-| 一句请求怎样变成一条可执行、带门的流程？ | [playbook：把顺序做成协议](./playbooks-as-protocol.md) | [playbook 索引](../playbooks/README.md) |
-| 怎样用一个名字改变 agent 的判断？ | [principle：把判断做成词汇](./principles-as-vocabulary.md) | [principles 索引](../principles/README.md) |
+| 一句请求怎样变成一条可执行、带门的流程？ | [为什么会有 playbook 这个类别](../playbooks/why-playbooks.md) | [playbook 索引](../playbooks/README.md) |
+| 怎样用一个名字改变 agent 的判断？ | [为什么会有 principle 这个类别](../principles/why-principles.md) | [principles 索引](../principles/README.md) |
 | 这里的多个模型具体指什么？ | [模型角色](./model-diversity.md) | [role line](../system/model-panel.md) |
 | 什么时候派 subagent，怎样写 brief？ | [Subagent 与 brief](./subagent-topology.md) | [调用模型](../system/invocation-model.md) |
 | 怎样防止"测试绿了"被当成完成？ | [验证与 verdict](./evidence-first.md) | [自主与门](../system/autonomy-and-gates.md) |
