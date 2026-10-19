@@ -45,6 +45,9 @@
 - **`perf-issue` vs `hillclimb`。** 区别是循环还是单次，不是指标类型。
 - **`runtime-forensics` vs `trace-forensics`。** 区别是能不能在活体上注入 instrumentation，不是症状种类。
 - **`investigation` vs `bug-fix`。** 前者交付带引用的答案，后者交付运行时证据加修复。
+- **`feature` vs `prototype`。** 形状还没定就先做探针；`prototype` 的产出是决定，用完就丢。
+- **`session-pickup` vs `recall`。** 前者接别人的在途工作，后者只重建自己的上下文。
+- **`eval` vs 凭感觉。** 改了 skill 或 prompt 想知道是否真的改变行为，只有 `eval` 有盲法。
 
 ## 边界
 

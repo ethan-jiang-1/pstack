@@ -20,29 +20,9 @@
 
 ## 23 个 playbook
 
-完整索引见 [playbook 索引](../playbooks/README.md) 与 `SKILL.md#Playbooks`。下表覆盖按请求信号选择的主要入口。另有三个按名字就能选的：`Authoring or modifying a skill`（写或改 `SKILL.md`）、`Pause safely`（显式暂停）、`Worktree and simulator cleanup`（回收磁盘）。`Opening a PR` 是共享收尾，不由请求直接选。
+按请求信号选哪一份、几对容易混的怎么分，只在 [playbook 索引](../playbooks/README.md#按处境找) 维护，本节不重复。这一节只讲匹配之后发生什么。
 
-| 你看到的信号 | 先进 | 不要进 |
-|---|---|---|
-| "how does X work"，只要一个带引用的答案 | Investigation | Feature；不要顺手改代码 |
-| 有可复现的缺陷 | Bug fix | Feature；修 bug 的步骤要求先复现 |
-| 有测得的变慢 | Perf issue | Hillclimb；一次修复用 Perf issue |
-| 一个指标要持续逼近目标 | Hillclimb | Perf issue；hillclimb 是循环 |
-| 只有 trace / heap snapshot，没有活体 | Trace forensics | Runtime forensics |
-| 有活体运行时症状（leak、idle-CPU、glitch） | Runtime forensics | Trace forensics；它不负责修 |
-| 新行为，且能说清数据形状 | Feature | Prototype；形状未定时先做探针 |
-| 行为不变，只改结构 | Refactoring | Feature |
-| 一个设计选择需要证据才能定 | Prototype | Feature；用完就丢 |
-| 两套实现要像素一致 | Visual parity | Visual parity 是专门流程，不是普通 review |
-| 一个 skill 或 prompt 改动是否真的改变行为 | Eval | 凭感觉合并 |
-| PR 要推到可合并 | Babysit | Shipping；babysit 不负责合并 |
-| 栈已绿，要落地 | Shipping | Babysit；shipping 要求独立验证 |
-| 一个任务跑到可检查的谓词 | Autonomous run | Orchestrate；一个 agent 能做完就不算 program |
-| 一个项目跑多天、几十上百个 subagent | Orchestrate | Autonomous run |
-| 一批独立 PR 全自动落地 | Autopilot-full | Shipping；autopilot 是队列形态 |
-| 一批改动要形成一条待人工落地的栈 | Autopilot-stack | Autopilot-full；stack 不自动合并 |
-| 接管别人未完成的工作 | Session pickup | Recall；recall 只重建上下文 |
-| 下游工作跨阶段或跨 PR | Multi-phase plan | Feature；先定每个 phase 的边界 |
+三个按名字就能选、不需要信号的：`Authoring or modifying a skill`（写或改 `SKILL.md`）、`Pause safely`（显式暂停）、`Worktree and simulator cleanup`（回收磁盘）。`Opening a PR` 是共享收尾，不由请求直接选。
 
 `Orchestrate` 的 landing 从第一个 verified unit 开始，与剩余 wave 并行，不是最后一步；在本地 git 便宜的仓库，coordinator 可以自己落地 verified unit。源码：`skills/poteto-mode/playbooks/orchestrate.md` step 6。
 

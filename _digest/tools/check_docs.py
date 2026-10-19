@@ -310,6 +310,26 @@ def check_facts() -> None:
             elif "," not in expected and got != expected:
                 add("facts", rel(p), i, f"role '{role}' is {got} here, setup-pstack says {expected}")
 
+    # Only one page may hold the playbook selection table. Two copies drift.
+    titles = ["Investigation","Bug fix","Perf issue","Hillclimb","Runtime forensics",
+              "Trace forensics","Feature","Refactoring","Prototype","Visual parity",
+              "Eval","Babysit","Shipping","Autonomous run","Orchestrate",
+              "Autopilot-full","Autopilot-stack","Session pickup","Pause safely"]
+    holders = []
+    for p in doc_files():
+        if "/_change_log/" in rel(p):
+            continue
+        cells = set()
+        for line in read(p).splitlines():
+            if line.startswith("|"):
+                for c in line.strip("|").split("|"):
+                    cells.add(c.strip().strip("*` "))
+        # A selection table lists most of them; an analysis table cites a few.
+        if len(cells & set(titles)) >= 12:
+            holders.append(rel(p))
+    if len(holders) > 1:
+        add("cross", holders[0], "-", f"playbook selection table appears in {holders}")
+
     # Playbook shape counts: how many carry "You own", "Reply", or both.
     pb_files = glob.glob(os.path.join(ROOT, "skills/poteto-mode/playbooks/*.md"))
     pb_text = {f: read(f) for f in pb_files}
