@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="名字作为判断的压缩层">
+  <defs>
+    <marker id="a9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11.5px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
+    </style>
+  </defs>
+  <rect width="960" height="480" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" class="t h">名字是判断的压缩层</text>
+  <text x="480" y="62" text-anchor="middle" class="t s">一个短语能指向一整套规则，是因为那个名字已经被赋过值</text>
+
+  <!-- three layers -->
+  <rect x="60" y="92" width="250" height="120" rx="10" fill="#faf5ff" stroke="#e9d5ff"/>
+  <text x="80" y="118" class="t bt">一句点名</text>
+  <text x="80" y="146" class="t mono">use subtract before</text>
+  <text x="80" y="166" class="t mono">you add</text>
+  <text x="80" y="192" class="t bs">用户说出口的那半句</text>
+
+  <line x1="314" y1="152" x2="352" y2="152" stroke="#475569" stroke-width="1.6" marker-end="url(#a9)"/>
+
+  <rect x="356" y="92" width="250" height="120" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="376" y="118" class="t bt">一条完整规则</text>
+  <text x="376" y="146" class="t bs">先删掉死重，再在更简单</text>
+  <text x="376" y="164" class="t bs">的基础上构建</text>
+  <text x="376" y="192" class="t bs">名字背后已经被读过的那条 leaf</text>
+
+  <line x1="610" y1="152" x2="648" y2="152" stroke="#475569" stroke-width="1.6" marker-end="url(#a9)"/>
+
+  <rect x="652" y="92" width="248" height="120" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="672" y="118" class="t bt">一个具体决定</text>
+  <text x="672" y="146" class="t bs">先删掉那三个废弃适配器，</text>
+  <text x="672" y="164" class="t bs">再设计第四个</text>
+  <text x="672" y="192" class="t bs">回复里必须说清的那件事</text>
+
+  <!-- what the name does NOT do -->
+  <rect x="60" y="238" width="400" height="106" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="80" y="264" class="t bt">规则拿走的</text>
+  <text x="80" y="288" class="t bs">判断权。照做即可，也可能照做之后</text>
+  <text x="80" y="306" class="t bs">错得离谱，因为规则不知道当下上下文。</text>
+  <text x="80" y="330" class="t mono">"必须最小改动" 在整体重写时是错的</text>
+
+  <rect x="500" y="238" width="400" height="106" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="520" y="264" class="t bt">名字留住的</text>
+  <text x="520" y="288" class="t bs">判断权。只负责把该被考虑的关切摆到</text>
+  <text x="520" y="306" class="t bs">台面上，决定仍由做决定的一方做出。</text>
+  <text x="520" y="330" class="t mono">一个名字不替你决定，它拦住你让你决定</text>
+
+  <!-- anti degradation -->
+  <rect x="60" y="360" width="840" height="96" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="84" y="386" class="t bt">两条引用义务，各封死一种退化</text>
+  <text x="84" y="410" class="t bs">点名 + 说清改变了哪个决定　→　封死 name-dropping：只报名字不说改变，等于没有应用</text>
+  <text x="84" y="432" class="t bs">只引用本次 session 读过的 leaf　→　封死凭记忆引用：印象会漂移，规则不会</text>
+</svg>
