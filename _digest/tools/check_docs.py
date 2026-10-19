@@ -393,6 +393,12 @@ def check_terms() -> None:
             continue
         for i, line in enumerate(read(p).splitlines(), 1):
             for m in rx.finditer(line):
+                # Quoting a banned term inside corner brackets or next to a source
+                # pointer is discussing it, not adopting it.
+                around = line[max(0, m.start() - 1) : m.end() + 1]
+                near_src = re.search(r"skills/|playbooks/|SKILL\.md|源码|原话", line)
+                if around.startswith("「") or around.endswith("」") or near_src:
+                    continue
                 add("terms", rel(p), i, f"banned term '{m.group(0)}'")
 
 
