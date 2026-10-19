@@ -51,12 +51,23 @@
 
 ### 深入设计原理
 
+`system/` 回答"系统由哪些部分组成、每部分的范围和代价是什么"，`patterns/` 回答"这个机制为什么这样设计、具体怎样运作"。同一张表只在前者或后者之一维护，另一处只留索引。
+
+先看部件：
+
 1. [mode 与 playbook](./system/mode-and-playbooks.md)：请求怎样变成一条有步骤、有门的执行协议。
 2. [调用模型](./system/invocation-model.md)：为什么几乎全部 skill 都只能由人触发。
 3. [SKILL.md 结构解剖](./system/skill-anatomy.md)：frontmatter、正文、reference 与 harness 映射怎样落盘。
 4. [role line](./system/model-panel.md)：角色、预算、模型家族与降级规则。
 5. [分发与安装](./system/distribution.md)：插件、skills CLI 与部分安装的代价。
 6. [harness 可移植性](./system/harness-portability.md)：Cursor 专用写法怎样映射到其他 agent。
+
+再看机制：
+
+- [poteto-mode 的 playbook 路由](./patterns/mode-as-router.md)：为什么把步骤写成可复制的协议。
+- [验证与 verdict](./patterns/evidence-first.md)：为什么测试绿了不等于完成。
+- [Subagent 与 brief](./patterns/subagent-topology.md)：为什么派发要有固定字段。
+- [模型角色](./patterns/model-diversity.md)：多模型在哪里提供独立信号。
 
 ## 按问题找入口
 
@@ -82,6 +93,7 @@ _digest/
 ├── skills/          30 个非 principle skill 的单页解读
 ├── patterns/        按机制组织的解释页
 ├── figures/         机制图（手写 SVG）
+├── tools/           检查脚本（链接、锚点、计数、契约、术语、守卫）
 └── _change_log/     上游同步记录与影响矩阵
 ```
 
@@ -97,4 +109,5 @@ pstack 自带的 `docs/guide/` 是**操作教程**：英文，面向"今天要�
 
 - [`_faq_on_digest/`](../_faq_on_digest/README.md)：按真实问题给决策。
 - [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)：pstack 的概念与用法（教程 12 步 + 手册 6 章）。
-- [`_change_log/`](./_change_log/README.md)：每次上游同步改变了什么。
+
+历史变化只在本目录的 [`_change_log/`](./_change_log/README.md) 里，不另设目录。
