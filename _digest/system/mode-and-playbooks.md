@@ -6,6 +6,8 @@
 
 ## 一次运行
 
+![一次 mode 运行](../figures/mode-routing.svg)
+
 1. **读请求。** 识别任务类型、要交付的产物、以及用户已经说出的验收方式（"repro first"、"land the stack"、"pixel exact"）。
 2. **匹配 playbook。** 从 23 个里选一个。匹配依据是请求里的信号，不是关键词表。
 3. **复制步骤。** 打开 `playbooks/<title>.md`，把步骤逐字放进 todo list 的最前面，然后才写任务特有的 todo。

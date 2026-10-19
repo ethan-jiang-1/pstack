@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="四种证据各堵一个洞">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11.5px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #334155; }
+      .lb { font-size: 11px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="960" height="560" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" class="t h">四种证据各堵一个洞</text>
+  <text x="480" y="62" text-anchor="middle" class="t s">它们不能互相替代，因为各自防的是不同的失真</text>
+
+  <!-- four columns -->
+  <g>
+    <rect x="40" y="84" width="205" height="290" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="56" y="112" class="t bt">tdd</text>
+    <text x="56" y="132" class="t mono">red-green</text>
+    <line x1="56" y1="144" x2="229" y2="144" stroke="#bfdbfe"/>
+    <text x="56" y="168" class="t lb" fill="#15803d">证明</text>
+    <text x="56" y="190" class="t bs">这条行为有检查</text>
+    <text x="56" y="208" class="t bs">且检查真的会失败</text>
+    <text x="56" y="240" class="t lb" fill="#b91c1c">不证明</text>
+    <text x="56" y="262" class="t bs">检查写的是用户</text>
+    <text x="56" y="280" class="t bs">会感知的行为</text>
+    <text x="56" y="312" class="t bs" fill="#64748b">漏洞：测内部实现</text>
+  </g>
+
+  <g>
+    <rect x="261" y="84" width="205" height="290" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+    <text x="277" y="112" class="t bt">prove-it-works</text>
+    <text x="277" y="132" class="t mono">真实产物</text>
+    <line x1="277" y1="144" x2="450" y2="144" stroke="#bbf7d0"/>
+    <text x="277" y="168" class="t lb" fill="#15803d">证明</text>
+    <text x="277" y="190" class="t bs">这条路径在真实</text>
+    <text x="277" y="208" class="t bs">表面上跑通了</text>
+    <text x="277" y="240" class="t lb" fill="#b91c1c">不证明</text>
+    <text x="277" y="262" class="t bs">其他路径没坏</text>
+    <text x="277" y="312" class="t bs" fill="#64748b">漏洞：相邻路径</text>
+  </g>
+
+  <g>
+    <rect x="482" y="84" width="205" height="290" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+    <text x="498" y="112" class="t bt">benchmark-checklist</text>
+    <text x="498" y="132" class="t mono">七问</text>
+    <line x1="498" y1="144" x2="671" y2="144" stroke="#fde68a"/>
+    <text x="498" y="168" class="t lb" fill="#15803d">证明</text>
+    <text x="498" y="190" class="t bs">这个数字可信</text>
+    <text x="498" y="208" class="t bs">且说明它测的是什么</text>
+    <text x="498" y="240" class="t lb" fill="#b91c1c">不证明</text>
+    <text x="498" y="262" class="t bs">这个数字值得优化</text>
+    <text x="498" y="312" class="t bs" fill="#64748b">漏洞：优化错指标</text>
+  </g>
+
+  <g>
+    <rect x="703" y="84" width="217" height="290" rx="10" fill="#faf5ff" stroke="#e9d5ff"/>
+    <text x="719" y="112" class="t bt">shipping verdict</text>
+    <text x="719" y="132" class="t mono">非作者 + patch-id</text>
+    <line x1="719" y1="144" x2="904" y2="144" stroke="#e9d5ff"/>
+    <text x="719" y="168" class="t lb" fill="#15803d">证明</text>
+    <text x="719" y="190" class="t bs">一个没写这代码</text>
+    <text x="719" y="208" class="t bs">的人独立跑过</text>
+    <text x="719" y="240" class="t lb" fill="#b91c1c">不证明</text>
+    <text x="719" y="262" class="t bs">部署后不会出问题</text>
+    <text x="719" y="312" class="t bs" fill="#64748b">漏洞：作者自证偏差</text>
+  </g>
+
+  <!-- why not replaceable -->
+  <rect x="40" y="396" width="880" height="76" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="64" y="424" class="t bt">为什么不能只留一种</text>
+  <text x="64" y="448" class="t bs">只有 red-green，会写出测内部实现的假测试；只有真实产物，会漏掉相邻路径；只有性能数字，会优化一个根本不重要的指标。</text>
+
+  <rect x="40" y="486" width="880" height="56" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="64" y="510" class="t bt">绿 CI 与 bot approve 都不是 verdict</text>
+  <text x="64" y="530" class="t bs">它们没有像用户那样把功能跑一遍。源码：每个 PR 的 PASS / PASS+NOTES 必须来自没写这份代码的 agent。</text>
+</svg>

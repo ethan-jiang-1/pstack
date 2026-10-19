@@ -4,6 +4,8 @@
 
 ## 骨架
 
+![一份 playbook 的解剖](../figures/playbook-anatomy.svg)
+
 23 份里有 20 份是同一个骨架：
 
 ```text

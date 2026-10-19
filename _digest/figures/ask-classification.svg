@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-label="岔口的五类分类">
+  <defs>
+    <marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11.5px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
+      .q { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    </style>
+  </defs>
+  <rect width="960" height="580" fill="#ffffff"/>
+  <text x="480" y="36" text-anchor="middle" class="t h">先分类，再决定要不要问</text>
+  <text x="480" y="60" text-anchor="middle" class="t s">不要问"要不要问人"，先问"这是哪一类岔口"</text>
+
+  <!-- start -->
+  <rect x="380" y="80" width="200" height="40" rx="20" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="480" y="105" text-anchor="middle" class="t q">碰到一个岔口</text>
+
+  <!-- Q1 -->
+  <line x1="480" y1="120" x2="480" y2="140" stroke="#475569" stroke-width="1.4" marker-end="url(#a5)"/>
+  <rect x="330" y="144" width="300" height="42" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="480" y="170" text-anchor="middle" class="t q">跑一下就能观察吗？</text>
+
+  <!-- yes -> no ask -->
+  <line x1="330" y1="165" x2="248" y2="165" stroke="#475569" stroke-width="1.4" marker-end="url(#a5)"/>
+  <text x="289" y="157" text-anchor="middle" class="t bs" fill="#15803d">是</text>
+  <rect x="40" y="140" width="200" height="52" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="56" y="162" class="t bt">不问，去跑</text>
+  <text x="56" y="182" class="t bs">Prototype / Investigation</text>
+
+  <!-- no -> Q2 -->
+  <line x1="480" y1="186" x2="480" y2="206" stroke="#475569" stroke-width="1.4" marker-end="url(#a5)"/>
+  <text x="492" y="202" class="t bs" fill="#b91c1c">否</text>
+  <rect x="330" y="210" width="300" height="42" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="480" y="236" text-anchor="middle" class="t q">是不可逆写入？</text>
+
+  <!-- yes -> always pause -->
+  <line x1="630" y1="231" x2="712" y2="231" stroke="#475569" stroke-width="1.4" marker-end="url(#a5)"/>
+  <text x="671" y="223" text-anchor="middle" class="t bs" fill="#b91c1c">是</text>
+  <rect x="716" y="206" width="204" height="52" rx="8" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="732" y="228" class="t bt">Always pause</text>
+  <text x="732" y="248" class="t bs">部署、删数据、force-push</text>
+
+  <!-- no -> Q3 -->
+  <line x1="480" y1="252" x2="480" y2="272" stroke="#475569" stroke-width="1.4" marker-end="url(#a5)"/>
+  <text x="492" y="268" class="t bs" fill="#15803d">否</text>
+  <rect x="330" y="276" width="300" height="42" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="480" y="302" text-anchor="middle" class="t q">是产品 / 偏好取舍吗？</text>
+
+  <!-- yes -> ask or decide -->
+  <line x1="330" y1="297" x2="248" y2="297" stroke="#475569" stroke-width="1.4" marker-end="url(#a5)"/>
+  <text x="289" y="289" text-anchor="middle" class="t bs" fill="#15803d">是</text>
+  <rect x="40" y="262" width="200" height="72" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="56" y="284" class="t bt">看有没有 grant</text>
+  <text x="56" y="304" class="t bs">无：问人 + 给选项</text>
+  <text x="56" y="322" class="t bs">有：自己定 + 报告</text>
+
+  <!-- no -> operator only / gate -->
+  <line x1="480" y1="318" x2="480" y2="338" stroke="#475569" stroke-width="1.4" marker-end="url(#a5)"/>
+  <rect x="300" y="342" width="360" height="72" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="316" y="366" class="t bt">其余：operator-only 或点名的 gate</text>
+  <text x="316" y="386" class="t bs">operator-only：无授权等；有授权用默认值推进并说明</text>
+  <text x="316" y="404" class="t bs">点名的 gate：有 full grant 也要等</text>
+
+  <!-- bottom rule -->
+  <rect x="40" y="440" width="880" height="56" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="64" y="464" class="t bt">一句话</text>
+  <text x="64" y="484" class="t bs">能靠做出来回答的，不属于人。问人的代价不只是打扰：人凭偏好给的答案，质量低于跑一次得到的结果。</text>
+
+  <rect x="40" y="508" width="880" height="52" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="64" y="532" class="t bt">两个常见误判</text>
+  <text x="64" y="551" class="t bs">把所有不确定丢给人（人被问废）；把产品取舍当成可观察事实（自己拍板做了产品决定）。</text>
+</svg>

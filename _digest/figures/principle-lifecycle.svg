@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="24 条 principle 的生命周期">
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11.5px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
+      .n { font-size: 26px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="960" height="520" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" class="t h">五个分组是一条时间线</text>
+  <text x="480" y="62" text-anchor="middle" class="t s">不是主题分类：按"我现在处在哪一段"找，范围立刻缩小到 5–10 条</text>
+
+  <!-- timeline axis -->
+  <line x1="60" y1="150" x2="900" y2="150" stroke="#cbd5e1" stroke-width="3"/>
+  <line x1="896" y1="150" x2="910" y2="150" stroke="#475569" stroke-width="2" marker-end="url(#a3)"/>
+
+  <!-- Core -->
+  <rect x="60" y="176" width="250" height="96" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <circle cx="72" cy="150" r="7" fill="#1d4ed8"/>
+  <text x="76" y="204" class="t bt">Core</text>
+  <text x="298" y="204" text-anchor="end" class="t n" fill="#1d4ed8">10</text>
+  <text x="76" y="230" class="t bs">动手前：该建多少、何时重想</text>
+  <text x="76" y="252" class="t mono">laziness · subtract · redesign</text>
+
+  <!-- Architecture -->
+  <rect x="320" y="176" width="175" height="96" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <circle cx="332" cy="150" r="7" fill="#15803d"/>
+  <text x="336" y="204" class="t bt">Architecture</text>
+  <text x="483" y="204" text-anchor="end" class="t n" fill="#15803d">6</text>
+  <text x="336" y="230" class="t bs">动手时：状态放哪</text>
+  <text x="336" y="252" class="t mono">domain · boundary</text>
+
+  <!-- Verification -->
+  <rect x="505" y="176" width="150" height="96" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+  <circle cx="517" cy="150" r="7" fill="#b45309"/>
+  <text x="521" y="204" class="t bt">Verification</text>
+  <text x="643" y="204" text-anchor="end" class="t n" fill="#b45309">5</text>
+  <text x="521" y="230" class="t bs">收口：什么算证明</text>
+  <text x="521" y="252" class="t mono">prove · explain number</text>
+
+  <!-- Delegation -->
+  <rect x="665" y="176" width="130" height="96" rx="10" fill="#faf5ff" stroke="#e9d5ff"/>
+  <circle cx="677" cy="150" r="7" fill="#7e22ce"/>
+  <text x="681" y="204" class="t bt">Delegation</text>
+  <text x="783" y="204" text-anchor="end" class="t n" fill="#7e22ce">2</text>
+  <text x="681" y="230" class="t bs">分头做时</text>
+  <text x="681" y="252" class="t mono">context · block</text>
+
+  <!-- Meta -->
+  <rect x="805" y="176" width="90" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <circle cx="817" cy="150" r="7" fill="#475569"/>
+  <text x="821" y="204" class="t bt">Meta</text>
+  <text x="883" y="204" text-anchor="end" class="t n" fill="#475569">1</text>
+  <text x="821" y="230" class="t bs">做完之后</text>
+  <text x="821" y="252" class="t mono">encode</text>
+
+  <!-- distribution insight -->
+  <rect x="60" y="300" width="840" height="92" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="84" y="328" class="t bt">21 / 24 只关心"一个 agent 做一次改动"</text>
+  <text x="84" y="352" class="t bs">只有 2 条关于委派与自主、1 条关于元层面。并行与多 agent 编排在 playbook 和 skill 里（orchestrate、swarm、autopilot-*），不在 principles 里。</text>
+  <text x="84" y="376" class="t bs">所以别指望 principles 教你组织一场多天的 program——它管的是单次判断的质量。</text>
+
+  <!-- bottom note -->
+  <rect x="60" y="412" width="840" height="80" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="84" y="440" class="t bt">阶段错配比不知道更危险</text>
+  <text x="84" y="464" class="t bs">拿 Meta 的 encode-lessons-in-structure 去指导动手前的设计，或拿 Core 的 laziness-protocol 去否决一次本该做的重构：</text>
+  <text x="84" y="484" class="t bs">名字对、阶段错，会显得很有依据。</text>
+</svg>

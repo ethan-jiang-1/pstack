@@ -310,6 +310,61 @@ def check_facts() -> None:
             elif "," not in expected and got != expected:
                 add("facts", rel(p), i, f"role '{role}' is {got} here, setup-pstack says {expected}")
 
+    # The brief template's field names are a source fact; docs that quote them
+    # must use the real names, not paraphrases like "CONSTRAINTS".
+    brief_src = read(os.path.join(ROOT, "skills/poteto-mode/playbooks/orchestrate.md"))
+    brief_block = brief_src[brief_src.index("GOAL        ") :]
+    brief_block = brief_block[: brief_block.index("```")]
+    brief_fields = {
+        m.group(1)
+        for m in re.finditer(r"^([A-Z]{3,})\s{2,}", brief_block, re.M)
+    }
+    if brief_fields:
+        for p in doc_files():
+            if "/_change_log/" in rel(p):
+                continue
+            body = read(p)
+            for block in re.findall(r"```text\n(.*?)```", body, re.S):
+                names = {m.group(1) for m in re.finditer(r"^([A-Z]{3,})\s{2,}", block, re.M)}
+                if len(names & brief_fields) >= 3 and not names <= brief_fields:
+                    extra = sorted(names - brief_fields)
+                    add("facts", rel(p), "-", f"brief field names not in orchestrate.md: {extra}")
+            for m in re.finditer(r"([一二三四五六七八九十\d]+)\s*个字段", body):
+                window = body[max(0, m.start() - 30) : m.end() + 30]
+                if "brief" not in window.lower():
+                    continue  # "一个字段" in general prose is not a brief claim
+                n = m.group(1)
+                cn = {"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9,"十":10}
+                val = cn.get(n) if n in cn else (int(n) if n.isdigit() else None)
+                if val is not None and val != len(brief_fields):
+                    add("facts", rel(p), "-", f"'{m.group(0)}' but brief has {len(brief_fields)} fields")
+
+    # Every figure must be referenced, and every reference must resolve.
+    figure_dir = os.path.join(ROOT, "_digest", "figures")
+    svgs = {os.path.basename(p) for p in glob.glob(os.path.join(figure_dir, "*.svg"))}
+    referenced: set[str] = set()
+    for p in doc_files():
+        for m in re.finditer(r"!\[[^\]]*\]\(([^)\s]+)\)", read(p)):
+            referenced.add(os.path.basename(m.group(1)))
+    for name in sorted(svgs - referenced):
+        add("cross", f"_digest/figures/{name}", "-", "figure is not referenced by any page")
+    for name in sorted(referenced - svgs):
+        add("cross", "_digest/figures", "-", f"referenced figure {name} does not exist")
+
+    # Every numbered FAQ directory must appear in the FAQ index, with no gaps.
+    faq_dirs = sorted(
+        d for d in glob.glob(os.path.join(ROOT, "_faq_on_digest", "[0-9][0-9]_*"))
+        if os.path.isdir(d)
+    )
+    faq_index = read(os.path.join(ROOT, "_faq_on_digest", "README.md"))
+    nums = [int(os.path.basename(d)[:2]) for d in faq_dirs]
+    if nums and nums != list(range(1, len(nums) + 1)):
+        add("cross", "_faq_on_digest/README.md", "-", f"FAQ numbering has gaps or duplicates: {nums}")
+    for d in faq_dirs:
+        name = os.path.basename(d)
+        if name not in faq_index:
+            add("cross", f"_faq_on_digest/{name}", "-", "FAQ entry is not listed in _faq_on_digest/README.md")
+
     # Only one page may hold the playbook selection table. Two copies drift.
     titles = ["Investigation","Bug fix","Perf issue","Hillclimb","Runtime forensics",
               "Trace forensics","Feature","Refactoring","Prototype","Visual parity",

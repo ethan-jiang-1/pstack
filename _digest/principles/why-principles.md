@@ -44,6 +44,8 @@ use laziness protocol here. this refactor doesn't need the abstraction.
 
 ## 五个分组是一条时间线
 
+![24 条 principle 的生命周期](../figures/principle-lifecycle.svg)
+
 分组顺序不是主题分类，是**一次改动的生命周期**：
 
 ```text

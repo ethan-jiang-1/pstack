@@ -16,6 +16,14 @@
 | 04 | role line 怎么配，budget 选哪个？ | [04：模型与预算](./04_model-panel-and-budget/answer.md) | [role line](../_digest/system/model-panel.md) |
 | 05 | 能只装几个 skill 吗？要装哪些？ | [05：安装范围](./05_which-skills-to-install/answer.md) | [分发与安装](../_digest/system/distribution.md) |
 | 06 | 全自动、自主运行安全吗？怎么审？ | [06：自主边界](./06_how-much-autonomy-is-safe/answer.md) | [自主与门](../_digest/system/autonomy-and-gates.md) |
+| 07 | 为什么要搞 23 份 playbook？直接让 agent 做不行吗？ | [07：为什么要 playbook](./07_why-playbooks-exist/answer.md) | [为什么会有 playbook 这个类别](../_digest/playbooks/why-playbooks.md) |
+| 08 | 24 条 principle 背后在思考什么？为什么不写成规则？ | [08：为什么要 principle](./08_why-principles-exist/answer.md) | [为什么会有 principle 这个类别](../_digest/principles/why-principles.md) |
+| 09 | 测试都绿了、CI 也过了，为什么还不能说完成？ | [09：什么算完成](./09_when-is-it-actually-done/answer.md) | [验证与 verdict](../_digest/patterns/evidence-first.md) |
+| 10 | 碰到岔口，我该问人还是自己扛？ | [10：问还是做](./10_ask-or-decide/answer.md) | [自主与 gate](../_digest/system/autonomy-and-gates.md) |
+| 11 | 什么时候该派 subagent，派了跑偏怎么办？ | [11：什么时候派](./11_when-to-delegate/answer.md) | [Subagent 与 brief](../_digest/patterns/subagent-topology.md) |
+| 12 | 为什么连我怎么写回复都要管？ | [12：文字纪律](./12_why-the-writing-rules/answer.md) | [unslop 与 technical-writing](../_digest/patterns/prose-discipline.md) |
+| 13 | 上下文快满了，停下来还是硬撑？ | [13：上下文与暂停](./13_context-running-out/answer.md) | [`pause-safely`](../skills/poteto-mode/playbooks/pause-safely.md) |
+| 14 | 怎么把 pstack 改成适合我们团队的样子？ | [14：改造 pstack](./14_adapting-pstack/answer.md) | [correct、reflect 与验证 skill](../_digest/patterns/correct-reflect-verification.md) |
 
 ## 阅读路径
 
@@ -23,7 +31,11 @@
 
 **想理解完整系统。** 先读 [系统总览](../_digest/system/README.md)，再读 [mode 与 playbook](../_digest/system/mode-and-playbooks.md) 和 [验证与 verdict](../_digest/patterns/evidence-first.md)。需要落到具体动作时，回到本目录。
 
-**想跑长任务或自主运行。** 从 [06](./06_how-much-autonomy-is-safe/answer.md) 开始，再读 [`orchestrate`](../skills/poteto-mode/playbooks/orchestrate.md) 与 [`shipping`](../skills/poteto-mode/playbooks/shipping.md)。先确认验证与审计，再谈自动化程度。
+**想知道这些设计为什么长成这样。** 先读 [07](./07_why-playbooks-exist/answer.md)（为什么要 23 份流程）和 [08](./08_why-principles-exist/answer.md)（为什么把判断做成名字），再读 [03](./03_do-i-need-to-memorize-principles/answer.md) 看实际怎么用。
+
+**想跑长任务或自主运行。** 从 [06](./06_how-much-autonomy-is-safe/answer.md) 开始，再读 [09](./09_when-is-it-actually-done/answer.md) 与 [`orchestrate`](../skills/poteto-mode/playbooks/orchestrate.md)、[`shipping`](../skills/poteto-mode/playbooks/shipping.md)。先确认验证与审计，再谈自动化程度。
+
+**每天都在撞的四个决定。** 什么算完成 [09](./09_when-is-it-actually-done/answer.md)、要不要问人 [10](./10_ask-or-decide/answer.md)、要不要派 subagent [11](./11_when-to-delegate/answer.md)、上下文满了怎么办 [13](./13_context-running-out/answer.md)。
 
 **想改 pstack。** 读 [`_digest/MAINTAINING.md`](../_digest/MAINTAINING.md) 和 [`authoring-a-skill`](../skills/poteto-mode/playbooks/authoring-a-skill.md)，再用 [`reflect`](../skills/reflect/SKILL.md) 决定改动是否值得。
 
@@ -37,6 +49,14 @@
 - **04** [role line 与预算](./04_model-panel-and-budget/question.md)：角色怎么分、预算怎么选，不涉及具体 agent 的任务委派。
 - **05** [安装范围与依赖](./05_which-skills-to-install/question.md)：装哪些目录、依赖怎么跟，不涉及模型配置。
 - **06** [自主边界与审计](./06_how-much-autonomy-is-safe/question.md)：可以授权到哪一步、事后怎么审，不讨论具体代码质量。
+- **07** [为什么要 playbook](./07_why-playbooks-exist/question.md)：讨论这个类别换来什么、什么时候可以不用；不讨论具体选哪一份，也不展开 gate 的写法。
+- **08** [为什么要 principle](./08_why-principles-exist/question.md)：讨论"名字而不是规则"这个设计赌注；不讨论要不要背、某次任务用哪条（那是 03）。
+- **09** [什么算完成](./09_when-is-it-actually-done/question.md)：讨论哪几样能算证据；不讨论授权到哪一步（那是 06），也不展开每个验证 skill 的步骤。
+- **10** [问还是做](./10_ask-or-decide/question.md)：讨论提问之前的五类分类；不讨论长任务的 grant 怎么给（那是 06）。
+- **11** [什么时候派 subagent](./11_when-to-delegate/question.md)：讨论派与不派、brief 怎么让成果收得回来；不讨论多天 program 的编排。
+- **12** [文字纪律](./12_why-the-writing-rules/question.md)：讨论回复为什么算交付面、规则各防什么；不逐条列写作规则（见 `unslop`）。
+- **13** [上下文与暂停](./13_context-running-out/question.md)：讨论分派 / 暂停 / 接管三种情况怎么分；不讨论并行时的隔离。
+- **14** [改造 pstack](./14_adapting-pstack/question.md)：讨论四条改造路径怎么选；不讨论安装与模型配置（见 05、04）。
 
 ## 以后怎样追加问题
 

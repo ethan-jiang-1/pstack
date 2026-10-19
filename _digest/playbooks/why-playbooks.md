@@ -6,6 +6,8 @@ pstack 有 54 个 skill，却只有 23 个 playbook，而且这 23 个被单独�
 
 ## 两类东西的分工
 
+![skill 与 playbook 的分工](../figures/skill-vs-playbook.svg)
+
 | | skill | playbook |
 |---|---|---|
 | 回答 | 这件事怎么做好 | 先做什么、什么算做完 |

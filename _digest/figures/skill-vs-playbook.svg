@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="skill 与 playbook 的分工">
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11.5px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
+      .num { font-size: 30px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" class="t h">两类东西的分工</text>
+  <text x="480" y="64" text-anchor="middle" class="t s">能力多、流程少：一条流程能调用任意多种能力，一种能力长不出流程</text>
+
+  <!-- skills -->
+  <rect x="40" y="92" width="380" height="250" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="60" y="122" class="t bt">skill</text>
+  <text x="60" y="142" class="t bs">回答：这件事怎么做好</text>
+  <text x="392" y="126" text-anchor="end" class="t num" fill="#1d4ed8">54</text>
+  <text x="60" y="176" class="t mono">how      读代码的运行机制</text>
+  <text x="60" y="198" class="t mono">why      追一条决策的动机</text>
+  <text x="60" y="220" class="t mono">architect  画 public surface</text>
+  <text x="60" y="242" class="t mono">tdd      先看见红</text>
+  <text x="60" y="264" class="t mono">interrogate  对抗评审</text>
+  <text x="60" y="286" class="t mono">unslop   把文字写干净</text>
+  <text x="60" y="316" class="t bs">单位是一种能力，被步骤点名后加载</text>
+
+  <!-- playbooks -->
+  <rect x="540" y="92" width="380" height="250" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="560" y="122" class="t bt">playbook</text>
+  <text x="560" y="142" class="t bs">回答：先做什么、什么算做完</text>
+  <text x="892" y="126" text-anchor="end" class="t num" fill="#15803d">23</text>
+  <text x="560" y="176" class="t mono">bug-fix    先复现，再规划修复</text>
+  <text x="560" y="198" class="t mono">feature    先定数据形状</text>
+  <text x="560" y="220" class="t mono">shipping   非作者 verdict 才落地</text>
+  <text x="560" y="242" class="t mono">hillclimb  一次一个假设</text>
+  <text x="560" y="264" class="t mono">babysit    推到可合并就停</text>
+  <text x="560" y="286" class="t mono">orchestrate  一个项目多个 agent</text>
+  <text x="560" y="316" class="t bs">单位是一条带门的路径，整份复制进 todo</text>
+
+  <!-- arrows: playbook calls skill -->
+  <line x1="536" y1="180" x2="424" y2="180" stroke="#475569" stroke-width="1.6" marker-end="url(#a1)"/>
+  <line x1="536" y1="220" x2="424" y2="220" stroke="#475569" stroke-width="1.6" marker-end="url(#a1)"/>
+  <line x1="536" y1="260" x2="424" y2="260" stroke="#475569" stroke-width="1.6" marker-end="url(#a1)"/>
+  <text x="480" y="352" text-anchor="middle" class="t bs">步骤里写"用 how 做 X"，不把 how 的内容抄进来</text>
+
+  <!-- conclusion band -->
+  <rect x="40" y="378" width="880" height="120" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="64" y="406" class="t bt">为什么不是一类东西</text>
+  <text x="64" y="430" class="t bs">skill 提供方法，playbook 固定顺序与停止条件。两者混在一起，就既没有可读的顺序，也没有可维护的方法。</text>
+  <text x="64" y="456" class="t bs">54 比 23 不是巧合：流程可以调用任意多能力，而能力无法自己长出一条流程，所以流程的复用面更宽。</text>
+  <text x="64" y="482" class="t bs">反过来说，一条流程被复制 23 次也不会变成 23 种能力；它仍然是同一条路径的 23 个题型。</text>
+</svg>

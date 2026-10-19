@@ -6,6 +6,8 @@ pstack 的自主写在 `poteto-mode` 的两处：**Autonomy** 规定可逆工作
 
 ## 五个类别
 
+![岔口的五类分类](../figures/ask-classification.svg)
+
 | 类别 | 行为 | 出处 |
 |---|---|---|
 | **full grant** | "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" 把授权延长到整个任务。`Autopilot-full` 是它的结构化形式；`Autopilot-stack` 只授权构建与验证，落地仍归 operator。grant 覆盖的 call 自己做，报告结果，不请求确认。 | `SKILL.md#Autonomy`、`#Non-negotiables` |

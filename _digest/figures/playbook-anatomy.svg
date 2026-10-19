@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="一份 playbook 的解剖">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11.5px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
+    </style>
+  </defs>
+  <rect width="960" height="600" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" class="t h">一份 playbook 的解剖</text>
+  <text x="480" y="62" text-anchor="middle" class="t s">责任、顺序、交付面：缺一样就退化成一份提示词建议</text>
+
+  <!-- You own -->
+  <rect x="220" y="86" width="520" height="58" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="244" y="112" class="t bt">You own …</text>
+  <text x="244" y="132" class="t bs">责任声明：结果钉在一个人身上，不是摘要</text>
+
+  <!-- steps -->
+  <rect x="220" y="164" width="520" height="196" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="244" y="190" class="t bt">步骤：动作 + 可检查条件 + 失败出口</text>
+  <rect x="244" y="204" width="472" height="40" rx="7" fill="#ffffff" stroke="#dbe3ec"/>
+  <text x="258" y="229" class="t mono">1. 在 matching surface 上复现（gate）</text>
+  <rect x="244" y="252" width="472" height="40" rx="7" fill="#ffffff" stroke="#dbe3ec"/>
+  <text x="258" y="277" class="t mono">2. 运行时证据确认机制（gate）</text>
+  <rect x="244" y="300" width="472" height="40" rx="7" fill="#ffffff" stroke="#dbe3ec"/>
+  <text x="258" y="325" class="t mono">3. 规划修复 → 验证 → 提交</text>
+
+  <!-- Reply -->
+  <rect x="220" y="380" width="520" height="58" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="244" y="406" class="t bt">Reply</text>
+  <text x="244" y="426" class="t bs">交付面：不是"做完了"，是"按这个形状说清楚"</text>
+
+  <line x1="480" y1="146" x2="480" y2="160" stroke="#475569" stroke-width="1.6" marker-end="url(#a2)"/>
+  <line x1="480" y1="362" x2="480" y2="376" stroke="#475569" stroke-width="1.6" marker-end="url(#a2)"/>
+
+  <!-- skip annotation -->
+  <rect x="762" y="200" width="168" height="120" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="778" y="224" class="t bt">跳过也要留痕</text>
+  <text x="778" y="248" class="t mono">skip: &lt;reason&gt;</text>
+  <text x="778" y="272" class="t bs">步骤不能静默删除，</text>
+  <text x="778" y="290" class="t bs">只能显式跳过并给理由</text>
+  <text x="778" y="310" class="t bs">→ 可归责的省略</text>
+
+  <!-- gate annotation -->
+  <rect x="30" y="200" width="168" height="120" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="46" y="224" class="t bt">gate 在步骤里</text>
+  <text x="46" y="248" class="t bs">不满足就不能进</text>
+  <text x="46" y="266" class="t bs">下一步，不是结尾</text>
+  <text x="46" y="284" class="t bs">一句"请谨慎"</text>
+  <text x="46" y="306" class="t bs">读法：先 gate，后正文</text>
+
+  <!-- exceptions -->
+  <rect x="30" y="462" width="900" height="112" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="54" y="488" class="t bt">三个例外（23 份里 20 份有完整骨架）</text>
+  <text x="54" y="512" class="t bs">worktree-cleanup　无 You own，只给审计与清理步骤</text>
+  <text x="54" y="534" class="t bs">babysit　　　　　 有 You own，无 Reply；交付面写在循环的停止条件里</text>
+  <text x="54" y="556" class="t bs">opening-a-pr　　　两者都没有：它不是流程，是别的 playbook 步骤里调用的共享收尾片段</text>
+</svg>
