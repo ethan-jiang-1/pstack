@@ -339,6 +339,14 @@ def check_facts() -> None:
                 if val is not None and val != len(brief_fields):
                     add("facts", rel(p), "-", f"'{m.group(0)}' but brief has {len(brief_fields)} fields")
 
+    # Each manual chapter must carry a "背后的判断" insight section.
+    for p in sorted(glob.glob(os.path.join(ROOT, "_handbook_for_agent_engineering", "manual", "*.md"))):
+        if os.path.basename(p) in {"README.md"}:
+            continue
+        body = read(p)
+        if not re.search(r"^## 背后的判断", body, re.M):
+            add("contract", rel(p), "-", "manual chapter has no 背后的判断 section")
+
     # Every figure must be referenced, and every reference must resolve.
     figure_dir = os.path.join(ROOT, "_digest", "figures")
     svgs = {os.path.basename(p) for p in glob.glob(os.path.join(figure_dir, "*.svg"))}

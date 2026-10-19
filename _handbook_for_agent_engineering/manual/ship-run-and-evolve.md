@@ -15,6 +15,20 @@ verdict 证明"能用"，评审判断"值不值得合"，`shipping` 决定"哪�
 
 ---
 
+## 背后的判断：为什么评审和落地要分开
+
+因为它们是三个不同的问题，合成一个就会互相冒充。
+
+- verdict 回答"它能不能用"——靠跑一遍真实表面。
+- 评审回答"它值不值得合"——靠对抗性的意见。
+- `shipping` 回答"哪一段可以落地"——靠连续性与 patch-id。
+
+混在一起的典型症状是：绿 CI 冒充 verdict，一句 approve 冒充评审，评审通过冒充落地授权。三者合流之后，没有任何一步在真正回答它该回答的问题。
+
+这条分工也解释了 `babysit` 为什么停在 merge-ready 而不合并：把 PR 推到可合并，和决定合并它，是两个不同权限的动作。`Autopilot-stack` 同理——它只交出栈，落地留给 operator。
+
+源码：`skills/poteto-mode/playbooks/shipping.md`、`skills/poteto-mode/playbooks/babysit.md`、`skills/poteto-mode/playbooks/autopilot-stack.md`。
+
 ## 5.1 `interrogate`
 
 ### 工作情境

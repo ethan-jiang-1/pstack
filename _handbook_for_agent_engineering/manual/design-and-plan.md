@@ -34,6 +34,16 @@ prompt 的五项（1.1）
 
 ---
 
+## 背后的判断：为什么先定形状
+
+因为形状决定后面每一个决定的可逆性。
+
+数据形状定错，后面每个决定都在给上一个补丁打补丁：接口要迁就它，测试要绕开它，迁移还要带着它走。形状定对，实现可以重写几次都不伤结构。所以 pstack 的设计动作都落在**可检查的形状**上——类型、`public surface`、`not implemented` 的草图——而不是一份描述设计意图的文档。
+
+计划也服从同一条：`multi-phase-plan` 定的是每个 phase 的边界、产物与验证，以及 PR 的切法，不是一份进度表。**计划的目的是让每一段都能被单独证明**，不是让人知道还剩多少活。
+
+源码：`skills/architect/SKILL.md`、`skills/poteto-mode/playbooks/multi-phase-plan.md`、`skills/principle-model-the-domain/SKILL.md`。
+
 ## 2.1 先给数据一个形状
 
 ### 工作情境

@@ -15,6 +15,16 @@
 
 ---
 
+## 背后的判断：为什么失败总在派之前
+
+因为 subagent 看不到 sibling，看不到你的 chat，也看不到你没写下来的意图。
+
+对它来说，brief 之外的世界不存在。所以九个字段不是待办清单，是唯一的输入通道：缺一个字段，等于让执行者自己发明那一部分，而发明得越自信，回来时越难察觉。源码把填不满的字段当成 refuse-to-spawn 条件，正是这个意思——**派出去之后，那个空白会被一个猜测填上，而你会把它当成自己的决定。**
+
+同一条推理解释了"父 agent 必须读 diff"。转述会把"我没看"变成"它说没问题"，而这两句话在事后完全无法区分。
+
+源码：`skills/poteto-mode/SKILL.md#Subagents`、`skills/poteto-mode/playbooks/orchestrate.md#The brief`。
+
 ## 3.1 Subagents 的默认值
 
 ### 工作情境
