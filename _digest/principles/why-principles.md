@@ -117,9 +117,11 @@ Meta            让下一次起步更好              ← 做完之后
 
 如果名字的价值在于"把判断拉回一条共同规则"，那么**引用越多不等于越严谨**。一次回复里点名十条，等于宣告判断分散在十个方向上，评审无法逐条核对。
 
-`docs/guide/08-principles.md` 的建议是"通常只用少数几条"。这和组织原则是一致的：**能点名的那一条，必须真的改变了某个决定**；改不动的名字，本来就该沉默。
+源码给的做法是"读索引，只应用这次任务触发的那几条"，而不是全量套用：`poteto-mode` 在多步任务开始时读一次 Principles 索引，然后只读真正被触发的那条的 leaf。
 
-源码：[`docs/guide/08-principles.md`](../../docs/guide/08-principles.md)。
+`docs/guide/08-principles.md` 的原话是 "reads their index at the start of every multi-step task, applies the ones the task triggers"。**注意这里没有"越多越好"的意思**——触发才是条件，没触发就没有可引用的对象。
+
+源码：[`docs/guide/08-principles.md`](../../docs/guide/08-principles.md)、[`skills/poteto-mode/SKILL.md#principles`](../../skills/poteto-mode/SKILL.md#principles)。
 
 ## 代价
 

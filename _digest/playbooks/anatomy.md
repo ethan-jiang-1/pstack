@@ -73,10 +73,20 @@ N. Run **Opening a PR**.   ← 只读或不再交付改动的流程以 Reply 结
 
 ## 结尾往哪去
 
-- 交付改动的流程：最后一步 `Run Opening a PR`，由共享收尾决定 PR 的形状。
-- 只读或做诊断的流程：以 `Reply` 结束，不执行 `Opening a PR`。`investigation`、`runtime-forensics`、`trace-forensics`、`pause-safely` 都属于这一类。
+23 份里只有 9 份以 `Run Opening a PR` 收尾：`bug-fix`、`feature`、`refactoring`、`perf-issue`、`hillclimb`、`visual-parity`、`authoring-a-skill`、`multi-phase-plan`，加上 `opening-a-pr` 自己。其余全部以 `Reply` 结束。
 
-这个区别决定了有没有 PR，所以在选 playbook 时就已经定了，不是执行到末尾才决定。
+剩下 14 份各有各的交付面，所以不能简单归成"只读流程"：
+
+| 类型 | 哪些 | 为什么不走 `Opening a PR` |
+|---|---|---|
+| 只读或诊断 | `investigation`、`runtime-forensics`、`trace-forensics`、`pause-safely` | 不交付代码改动 |
+| 产出是决定 | `prototype` | 用完就丢，不留可交付代码 |
+| 产出是测量 | `eval` | 交付的是一次行为对比 |
+| 操作已有 PR | `babysit`、`shipping` | PR 已存在，它们负责推进它 |
+| 排队或编排 | `autonomous-run`、`orchestrate`、`autopilot-full`、`autopilot-stack` | 由内部的 owner 阶段各自开 PR |
+| 收尾或清理 | `session-pickup`、`worktree-cleanup` | 接手状态、回收磁盘，不产生新改动 |
+
+所以"有没有 PR"在选 playbook 时就已经定了，不是执行到末尾才决定。
 
 源码：[`playbooks/opening-a-pr.md`](../../skills/poteto-mode/playbooks/opening-a-pr.md)、[`playbooks/investigation.md`](../../skills/poteto-mode/playbooks/investigation.md)。
 

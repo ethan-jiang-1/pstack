@@ -339,10 +339,13 @@ def check_facts() -> None:
         "both": sum("You own" in t and "**Reply:**" in t for t in pb_text.values()),
         "total": len(pb_files),
     }
+    opens_pr = sum("Opening a PR" in t for t in pb_text.values())
+    shape["opens_pr"] = opens_pr
     shape_rx = [
         (r"(\d+)\s*个以\s*`You own", "youown", "playbooks with a You own line"),
         (r"(\d+)\s*个以\s*`\*\*Reply", "reply", "playbooks with a Reply line"),
         (r"(\d+)\s*份(?:是|都是)同一个骨架", "both", "playbooks with both"),
+
     ]
     for p in doc_files():
         if "/_change_log/" in rel(p):
@@ -353,6 +356,13 @@ def check_facts() -> None:
                     n = next((int(g) for g in m.groups() if g), None)
                     if n is not None and n != shape[key]:
                         add("facts", rel(p), i, f"'{m.group(0).strip()}' but {shape[key]} {label}")
+            # "23 份里只有 9 份以 Run Opening a PR 收尾" -> the number nearest the verb wins.
+            if "Opening a PR" in line and "份" in line:
+                head = line[: line.index("Opening a PR")]
+                nums = re.findall(r"(\d+)\s*份", head)
+                if nums and int(nums[-1]) != shape["opens_pr"]:
+                    add("facts", rel(p), i,
+                        f"claims {nums[-1]} playbooks end in Opening a PR, source has {shape['opens_pr']}")
 
     # The set of skills carrying an "Other harnesses" spawn-mapping paragraph is a
     # source fact. Docs that enumerate it must list exactly that set.
