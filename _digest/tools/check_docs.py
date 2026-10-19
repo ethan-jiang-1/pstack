@@ -223,6 +223,38 @@ def check_facts() -> None:
             for m in slug_re.finditer(line):
                 if m.group(1) not in known_slugs:
                     add("facts", rel(p), i, f"unknown model slug '{m.group(1)}'")
+    # Every role line written in a doc table must match setup-pstack's value.
+    setup_roles: dict[str, str] = {}
+    block = setup[setup.index("feature, refactoring:") :]
+    block = block[: block.index("```")]
+    for line in block.strip().splitlines():
+        if ":" in line and not line.startswith("#"):
+            role, value = line.split(":", 1)
+            setup_roles[role.strip()] = value.strip()
+    for p in doc_files():
+        if "/_change_log/" in rel(p):
+            continue
+        for i, line in enumerate(read(p).splitlines(), 1):
+            if not line.startswith("| `"):
+                continue
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if len(cells) < 2:
+                continue
+            role = cells[0].strip("`")
+            expected = setup_roles.get(role)
+            if expected is None:
+                continue
+            got = cells[1].strip("`")
+            if got.startswith(("claude-", "grok-")):
+                if got not in [x.strip() for x in expected.split(",")]:
+                    add("facts", rel(p), i, f"role '{role}' is {got} here, setup-pstack says {expected}")
+            elif "," in expected and got not in {"opus + grok", "两者", "opus、grok"}:
+                # a list role written as prose should still name both families or say so
+                if not ("opus" in got and "grok" in got):
+                    add("facts", rel(p), i, f"list role '{role}' should describe {expected}, got '{got}'")
+            elif "," not in expected and got != expected:
+                add("facts", rel(p), i, f"role '{role}' is {got} here, setup-pstack says {expected}")
+
     # role names quoted as `x` or in the role table must appear in setup-pstack.
     role_re = re.compile(r"`([a-z][a-z ,'\-]+)`")
     for p in doc_files():
