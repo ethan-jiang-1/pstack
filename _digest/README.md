@@ -64,7 +64,7 @@
 
 再看机制：
 
-- [poteto-mode 的 playbook 路由](./patterns/mode-as-router.md)：为什么把步骤写成可复制的协议。
+- [playbook：把顺序做成协议](./patterns/playbooks-as-protocol.md)：为什么瓶颈是顺序而不是能力，`skip` 与 `figure-it-out` 各解决什么。
 - [验证与 verdict](./patterns/evidence-first.md)：为什么测试绿了不等于完成。
 - [Subagent 与 brief](./patterns/subagent-topology.md)：为什么派发要有固定字段。
 - [模型角色](./patterns/model-diversity.md)：多模型在哪里提供独立信号。
@@ -76,7 +76,7 @@
 | 这套系统整体怎样运转？ | [系统总览](./system/README.md) | [mode 与 playbook](./system/mode-and-playbooks.md) |
 | 我现在该用哪个 skill 或 playbook？ | [技能索引](./skills/README.md) | [playbook 索引](./playbooks/README.md) |
 | 为什么几乎每个 skill 都要手动触发？ | [调用模型](./system/invocation-model.md) | [FAQ：mode 还是单 skill](../_faq_on_digest/01_mode-or-single-skill/answer.md) |
-| 24 条 principle 到底怎么用？ | [principles 索引](./principles/README.md) | [principle 的用法](./patterns/principles-as-vocabulary.md) |
+| 24 条 principle 到底怎么用？ | [principles 索引](./principles/README.md) | [principle：把判断做成词汇](./patterns/principles-as-vocabulary.md) |
 | 多模型是不是必需的？ | [role line](./system/model-panel.md) | [模型角色](./patterns/model-diversity.md) |
 | 怎样防止 agent 跳过复现或过早宣布完成？ | [验证与 verdict](./patterns/evidence-first.md) | [自主与门](./system/autonomy-and-gates.md) |
 | 什么时候值得派 subagent？ | [Subagent 与 brief](./patterns/subagent-topology.md) | [子代理调用模型](./system/invocation-model.md) |

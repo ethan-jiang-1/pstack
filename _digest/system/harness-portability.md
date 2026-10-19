@@ -2,7 +2,7 @@
 
 ## 一句话
 
-pstack 按 Cursor 的模型写成，但在 `poteto-mode` 的 **Harness** 一节，以及 `how`、`why`、`reflect`、`swarm`、`interrogate` 各自的 **Other harnesses** 段里，逐项写了换 harness 时要换成什么。可移植性来自这些显式映射和降级，不来自中间抽象。
+pstack 按 Cursor 的模型写成，但在 `poteto-mode` 的 **Harness** 一节，以及 `how`、`why`、`reflect`、`swarm`、`interrogate` 各自的 **Other harnesses** spawn 映射段里，逐项写了换 harness 时要换成什么。可移植性来自这些显式映射和降级，不来自中间抽象。
 
 ## 映射
 

@@ -75,7 +75,7 @@ pstack 把一部分协议做成脚本，而不是散文：
 
 ## 边界
 
-- **harness 映射在五个 skill 里重复。** `how`、`why`、`reflect`、`swarm`、`interrogate` 各写了一段 Other harnesses；`arena`、`architect` 只写设置文件路径。重复带来漂移风险。
+- **harness 映射在五个 skill 里重复。** `how`、`why`、`reflect`、`swarm`、`interrogate` 各写了一段 Other harnesses 的 spawn 映射；`arena`、`architect` 只写设置文件路径。另有 `automate-me` 用同一个标签写会话目录，不含 spawn 映射。重复带来漂移风险。
 - **物理路径引用。** 正文直接写 `../how/SKILL.md`，目录一动就断。
 - **没有格式校验器。** frontmatter 拼错、description 缺引号、相对链接失效，都不会在提交时被拦住。
 - **`disable-model-invocation` 在各 harness 的执行方式仓库没有说明。** 见 [调用模型](./invocation-model.md)。

@@ -310,6 +310,59 @@ def check_facts() -> None:
             elif "," not in expected and got != expected:
                 add("facts", rel(p), i, f"role '{role}' is {got} here, setup-pstack says {expected}")
 
+    # Playbook shape counts: how many carry "You own", "Reply", or both.
+    pb_files = glob.glob(os.path.join(ROOT, "skills/poteto-mode/playbooks/*.md"))
+    pb_text = {f: read(f) for f in pb_files}
+    shape = {
+        "youown": sum("You own" in t for t in pb_text.values()),
+        "reply": sum("**Reply:**" in t for t in pb_text.values()),
+        "both": sum("You own" in t and "**Reply:**" in t for t in pb_text.values()),
+        "total": len(pb_files),
+    }
+    shape_rx = [
+        (r"(\d+)\s*个以\s*`You own", "youown", "playbooks with a You own line"),
+        (r"(\d+)\s*个以\s*`\*\*Reply", "reply", "playbooks with a Reply line"),
+        (r"(\d+)\s*份(?:是|都是)同一个骨架", "both", "playbooks with both"),
+    ]
+    for p in doc_files():
+        if "/_change_log/" in rel(p):
+            continue
+        for i, line in enumerate(read(p).splitlines(), 1):
+            for rx, key, label in shape_rx:
+                for m in re.finditer(rx, line):
+                    n = next((int(g) for g in m.groups() if g), None)
+                    if n is not None and n != shape[key]:
+                        add("facts", rel(p), i, f"'{m.group(0).strip()}' but {shape[key]} {label}")
+
+    # The set of skills carrying an "Other harnesses" spawn-mapping paragraph is a
+    # source fact. Docs that enumerate it must list exactly that set.
+    spawn_map = set()
+    for d in glob.glob(os.path.join(ROOT, "skills", "*")):
+        body = read(os.path.join(d, "SKILL.md"))
+        for para in re.split(r"\n\s*\n", body):
+            if "Other harnesses" in para and "subagent tool" in para:
+                spawn_map.add(os.path.basename(d))
+    map_re = re.compile(
+        r"((?:`[a-z][a-z\-]*`[、，, ]*){3,})(?:各自的?|各写|三个|五个|六个)?[^\n]{0,20}Other harnesses"
+    )
+    for p in doc_files():
+        if "/_change_log/" in rel(p):
+            continue
+        for i, line in enumerate(read(p).splitlines(), 1):
+            for m in map_re.finditer(line):
+                named = set(re.findall(r"`([a-z][a-z\-]*)`", m.group(1)))
+                named &= {os.path.basename(d) for d in glob.glob(os.path.join(ROOT, "skills", "*"))}
+                if named and named != spawn_map:
+                    add("facts", rel(p), i,
+                        f"harness spawn-map set {sorted(named)} but source has {sorted(spawn_map)}")
+            # A count stated next to the phrase must match too.
+            for m in re.finditer(r"([一二三四五六七八九十\d]+)\s*个 skill[^\n]{0,12}Other harnesses", line):
+                n = m.group(1)
+                cn = {"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9,"十":10}
+                val = cn.get(n, None) if n in cn else int(n)
+                if val is not None and val != len(spawn_map):
+                    add("facts", rel(p), i, f"'\u0000' says {val} skills with Other harnesses, source has {len(spawn_map)}")
+
     # role names quoted as `x` or in the role table must appear in setup-pstack.
     role_re = re.compile(r"`([a-z][a-z ,'\-]+)`")
     for p in doc_files():

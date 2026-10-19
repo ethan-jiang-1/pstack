@@ -48,4 +48,4 @@ mode 真正提供的不是"更聪明"，而是三件事：
 
 - [当前行为的源码](../../skills/poteto-mode/SKILL.md)
 - [23 个 playbook 的索引](../../_digest/playbooks/README.md)
-- [`poteto-mode` 的 playbook 路由](../../_digest/patterns/mode-as-router.md)
+- [playbook：把顺序做成协议](../../_digest/patterns/playbooks-as-protocol.md)

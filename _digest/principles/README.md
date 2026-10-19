@@ -1,19 +1,10 @@
 # Principles 索引
 
-`pstack` 把 24 条工程判断做成 24 个 `principle-*` skill。它们不是要逐个调用的命令，而是一组**可点名的词汇**：用户说一个名字，agent 就知道要重新检查哪一类决定。
+24 条工程判断，各自是一个 `principle-*` skill。它们是**可点名的词汇**，不是要逐个执行的命令。
 
-> 你不需要背下全部。先扫一遍，记住"遇到这类问题时，有一个名字可以叫"，需要时再回来查。
+为什么会有 principle 这个类别、五个分组为什么是这个顺序、代价在哪，见 [principle：把判断做成词汇](../patterns/principles-as-vocabulary.md)。这一页只是名字与触发条件。
 
-## 怎么用
-
-| 用法 | 例子 |
-|---|---|
-| 中途纠偏 | `use subtract before you add. delete the obsolete adapters first.` |
-| 要求证据 | `apply prove it works. run the real import flow and show me the written records.` |
-| 阻止共享写入 | `separate before serializing shared state. give each attempt its own worktree.` |
-| 复盘时指认 | "这次失败是 premise 问题，不是第三个修法不够好。" |
-
-`poteto-mode` 的规则是：应用某条 principle 时读完整 leaf skill，并在回复里点名它改变了哪个决定。只报名字不说改变，等于没有应用。
+> 不需要背。先扫一遍，记住"遇到这类问题有一个名字可以叫"，需要时回来查。
 
 ## Core：建多少、何时重想
 
@@ -64,9 +55,4 @@
 |---|---|---|
 | [`encode-lessons-in-structure`](../../skills/principle-encode-lessons-in-structure/SKILL.md) | 第二次写同一条指令 | 优先编码成 lint、元数据、运行时检查或脚本；判断类教训无法编码时，才写一段带失败例子的文字 |
 
-## 值得注意
-
-- **24 条不是检查表。** 一次任务通常只用少数几条（经验建议，不是源码规则）；全用会互相抵消。
-- **规则会冲突。** `laziness-protocol` 与 `redesign-from-first-principles` 在"小改还是重做"上经常对立；冲突要显式判断，不要假装都满足。
-- **名字是入口，不是结论。** 点名的价值在于让双方回到同一条规则，而不是赢得争论。
-- **不是强制检查。** 没有工具验证 principle 是否被遵守，只有回复里的自述和评审时的人工判断。
+源码：[`skills/poteto-mode/SKILL.md#principles`](../../skills/poteto-mode/SKILL.md#principles)、[`skills/principle-*`](../../skills/)。
