@@ -30,7 +30,8 @@
 | `system/autonomy-and-gates.md` | 「五个类别」标题下是六行表（混入 full grant、merge 授权两条授权规则），且与 FAQ 10 的五类口径不一致 | 重构为五类岔口表（含「跑一下就能观察的事实」）+「授权叠加在类别上」小节，与 `ask-classification.svg` 及 FAQ 10 对齐 |
 | `patterns/evidence-first.md` | 「五个装置」标题紧挨「四种证据」的图；FAQ 09 与手册 verify.md 都说四种 | 图下补一句：漏斗画的是四种完成证据，第五装置 decision trail 审计的是过程 |
 | `manual/README.md`、`PLAN.md`、`0003` | 同一组三小节的位置三种说法（「末尾」「层次单元之间」 vs 实际在章首紧跟「背后的判断」） | 统一为「章首 `## 背后的判断`，其后紧跟两个小节」 |
-| `MAINTAINING.md`、`landscape/README.md`、`corroboration.md` | 来源分级三处不对齐：MAINTAINING 五级含「论文」，landscape 表没有论文行且标题写「四类」，corroboration 用的「实验/重建/双向」不在任何清单 | 统一为七行分级表（源码 / 可复现实验 / 独立重建 / 论文 / 生产实践 / 一手自述 / 二手转述）；corroboration 强度列改用规范名；critiques 七条批评逐条补强度标注；alternatives 声明处补「独立重建」 |
+| `MAINTAINING.md`、`landscape/README.md`、`corroboration.md` | 来源分级三处不对齐：MAINTAINING 五级含「论文」，landscape 表没有论文行且标题写「四类」，corroboration 用的「实验/重建/双向」不在任何清单 | 统一为八行分级表（源码 / 可复现实验 / 独立重建 / 论文 / 生产实践 / 一手自述 / 社区讨论 / 二手转述，社区一档对应 0003 登记表里的社区提问/反馈/评论）；corroboration 强度列改用规范名（赌注 6 按登记表改为「二手 + 一手自述（双向）」）；critiques 七条批评逐条补强度标注；alternatives 声明处补「独立重建」 |
+| `system/autonomy-and-gates.md`、`FAQ 10` | 同一分类在两页的计数口径打架：system 页原有「四种问题/三类之间」与「五个类别」标题互相矛盾；FAQ 10「前四类里的问都变成做+报告」与自身「named gate 有授权也要等」矛盾 | system 页去掉脆弱计数，改说「一类不是人的问题、四类涉及问或等」；FAQ 10 改为「第二、三类」 |
 | `playbooks/README.md`、`principles/README.md` | 索引页计数无基线，违反 `patterns/README.md#读这些页时的约定` | 补「基线：pstack `0.15.25`，脚本现算」 |
 | `FAQ 17` | 直接链接 `figures/router-philosophies.svg` 而非 digest 页 | 改链 `landscape/alternatives.md` |
 
