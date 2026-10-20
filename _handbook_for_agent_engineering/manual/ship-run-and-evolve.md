@@ -29,6 +29,18 @@ verdict 证明"能用"，评审判断"值不值得合"，`shipping` 决定"哪�
 
 源码：`skills/poteto-mode/playbooks/shipping.md`、`skills/poteto-mode/playbooks/babysit.md`、`skills/poteto-mode/playbooks/autopilot-stack.md`。
 
+### 它不解决什么
+
+把三个问题分开，代价是三次停顿：verdict 一次、评审一次、落地一次。有外部对比做过同样的测量：同一件事不用这套大约半小时，用它大约一小时，多出来的部分换来更少的假声明。
+
+它也不覆盖「改动不可逆、事后审计要求高」的场景：这类需要的是事前审批链，`shipping` 只负责「这一份补丁现在是不是可落地」。
+
+### 这一节的外部对照
+
+上游自己的提交历史是这条最直接的外部对照：有一个外部作者读了九十来个 commit，指出其中一个提交的标题是「再砍掉 19 条新模型不需要的指令」——删掉的全是「先做什么再做什么」的句子，而「谁来判断、判断对哪份代码生效」这类约束一条没动。
+
+见 digest 的 [共鸣与分歧](../../_digest/landscape/corroboration.md)。
+
 ## 5.1 `interrogate`
 
 ### 工作情境

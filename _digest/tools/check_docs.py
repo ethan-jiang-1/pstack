@@ -363,13 +363,51 @@ def check_facts() -> None:
         if not linked_why:
             add("contract", r, "-", "no 为什么/背后的 section and no link to one")
 
-    # Each manual chapter must carry a "背后的判断" insight section.
+    # Each manual chapter must carry a "背后的判断" insight section, plus the
+    # cost layer and the external-corroboration layer that sit under it.
     for p in sorted(glob.glob(os.path.join(ROOT, "_handbook_for_agent_engineering", "manual", "*.md"))):
         if os.path.basename(p) in {"README.md"}:
             continue
         body = read(p)
         if not re.search(r"^## 背后的判断", body, re.M):
             add("contract", rel(p), "-", "manual chapter has no 背后的判断 section")
+        for needle in ("### 它不解决什么", "### 这一节的外部对照"):
+            if needle not in body:
+                add("contract", rel(p), "-", f"manual chapter has no '{needle.strip('# ')}' section")
+
+    # landscape/ is the only tree allowed to describe pstack's design in the
+    # abstract without a source anchor. It still has to answer four things.
+    landscape = sorted(glob.glob(os.path.join(ROOT, "_digest", "landscape", "*.md")))
+    if not landscape:
+        add("contract", "_digest/landscape", "-", "landscape layer is empty")
+    for p in landscape:
+        if os.path.basename(p) == "_README_PLACEHOLDER_":
+            continue
+        body = read(p)
+        if os.path.basename(p) != "README.md" and not re.search(r"^## 一句话", body, re.M):
+            add("contract", rel(p), "-", "landscape page has no 一句话 section")
+        if not re.search(r"^## (来源|继续阅读)", body, re.M):
+            add("contract", rel(p), "-", "landscape page has no 来源/继续阅读 section")
+
+    # Outside the landscape layer and the change log, no page may carry a bare
+    # external URL: keeping them in one registry is what stops link rot from
+    # spreading across the trees.
+    for p in doc_files():
+        r = rel(p)
+        if r.startswith("_digest/landscape/") or "/_change_log/" in r:
+            continue
+        fenced = False
+        for i, line in enumerate(read(p).splitlines(), 1):
+            if line.lstrip().startswith("```"):
+                fenced = not fenced
+                continue
+            if fenced:
+                continue
+            # Bare URLs in prose are the thing being banished; a markdown link
+            # to a named upstream surface (repo, schema site) is not a source.
+            stripped = re.sub(r"`[^`]*`", "", LINK.sub("", line))
+            if re.search(r"https?://", stripped):
+                add("cross", r, i, "external URL outside _digest/landscape/ and _change_log/")
 
     # Every figure must be referenced, and every reference must resolve.
     figure_dir = os.path.join(ROOT, "_digest", "figures")

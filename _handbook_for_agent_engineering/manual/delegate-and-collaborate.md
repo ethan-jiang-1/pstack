@@ -25,6 +25,18 @@
 
 源码：`skills/poteto-mode/SKILL.md#Subagents`、`skills/poteto-mode/playbooks/orchestrate.md#The brief`。
 
+### 它不解决什么
+
+brief 补得再满，也补不回「这个 agent 见过你没写下来的东西」。有些判断只能靠当面说清，而那恰恰是字段装不下的部分——pstack 的处理是把它们归进 STANDING，并在 SCOPE 里收窄可写范围，而不是指望写得更详细。
+
+代价也是真的：九个字段与「默认 fresh」都会让一次委派变慢。派一个只跑一条命令的 unit 却写满九个字段，是仪式。源码对此有对应减配规则：一条命令的 unit 可以压成一段，但仍要含 goal、scope、verify 和 report 形状。
+
+### 这一节的外部对照
+
+另一个做 coding agent 的团队独立得出同一拓扑：写入必须单线程，其他 agent 只在周围提供智能；他们发现干净的上下文审查者平均每个 PR 能抓出两个问题，而且**最好不共享**作者的上下文。这与「默认 fresh subagent」「把上一个 agent 的报告全文贴进 brief」是同一件事的两种说法。
+
+见 digest 的 [Subagent 与 brief](../../_digest/patterns/subagent-topology.md)。
+
 ## 3.1 Subagents 的默认值
 
 ### 工作情境

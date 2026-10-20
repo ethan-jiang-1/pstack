@@ -27,6 +27,18 @@ pstack 不把"做完了"当一句话。它要求四种不同的证据：`tdd` �
 
 源码：`skills/principle-prove-it-works/SKILL.md`、`skills/benchmark-checklist/SKILL.md`、`skills/poteto-mode/playbooks/shipping.md`。
 
+### 它不解决什么
+
+四种证据叠起来会变慢，而且慢得不均匀：`tdd` 和 `prove-it-works` 便宜，独立 verifier 与 contiguous verified run 很贵。所以源码写了按风险缩放——整个产物只是重跑一条命令时，专用 verifier 是仪式。
+
+它也不保证「验证的人真的独立」：跨模型在源码里只是 prefer，不是硬要求。默认单模型跑全流程时，独立性是名义上的。
+
+### 这一节的外部对照
+
+这一条是三层里外部证据最硬的：有学术工作专门测量 LLM 评判者偏好自己输出的偏差，并给了可计算的分数；同时有生产团队从相反方向出发（先公开反对多 agent），最后收敛到同一结构。
+
+见 digest 的 [共鸣与分歧](../../_digest/landscape/corroboration.md) 里「作者不能给自己发通行证」一条，以及它标注的那道裂缝。
+
 ## 4.1 `tdd`
 
 ### 工作情境

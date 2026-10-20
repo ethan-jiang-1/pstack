@@ -31,6 +31,18 @@ pstack 用 `correct` 改仓库，让一类错误不再发生；用 `reflect` 把
 
 源码：`skills/correct/SKILL.md`、`skills/reflect/SKILL.md`、`skills/principle-encode-lessons-in-structure/SKILL.md`。
 
+### 它不解决什么
+
+改环境的成本比改代码高，而且收益滞后：一次 `correct` 要写一条会在真实历史错误上变红的检查，还要本地和 CI 都跑；这条检查的价值要等下一次同类错误发生才兑现。
+
+它还有一个前提假设：模型只会变强。「文档与 agent 规则放最后」因此是对的——能编码的规则不该靠文档。但如果某类错误恰恰只能靠文档提醒，这条排序会让它一直被排到最后。
+
+### 这一节的外部对照
+
+外部讨论里最锋利的一条批评正对着这一章的边界：有人说「这些栈本质上是从作者本人的日常习惯里蒸馏出来的」，我要的是我的 agent 懂我。pstack 的回应不是辩解，是把改造工具一起给出来——`automate-me` 挖你自己的历史记录，生成你自己的路由 skill。
+
+见 digest 的 [反面的声音](../../_digest/landscape/critiques.md)。
+
 ## 6.1 `correct`
 
 ### 工作情境

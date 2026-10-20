@@ -1,6 +1,8 @@
 # pstack FAQ
 
-这里回答"现在该怎么做"的具体问题。要理解系统为什么这样设计，读 [系统导读](../_digest/README.md)；要学 pstack 的概念与用法，读 [agent engineering 手册](../_handbook_for_agent_engineering/README.md)；要确认某个 skill 今天究竟会做什么，回到对应的 [`SKILL.md`](../skills/) 或 [`docs/guide/`](../docs/guide/README.md)。四者分工不同：FAQ 给决策，digest 给模型，手册给用法，源码给当前行为。
+这里回答"现在该怎么做"、"它值不值得用"的具体问题。要理解系统为什么这样设计，读 [系统导读](../_digest/README.md)；要学 pstack 的概念与用法，读 [agent engineering 手册](../_handbook_for_agent_engineering/README.md)；要确认某个 skill 今天究竟会做什么，回到对应的 [`SKILL.md`](../skills/) 或 [`docs/guide/`](../docs/guide/README.md)。四者分工不同：FAQ 给决策，digest 给模型，手册给用法，源码给当前行为。
+
+要判断它的外部评价、有没有依据、跟同类框架比怎样，读 digest 的 [外部图景](../_digest/landscape/README.md) 一层——那是三个目录里唯一引用 pstack 之外材料的地方。
 
 > 基线：pstack `0.15.25`，2026-10-19。涉及版本、模型 slug 或默认值的答案，都要按当前仓库重新核对。
 
@@ -24,6 +26,9 @@
 | 12 | 为什么连我怎么写回复都要管？ | [12：文字纪律](./12_why-the-writing-rules/answer.md) | [unslop 与 technical-writing](../_digest/patterns/prose-discipline.md) |
 | 13 | 上下文快满了，停下来还是硬撑？ | [13：上下文与暂停](./13_context-running-out/answer.md) | [`pause-safely`](../skills/poteto-mode/playbooks/pause-safely.md) |
 | 14 | 怎么把 pstack 改成适合我们团队的样子？ | [14：改造 pstack](./14_adapting-pstack/answer.md) | [correct、reflect 与验证 skill](../_digest/patterns/correct-reflect-verification.md) |
+| 15 | 这套东西是不是太重了？改一行字也要走一遍？ | [15：是不是过度设计](./15_is-it-over-engineered/answer.md) | [反面的声音](../_digest/landscape/critiques.md) |
+| 16 | 这些规则是拍脑袋定的，还是有依据？ | [16：有没有依据](./16_is-there-evidence/answer.md) | [共鸣与分歧](../_digest/landscape/corroboration.md) |
+| 17 | 同类框架这么多，为什么要选 pstack？ | [17：为什么不用别的](./17_why-not-another-framework/answer.md) | [同类做法](../_digest/landscape/alternatives.md) |
 
 ## 阅读路径
 
@@ -36,6 +41,8 @@
 **想跑长任务或自主运行。** 从 [06](./06_how-much-autonomy-is-safe/answer.md) 开始，再读 [09](./09_when-is-it-actually-done/answer.md) 与 [`orchestrate`](../skills/poteto-mode/playbooks/orchestrate.md)、[`shipping`](../skills/poteto-mode/playbooks/shipping.md)。先确认验证与审计，再谈自动化程度。
 
 **每天都在撞的四个决定。** 什么算完成 [09](./09_when-is-it-actually-done/answer.md)、要不要问人 [10](./10_ask-or-decide/answer.md)、要不要派 subagent [11](./11_when-to-delegate/answer.md)、上下文满了怎么办 [13](./13_context-running-out/answer.md)。
+
+**想判断它值不值得用。** 先读 [16](./16_is-there-evidence/answer.md) 看依据分几层，再读 [15](./15_is-it-over-engineered/answer.md) 看代价，最后读 [17](./17_why-not-another-framework/answer.md) 确认瓶颈是否在同一层。
 
 **想改 pstack。** 读 [`_digest/MAINTAINING.md`](../_digest/MAINTAINING.md) 和 [`authoring-a-skill`](../skills/poteto-mode/playbooks/authoring-a-skill.md)，再用 [`reflect`](../skills/reflect/SKILL.md) 决定改动是否值得。
 
@@ -57,6 +64,9 @@
 - **12** [文字纪律](./12_why-the-writing-rules/question.md)：讨论回复为什么算交付面、规则各防什么；不逐条列写作规则（见 `unslop`）。
 - **13** [上下文与暂停](./13_context-running-out/question.md)：讨论分派 / 暂停 / 接管三种情况怎么分；不讨论并行时的隔离。
 - **14** [改造 pstack](./14_adapting-pstack/question.md)：讨论四条改造路径怎么选；不讨论安装与模型配置（见 05、04）。
+- **15** [是不是过度设计](./15_is-it-over-engineered/question.md)：讨论这套流程该在什么规模上启动、从哪里退出；不讨论授权程度（见 06），也不讨论证据要几层（见 09）。
+- **16** [有没有依据](./16_is-there-evidence/question.md)：讨论依据分成哪几层、各自怎样检验；不列举外部材料本身（见 digest 的图景层）。
+- **17** [为什么不用别的](./17_why-not-another-framework/question.md)：讨论选择标准与瓶颈分层；不评比具体框架的高下。
 
 ## 以后怎样追加问题
 

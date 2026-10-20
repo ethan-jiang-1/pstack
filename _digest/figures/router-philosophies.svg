@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" role="img" aria-label="三种选路哲学">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .ct { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .bt { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11.5px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #334155; }
+      .num { font-size: 12px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="36" text-anchor="middle" class="t h">三种选路哲学</text>
+  <text x="490" y="60" text-anchor="middle" class="t s">问题不是"功能多少"，是"谁决定下一步加载什么"</text>
+
+  <!-- three columns -->
+  <rect x="32" y="82" width="292" height="382" rx="12" fill="#fef2f2" stroke="#fecaca" stroke-width="1.4"/>
+  <rect x="344" y="82" width="292" height="382" rx="12" fill="#fffbeb" stroke="#fde68a" stroke-width="1.4"/>
+  <rect x="656" y="82" width="292" height="382" rx="12" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.4"/>
+
+  <text x="52" y="110" class="t ct" style="fill:#991b1b">A · 让模型按描述猜</text>
+  <text x="52" y="132" class="t bs">每个 skill 的 description 都进入候选</text>
+
+  <text x="364" y="110" class="t ct" style="fill:#92400e">B · 每个叶子都能自动加载</text>
+  <text x="364" y="132" class="t bs">覆盖面最大，入口最少</text>
+
+  <text x="676" y="110" class="t ct" style="fill:#065f46">C · 单一手动 router + 叶子全手动</text>
+  <text x="676" y="132" class="t bs">pstack 走这条</text>
+
+  <!-- A diagram -->
+  <rect x="60" y="152" width="236" height="34" rx="7" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="76" y="174" class="t mono">user: "check on PR 123"</text>
+  <line x1="178" y1="186" x2="178" y2="206" stroke="#b91c1c" stroke-width="1.4" marker-end="url(#arb)"/>
+  <rect x="60" y="208" width="236" height="30" rx="7" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="76" y="228" class="t mono">description 相似度比较（模型内部）</text>
+  <line x1="178" y1="238" x2="178" y2="258" stroke="#b91c1c" stroke-width="1.4" marker-end="url(#arb)"/>
+  <rect x="52" y="260" width="120" height="44" rx="7" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="112" y="279" text-anchor="middle" class="t mono">pr-status</text>
+  <text x="112" y="295" text-anchor="middle" class="t num" style="fill:#b91c1c">被选中</text>
+  <rect x="188" y="260" width="120" height="44" rx="7" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="248" y="279" text-anchor="middle" class="t mono">babysit</text>
+  <text x="248" y="295" text-anchor="middle" class="t bs" style="fill:#94a3b8">被跳过</text>
+  <text x="60" y="330" class="t bt" style="fill:#991b1b">结果：稳定选错，而且不报错</text>
+  <text x="60" y="350" class="t bs">实验：三个模型各十次，几乎全错</text>
+  <text x="60" y="368" class="t bs">把两个 description 互换 —— 还是错</text>
+  <text x="60" y="386" class="t bs">所以"把描述写清楚"修不好它</text>
+
+  <text x="60" y="420" class="t bt">代价</text>
+  <text x="60" y="440" class="t bs">上下文里常驻全部 description</text>
+  <text x="60" y="458" class="t bs">错在哪只能事后翻 transcript</text>
+
+  <!-- B diagram -->
+  <rect x="372" y="152" width="236" height="34" rx="7" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="388" y="174" class="t mono">user: "修一下这个 bug"</text>
+  <g stroke="#d97706" stroke-width="1.2" marker-end="url(#ar)">
+    <line x1="400" y1="186" x2="400" y2="230"/>
+    <line x1="440" y1="186" x2="440" y2="230"/>
+    <line x1="480" y1="186" x2="480" y2="230"/>
+    <line x1="520" y1="186" x2="520" y2="230"/>
+    <line x1="560" y1="186" x2="560" y2="230"/>
+  </g>
+  <g fill="#ffffff" stroke="#fcd34d">
+    <rect x="372" y="232" width="56" height="30" rx="6"/>
+    <rect x="412" y="232" width="56" height="30" rx="6"/>
+    <rect x="452" y="232" width="56" height="30" rx="6"/>
+    <rect x="492" y="232" width="56" height="30" rx="6"/>
+    <rect x="532" y="232" width="56" height="30" rx="6"/>
+  </g>
+  <g class="t mono" text-anchor="middle">
+    <text x="400" y="252">tdd</text>
+    <text x="440" y="252">how</text>
+    <text x="480" y="252">correct</text>
+    <text x="520" y="252">why</text>
+    <text x="560" y="252">verify</text>
+  </g>
+  <text x="372" y="292" class="t bs">任何一个都可能被调用，任何一个都可能漏掉</text>
+  <text x="364" y="330" class="t bt" style="fill:#92400e">结果：覆盖面大，但顺序没有主人</text>
+  <text x="364" y="350" class="t bs">"先复现再修"这种事，没有地方保证</text>
+  <text x="364" y="368" class="t bs">"做完要验证"也一样</text>
+
+  <text x="364" y="420" class="t bt">代价</text>
+  <text x="364" y="440" class="t bs">每加一个 skill，冲突面就大一分</text>
+  <text x="364" y="458" class="t bs">适合"习惯很轻、互相独立"的包</text>
+
+  <!-- C diagram -->
+  <rect x="684" y="152" width="236" height="34" rx="7" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="700" y="174" class="t mono">user: "/poteto-mode"</text>
+  <line x1="802" y1="186" x2="802" y2="206" stroke="#047857" stroke-width="1.4" marker-end="url(#ar)"/>
+  <rect x="684" y="208" width="236" height="34" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="1.4"/>
+  <text x="700" y="230" class="t mono">router：匹配一份 playbook</text>
+  <line x1="802" y1="242" x2="802" y2="262" stroke="#047857" stroke-width="1.4" marker-end="url(#ar)"/>
+  <rect x="684" y="264" width="236" height="40" rx="7" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="700" y="282" class="t mono">步骤逐字进 todo（含 skip 留痕）</text>
+  <text x="700" y="298" class="t bs" style="fill:#64748b">叶子 skill 在步骤点名时才载入</text>
+  <text x="684" y="330" class="t bt" style="fill:#065f46">结果：顺序有主人，成本可预测</text>
+  <text x="684" y="350" class="t bs">实验：同样的 skill 冲突，加 router 全对</text>
+  <text x="684" y="368" class="t bs">顺序写死在步骤里，模型没法自己改</text>
+
+  <text x="684" y="420" class="t bt">代价</text>
+  <text x="684" y="440" class="t bs">router 是开工前就付的固定上下文</text>
+  <text x="684" y="458" class="t bs">忘了输入入口 → 整套机制一点不启动</text>
+
+  <!-- bottom bar -->
+  <rect x="32" y="486" width="916" height="54" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="52" y="508" class="t bt">判断口诀</text>
+  <text x="52" y="528" class="t bs">顺序会决定成败（先复现再修、先验证再合）→ 选 C；习惯彼此独立、随手可用 → 选 B；只有几个 skill 且名字不像 → A 也能用，但别指望它在同义词上稳。</text>
+</svg>

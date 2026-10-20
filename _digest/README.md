@@ -1,6 +1,6 @@
 # pstack 体系解读
 
-这是对 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 的结构化解读。它不逐句翻译 `SKILL.md`，而是回答四个更大的问题：这套系统怎样组织工作、为什么这样拆 skill、判断与证据在哪里收口，以及每个机制在源码里的位置。
+这是对 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 的结构化解读。它不逐句翻译 `SKILL.md`，而是回答四个更大的问题：这套系统怎样组织工作、为什么这样拆 skill、判断与证据在哪里收口，以及每个机制在源码里的位置。另外单设一层 [外部图景](./landscape/README.md)：记录外面的人独立得出了什么结论、在什么地方不同意、还有哪些同类做法——那是本目录唯一引用 pstack 之外材料的地方。
 
 > **一句话理解：** pstack 是一套把"agent 团队"按工程纪律组织起来的协议集。mode 负责选路，playbook 约束流程，principle 提供可点名的判断词汇，role line 与子代理承担并行，证据与验证负责收口。
 
@@ -49,6 +49,10 @@
 2. [机制总览](./patterns/README.md)：按 pstack 机制查 playbook、验证、委派与环境。
 3. [技能索引](./skills/README.md)：按手头情境找到具体入口。
 
+### 想知道它站不站得住
+
+读 [外部图景](./landscape/README.md)。它按"赌注"组织：每个设计选择配一条外部印证和一道裂缝，再给同类的其他做法和成立得住的批评。这一层不解释 pstack（那在 `system/`），只回答"凭什么信"。
+
 ### 深入设计原理
 
 `system/` 回答"系统由哪些部分组成、每部分的范围和代价是什么"，`patterns/` 回答"这个机制为什么这样设计、具体怎样运作"。同一张表只在前者或后者之一维护，另一处只留索引。
@@ -81,6 +85,9 @@
 | 怎样防止 agent 跳过复现或过早宣布完成？ | [验证与 verdict](./patterns/evidence-first.md) | [自主与门](./system/autonomy-and-gates.md) |
 | 什么时候值得派 subagent？ | [Subagent 与 brief](./patterns/subagent-topology.md) | [子代理调用模型](./system/invocation-model.md) |
 | 换到 Claude Code / Codex / Pi 还能用吗？ | [harness 可移植性](./system/harness-portability.md) | [FAQ：单模型、无子代理](../_faq_on_digest/02_single-model-no-subagents/answer.md) |
+| 这套设计有没有外部依据、别人怎么看？ | [共鸣与分歧](./landscape/corroboration.md) | [外部图景](./landscape/README.md) |
+| 同类框架这么多，差别在哪？ | [同类做法](./landscape/alternatives.md) | [FAQ：为什么不用别的](../_faq_on_digest/17_why-not-another-framework/answer.md) |
+| 它是不是太重了？ | [反面的声音](./landscape/critiques.md) | [FAQ：是不是过度设计](../_faq_on_digest/15_is-it-over-engineered/answer.md) |
 | 上游更新后，这些解读怎么跟上？ | [Change Log](./_change_log/README.md) | [维护约定](./MAINTAINING.md) |
 
 ## 目录边界
@@ -92,6 +99,7 @@ _digest/
 ├── playbooks/       索引 + 为什么会有 playbook + 一份的解剖
 ├── skills/          30 个非 principle skill 的单页解读
 ├── patterns/        按机制组织的解释页
+├── landscape/       外部图景：共鸣、同类做法、反面声音（唯一引用外部来源）
 ├── figures/         机制图（手写 SVG）
 ├── tools/           检查脚本（链接、锚点、计数、契约、术语、守卫）
 └── _change_log/     上游同步记录与影响矩阵

@@ -38,6 +38,7 @@ NNNN-{descriptor}.md
 |---|---|
 | [0001](./0001-baseline.md) | 消化层建立时的上游基线（`0.15.25` 的形状与第一版结构） |
 | [0002](./0002-0.15.25-validation.md) | 0.15.25 消化层自检：结构重复、死引用、计数与脚本漏检的修复记录 |
+| [0003](./0003-external-corroboration.md) | 首次引入外部材料：立 `_digest/landscape/` 一层，登记来源与强度，三棵树同步补外部对照 |
 
 ## 目录结构
 
@@ -47,6 +48,7 @@ _change_log/
 ├── _TEMPLATE.md
 ├── 0001-baseline.md              # 消化层建立时的上游基线
 ├── 0002-0.15.25-validation.md    # 0.15.25 消化层自检
+├── 0003-external-corroboration.md # 外部材料与来源登记处
 └── 后续每次同步按编号递增
 ```
 

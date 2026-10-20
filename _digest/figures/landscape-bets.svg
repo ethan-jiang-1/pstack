@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 620" width="980" height="620" role="img" aria-label="六个设计赌注与外部来源">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11.5px; fill: #475569; }
+      .lbl { font-size: 11px; fill: #64748b; font-weight: 700; letter-spacing: 0.5px; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #334155; }
+    </style>
+  </defs>
+  <rect width="980" height="620" fill="#ffffff"/>
+  <text x="490" y="36" text-anchor="middle" class="t h">六个设计赌注，各自有多少外部印证</text>
+  <text x="490" y="60" text-anchor="middle" class="t s">左列是 pstack 押的东西，中列是证据来源，右列是它在哪里留了缝</text>
+
+  <text x="46" y="94" class="t lbl">pstack 的赌注</text>
+  <text x="380" y="94" class="t lbl">外部怎么印证</text>
+  <text x="676" y="94" class="t lbl">裂缝</text>
+  <line x1="40" y1="104" x2="940" y2="104" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- row 1 -->
+  <rect x="40" y="118" width="300" height="66" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="58" y="142" class="t bt">① 由人选路，不让模型猜</text>
+  <text x="58" y="163" class="t bs">53/54 个 skill 只能人触发</text>
+  <text x="58" y="178" class="t mono">disable-model-invocation: true</text>
+  <line x1="340" y1="151" x2="372" y2="151" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="376" y="126" width="286" height="50" rx="9" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="392" y="147" class="t bt" style="fill:#065f46">对照实验（跨 3 个模型）</text>
+  <text x="392" y="166" class="t bs">无 router 几乎全错；加 router 全对</text>
+  <line x1="662" y1="151" x2="694" y2="151" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="698" y="126" width="242" height="50" rx="9" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="714" y="147" class="t bs">router 是固定成本</text>
+  <text x="714" y="166" class="t bs">忘输入 = 静默失效</text>
+
+  <!-- row 2 -->
+  <rect x="40" y="196" width="300" height="66" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="58" y="220" class="t bt">② 顺序写死，省略留痕</text>
+  <text x="58" y="241" class="t bs">步骤逐字进 todo</text>
+  <text x="58" y="256" class="t mono">skip: &lt;reason&gt;</text>
+  <line x1="340" y1="229" x2="372" y2="229" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="376" y="204" width="286" height="50" rx="9" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="392" y="225" class="t bt" style="fill:#065f46">独立重建</text>
+  <text x="392" y="244" class="t bs">只读源码的第三方："跳过会留下痕迹"</text>
+  <line x1="662" y1="229" x2="694" y2="229" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="698" y="204" width="242" height="50" rx="9" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="714" y="225" class="t bs">skip 是自述字段</text>
+  <text x="714" y="244" class="t bs">只能抓"没留痕"</text>
+
+  <!-- row 3 -->
+  <rect x="40" y="274" width="300" height="66" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="58" y="298" class="t bt">③ 判断做成可点名的名字</text>
+  <text x="58" y="319" class="t bs">24 条 principle + 引用义务</text>
+  <text x="58" y="334" class="t mono">说清它改变了哪个决定</text>
+  <line x1="340" y1="307" x2="372" y2="307" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="376" y="282" width="286" height="50" rx="9" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="392" y="303" class="t bt" style="fill:#065f46">独立重建</text>
+  <text x="392" y="322" class="t bs">"只引用读过的"是这层变真的前提</text>
+  <line x1="662" y1="307" x2="694" y2="307" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="698" y="282" width="242" height="50" rx="9" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="714" y="303" class="t bs">24 个词对新人是墙</text>
+  <text x="714" y="322" class="t bs">要另写用法层</text>
+
+  <!-- row 4 -->
+  <rect x="40" y="352" width="300" height="66" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="58" y="376" class="t bt">④ 作者不能给自己通行证</text>
+  <text x="58" y="397" class="t bs">非作者 verdict + 轨迹复查</text>
+  <text x="58" y="412" class="t mono">不同模型家族</text>
+  <line x1="340" y1="385" x2="372" y2="385" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="376" y="360" width="286" height="50" rx="9" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="392" y="381" class="t bt" style="fill:#065f46">论文 + 生产实践</text>
+  <text x="392" y="400" class="t bs">自评偏差可测；单写者拓扑被采纳</text>
+  <line x1="662" y1="385" x2="694" y2="385" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="698" y="360" width="242" height="50" rx="9" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="714" y="381" class="t bs">跨模型只是 prefer</text>
+  <text x="714" y="400" class="t bs">单模型时独立性是名义的</text>
+
+  <!-- row 5 -->
+  <rect x="40" y="430" width="300" height="66" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="58" y="454" class="t bt">⑤ 能删的删，能编码的编码</text>
+  <text x="58" y="475" class="t bs">先改架构，再类型、lint、测试</text>
+  <text x="58" y="490" class="t mono">principle-encode-lessons-in-structure</text>
+  <line x1="340" y1="463" x2="372" y2="463" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="376" y="438" width="286" height="50" rx="9" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="392" y="459" class="t bt" style="fill:#065f46">上游提交历史本身</text>
+  <text x="392" y="478" class="t bs">"砍掉 19 条指令"只动 where-to-act</text>
+  <line x1="662" y1="463" x2="694" y2="463" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="698" y="438" width="242" height="50" rx="9" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="714" y="459" class="t bs">依赖"模型只会变强"</text>
+  <text x="714" y="478" class="t bs">删掉的句子没有兜底</text>
+
+  <!-- row 6 -->
+  <rect x="40" y="508" width="300" height="66" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="58" y="532" class="t bt">⑥ 说不出限在哪，等于没量</text>
+  <text x="58" y="553" class="t bs">七问的第一条：为什么不是两倍</text>
+  <text x="58" y="568" class="t mono">principle-explain-the-number</text>
+  <line x1="340" y1="541" x2="372" y2="541" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="376" y="516" width="286" height="50" rx="9" fill="#fefce8" stroke="#fde68a"/>
+  <text x="392" y="537" class="t bt" style="fill:#854d0e">双向：同一个外部作者</text>
+  <text x="392" y="556" class="t bs">用它去问 pstack 自己的 2,500</text>
+  <line x1="662" y1="541" x2="694" y2="541" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="698" y="516" width="242" height="50" rx="9" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="714" y="537" class="t bs">传播数字自报、未审计</text>
+  <text x="714" y="556" class="t bs">大多数是维护性改动</text>
+
+  <!-- footer -->
+  <text x="490" y="600" text-anchor="middle" class="t s">绿色 = 有可检验或可独立重建的外部来源；黄色 = 这条规则恰好也适用于 pstack 自己的宣传；红色 = 外部追问最集中的地方</text>
+</svg>

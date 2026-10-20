@@ -4,6 +4,18 @@
 
 > 教程与手册只使用 pstack 的 skill、playbook、字段、角色与状态。没有 pstack 依据的章节不建，没有 pstack 对应物的名字不发明。结构见 [PLAN.md](./PLAN.md)，术语见 [CONTEXT.md](./CONTEXT.md)，写作约束见 [STYLE.md](./STYLE.md)。
 
+## 这份手册不管什么
+
+手册只讲 pstack 自己的概念和用法。它**不判断这套东西值不值得用**——那是另一层的事：
+
+| 你在问 | 去哪里 |
+|---|---|
+| 这套设计有没有外部依据？ | digest 的 [共鸣与分歧](../_digest/landscape/corroboration.md) |
+| 它是不是太重了？ | [FAQ 15](../_faq_on_digest/15_is-it-over-engineered/answer.md)、digest 的 [反面的声音](../_digest/landscape/critiques.md) |
+| 同类框架这么多，为什么用它？ | [FAQ 17](../_faq_on_digest/17_why-not-another-framework/answer.md)、digest 的 [同类做法](../_digest/landscape/alternatives.md) |
+
+这是有意的分工：手册里每一句都能落回源码，所以它能被 `grep` 验证；评价与对照不能被这样验证，所以它们不放进来。
+
 ## 两种读法
 
 | 你现在的状态 | 从这里开始 | 你会得到什么 |
@@ -54,4 +66,5 @@
 | 系统为什么这样组织、每个机制在源码的哪个位置 | [系统总览](../_digest/system/README.md)、[机制索引](../_digest/patterns/README.md) |
 | 某个 skill / playbook / principle 的逐页解读 | [技能索引](../_digest/skills/README.md)、[playbook 索引](../_digest/playbooks/README.md)、[principles 索引](../_digest/principles/README.md) |
 | 此刻该用 mode 还是单 skill、能否只装几个、自主到什么程度 | [FAQ](../_faq_on_digest/README.md) |
+| 外部怎么看它、有没有独立证据、和同类框架比怎样 | [外部图景](../_digest/landscape/README.md) |
 | 上游更新后这些解读怎么跟上 | [维护约定](../_digest/MAINTAINING.md)、[Change Log](../_digest/_change_log/README.md) |

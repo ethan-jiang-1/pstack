@@ -44,6 +44,18 @@ prompt 的五项（1.1）
 
 源码：`skills/architect/SKILL.md`、`skills/poteto-mode/playbooks/multi-phase-plan.md`、`skills/principle-model-the-domain/SKILL.md`。
 
+### 它不解决什么
+
+形状先定，会让小改动也付出一次「先想清楚结构」的时间。对一个一次性的脚本、一个明天就删的探索，这个时间是纯浪费——`architect` 也因此有明确的「不要进」条件：改动小、方向已定、只是想多看一个方案。
+
+它也不保证形状选得对：`architect` 给的是候选和 red flag，不是正确答案。选错的代价要等实现做到一半才显现。
+
+### 这一节的外部对照
+
+有团队在真实生产里用同样的动作，并且把它列成「替代合并前人工评审」的三件事之一：代码库里的规则让常见错误写不出来。他们的顺序跟我们这里一样——先改结构，再补检查，最后才是文档。
+
+见 digest 的 [共鸣与分歧](../../_digest/landscape/corroboration.md) 里「能删的删，能编码的编码」一条。
+
 ## 2.1 先给数据一个形状
 
 ### 工作情境

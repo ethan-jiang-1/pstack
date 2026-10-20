@@ -38,6 +38,25 @@ subagent 看不到 sibling，看不到你的 chat，也看不到你的意图。�
 
 源码：[`skills/poteto-mode/playbooks/orchestrate.md#the-brief`](../../skills/poteto-mode/playbooks/orchestrate.md#the-brief)。
 
+## 三个 fan-out skill 只在合并规则上不同
+
+`swarm`、`arena`、`interrogate` 都会一次派多个 subagent，brief 写法也像，所以最容易混。它们的差别不在"派多少个"，而在**回来之后拿它们做什么**——也就是合并规则：
+
+| | `swarm` | `arena` | `interrogate` |
+|---|---|---|---|
+| 派什么 | 一个 brief 派多个 worker，各管一片或各跑一个 race arm | 同一件事派多个 runner，各自从零写一份完整候选 | 一份 diff 派多个 reviewer，各自独立找问题 |
+| 回来的是 | 报告（`PASS` / `ISSUES` / `BLOCKED`）加证据 | 若干份可运行的完整实现 | 若干条批评意见 |
+| 合并规则 | 聚合成一份报告；缺 SHA 或方法的报告丢弃重派 | 选一个做 base，把落选方案的零件嫁接过来 | 不自动应用任何改动，综合成一份 verdict 交给人 |
+| 谁来拍板 | 父 agent 汇总 | 父 agent 读完全部候选，再与 cross-judge 比对 | 父 agent 读完全部意见，自己写结论 |
+
+两个容易搞错的点：
+
+1. **`arena` 的产品是代码，其余两个的产品是文字。** 所以 arena 的每个候选要有自己的输出位置（候选会写文件），swarm 与 interrogate 的 subagent 只读或只写自己的 patch 之外的东西。
+2. **`interrogate` 明确不自动改代码。** 它的对抗信号来自模型不同，不来自给同一个模型分配不同人格；它的交付物是一份综合 verdict，不是一堆可以直接 `git apply` 的补丁。
+
+源码：[`skills/swarm/SKILL.md`](../../skills/swarm/SKILL.md)、[`skills/arena/SKILL.md`](../../skills/arena/SKILL.md)、[`skills/interrogate/SKILL.md`](../../skills/interrogate/SKILL.md)。这张表的取舍与外部同类观察一致，见 [共鸣与分歧](../landscape/corroboration.md)。
+
+
 ## 其他 skill 的 subagent 形状
 
 - `swarm`：brief 各自独立，写 goal、scope、slice 或 race arm、怎么验证、report 什么。报告用 `PASS` / `ISSUES` / `BLOCKED` 加证据。结果没记录 brief 要求的 SHA 与方法就丢掉并重派一次，第二次仍缺记 gap；gap 不算 pass。源码：[`skills/swarm/SKILL.md`](../../skills/swarm/SKILL.md)。
