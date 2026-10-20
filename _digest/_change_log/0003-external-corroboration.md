@@ -68,7 +68,7 @@
 
 | 来源 | 类型 | 提供了什么 | 局限 |
 |---|---|---|---|
-| [第三方框架对照项目（SDLC Agent-Skill Wiki）](https://pmackay.github.io/sdlc-wiki/framework/pstack) | 二手 + 源码阅读 | 独立重建了 router 唯一性、`skip` 留痕、引用义务、证据要落到真实表面；指出 pstack 在这批框架里唯一没有跨 harness 标记；命名了几项 pstack 首创 | 读的是一个较早的版本（记 47 skills、23 principles）；不是实验 |
+| [第三方框架对照项目（SDLC Agent-Skill Wiki）](https://pmackay.github.io/sdlc-wiki/framework/pstack) | 独立重建（只读源码的二手整理） | 独立重建了 router 唯一性、`skip` 留痕、引用义务、证据要落到真实表面；指出 pstack 在这批框架里唯一没有跨 harness 标记；命名了几项 pstack 首创 | 读的是一个较早的版本（记 47 skills、23 principles）；不是实验 |
 | [ThinhDA 的 router 对照实验](https://thinhdanggroup.github.io/pstack-skill-router/) | **可复现实验** | 两个 description 高度重叠的 skill，跨三个模型各跑十次：无 router 几乎全错，加 router 全对；互换 description 仍错。给出 router 的固定成本与静默失效 | 在 Claude Code 上做的移植，不是 Cursor 原生；单一 skill 对，N=10 |
 | [Desty 对 90 个 commit 的阅读](https://desty.github.io/en/blog/81-pstack-merge-without-review/) | 二手 + 复现 | 实跑复现了 patch-id 规则（rebase 只动别的文件则 patch-id 不变，同一文件被改则变）；指出"砍掉 19 条新模型不需要的指令"而结构约束一字未动 | 作者的复现只覆盖 patch-id 一条规则 |
 | [Cognition: Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working) | 生产实践 | 写入单线程、其他 agent 在周围提供智能；干净上下文审查者平均每 PR 抓两个问题（58% 严重）；审查者**最好不共享**上下文 | 描述的是他们自己的产品，不是 pstack；指标来自他们自己的环境 |
@@ -78,10 +78,10 @@
 | [pstack 作者访谈（Matt Pocock，转录）](https://youtube-transcript.ai/docs/live-poteto-creator-of-pstack-on-shipping-1-000-s-of-pr-s-a) | 一手自述 | 三层验证替代人工评审；"我在 token 不用算钱的实验室工作，所以不能说这套适合所有人照搬"；一次性不可验证的领域没有答案 | 转录的摘要，原话需要回听；有立场 |
 | [Cursor 论坛：非技术用户](https://forum.cursor.com/t/any-non-technical-devs-founders-figure-out-how-to-use-pstack/169487) | 社区反馈 | 非技术背景用户被挡在门外 | 单一个例，不能推广 |
 | [HN 上关于"这些栈来自作者日常习惯"的评论](https://news.ycombinator.com/item?id=50001225) | 社区评论 | "我要我的 agent 懂我，不是懂 poteto" | 匿名评论，是立场不是证据 |
-| [Rob Shocks: Pstack Is Agent Overkill. Use It Anyway!（YouTube）](https://www.youtube.com/watch?v=lUhXa8GiXns) | 一手评测 | 主流评价的标题级概括：重，但有效；同任务 30 分钟 vs 1 小时、多抓三条假声明 | 视频本身未能直接抓取，该数字转引自 desty 页；未独立核实 |
+| [Rob Shocks: Pstack Is Agent Overkill. Use It Anyway!（YouTube）](https://www.youtube.com/watch?v=lUhXa8GiXns) | 一手自述（评测者实测） | 主流评价的标题级概括：重，但有效；同任务 30 分钟 vs 1 小时、多抓三条假声明 | 视频本身未能直接抓取，该数字转引自 desty 页；未独立核实 |
 | [Flavio Copes 的 pstack 深读](http://daily.dev/posts/a-deep-dive-into-pstack-evqbnto9j) | 二手 | 拿更轻的 `fstack` 作对比 | 未逐条核对 |
 | [shiwenbin1617/pstack](https://github.com/shiwenbin1617/pstack)、[antigravity-potatoes](https://github.com/theBenForce/antigravity-potatoes)、[pstack-claude](https://github.com/michael-denyer/pstack-claude) | 第三方移植 | 移植需求真实存在，移植成本也真实 | 未读代码，只看描述 |
-| [Agent Skills 规范](https://agentskills.io) | 一手规范 | skill 目录与 frontmatter 的通用格式；`harness-mapping` 与两份 skill 解读页把它当作没有 skill-authoring 工具时的手写依据 | 是格式规范，不是对 pstack 的评价；页面里只出现名字，URL 只登记在本表 |
+| [Agent Skills 规范](https://agentskills.io) | 一手规范 | skill 目录与 frontmatter 的通用格式；`patterns/harness-mapping.md` 与 `reflect`、`automate-me` 两份 skill 解读页把它当作没有 skill-authoring 工具时的手写依据 | 是格式规范，不是对 pstack 的评价；页面里只出现名字，URL 只登记在本表 |
 
 无法获取的来源（403 或不可达）：知乎专栏、`cio.com` 相关文章、`youtube.com` 直连。不引用这些，避免凭标题写论证。
 

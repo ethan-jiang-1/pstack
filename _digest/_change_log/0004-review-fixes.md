@@ -33,6 +33,7 @@
 | `MAINTAINING.md`、`landscape/README.md`、`corroboration.md` | 来源分级三处不对齐：MAINTAINING 五级含「论文」，landscape 表没有论文行且标题写「四类」，corroboration 用的「实验/重建/双向」不在任何清单 | 统一为八行分级表（源码 / 可复现实验 / 独立重建 / 论文 / 生产实践 / 一手自述 / 社区讨论 / 二手转述，社区一档对应 0003 登记表里的社区提问/反馈/评论）；corroboration 强度列改用规范名（赌注 6 按登记表改为「二手 + 一手自述（双向）」）；critiques 七条批评逐条补强度标注；alternatives 声明处补「独立重建」 |
 | `system/autonomy-and-gates.md`、`FAQ 10` | 同一分类在两页的计数口径打架：system 页原有「四种问题/三类之间」与「五个类别」标题互相矛盾；FAQ 10「前四类里的问都变成做+报告」与自身「named gate 有授权也要等」矛盾 | system 页去掉脆弱计数，改说「一类不是人的问题、四类涉及问或等」；FAQ 10 改为「第二、三类」 |
 | `playbooks/README.md`、`principles/README.md` | 索引页计数无基线，违反 `patterns/README.md#读这些页时的约定` | 补「基线：pstack `0.15.25`，脚本现算」 |
+| 0003 登记表「类型」列 | 与规范分级脱节：SDLC-wiki 被页面对标「独立重建」但登记表写「二手 + 源码阅读」；「一手评测」不在分级表内；agentskills 行未点名使用页 | SDLC-wiki 改「独立重建（只读源码的二手整理）」；Rob Shocks 改「一手自述（评测者实测）」，分级表「一手自述」行扩为「当事人自述（作者或评测者）」；表下加一句：登记表类型可更细，但对 pstack 下结论的来源必须能归级，纯参考物不强求 |
 | `FAQ 17` | 直接链接 `figures/router-philosophies.svg` 而非 digest 页 | 改链 `landscape/alternatives.md` |
 
 ### 结构与文件名
@@ -53,6 +54,7 @@
 | `anchors()` 不跳代码围栏：`model-panel.md` 设置示例里的 `# budget: …` 早已产生幻影锚点 | 围栏跟踪，围栏内不收集标题 |
 | landscape 契约只要求「来源或继续阅读」其一 | 非 README 页两者都必须有（README 以「目录」充当继续阅读，仍只要求来源） |
 | 死代码：`GENERATED` 未用、`_README_PLACEHOLDER_` 分支不可达、「只有 setup-pstack」正则无捕获组永不生效 | 全部删除 |
+| 「N 个的 frontmatter 省略了它」（model-invoked=1）被拿去与 user-invoked（53）比对，正确写法会误报 | 两条模式各自比对 `expected[user_invoked]` / `expected[model_invoked]` |
 
 ## 已知未修的脚本盲区（记录在案，不阻塞本批）
 
@@ -65,6 +67,6 @@
 
 - [x] `python3 _digest/tools/check_docs.py` 退出码 0
 - [x] 重命名后无残留旧引用（全树 grep 为 0）
-- [x] `_change_log` 历史记录只注明现名，不改写当时的事实
+- [x] `_change_log` 既有记录只修正过时的自描述（0002 停在中间状态的路经与行数、0003 对手册小节位置的措辞、「类型」列的归级），改名为注明现名，不改写当时发生的事实
 - [x] 三个下划线目录以外无改动（脚本 `guard`）
 - [x] 教程重命名后 `tutorial/README.md` 台阶清单、各页上一页/下一页、`PROVENANCE.md`、手册交叉链接全部更新

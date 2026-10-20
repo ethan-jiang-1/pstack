@@ -227,13 +227,13 @@ def check_counts() -> None:
                     continue
                 if not any(n == expected[k] for k, unit in FRACTIONS if unit == "skills"):
                     add("counts", rel(p), i, f"'{m.group(0)}' is neither {model_invoked}/{total} model-invoked nor {total - model_invoked}/{total} user-invoked")
-            for rx, label in (
-                (r"(\d+)\s*个(?:的 frontmatter )?写了(?:它| `disable-model-invocation: true`)", "user-invoked"),
-                (r"(\d+)\s*个的 frontmatter 省略了它", "model-invoked"),
+            for rx, key in (
+                (r"(\d+)\s*个(?:的 frontmatter )?写了(?:它| `disable-model-invocation: true`)", "user_invoked"),
+                (r"(\d+)\s*个的 frontmatter 省略了它", "model_invoked"),
             ):
                 for m in re.finditer(rx, line):
-                    if m.groups() and int(m.group(1)) != expected["user_invoked"]:
-                        add("counts", rel(p), i, f"'{m.group(0)}' but {expected['user_invoked']} skills are {label}")
+                    if m.groups() and int(m.group(1)) != expected[key]:
+                        add("counts", rel(p), i, f"'{m.group(0)}' but repo has {expected[key]} {key.replace('_', '-')} skills")
 
 
 # ---------------------------------------------------------------- 5. facts
