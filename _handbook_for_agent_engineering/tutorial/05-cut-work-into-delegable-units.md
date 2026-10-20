@@ -1,6 +1,6 @@
 # 把工作切成可委派的单元
 
-> 教程 05 / 12 · 上一页：[04 用 architect 画 public surface](./04-design-a-testable-shape.md) · 下一页：[06 用 tdd 先看见红](./06-build-a-feedback-loop.md)
+> 教程 05 / 12 · 上一页：[04 用 architect 画 public surface](./04-architect-the-public-surface.md) · 下一页：[06 用 tdd 先看见红](./06-tdd-red-first.md)
 
 ## 眼前困惑
 
@@ -94,6 +94,6 @@ throughput checkpoint
 
 ## 下一段
 
-下一页 [06 用 tdd 先看见红](./06-build-a-feedback-loop.md)：如果 P1 里有一个能便宜复现的 bug，按 `tdd` 先红后绿；如果只是 feature，直接写 unit 测试，再进入实现。
+下一页 [06 用 tdd 先看见红](./06-tdd-red-first.md)：如果 P1 里有一个能便宜复现的 bug，按 `tdd` 先红后绿；如果只是 feature，直接写 unit 测试，再进入实现。
 
 想先看完整方法，查 [手册：设计与计划](../manual/design-and-plan.md)；想回到教程起点，见 [教程地图](./README.md)。

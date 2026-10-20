@@ -1,6 +1,6 @@
 # 用 `correct` 与 `reflect` 改环境
 
-> 教程 11 / 12 · 上一页：[10 把验证过的一段栈落地](./10-ship-observe-and-loop.md) · 下一页：[教程之后](./after-tutorial.md)
+> 教程 11 / 12 · 上一页：[10 把验证过的一段栈落地](./10-land-the-verified-run.md) · 下一页：[教程之后](./after-tutorial.md)
 
 ## 眼前困惑
 

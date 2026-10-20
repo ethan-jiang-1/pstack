@@ -48,11 +48,7 @@ STANDING    长期偏好，原文照贴
 - **`TIMEBOX`**：没有它，一个跑不完的 unit 会一直跑到上下文耗尽。
 - **`FORBIDDEN`**：默认的破坏是 retarget、rebase、force-push，这些必须显式禁掉。
 
-源码里还有一条硬规则：**填不满的字段意味着这个 unit 还没 scope 清楚**；缺字段是拒绝 spawn 的条件，不是"先派出去看看"。
-
-源码：[`playbooks/orchestrate.md#the-brief`](../../skills/poteto-mode/playbooks/orchestrate.md)。
-
-源码：[`playbooks/orchestrate.md#the-brief`](../../skills/poteto-mode/playbooks/orchestrate.md)。
+源码里还有一条硬规则：**填不满的字段意味着这个 unit 还没 scope 清楚**；缺字段是拒绝 spawn 的条件，不是"先派出去看看"。源码：[`playbooks/orchestrate.md#the-brief`](../../skills/poteto-mode/playbooks/orchestrate.md)。
 
 ## 派的时候：默认值
 

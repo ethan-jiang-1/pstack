@@ -371,5 +371,5 @@ plan 文件是让 owner 一行一行跑、让 operator 从证据审的 checklist
 
 - [设计与计划：让工作可兑现、可委派](./design-and-plan.md)
 - [教程 01：从一句模糊的话开始](../tutorial/01-define.md)
-- [教程 02：给共同语言一个位置](../tutorial/02-give-words-a-home.md)
+- [教程 02：给共同语言一个位置](../tutorial/02-playbook-steps-into-todo.md)
 - [术语表：prompt 的五项、playbook、brief、plan 文件](../CONTEXT.md)

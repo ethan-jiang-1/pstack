@@ -308,7 +308,7 @@ data shape 是接口的输入，接口是 checkpoint 的输入，checkpoint 是 
 ## 继续阅读
 
 - [委派与协作：让执行者独立，让责任可见](./delegate-and-collaborate.md)
-- [教程 03：让一个承诺变成可观察行为](../tutorial/03-make-a-promise-observable.md)
-- [教程 04：设计一个可测试的形状](../tutorial/04-design-a-testable-shape.md)
+- [教程 03：让一个承诺变成可观察行为](../tutorial/03-name-the-data-shape.md)
+- [教程 04：设计一个可测试的形状](../tutorial/04-architect-the-public-surface.md)
 - [教程 05：把工作切成可委派的单元](../tutorial/05-cut-work-into-delegable-units.md)
 - [术语表：principle、playbook、brief、verdict](../CONTEXT.md)

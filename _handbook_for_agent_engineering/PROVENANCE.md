@@ -8,15 +8,15 @@
 |---|---|---|
 | `tutorial/00-start-here.md` | prompt 五项：goal、done check、proof、what you already know、real constraints | `docs/guide/02-poteto-mode.md#What goes in a prompt` |
 | `tutorial/01-define.md` | mode 与单 skill 的选择；AskQuestion 分类；可观察的事实不问人 | `skills/poteto-mode/SKILL.md#Non-negotiables`、`#Playbooks`、`#Harness` |
-| `tutorial/02-give-words-a-home.md` | mode 匹配 playbook；步骤逐字进 todo；`skip: <reason>` | `skills/poteto-mode/SKILL.md#Playbooks` |
-| `tutorial/03-make-a-promise-observable.md` | 先命名 data shape；可观察结果写进 plan 的 You see 与 Verify（unit / live / perf） | `skills/poteto-mode/SKILL.md#Non-negotiables`、`principle-model-the-domain`、`skills/poteto-mode/playbooks/feature.md`、`multi-phase-plan.md` |
-| `tutorial/04-design-a-testable-shape.md` | `architect` Phase B：public surface、`not implemented` 草图、design red flags | `skills/architect/SKILL.md`、`references/design-red-flags.md` |
+| `tutorial/02-playbook-steps-into-todo.md` | mode 匹配 playbook；步骤逐字进 todo；`skip: <reason>` | `skills/poteto-mode/SKILL.md#Playbooks` |
+| `tutorial/03-name-the-data-shape.md` | 先命名 data shape；可观察结果写进 plan 的 You see 与 Verify（unit / live / perf） | `skills/poteto-mode/SKILL.md#Non-negotiables`、`principle-model-the-domain`、`skills/poteto-mode/playbooks/feature.md`、`multi-phase-plan.md` |
+| `tutorial/04-architect-the-public-surface.md` | `architect` Phase B：public surface、`not implemented` 草图、design red flags | `skills/architect/SKILL.md`、`references/design-red-flags.md` |
 | `tutorial/05-cut-work-into-delegable-units.md` | `feature` step 3 throughput checkpoint；`multi-phase-plan` 的 one PR = one change | `playbooks/feature.md`、`playbooks/multi-phase-plan.md` |
-| `tutorial/06-build-a-feedback-loop.md` | `tdd` 的 red-green；测试路径不便宜时跳过 | `skills/tdd/SKILL.md` |
+| `tutorial/06-tdd-red-first.md` | `tdd` 的 red-green；测试路径不便宜时跳过 | `skills/tdd/SKILL.md` |
 | `tutorial/07-delegate-and-keep-control.md` | Subagents 默认值；`poteto-agent`；brief；fresh subagent | `skills/poteto-mode/SKILL.md#Subagents`、`playbooks/orchestrate.md#The brief` |
 | `tutorial/08-prove-the-promise.md` | `prove-it-works`；verdict；`PASS` / `PASS+NOTES` / `FAIL`；patch-id | `skills/principle-prove-it-works/SKILL.md`、`playbooks/shipping.md` |
 | `tutorial/09-review-for-merge.md` | `interrogate`：scope、intent、rubric + code-quality、四个桶 | `skills/interrogate/SKILL.md` 与 `references/` |
-| `tutorial/10-ship-observe-and-loop.md` | `shipping` 的独立 verdict、contiguous run、patch-id、bottom-up；`babysit`；部署是 Always pause | `playbooks/shipping.md`、`playbooks/babysit.md`、`skills/poteto-mode/SKILL.md#Autonomy` |
+| `tutorial/10-land-the-verified-run.md` | `shipping` 的独立 verdict、contiguous run、patch-id、bottom-up；`babysit`；部署是 Always pause | `playbooks/shipping.md`、`playbooks/babysit.md`、`skills/poteto-mode/SKILL.md#Autonomy` |
 | `tutorial/11-improve-the-environment.md` | `correct` 的 mistake classes 与阶梯；`reflect` 的三 reviewer、Accepted/Rejected/Backlog、批准门 | `skills/correct/SKILL.md`、`skills/reflect/SKILL.md` |
 | `tutorial/after-tutorial.md` | 指向手册章节的导航 | — |
 

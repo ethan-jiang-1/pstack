@@ -1,6 +1,6 @@
 # 用 brief 派 subagent
 
-> 教程 07 / 12 · 上一页：[06 用 tdd 先看见红](./06-build-a-feedback-loop.md) · 下一页：[08 用 verdict 证明](./08-prove-the-promise.md)
+> 教程 07 / 12 · 上一页：[06 用 tdd 先看见红](./06-tdd-red-first.md) · 下一页：[08 用 verdict 证明](./08-prove-the-promise.md)
 
 ## 眼前困惑
 

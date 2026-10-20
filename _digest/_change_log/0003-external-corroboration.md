@@ -59,7 +59,7 @@
 |---|---|---|
 | `manual/*.md` 六章 | 🔴 已改 | 每章的「背后的判断」之后新增 `### 它不解决什么`（代价与能力边界）与 `### 这一节的外部对照`（一条判断 + 一条链接） |
 | `README.md` | 🟡 已改 | 新增「这份手册不管什么」：用表格把"值不值得用"分流到 `landscape/` 与 FAQ；"读完了还缺什么"加一行 |
-| `manual/README.md` | 🟡 已改 | 说明每章开头与末尾两节的读法，并指向 `landscape/` |
+| `manual/README.md` | 🟡 已改 | 说明每章开头「背后的判断 + 两个小节」这组三层结构的读法，并指向 `landscape/` |
 | `PLAN.md` | 🟡 已改 | 结构约束第 3 条改成"每章固定三层"；第 2 条补充"纯文本不配图"是体裁选择，图在 digest |
 
 ## 外部来源清单与强度
@@ -81,6 +81,7 @@
 | [Rob Shocks: Pstack Is Agent Overkill. Use It Anyway!（YouTube）](https://www.youtube.com/watch?v=lUhXa8GiXns) | 一手评测 | 主流评价的标题级概括：重，但有效；同任务 30 分钟 vs 1 小时、多抓三条假声明 | 视频本身未能直接抓取，该数字转引自 desty 页；未独立核实 |
 | [Flavio Copes 的 pstack 深读](http://daily.dev/posts/a-deep-dive-into-pstack-evqbnto9j) | 二手 | 拿更轻的 `fstack` 作对比 | 未逐条核对 |
 | [shiwenbin1617/pstack](https://github.com/shiwenbin1617/pstack)、[antigravity-potatoes](https://github.com/theBenForce/antigravity-potatoes)、[pstack-claude](https://github.com/michael-denyer/pstack-claude) | 第三方移植 | 移植需求真实存在，移植成本也真实 | 未读代码，只看描述 |
+| [Agent Skills 规范](https://agentskills.io) | 一手规范 | skill 目录与 frontmatter 的通用格式；`harness-mapping` 与两份 skill 解读页把它当作没有 skill-authoring 工具时的手写依据 | 是格式规范，不是对 pstack 的评价；页面里只出现名字，URL 只登记在本表 |
 
 无法获取的来源（403 或不可达）：知乎专栏、`cio.com` 相关文章、`youtube.com` 直连。不引用这些，避免凭标题写论证。
 

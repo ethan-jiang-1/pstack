@@ -57,7 +57,7 @@
 
 ### 7. **Harness** 承认自己是 Cursor 优先
 
-`Task`、`AskQuestion`、transcript 路径、skill 目录、模型设置文件都给了其他 harness 的映射。逐项对照表只在 [poteto-mode 的 Harness](../patterns/harness-portability.md) 维护，本页不重复。
+`Task`、`AskQuestion`、transcript 路径、skill 目录、模型设置文件都给了其他 harness 的映射。逐项对照表只在 [poteto-mode 的 Harness](../patterns/harness-mapping.md) 维护，本页不重复。
 
 ## 设计意图
 

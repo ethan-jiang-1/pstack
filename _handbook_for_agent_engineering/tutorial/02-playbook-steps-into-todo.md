@@ -1,6 +1,6 @@
 # 把 playbook 步骤放进 todo
 
-> 教程 02 / 12 · 上一页：[01 用 mode 还是单 skill](./01-define.md) · 下一页：[03 先命名 data shape](./03-make-a-promise-observable.md)
+> 教程 02 / 12 · 上一页：[01 用 mode 还是单 skill](./01-define.md) · 下一页：[03 先命名 data shape](./03-name-the-data-shape.md)
 
 ## 眼前困惑
 
@@ -61,4 +61,4 @@ playbook 步骤之后，才是这次任务特有的项：哪个文件、哪个�
 
 ## 下一段
 
-[03 先命名 data shape](./03-make-a-promise-observable.md)：在写逻辑之前，先定核心类型与数据结构，再让可观察结果有地方落。
+[03 先命名 data shape](./03-name-the-data-shape.md)：在写逻辑之前，先定核心类型与数据结构，再让可观察结果有地方落。

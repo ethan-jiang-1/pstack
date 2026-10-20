@@ -40,7 +40,7 @@ pstack 的要求可以压成一句：**每个"做完了"都要有落在真实表
 
 这两道堵的是"栈中间有一个没验证"和"验证过的东西在验证之后又变了"。
 
-源码：[`playbooks/shipping.md`](../../skills/poteto-mode/playbooks/shipping.md) 第 2 步。
+源码：[`playbooks/shipping.md`](../../skills/poteto-mode/playbooks/shipping.md) 第 2–3 步。
 
 ## 那 decision trail 又是什么
 

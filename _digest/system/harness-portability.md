@@ -6,7 +6,7 @@ pstack 按 Cursor 的模型写成，但在 `poteto-mode` 的 **Harness** 一节�
 
 ## 映射
 
-逐项的对照表在 [poteto-mode 的 Harness](../patterns/harness-portability.md)，只在那里维护。本页只记这张表的范围和它的代价，不复制表格，避免两处各自漂移。
+逐项的对照表在 [poteto-mode 的 Harness](../patterns/harness-mapping.md)，只在那里维护。本页只记这张表的范围和它的代价，不复制表格，避免两处各自漂移。
 
 覆盖的七类：subagent 工具（`Task` → `Agent` / `task` / `spawn_agent`）、云端 agent、`poteto-agent` 的替代、模型设置文件、推理档位与速度、会话记录路径、skill 目录与结构化提问。
 
@@ -14,7 +14,7 @@ pstack 按 Cursor 的模型写成，但在 `poteto-mode` 的 **Harness** 一节�
 
 ## 缺生态插件时的替代
 
-缺什么、用什么代替，同样记在 [poteto-mode 的 Harness](../patterns/harness-portability.md)。这里只留判断：替代方案不是等价物。云端 agent 的隔离性、control skill 的覆盖面、`/loop` 的唤醒语义，都会影响流程的可靠性。pstack 的处理方式是明说降级，而不是假装能力仍在。
+缺什么、用什么代替，同样记在 [poteto-mode 的 Harness](../patterns/harness-mapping.md)。这里只留判断：替代方案不是等价物。云端 agent 的隔离性、control skill 的覆盖面、`/loop` 的唤醒语义，都会影响流程的可靠性。pstack 的处理方式是明说降级，而不是假装能力仍在。
 
 ## 为什么写在正文里
 
@@ -33,7 +33,7 @@ slug 不被接受时，用同家族最近的 slug，并说明。
 - **"能跑"与"等价"不是一回事。** 没有云端 agent 时，`swarm` 的隔离假设变了；没有 control skill 时，`shipping` 的独立验证只能靠现有自动化或人工。
 - **模型 slug 是最不可移植的部分。** 各 harness 的模型目录不同，pstack 只能用"同家族降级 + 说明"兜底。
 - **`disable-model-invocation` 的执行方式仓库没有说明。** 见 [调用模型](./invocation-model.md)。
-- **重复的映射段会漂移。** 修一处不等于修全部，这是当前结构的已知成本。本目录内的重复已收敛到 `patterns/harness-portability.md` 一处，上游正文里的重复仍在。
+- **重复的映射段会漂移。** 修一处不等于修全部，这是当前结构的已知成本。本目录内的重复已收敛到 `patterns/harness-mapping.md` 一处，上游正文里的重复仍在。
 
 ## 关键洞察
 

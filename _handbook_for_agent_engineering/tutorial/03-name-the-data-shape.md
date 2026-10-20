@@ -1,6 +1,6 @@
 # 先命名 data shape
 
-> 教程 03 / 12 · 上一页：[02 把 playbook 步骤放进 todo](./02-give-words-a-home.md) · 下一页：[04 用 architect 画 public surface](./04-design-a-testable-shape.md)
+> 教程 03 / 12 · 上一页：[02 把 playbook 步骤放进 todo](./02-playbook-steps-into-todo.md) · 下一页：[04 用 architect 画 public surface](./04-architect-the-public-surface.md)
 
 ## 眼前困惑
 
@@ -64,4 +64,4 @@ data shape 定完后，验证分两层：有便宜测试路径就写一条 unit 
 
 ## 下一段
 
-[04 用 `architect` 画 public surface](./04-design-a-testable-shape.md)：代码跨函数边界时，先用 `architect` 画 public surface。
+[04 用 `architect` 画 public surface](./04-architect-the-public-surface.md)：代码跨函数边界时，先用 `architect` 画 public surface。

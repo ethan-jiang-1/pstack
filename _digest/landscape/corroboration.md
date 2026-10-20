@@ -12,12 +12,12 @@ pstack 的六个设计赌注，各自都有来自 pstack 之外的人独立得�
 
 | # | pstack 的赌注 | 源码位置 | 外部怎么说 | 强度 |
 |---|---|---|---|---|
-| 1 | 不让模型按 description 选 skill，改成一个人一个 router | `skills/poteto-mode/SKILL.md` | 有人用对照实验跑出来了 | 实验 |
-| 2 | 流程要逐字进 todo，跳过的步骤必须留痕 | `skills/poteto-mode/playbooks/` | 无关的框架对照项目重推出了同一理由 | 重建 |
-| 3 | 判断做成可点名的名字，引用时必须说明它改变了什么 | `skills/poteto-mode/SKILL.md#Principles` | 同上，且被列为"让词汇层真实"的必要条件 | 重建 |
-| 4 | 作者不能给自己发通行证 | `skills/poteto-mode/playbooks/shipping.md` | LLM 自评偏差有学术测量；另一团队在生产里得出同构拓扑 | 论文 + 实践 |
-| 5 | 能删的句子删掉，能变成检查的变成检查 | `skills/correct/SKILL.md`、`principle-encode-lessons-in-structure` | 上游自己的 commit 历史就是这条的证据 | 源码自身 |
-| 6 | 数字要能解释限在哪里，否则等于没量 | `skills/principle-explain-the-number/SKILL.md` | 同一个外部作者，对 pstack 自己的数字提了同样的问题 | 双向 |
+| 1 | 不让模型按 description 选 skill，改成一个人一个 router | `skills/poteto-mode/SKILL.md` | 有人用对照实验跑出来了 | 可复现实验 |
+| 2 | 流程要逐字进 todo，跳过的步骤必须留痕 | `skills/poteto-mode/playbooks/` | 无关的框架对照项目重推出了同一理由 | 独立重建 |
+| 3 | 判断做成可点名的名字，引用时必须说明它改变了什么 | `skills/poteto-mode/SKILL.md#Principles` | 同上，且被列为"让词汇层真实"的必要条件 | 独立重建 |
+| 4 | 作者不能给自己发通行证 | `skills/poteto-mode/playbooks/shipping.md` | LLM 自评偏差有学术测量；另一团队在生产里得出同构拓扑 | 论文 + 生产实践 |
+| 5 | 能删的句子删掉，能变成检查的变成检查 | `skills/correct/SKILL.md`、`principle-encode-lessons-in-structure` | 上游自己的 commit 历史就是这条的证据 | 源码自身（不算外部） |
+| 6 | 数字要能解释限在哪里，否则等于没量 | `skills/principle-explain-the-number/SKILL.md` | 同一个外部作者，对 pstack 自己的数字提了同样的问题 | 一手自述（双向） |
 
 下面逐条展开。每条最后都写清**它在哪里不成立**——只讲印证不讲裂缝，就成了推荐材料。
 

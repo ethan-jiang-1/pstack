@@ -1,6 +1,6 @@
 # 用 `architect` 画 public surface
 
-> 教程 04 / 12 · 上一页：[03 先命名 data shape](./03-make-a-promise-observable.md) · 下一页：[05 把工作切成可委派的单元](./05-cut-work-into-delegable-units.md)
+> 教程 04 / 12 · 上一页：[03 先命名 data shape](./03-name-the-data-shape.md) · 下一页：[05 把工作切成可委派的单元](./05-cut-work-into-delegable-units.md)
 
 ## 眼前困惑
 

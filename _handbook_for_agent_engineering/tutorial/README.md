@@ -53,15 +53,15 @@
 |---|---|---|
 | [`00` 从这里开始](./00-start-here.md) | prompt 五项 | 一条能进 mode 的 prompt |
 | [`01` 用 mode 还是单 skill](./01-define.md) | 入口选择与 AskQuestion 分类 | 一个入口决定 |
-| [`02` 把 playbook 步骤放进 todo](./02-give-words-a-home.md) | playbook 匹配与 `skip` | 一个带步骤的 todo |
-| [`03` 先命名 data shape](./03-make-a-promise-observable.md) | 类型与可观察结果 | 输入 / 输出 / 失败出口 |
-| [`04` 用 architect 画 public surface](./04-design-a-testable-shape.md) | Phase B 草图 | 一个 `not implemented` 草图 |
+| [`02` 把 playbook 步骤放进 todo](./02-playbook-steps-into-todo.md) | playbook 匹配与 `skip` | 一个带步骤的 todo |
+| [`03` 先命名 data shape](./03-name-the-data-shape.md) | 类型与可观察结果 | 输入 / 输出 / 失败出口 |
+| [`04` 用 architect 画 public surface](./04-architect-the-public-surface.md) | Phase B 草图 | 一个 `not implemented` 草图 |
 | [`05` 把工作切成可委派的单元](./05-cut-work-into-delegable-units.md) | throughput checkpoint / plan | 四条 checkpoint 或一个 plan |
-| [`06` 用 tdd 先看见红](./06-build-a-feedback-loop.md) | red-green 与 skip | 一条先失败后通过的检查 |
+| [`06` 用 tdd 先看见红](./06-tdd-red-first.md) | red-green 与 skip | 一条先失败后通过的检查 |
 | [`07` 用 brief 派 subagent](./07-delegate-and-keep-control.md) | brief 九字段 | 一份可独立执行的 brief |
 | [`08` 用 verdict 证明](./08-prove-the-promise.md) | verdict / patch-id | 非作者 `PASS` 或 `PASS+NOTES` |
 | [`09` 用 interrogate 评审](./09-review-for-merge.md) | 多模型评审与四桶 | 一个 lead verdict |
-| [`10` 把验证过的一段栈落地](./10-ship-observe-and-loop.md) | shipping / babysit | 一段 contiguous verified run |
+| [`10` 把验证过的一段栈落地](./10-land-the-verified-run.md) | shipping / babysit | 一段 contiguous verified run |
 | [`11` 用 correct 与 reflect 改环境](./11-improve-the-environment.md) | 结构约束与 skill 修改 | 一条会失败的检查或一次 reflect 结论 |
 | [`教程之后`](./after-tutorial.md) | 按卡点查手册 | 六章入口 |
 

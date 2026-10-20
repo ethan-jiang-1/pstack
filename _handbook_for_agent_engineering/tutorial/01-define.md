@@ -1,6 +1,6 @@
 # 用 mode 还是单 skill
 
-> 教程 01 / 12 · 上一页：[00 从这里开始](./00-start-here.md) · 下一页：[02 把 playbook 步骤放进 todo](./02-give-words-a-home.md)
+> 教程 01 / 12 · 上一页：[00 从这里开始](./00-start-here.md) · 下一页：[02 把 playbook 步骤放进 todo](./02-playbook-steps-into-todo.md)
 
 ## 眼前困惑
 
@@ -54,4 +54,4 @@ mode 要求先分类，不要把不确定都丢给人。源码：`skills/poteto-
 
 ## 下一段
 
-[02 把 playbook 步骤放进 todo](./02-give-words-a-home.md)：mode 匹配 playbook 后，第一步不是写代码，而是把步骤逐字复制进 todo。
+[02 把 playbook 步骤放进 todo](./02-playbook-steps-into-todo.md)：mode 匹配 playbook 后，第一步不是写代码，而是把步骤逐字复制进 todo。

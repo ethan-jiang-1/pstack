@@ -1,6 +1,6 @@
 # Playbook
 
-23 份步骤协议。这一页只做**跳转**，深度内容在本目录另外两页：
+23 份步骤协议（基线：pstack `0.15.25`，由 [`tools/check_docs.py`](../tools/check_docs.py) 对 `skills/poteto-mode/playbooks/` 现算）。这一页只做**跳转**，深度内容在本目录另外两页：
 
 | 想知道 | 读 |
 |---|---|

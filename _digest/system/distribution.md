@@ -25,7 +25,7 @@ pstack 不以库的形式发布，没有依赖解析、没有版本约束、没�
 | **skills CLI** `npx skills add <owner>/pstack` | 跨 harness，只要一部分 skill，或想自己控制安装位置 | 依赖关系要自己看表；部分安装可能断链 |
 | **直接拷贝目录** | 离线、审计、或改完自己发布 | 更新要自己做；路径布局必须保持 `skills/<name>/` |
 
-三种形态装出来的内容相同：`skills/<name>/SKILL.md`，外加可选的 `references/`、`playbooks/`、`scripts/`。这是 [Agent Skills](https://agentskills.io) 的通用目录约定，pstack 没有私有打包格式。
+三种形态装出来的内容相同：`skills/<name>/SKILL.md`，外加可选的 `references/`、`playbooks/`、`scripts/`。这是 `agentskills.io` 的 Agent Skills 通用目录约定（URL 只登记在 [`_change_log/0003`](../_change_log/0003-external-corroboration.md) 的来源表），pstack 没有私有打包格式。
 
 ## 安装粒度与依赖
 

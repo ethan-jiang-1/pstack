@@ -1,6 +1,6 @@
 # 用 `interrogate` 评审
 
-> 教程 09 / 12 · 上一页：[08 用 verdict 证明](./08-prove-the-promise.md) · 下一页：[10 把验证过的一段栈落地](./10-ship-observe-and-loop.md)
+> 教程 09 / 12 · 上一页：[08 用 verdict 证明](./08-prove-the-promise.md) · 下一页：[10 把验证过的一段栈落地](./10-land-the-verified-run.md)
 
 ## 眼前困惑
 
@@ -157,6 +157,6 @@ Agreement Map
 
 ## 下一段
 
-下一页 [10 把验证过的一段栈落地](./10-ship-observe-and-loop.md) 处理 review 之后的半段：`babysit` 把 PR 推到 merge-ready，`shipping` 用独立 verdict 确认每个 PR，再自底向上把连续通过的一段落地。pstack 停在那里，没有发布、监控和回滚。
+下一页 [10 把验证过的一段栈落地](./10-land-the-verified-run.md) 处理 review 之后的半段：`babysit` 把 PR 推到 merge-ready，`shipping` 用独立 verdict 确认每个 PR，再自底向上把连续通过的一段落地。pstack 停在那里，没有发布、监控和回滚。
 
 想先看完整方法，查 [手册：验证](../manual/verify.md)；想回到教程起点，见 [教程地图](./README.md)。

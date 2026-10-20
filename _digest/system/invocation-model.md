@@ -65,7 +65,7 @@ pstack 不用调用名做符号引用，而是用正文点名加物理路径：
   - Cursor：用户通过 `/` 菜单附着 skill；"不能隐式调用"更多是产品行为，不是同一条代码路径。
   - 没有 Skill 工具的 harness：正文点名会退化成读文件，约束力来自指令遵循，不是访问控制。
 
-  逐 harness 的路径与替代物只在 [harness 可移植性](../patterns/harness-portability.md#映射) 维护。
+  逐 harness 的路径与替代物只在 [harness 可移植性](../patterns/harness-mapping.md#映射) 维护。
 - **调用语义不是一个跨 harness 常量。** 这是 [harness 可移植性](./harness-portability.md) 要单独写一页的原因。
 
 ## 关键洞察

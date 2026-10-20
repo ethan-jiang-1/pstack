@@ -28,7 +28,6 @@ from urllib.parse import unquote
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DOC_ROOTS = ["_digest", "_faq_on_digest", "_handbook_for_agent_engineering"]
-GENERATED = {"_digest/tools/check_docs.py"}
 
 findings: list[str] = []
 
@@ -97,7 +96,13 @@ def slug(heading: str) -> str:
 def anchors(p: str) -> set[str]:
     text = read(p)
     out = set()
+    fenced = False
     for line in text.splitlines():
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+            continue
+        if fenced:
+            continue  # a '# heading' inside a code fence is not an anchor
         if line.startswith("#"):
             out.add(slug(line.lstrip("#")))
     for m in re.finditer(r"""(?:id|name)=["']([^"']+)["']""", text):
@@ -225,7 +230,6 @@ def check_counts() -> None:
             for rx, label in (
                 (r"(\d+)\s*个(?:的 frontmatter )?写了(?:它| `disable-model-invocation: true`)", "user-invoked"),
                 (r"(\d+)\s*个的 frontmatter 省略了它", "model-invoked"),
-                (r"只有 `setup-pstack` (?:省略|例外)", "model-invoked"),
             ):
                 for m in re.finditer(rx, line):
                     if m.groups() and int(m.group(1)) != expected["user_invoked"]:
@@ -381,13 +385,14 @@ def check_facts() -> None:
     if not landscape:
         add("contract", "_digest/landscape", "-", "landscape layer is empty")
     for p in landscape:
-        if os.path.basename(p) == "_README_PLACEHOLDER_":
-            continue
         body = read(p)
-        if os.path.basename(p) != "README.md" and not re.search(r"^## 一句话", body, re.M):
-            add("contract", rel(p), "-", "landscape page has no 一句话 section")
-        if not re.search(r"^## (来源|继续阅读)", body, re.M):
-            add("contract", rel(p), "-", "landscape page has no 来源/继续阅读 section")
+        if os.path.basename(p) != "README.md":
+            if not re.search(r"^## 一句话", body, re.M):
+                add("contract", rel(p), "-", "landscape page has no 一句话 section")
+            if not re.search(r"^## 继续阅读", body, re.M):
+                add("contract", rel(p), "-", "landscape page has no 继续阅读 section")
+        if not re.search(r"^## 来源", body, re.M):
+            add("contract", rel(p), "-", "landscape page has no 来源 section")
 
     # Outside the landscape layer and the change log, no page may carry a bare
     # external URL: keeping them in one registry is what stops link rot from
@@ -514,9 +519,9 @@ def check_facts() -> None:
             for m in re.finditer(r"([一二三四五六七八九十\d]+)\s*个 skill[^\n]{0,12}Other harnesses", line):
                 n = m.group(1)
                 cn = {"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9,"十":10}
-                val = cn.get(n, None) if n in cn else int(n)
+                val = cn.get(n) if n in cn else (int(n) if n.isdigit() else None)
                 if val is not None and val != len(spawn_map):
-                    add("facts", rel(p), i, f"'\u0000' says {val} skills with Other harnesses, source has {len(spawn_map)}")
+                    add("facts", rel(p), i, f"'{m.group(0).strip()}' says {val} skills with Other harnesses, source has {len(spawn_map)}")
 
     # role names quoted as `x` or in the role table must appear in setup-pstack.
     role_re = re.compile(r"`([a-z][a-z ,'\-]+)`")
