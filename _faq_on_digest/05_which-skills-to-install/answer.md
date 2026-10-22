@@ -28,6 +28,10 @@
 
 README 的依赖表是入口，但它是人工维护的，可能滞后。源码里的引用才是当前事实。
 
+## 语言与仓库形态
+
+pstack 本身是文本协议，不依赖语言运行时；唯一带语言路径的 skill 是 [`typescript-best-practices`](../../skills/typescript-best-practices/SKILL.md)（`paths: **/*.ts, **/*.tsx`），按需装。playbook 按仓库、命令和 PR 工作，不假设单包或多包；验证命令要按你的仓库写进 control skill 或 brief 的 `VERIFY`。
+
 ## 部分安装会在哪里断
 
 1. **物理路径引用。** `../how/SKILL.md` 在目录被拆开移动后失效。

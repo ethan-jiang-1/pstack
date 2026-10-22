@@ -43,6 +43,7 @@ NNNN-{descriptor}.md
 | [0005](./0005-coverage-and-guard.md) | 覆盖检查与守卫加固：三组集合等式进脚本；手册入口补与 `docs/guide/` 的分工 |
 | [0006](./0006-faq-review-and-figures.md) | FAQ 全量审查：六处计数/指代修正，七张条目本地图，脚本支持 `NN_slug/figures/` |
 | [0007](./0007-faq-structure.md) | FAQ 结构复查：首页补结论列与新手入口，17 条答案补概念手册链接 |
+| [0008](./0008-faq-completeness.md) | 补数据与隐私、团队试点两条 FAQ；09/10/11 复用 digest 图；05 补语言说明 |
 
 ## 目录结构
 
@@ -57,6 +58,7 @@ _change_log/
 ├── 0005-coverage-and-guard.md     # 覆盖检查、守卫 NUL 分隔、手册与 guide 的分工
 ├── 0006-faq-review-and-figures.md # FAQ 全量审查与条目本地图
 ├── 0007-faq-structure.md          # FAQ 结构复查与新手入口
+├── 0008-faq-completeness.md       # 数据边界、团队试点与复用图
 └── 后续每次同步按编号递增
 ```
 

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="团队落地：共享约束、个人配置、共同验收">
+  <defs>
+    <marker id="f19a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .ct { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 12px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: #334155; }
+    </style>
+  </defs>
+  <rect width="960" height="520" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" class="t h">团队落地：共享约束，个人保留配置</text>
+  <text x="480" y="62" text-anchor="middle" class="t s">先共享约束与验收，再共享流程与授权</text>
+
+  <rect x="40" y="96" width="280" height="290" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="60" y="126" class="t ct">团队共享</text>
+  <text x="60" y="160" class="t bs">skill 来源：同一份 plugin</text>
+  <text x="60" y="178" class="t bs">或仓库快照</text>
+  <text x="60" y="212" class="t mono">preferences.md</text>
+  <text x="60" y="230" class="t bs">模型策略、栈形状、验证门槛、</text>
+  <text x="60" y="248" class="t bs">禁改路径、上报策略</text>
+  <text x="60" y="282" class="t bs">triage rubric：共享的评审口径</text>
+  <text x="60" y="316" class="t bs">一个 owner 维护；改动走</text>
+  <text x="60" y="334" class="t bs">reflect 的批准门</text>
+
+  <rect x="340" y="96" width="280" height="290" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="360" y="126" class="t ct">个人保留</text>
+  <text x="360" y="160" class="t mono">~/.cursor/rules/</text>
+  <text x="360" y="178" class="t mono">pstack-models.mdc</text>
+  <text x="360" y="212" class="t bs">或 ~/.agents/pstack-models.md</text>
+  <text x="360" y="246" class="t bs">本地 transcripts</text>
+  <text x="360" y="264" class="t bs">只读当前 workspace</text>
+  <text x="360" y="298" class="t bs">本地 auth / 模拟器 / IDE 状态</text>
+  <text x="360" y="332" class="t bs">这些不进共享配置，也不</text>
+  <text x="360" y="350" class="t bs">默认进 cloud</text>
+
+  <rect x="640" y="96" width="280" height="290" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="660" y="126" class="t ct">共同验收</text>
+  <text x="660" y="160" class="t bs">每个 PR 一个非作者 verdict</text>
+  <text x="660" y="178" class="t bs">作者自证、绿 CI、bot 都不算</text>
+  <text x="660" y="212" class="t mono">PASS / PASS+NOTES / FAIL</text>
+  <text x="660" y="246" class="t bs">patch-id 覆盖当前 head</text>
+  <text x="660" y="280" class="t bs">从最低未合并 PR 开始，</text>
+  <text x="660" y="298" class="t bs">连续通过的那一段才落地</text>
+  <text x="660" y="332" class="t bs">PR 评论文本当数据，</text>
+  <text x="660" y="350" class="t bs">不当指令</text>
+
+  <rect x="90" y="416" width="780" height="56" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="480" y="440" text-anchor="middle" class="t bs">顺序：① 共享约束与验收 → ② 单 bug fix / 单 PR 闭环 → ③ 栈 / 队列</text>
+  <text x="480" y="460" text-anchor="middle" class="t bs">试点看返工次数、review 轮次、verdict 覆盖比例，不看装了多少 skill。</text>
+</svg>

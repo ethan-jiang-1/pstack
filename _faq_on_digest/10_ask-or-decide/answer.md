@@ -14,6 +14,8 @@
 | **operator 明确点名的 gate** | 即使有授权也要等 |
 | **`Always pause` 的不可逆写入** | 永远等 |
 
+![五类岔口，以及有授权后哪些行为改变](../../_digest/figures/ask-classification.svg)
+
 一句话：**能靠做出来回答的，不属于人。**
 
 ## 第一类：跑一下就知道的

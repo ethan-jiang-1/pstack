@@ -21,6 +21,8 @@ pstack 的要求可以压成一句：**每个"做完了"都要有落在真实表
 
 源码：[`skills/principle-prove-it-works/SKILL.md`](../../skills/principle-prove-it-works/SKILL.md)、[`skills/benchmark-checklist/SKILL.md`](../../skills/benchmark-checklist/SKILL.md)。
 
+![四种证据各堵一个洞](../../_digest/figures/evidence-funnel.svg)
+
 ## 为什么必须是非作者
 
 `shipping` 的原文很直接：**只有没写这份代码的 agent 给出的 verdict 才算数，因为作者检查的是自己想建的东西。**
