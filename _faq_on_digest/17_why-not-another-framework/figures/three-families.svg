@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="三种路线：意图载体与完成收口">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .axis { font-size: 12px; font-weight: 700; fill: #7c3aed; }
+      .ct { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11.5px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
+    </style>
+  </defs>
+  <rect width="960" height="600" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" class="t h">意图放在哪，完成由谁收口</text>
+  <text x="480" y="62" text-anchor="middle" class="t s">坐标是倾向，不是评分；左上角没有现成工具同时占住</text>
+
+  <text x="525" y="100" text-anchor="middle" class="t axis">独立 verdict 收口</text>
+  <text x="525" y="528" text-anchor="middle" class="t axis">阶段退出 / 测试与评审</text>
+  <text x="138" y="300" text-anchor="middle" class="t axis" transform="rotate(-90 138 300)">意图在文档里</text>
+  <text x="922" y="300" text-anchor="middle" class="t axis" transform="rotate(90 922 300)">意图在对话 / 代码里</text>
+
+  <line x1="525" y1="112" x2="525" y2="510" stroke="#cbd5e1" stroke-width="1.4"/>
+  <line x1="150" y1="305" x2="900" y2="305" stroke="#cbd5e1" stroke-width="1.4"/>
+
+  <rect x="160" y="120" width="350" height="170" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 5"/>
+  <text x="180" y="150" class="t ct" style="fill:#64748b">spec + 独立 verdict</text>
+  <text x="180" y="176" class="t bs">没有现成工具同时占住这一格。</text>
+  <text x="180" y="198" class="t bs">SpecKit / OpenSpec 产出 spec，但收口是阶段；</text>
+  <text x="180" y="220" class="t bs">pstack 做独立收口，但它不消费 spec。</text>
+  <text x="180" y="252" class="t bs" style="fill:#7c3aed">要组合，胶水自己写。</text>
+
+  <rect x="540" y="120" width="360" height="170" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="560" y="150" class="t ct">pstack</text>
+  <text x="560" y="176" class="t mono">prompt · brief · code</text>
+  <text x="560" y="202" class="t bs">非作者 verdict · patch-id</text>
+  <text x="560" y="224" class="t bs">contiguous verified run</text>
+  <text x="560" y="256" class="t bs">强项：落地可信；弱项：需求歧义与移植</text>
+
+  <rect x="160" y="318" width="350" height="180" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="180" y="348" class="t ct">SpecKit · OpenSpec · Kiro · Tessl</text>
+  <text x="180" y="374" class="t mono">spec → plan → tasks → implement</text>
+  <text x="180" y="400" class="t bs">收口：converge / verify / test</text>
+  <text x="180" y="422" class="t bs">意图可追溯，但 spec 会漂移</text>
+  <text x="180" y="452" class="t bs">BMAD 也在这一侧：流程更重，上下文更久</text>
+  <text x="180" y="474" class="t bs">代价：Markdown 审阅、小改动过重</text>
+
+  <rect x="540" y="318" width="360" height="180" rx="12" fill="#faf5ff" stroke="#e9d5ff"/>
+  <text x="560" y="348" class="t ct">grill-me · Superpowers</text>
+  <text x="560" y="374" class="t bs">对话 / 计划 / 子代理</text>
+  <text x="560" y="400" class="t bs">收口：TDD · code review · 阶段退出</text>
+  <text x="560" y="422" class="t bs">控制权在人，工件少</text>
+  <text x="560" y="452" class="t bs">代价：访谈疲劳、没有持久审计</text>
+  <text x="560" y="474" class="t bs">grill-me 只做开工前的追问</text>
+
+  <rect x="110" y="548" width="740" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="480" y="570" text-anchor="middle" class="t bs">pstack 不写 spec；spec 工具不要求非作者 verdict。组合可行，但两条记录都要人维护。</text>
+</svg>

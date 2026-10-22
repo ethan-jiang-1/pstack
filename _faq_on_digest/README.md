@@ -30,7 +30,7 @@
 | 14 | 怎么把 pstack 改成适合我们团队的样子？ | 按会不会再发生选路径；一次性别建 skill | [14：改造 pstack](./14_adapting-pstack/answer.md) | [correct、reflect 与验证 skill](../_digest/patterns/correct-reflect-verification.md) |
 | 15 | 这套东西是不是太重了？改一行字也要走一遍？ | 按风险缩放；能自己发现、能撤回就别启动 | [15：是不是过度设计](./15_is-it-over-engineered/answer.md) | [反面的声音](../_digest/landscape/critiques.md) |
 | 16 | 这些规则是拍脑袋定的，还是有依据？ | 分三层看：结构事实、设计判断、外部证据 | [16：有没有依据](./16_is-there-evidence/answer.md) | [共鸣与分歧](../_digest/landscape/corroboration.md) |
-| 17 | 同类框架这么多，为什么要选 pstack？ | 先找瓶颈层；pstack 只修流程与证据 | [17：为什么不用别的](./17_why-not-another-framework/answer.md) | [同类做法](../_digest/landscape/alternatives.md) |
+| 17 | 同类框架这么多，为什么要选 pstack？ | 先看返工是做错东西还是不敢合；pstack 只修后者 | [17：为什么不用别的](./17_why-not-another-framework/answer.md) | [同类做法](../_digest/landscape/alternatives.md) |
 | 18 | 用 pstack 会把代码、对话或 secret 发到哪里去？ | 本地默认；brief 与 cloud verifier 是外流面 | [18：数据与隐私](./18_data-and-privacy/answer.md) | [harness 可移植性](../_digest/system/harness-portability.md) |
 | 19 | 怎么在团队里试点和推广 pstack？ | 先共享约束与验收，再共享流程与授权 | [19：团队试点](./19_team-rollout/answer.md) | [分发与安装](../_digest/system/distribution.md) |
 
@@ -72,7 +72,7 @@
 - **14** [改造 pstack](./14_adapting-pstack/question.md)：讨论四条改造路径怎么选；不讨论安装与模型配置（见 05、04）。
 - **15** [是不是过度设计](./15_is-it-over-engineered/question.md)：讨论这套流程该在什么规模上启动、从哪里退出；不讨论授权程度（见 06），也不讨论证据要几层（见 09）。
 - **16** [有没有依据](./16_is-there-evidence/question.md)：讨论依据分成哪几层、各自怎样检验；不列举外部材料本身（见 digest 的图景层）。
-- **17** [为什么不用别的](./17_why-not-another-framework/question.md)：讨论选择标准与瓶颈分层；不评比具体框架的高下。
+- **17** [为什么不用别的](./17_why-not-another-framework/question.md)：讨论 spec-first / 访谈式 / evidence-first 三条路线与返工分层；不做逐项功能评测，也不评比具体框架的高下。
 - **18** [数据与隐私边界](./18_data-and-privacy/question.md)：讨论数据流出与可控动作；不讨论 harness 的条款、合规认证或保留政策。
 - **19** [团队试点](./19_team-rollout/question.md)：讨论小团队从一个人到多人的落地顺序；不讨论采购、合规、培训，也不改 pstack 本身（那是 14）。
 

@@ -2,72 +2,120 @@
 
 ## 一句话
 
-外面不是只有 pstack：同一生态里至少有十来套"给 agent 装工程习惯"的做法，它们的分歧不在功能多少，而在**四个轴**上——谁决定什么被触发、有没有一条独立的判断层、验证由谁收口、绑死几个 harness。
+外面不是一条赛道，而是三条：**spec-first**（先把意图冻结成工件）、**对话 / 可组合**（先追问或先计划，再让 skills 自己跑）、**evidence-first**（不写 spec，用独立证据收口）。它们解决不同的不确定性，不是同一张排行榜上的选手。
 
 ## 先说清楚这一页的可信度
 
-下面的同类框架描述，来自第三方对一个 pstack 版本的源码阅读，**不是本仓库的断言**（强度：独立重建——它只读源码就收敛到与 `system/` 相同的结构理由；但读的是较早版本）。本仓库只对 pstack 那一列负责：那一列可以逐条落回 `skills/`。
+这一页开始引入 pstack 之外的具名框架。规则不变：**pstack 那一列可以逐条落回 `skills/`；外面那几列是别人的自述、评测或社区讨论，不是本仓库的断言。**
 
-所以读法应该是：把这张表当"外面大致有几种路线"，不要当"某框架一定如此"。任何一列你想用，先去读它的仓库。
+来源强度与 URL 统一登记在 [`_change_log/0009-spec-driven-landscape.md`](../_change_log/0009-spec-driven-landscape.md)。读的时候先看强度：官方文档只能证明"它声称如此"，独立评测只能证明"在这个版本、这个任务上如此"，社区讨论只能证明"有人在吵这个"。
 
-## 四个轴
+## 一张矩阵
 
-![三种选路哲学：让模型按描述猜会把相近的 skill 混淆，每个叶子自动加载等于放弃顺序，单一手动 router 把选择权收回到人手里](../figures/router-philosophies.svg)
+| 做法 | 意图放在哪 | 流程谁拥有 | 完成怎么收口 | 跨 harness | 主要代价 |
+|---|---|---|---|---|---|
+| **pstack** | prompt、brief、代码 | router + playbook | 非作者 verdict、patch-id、连续验证段 | 否，Cursor 原生 | 重、无 spec、需求歧义不解决 |
+| **SpecKit** | constitution、spec、plan、tasks | 框架（可扩展） | converge / verify / test | 是，几十个集成 | Markdown 审阅、阶段重、spec 漂移 |
+| **OpenSpec** | proposal、specs、design、tasks | 框架（自称 fluid） | apply / verify / archive | 是，30 多个工具 | 仍是 spec 层、需要人审 |
+| **grill-me** | 对话里的设计树 | 人 | 人说"对齐了" + 测试 / 评审 | 是 | 无持久工件、访谈疲劳 |
+| **Superpowers** | 对话、计划、子代理 | 可组合方法论 | TDD、code review、阶段退出 | 是 | 自动触发、流程开销 |
+| **BMAD** | brief、spec、architecture | 右尺寸流程 | 评审、阶段、学习回路 | 是 | 模块多、流程宽 |
+| **Kiro / Tessl** | requirements/design/tasks 或 spec-as-source | IDE / 工具链 | 阶段 / 生成 | 工具绑定 | 早期形态、迁移成本 |
 
-轴 1 是**谁决定什么被触发**。这是最容易被忽略、但影响最大的一轴，因为它决定了三件事：上下文里常驻什么、顺序能不能写死、误触发怎么防。
+矩阵是倾向，不是评分。比如 Superpowers 也有计划与评审，SpecKit 也能只跑 bug fix；把它们压成一格会丢细节，下面分开说。
 
-| 路线 | 怎么工作 | 代价 |
-|---|---|---|
-| 模型按 description 选 | 每个 skill 的描述参与"这个该不该调"的判断 | 描述相近就选错，且错得静默 |
-| 每个叶子都能自动加载 | 覆盖面大，不用记入口 | 谁来定顺序？没有答案 |
-| 单一手动 router + 叶子全部手动 | 只有一个东西决定什么被触发 | 固定上下文成本；忘了入口就什么都没有 |
+## 路线一：spec-first
 
-pstack 走第三条。这是它的定义性选择，不是实现细节。
+共同点：**先让意图变成一个可评审的工件，再实现；验证是流程里的一个阶段。**
 
-轴 2 是**有没有一条独立的判断层**。大多数框架把规则写在每个流程里；pstack 把 24 条判断抽出来做成可点名的名字，流程里只点名。好处是同一条判断能跨流程复用，坏处是新人要先学 24 个词。
+### SpecKit
 
-轴 3 是**验证由谁收口**。多数框架停在"测试通过"或"CI 绿"；pstack 再往前一层，要求一个没写这份代码的人给 verdict，并且用 rebase 后的补丁指纹判断旧结论还能不能用。
+现在的 SpecKit 不是"一条 SDD 流水线"，更像一个**流程宿主**：SDD、bug fix、idea assessment 是三个独立入口，外面再套 extension / preset / workflow / bundle。SDD 的核心是 constitution → specify → plan → tasks → implement → converge。
 
-轴 4 是**绑死几个 harness**。pstack 是 Cursor 原生的：插件清单、粘性 mode、`Task` 工具、`~/.cursor/rules` 都用的是 Cursor 的机制。它有一套跨 harness 的映射说明，但那不改变主路径。
+两个容易被忽略的事实：
 
-## 四条路线大致长什么样
+- 它**不规定 spec 之后怎么维护**。官方把 flow-back、flow-forward、living spec 三种模型摆出来，让团队自己选；这等于承认"spec 会不会漂移"没有统一答案。
+- bug fix 有 `verified` / `partial` / `failed` 的结论，但那是 test 阶段的结论，文档没有要求由没写代码的 agent 给出。它记录证据，不是独立裁决。
 
-| 路线 | 代表 | 强在哪 | 什么时候该选它 |
+**它在哪里不成立**：官方文档能证明流程存在，不能证明它适合你的任务大小；扩展生态越大，选型和维护成本越高。
+
+### OpenSpec
+
+OpenSpec 打的是"更轻、更 brownfield"的位置：explore → propose → apply → archive，一个 change 一个文件夹，里面是 proposal、specs、design、tasks。它支持 30 多个工具，Stores（跨仓库共享 spec）还在 beta。
+
+它对 SpecKit 的"thorough but heavyweight、rigid phase gates、lots of Markdown"评价，是**它自己的对比**，不是独立结论；但"更轻"这个方向是清楚的：它不要求你一次把所有阶段走完，change 可以随时改。
+
+**它在哪里不成立**：它仍然是 spec 层，仍然要人审 Markdown；"fluid"不等于没有 ceremony，只是把 ceremony 分散到每次 change。
+
+### Kiro / Tessl / BMAD
+
+- **Kiro** 把 requirements → design → tasks 做进 IDE，用 steering 当 memory bank。2025 年 10 月的独立评测里，它被描述为三者中最轻、但也最绑 IDE 的一个；之后产品形态已经变化，旧结论要打折。
+- **Tessl** 走到 spec-as-source：spec 是主文件，代码由它生成，文件头写 "GENERATED FROM SPEC - DO NOT EDIT"。这是整条光谱的极端，也是 MDD 的历史回声；评测时还在 beta。
+- **BMAD** 是"右尺寸流程"：小改动直接 build，大改动才展开 plan / architecture；把 brief、spec、architecture 当 durable context，用多 agent 讨论。它比 pstack 更宽；从公开文档看，收口仍是评审与阶段。
+
+**它们共同缺的那一格**：本轮读到的文档里，没有一家把"没写代码的 verifier 给 verdict"写成落地前的硬门。这是 pstack 的窄优势，不是 spec 家族的通用能力。
+
+## 路线二：对话 / 可组合
+
+### grill-me
+
+grill-me 不产出 spec，它产出**对齐**。它把计划拆成一棵设计树，一轮只问前提已经满足的那批问题；事实由 agent 去查，决定由人来答；问到 frontier 为空，才允许开工。它没有持久工件，也不要求先写规格。
+
+它最适合的失败模式是：**你还没想清要什么，agent 已经开始写了。** 这时 spec 工具也能帮忙，但 grill-me 更便宜：不建工件，只做访谈。
+
+**它在哪里不成立**：访谈质量取决于回答的人；没有持久工件，事后无法审计"当时为什么这么定"。
+
+### Superpowers
+
+Superpowers 是"可组合 skills + 一套方法论"：brainstorming → worktrees → plans → subagent 开发 → TDD → code review。它跨很多 harness，强调 evidence over claims，也明确说自己的 skills 是"small, easy to adapt, composable"。
+
+但从公开文档看，它的收口仍是任务级 review 与测试，没有 pstack 那种"每个 PR 一个非作者 verdict + patch-id + 连续段"的落地门。它和 pstack 的差别不在"有没有流程"，而在**流程把信任放在哪**。
+
+### Matt 的那条批评
+
+Matt Pocock 在 skills 仓库里直接说：SpecKit、BMAD、GSD 这类做法"try to help by owning the process"，代价是拿走控制权，流程本身出 bug 很难修。他选的是小而可组合的 skills，加上开工前的 grilling。
+
+这条批评对 pstack **部分成立**：pstack 也拥有流程。它的辩解只能是：流程可选、单 skill 可用、且以证据为中心；不能说"pstack 没有流程"。
+
+## 路线三：evidence-first
+
+pstack 的四个定义性选择：
+
+1. **单一手动 router。** 不让模型按 description 猜；`poteto-mode` 选 playbook，叶子全部手动。代价是固定上下文成本，忘了入口就什么都没有。
+2. **独立的判断层。** 24 条 principle 是可点名的判断词汇，流程里只点名，并要求说明它改变了哪个决定。
+3. **验证由非作者收口。** 每个 PR 一个没写代码的 verifier，给 `PASS` / `PASS+NOTES` / `FAIL`；rebase 后用 patch-id 判断旧 verdict 是否还覆盖当前 head；只落地从最低未合并 PR 开始连续通过的那一段。
+4. **Cursor 原生。** 插件清单、粘性 mode、`Task` 工具、`~/.cursor/rules` 都用 Cursor 机制；跨 harness 有映射，但主路径不变。
+
+它明确不做的：spec 生命周期、需求可追溯、多仓库 spec store、合规工件、需求访谈。它停在 verified landing；部署、灰度、回滚不在范围内。
+
+**它在哪里不成立**：需求歧义它不解决；流程本身重；换 harness 要付映射成本；cloud verifier 依赖 harness 的数据边界（见 [FAQ 18](../../_faq_on_digest/18_data-and-privacy/answer.md)）。
+
+## 社区在吵什么
+
+| 批评 | 来源强度 | 具体说法 | 对 pstack 成立吗 |
 |---|---|---|---|
-| 大而全的技能库 | pstack | 判断层、验证收口、跨模型评审 | 单 harness、愿意付 token、要被审计的严谨度 |
-| 极简技能包 | 一些只做几件事的小包 | 上手快，上下文成本低 | 你只缺一两个习惯，不需要一整套协议 |
-| spec 驱动 | 一批以"先写规格再实现"为核心的框架 | 多人协作、需求可追溯 | 你的痛点是"做错东西"，不是"做东西不稳" |
-| 角色剧本 | 以 agent 人格/角色扮演组织的框架 | 读起来像团队分工 | 你要的是分工叙事，不是可验证的产出 |
+| **瀑布回魂** | 独立评测 + 实践批评 | 小 bug 被扩成多份 Markdown；审文档比审代码累；false sense of control | **部分成立**：pstack 也重，也要求先走协议；但它不写 spec，省掉 spec 审阅与漂移 |
+| **spec 漂移 / 假控制** | 官方文档 + 社区讨论 | agent 不一定按 spec 做；spec 和代码会分叉；SpecKit 自己把持久化留给团队 | **不适用**：pstack 没有 spec 可漂移；代价是没有可追溯的需求工件 |
+| **流程所有权** | KOL 自述 | 框架拥有流程，就拿走控制权；流程出 bug 难修 | **部分成立**：pstack 也拥有流程；它的辩解是流程可选、以证据为中心 |
+| **代码仍是事实源** | 社区讨论 | 要让 spec 成为源，得愿意让 AI 随时从零重建代码库；现在没人敢 | **同向**：pstack 的 "the best spec is code" 站在这条线上，但那是作者的赌注，不是定理 |
 
-**注意第三条**：spec 驱动解决的是"做对的事"，pstack 解决的是"把事做对"。pstack 明确不写 spec——README 的说法是 "the best spec is code"（最好的 spec 是代码）。所以这不是谁更强，是修的地方不同。
-
-**注意第四条**：pstack 的对抗性来自**模型不同**，不是给同一个模型分配不同人格。这一点别人明确点出过，也是 pstack 里 `interrogate` 第一句就写死的事。人格剧本让同一个模型的错误换个口吻重复一遍；换模型才可能换错误。
-
-## pstack 在外部对照里被认下的几处"独有"
-
-第三方对照项目在给这十来个框架编本体论时，把下面几样标成 pstack 首创、并单独立了条目：
-
-1. **候选移植**：`arena` 跑多个方案后，不只用赢的那个，还把落选方案的零件搬过来。
-2. **工具即工件**：验证脚本本身就是交付物，别人能重跑。
-3. **幂等操作**：同一动作跑两遍结果一样，才敢重试。
-4. **决策日志作为一种工件**：写给人看，而且是写给一个不打算读完全程的人看。
-
-它同时记下一条对 pstack 不利的：在这批框架里，pstack 是唯一**没有被标成可跨 harness 运行**的那个。
+这些批评都不构成"别用"的结论，只构成"别用错层"的提醒。真正被反复验证的只有一条：**任务越小、越可逆，任何重流程都越像仪式。**
 
 ## 所以"选哪个"其实是一个问题
 
-不是"哪个更强"，是：**你的瓶颈在哪一层？**
+不是"哪个更强"，是：**你的返工在哪一层？**
 
-- 瓶颈是"顺序每次都不一样、做完才发现漏了步骤"→ pstack 这类。
-- 瓶颈是"东西做完了但不是用户要的"→ spec 驱动那类。
-- 瓶颈是"上下文太满、光加载规则就花掉一半"→ 极简那类。
-- 瓶颈是"我换 harness 比换衣服还快"→ 多 harness 那类。
+- 需求没想清、做完总不是用户要的 → grill-me、SpecKit、OpenSpec。
+- 顺序乱、做完不敢合、合了才发现漏 → pstack。
+- 要跨 harness、要轻、要自己掌控 → Matt 的 skills、Superpowers、SpecKit / OpenSpec。
+- 要可追溯、合规、多团队共享需求 → SpecKit 的 spec 工件，或 OpenSpec 的 spec / Stores。
+- 只是改一行字 → 直接单 skill 或 plan mode；见 [FAQ 15](../../_faq_on_digest/15_is-it-over-engineered/answer.md)。
 
-答错这一问，选哪套都会觉得重。
+组合是可行的，但胶水自己写：grill-me / to-spec 的结论要压成 prompt 或 brief；SpecKit / OpenSpec 的 spec 要另存一份，pstack 不读它。组合的成本是双份记账，不是安装。
 
 ## 一条诚实的补充
 
-同类多，说明这个需求真实存在，**不说明 pstack 是其中最好的**。pstack 的特殊性不在功能，在它的取舍：它把"能不能信任一个不看代码的合并"当成唯一要解决的问题，为此愿意牺牲可移植性、上下文预算和上手时间。
+同类多，说明需求真实，**不说明 pstack 是其中最好的**。pstack 的特殊性不在功能，在取舍：它把"能不能信任一个不看代码的合并"当成唯一要解决的问题，为此愿意牺牲可移植性、上下文预算和上手时间。
 
 如果你的问题不是这个，它会显得非常重。这不是它失败，是它没在解决你的问题。
 
@@ -76,9 +124,9 @@ pstack 走第三条。这是它的定义性选择，不是实现细节。
 - [共鸣与分歧](./corroboration.md)：六个赌注各自的外部印证与裂缝。
 - [反面的声音](./critiques.md)："太重"这条批评到底成立在哪。
 - [harness 可移植性](../system/harness-portability.md)：绑死一个 harness 的真实代价。
-- [分发与安装](../system/distribution.md)：换装、部分安装、拆包会发生什么。
+- [FAQ 17：选哪个](../../_faq_on_digest/17_why-not-another-framework/answer.md)：按返工类型做的决策版。
 
 ## 来源
 
 - pstack 那一列：`skills/poteto-mode/SKILL.md`、`skills/arena/SKILL.md`、`skills/interrogate/SKILL.md`、`skills/poteto-mode/playbooks/shipping.md`、`README.md#why-are-there-no-planning-skills`。
-- 同类框架的描述来自第三方对照材料，链接与可信度说明见 [`_change_log/0003-external-corroboration.md`](../_change_log/0003-external-corroboration.md)。
+- 外部来源的 URL、强度与"它在哪里不成立"，统一登记在 [`_change_log/0009-spec-driven-landscape.md`](../_change_log/0009-spec-driven-landscape.md)。

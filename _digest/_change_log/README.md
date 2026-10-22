@@ -44,6 +44,7 @@ NNNN-{descriptor}.md
 | [0006](./0006-faq-review-and-figures.md) | FAQ 全量审查：六处计数/指代修正，七张条目本地图，脚本支持 `NN_slug/figures/` |
 | [0007](./0007-faq-structure.md) | FAQ 结构复查：首页补结论列与新手入口，17 条答案补概念手册链接 |
 | [0008](./0008-faq-completeness.md) | 补数据与隐私、团队试点两条 FAQ；09/10/11 复用 digest 图；05 补语言说明 |
+| [0009](./0009-spec-driven-landscape.md) | 重写 FAQ 17：SpecKit / OpenSpec / grill-me / Superpowers / BMAD 的对比图景与来源登记 |
 
 ## 目录结构
 
@@ -59,6 +60,7 @@ _change_log/
 ├── 0006-faq-review-and-figures.md # FAQ 全量审查与条目本地图
 ├── 0007-faq-structure.md          # FAQ 结构复查与新手入口
 ├── 0008-faq-completeness.md       # 数据边界、团队试点与复用图
+├── 0009-spec-driven-landscape.md  # spec-first 同类框架对比图景
 └── 后续每次同步按编号递增
 ```
 
