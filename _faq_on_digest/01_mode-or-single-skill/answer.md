@@ -1,6 +1,6 @@
 # 用 mode 还是单 skill：看任务有没有"顺序"
 
-> [FAQ 首页](../README.md) · [问题原文](./question.md) · [mode 与 playbook](../../_digest/system/mode-and-playbooks.md)
+> [FAQ 首页](../README.md) · [问题原文](./question.md) · [概念与用法](../../_handbook_for_agent_engineering/README.md) · [mode 与 playbook](../../_digest/system/mode-and-playbooks.md)
 
 ## 直接回答
 

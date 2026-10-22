@@ -1,6 +1,6 @@
 # 按"这件事会不会再发生"选路径
 
-> [FAQ 首页](../README.md) · [问题原文](./question.md) · [correct、reflect 与验证 skill](../../_digest/patterns/correct-reflect-verification.md)
+> [FAQ 首页](../README.md) · [问题原文](./question.md) · [概念与用法](../../_handbook_for_agent_engineering/README.md) · [correct、reflect 与验证 skill](../../_digest/patterns/correct-reflect-verification.md)
 
 ## 直接回答
 

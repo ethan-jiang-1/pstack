@@ -1,6 +1,6 @@
 # 因为"绿"证明的是你没弄坏，不是它能用
 
-> [FAQ 首页](../README.md) · [问题原文](./question.md) · [验证与 verdict](../../_digest/patterns/evidence-first.md)
+> [FAQ 首页](../README.md) · [问题原文](./question.md) · [概念与用法](../../_handbook_for_agent_engineering/README.md) · [验证与 verdict](../../_digest/patterns/evidence-first.md)
 
 ## 直接回答
 

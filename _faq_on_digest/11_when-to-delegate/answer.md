@@ -1,6 +1,6 @@
 # 派出去容易，收回来难
 
-> [FAQ 首页](../README.md) · [问题原文](./question.md) · [Subagent 与 brief](../../_digest/patterns/subagent-topology.md)
+> [FAQ 首页](../README.md) · [问题原文](./question.md) · [概念与用法](../../_handbook_for_agent_engineering/README.md) · [Subagent 与 brief](../../_digest/patterns/subagent-topology.md)
 
 ## 直接回答
 

@@ -1,6 +1,6 @@
 # 它就是重，但"重"要按任务大小缩放
 
-> [FAQ 首页](../README.md) · [问题原文](./question.md) · [反面的声音](../../_digest/landscape/critiques.md)
+> [FAQ 首页](../README.md) · [问题原文](./question.md) · [概念与用法](../../_handbook_for_agent_engineering/README.md) · [反面的声音](../../_digest/landscape/critiques.md)
 
 ## 直接回答
 

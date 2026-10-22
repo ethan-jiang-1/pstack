@@ -1,6 +1,6 @@
 # 别按"哪个更强"挑，先找你的瓶颈在哪一层
 
-> [FAQ 首页](../README.md) · [问题原文](./question.md) · [同类做法](../../_digest/landscape/alternatives.md)
+> [FAQ 首页](../README.md) · [问题原文](./question.md) · [概念与用法](../../_handbook_for_agent_engineering/README.md) · [同类做法](../../_digest/landscape/alternatives.md)
 
 ## 直接回答
 

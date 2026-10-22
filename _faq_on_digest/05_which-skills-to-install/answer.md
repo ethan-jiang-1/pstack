@@ -1,6 +1,6 @@
 # 可以只装几个，但先决定你要哪一层能力
 
-> [FAQ 首页](../README.md) · [问题原文](./question.md) · [分发与安装](../../_digest/system/distribution.md)
+> [FAQ 首页](../README.md) · [问题原文](./question.md) · [概念与用法](../../_handbook_for_agent_engineering/README.md) · [分发与安装](../../_digest/system/distribution.md)
 
 ## 直接回答
 

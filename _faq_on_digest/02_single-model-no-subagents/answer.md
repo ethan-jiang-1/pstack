@@ -1,6 +1,6 @@
 # 单模型、无子代理：能用，但要把并行改成串行并自己补独立性
 
-> [FAQ 首页](../README.md) · [问题原文](./question.md) · [harness 可移植性](../../_digest/system/harness-portability.md)
+> [FAQ 首页](../README.md) · [问题原文](./question.md) · [概念与用法](../../_handbook_for_agent_engineering/README.md) · [harness 可移植性](../../_digest/system/harness-portability.md)
 
 ## 直接回答
 

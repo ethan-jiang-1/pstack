@@ -1,6 +1,6 @@
 # 先跑 `/setup-pstack`，预算选 large，角色别全填同一个模型
 
-> [FAQ 首页](../README.md) · [问题原文](./question.md) · [role line](../../_digest/system/model-panel.md)
+> [FAQ 首页](../README.md) · [问题原文](./question.md) · [概念与用法](../../_handbook_for_agent_engineering/README.md) · [role line](../../_digest/system/model-panel.md)
 
 ## 直接回答
 

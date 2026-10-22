@@ -1,6 +1,6 @@
 # 行，但你会丢掉顺序、省略的可归责性和交付面
 
-> [FAQ 首页](../README.md) · [问题原文](./question.md) · [为什么会有 playbook 这个类别](../../_digest/playbooks/why-playbooks.md)
+> [FAQ 首页](../README.md) · [问题原文](./question.md) · [概念与用法](../../_handbook_for_agent_engineering/README.md) · [为什么会有 playbook 这个类别](../../_digest/playbooks/why-playbooks.md)
 
 ## 直接回答
 

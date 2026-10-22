@@ -1,6 +1,6 @@
 # 先降低占用，再考虑停；停是显式动作，不是放弃
 
-> [FAQ 首页](../README.md) · [问题原文](./question.md) · [Subagent 与 brief](../../_digest/patterns/subagent-topology.md)
+> [FAQ 首页](../README.md) · [问题原文](./question.md) · [概念与用法](../../_handbook_for_agent_engineering/README.md) · [Subagent 与 brief](../../_digest/patterns/subagent-topology.md)
 
 ## 直接回答
 

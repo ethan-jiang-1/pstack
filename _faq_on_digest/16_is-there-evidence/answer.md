@@ -1,6 +1,6 @@
 # 一部分能验证，一部分只有判断，还有一部分有外部独立证据
 
-> [FAQ 首页](../README.md) · [问题原文](./question.md) · [共鸣与分歧](../../_digest/landscape/corroboration.md)
+> [FAQ 首页](../README.md) · [问题原文](./question.md) · [概念与用法](../../_handbook_for_agent_engineering/README.md) · [共鸣与分歧](../../_digest/landscape/corroboration.md)
 
 ## 直接回答
 

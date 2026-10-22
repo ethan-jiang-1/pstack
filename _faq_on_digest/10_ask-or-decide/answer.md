@@ -1,6 +1,6 @@
 # 先分类，再决定要不要问
 
-> [FAQ 首页](../README.md) · [问题原文](./question.md) · [自主与 gate](../../_digest/system/autonomy-and-gates.md)
+> [FAQ 首页](../README.md) · [问题原文](./question.md) · [概念与用法](../../_handbook_for_agent_engineering/README.md) · [自主与 gate](../../_digest/system/autonomy-and-gates.md)
 
 ## 直接回答
 
