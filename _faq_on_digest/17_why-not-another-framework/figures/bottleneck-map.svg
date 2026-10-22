@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="四层返工瓶颈与对应框架">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .ct { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .lab { font-size: 11px; font-weight: 700; fill: #7c3aed; }
+      .bs { font-size: 12px; fill: #475569; }
+      .badge { font-size: 11.5px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="960" height="500" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" class="t h">先找返工在哪一层，再选框架</text>
+  <text x="480" y="62" text-anchor="middle" class="t s">pstack 只修第一层，以及由它派生的验证问题</text>
+
+  <rect x="40" y="96" width="200" height="44" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="140" y="124" text-anchor="middle" class="t ct">流程</text>
+  <text x="56" y="166" class="t lab">你的返工</text>
+  <text x="56" y="188" class="t bs">每次都从头摸，</text>
+  <text x="56" y="206" class="t bs">顺序每次不一样</text>
+  <text x="56" y="240" class="t lab">需要什么</text>
+  <text x="56" y="262" class="t bs">固定步骤协议，</text>
+  <text x="56" y="280" class="t bs">能强制顺序</text>
+  <rect x="50" y="310" width="180" height="54" rx="8" fill="#dcfce7" stroke="#bbf7d0"/>
+  <text x="140" y="332" text-anchor="middle" class="t badge" style="fill:#15803d">pstack 修这里</text>
+  <text x="140" y="350" text-anchor="middle" class="t badge" style="fill:#15803d">流程 + 证据</text>
+
+  <rect x="270" y="96" width="200" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="370" y="124" text-anchor="middle" class="t ct">需求</text>
+  <text x="286" y="166" class="t lab">你的返工</text>
+  <text x="286" y="188" class="t bs">东西做完了，</text>
+  <text x="286" y="206" class="t bs">但不是用户要的</text>
+  <text x="286" y="240" class="t lab">需要什么</text>
+  <text x="286" y="262" class="t bs">先写规格，</text>
+  <text x="286" y="280" class="t bs">把"要什么"冻住</text>
+  <rect x="280" y="310" width="180" height="54" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="370" y="332" text-anchor="middle" class="t badge" style="fill:#64748b">pstack 不管</text>
+  <text x="370" y="350" text-anchor="middle" class="t badge" style="fill:#64748b">它不写 spec</text>
+
+  <rect x="500" y="96" width="200" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="600" y="124" text-anchor="middle" class="t ct">上下文</text>
+  <text x="516" y="166" class="t lab">你的返工</text>
+  <text x="516" y="188" class="t bs">规则一加载，</text>
+  <text x="516" y="206" class="t bs">预算就吃掉一半</text>
+  <text x="516" y="240" class="t lab">需要什么</text>
+  <text x="516" y="262" class="t bs">极简、按需加载</text>
+  <rect x="510" y="310" width="180" height="54" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="600" y="332" text-anchor="middle" class="t badge" style="fill:#64748b">pstack 不管</text>
+  <text x="600" y="350" text-anchor="middle" class="t badge" style="fill:#64748b">router 是固定成本</text>
+
+  <rect x="730" y="96" width="200" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="830" y="124" text-anchor="middle" class="t ct">移植</text>
+  <text x="746" y="166" class="t lab">你的返工</text>
+  <text x="746" y="188" class="t bs">半年换两次</text>
+  <text x="746" y="206" class="t bs">编辑器或 harness</text>
+  <text x="746" y="240" class="t lab">需要什么</text>
+  <text x="746" y="262" class="t bs">明确声明</text>
+  <text x="746" y="280" class="t bs">跨 harness 支持</text>
+  <rect x="740" y="310" width="180" height="54" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="830" y="332" text-anchor="middle" class="t badge" style="fill:#64748b">pstack 不管</text>
+  <text x="830" y="350" text-anchor="middle" class="t badge" style="fill:#64748b">它是 Cursor 原生</text>
+
+  <rect x="120" y="404" width="720" height="50" rx="10" fill="#faf5ff" stroke="#e9d5ff"/>
+  <text x="480" y="426" text-anchor="middle" class="t bs">选错层，功能再多你也用不上；选对层，简陋的也够用。</text>
+  <text x="480" y="446" text-anchor="middle" class="t bs">pstack 的取舍是：为"能不能信任一个不看代码的合并"牺牲可移植性、上下文预算和上手时间。</text>
+</svg>

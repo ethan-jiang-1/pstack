@@ -41,6 +41,7 @@ NNNN-{descriptor}.md
 | [0003](./0003-external-corroboration.md) | 首次引入外部材料：立 `_digest/landscape/` 一层，登记来源与强度，三棵树同步补外部对照 |
 | [0004](./0004-review-fixes.md) | 26 个未推送提交的全量 review 修复：幻影引用、跨页矛盾、分级对齐、文件名遗留、脚本 bug |
 | [0005](./0005-coverage-and-guard.md) | 覆盖检查与守卫加固：三组集合等式进脚本；手册入口补与 `docs/guide/` 的分工 |
+| [0006](./0006-faq-review-and-figures.md) | FAQ 全量审查：六处计数/指代修正，七张条目本地图，脚本支持 `NN_slug/figures/` |
 
 ## 目录结构
 
@@ -53,6 +54,7 @@ _change_log/
 ├── 0003-external-corroboration.md # 外部材料与来源登记处
 ├── 0004-review-fixes.md           # 未推送批次的全量 review 修复
 ├── 0005-coverage-and-guard.md     # 覆盖检查、守卫 NUL 分隔、手册与 guide 的分工
+├── 0006-faq-review-and-figures.md # FAQ 全量审查与条目本地图
 └── 后续每次同步按编号递增
 ```
 

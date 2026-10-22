@@ -157,6 +157,8 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
 
 沿用 [`_faq_on_digest/_TEMPLATE.md`](../_faq_on_digest/_TEMPLATE.md)：`question.md` 记录范围与前提，`answer.md` 先给可执行结论，再给条件、例外和下一步。只有"直接回答"和"继续阅读"两个标题是固定的，中间几节按问题自拟，不要照抄占位标题。
 
+需要图时，SVG 放在 `NN_slug/figures/`，不放进 `_digest/figures/`：每条 FAQ 自己持有它的图，共享图仍归 digest。`tools/check_docs.py` 会检查图被引用、路径在允许位置。
+
 FAQ 首页同时承担两件事，两者不能重复：表格给每个问题的**结论与深入方向**，"问题的边界"一节给每个问题的**前提与不在范围内的事**。
 
 ## 写作约定

@@ -16,6 +16,8 @@
 | 只做验证与交付 | `create-verification-skill`、`maintain-verification-skill`、`benchmark-checklist`、`show-me-your-work` | 两个验证 skill 成对使用 |
 | 完整 mode 流程 | `poteto-mode` + 全部 `principle-*` + 大多数其他 skill | playbook 会在步骤里点名它们 |
 
+![五层能力：从写作纪律到完整 mode](./figures/install-layers.svg)
+
 ## 依赖不是猜的
 
 判断一个 skill 能不能单装，最可靠的办法是读它的正文，搜索：

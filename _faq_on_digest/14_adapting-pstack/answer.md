@@ -8,13 +8,14 @@
 
 | 情况 | 路径 |
 |---|---|
-| 只发生这一次，没有现成 playbook 覆盖 | `figure-it-out` 现场设计一份 |
 | 会重复出现，是**你的**做法 | `automate-me` 做成一个 `-mode` skill |
 | 要写或改一份 `SKILL.md` | `authoring-a-skill` playbook |
 | 现有 skill 出了错、要修掉这个错 | `correct` |
 | 想知道"我们为什么老是踩这个坑" | `reflect` |
 
-一句话：**一次性的走 figure-it-out，会重复的才值得固化成 skill。**
+只发生一次、又没有现成 playbook 覆盖时，不要改造 pstack：用 `figure-it-out` 现场设计一份，用完就算。一句话：**一次性的走 figure-it-out，会重复的才值得固化成 skill。**
+
+![四条路径：按会不会再发生来选](./figures/adaptation-paths.svg)
 
 ## 只发生一次：不要建 skill
 

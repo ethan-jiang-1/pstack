@@ -43,7 +43,7 @@ pstack 不写 spec，不做发布 / 灰度 / 回滚 / 发布后监控。它停�
 这些是手册的硬约束，改页时按它检查，不用进度表：
 
 1. **只用 pstack 的词。** 允许与禁止的术语见 [`STYLE.md`](./STYLE.md)，`principle-*` 一律视为允许。
-2. **纯文本，不配图。** 手册不放 SVG 或图片；需要图示时用文字把顺序写清楚，或用表格对照。这是手册的体裁选择：它要能离线读、能打印、能一整段复制进 prompt。图在 digest 的 [`figures/`](../_digest/figures/) 里，需要看图时从那里进。
+2. **纯文本，不配图。** 手册不放 SVG 或图片；需要图示时用文字把顺序写清楚，或用表格对照。这是手册的体裁选择：它要能离线读、能打印、能一整段复制进 prompt。图在 digest 的 [`figures/`](../_digest/figures/) 与各 FAQ 条目的 `figures/` 里，需要看图时从那里进。
 3. **每章有固定三层。** 章首 `## 背后的判断` 回答「为什么这样设计」，其后紧跟 `### 它不解决什么`（代价与能力边界）与 `### 这一节的外部对照`（外面有没有独立得出同样结论的人）。外部对照那节只写判断与链接，材料本身留在 `_digest/landscape/`。
 4. **每节末尾给源码位置。** 路径形如 `skills/<name>/SKILL.md`、`skills/poteto-mode/playbooks/<name>.md`、`agents/<name>.md`、`docs/guide/<n>.md`。
 5. **链接与锚点必须解析。** 检查脚本见 [`_digest/tools/check_docs.py`](../_digest/tools/check_docs.py)，把链接、锚点、术语和计数一起验。

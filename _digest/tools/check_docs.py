@@ -240,6 +240,32 @@ def check_counts() -> None:
                         add("counts", rel(p), i, f"'{m.group(0)}' but repo has {expected[key]} {key.replace('_', '-')} skills")
 
 
+# ---------------------------------------------------------------- 4b. figures
+def check_figures() -> None:
+    """Every SVG lives in an allowed home and is referenced from a page."""
+    # A FAQ answer owns its visuals: those SVGs live one level deeper, in
+    # _faq_on_digest/NN_slug/figures/, so the shared figures/ stays digest-only.
+    figures = set(glob.glob(os.path.join(ROOT, "_digest", "figures", "*.svg")))
+    faq_figures = set(glob.glob(os.path.join(ROOT, "_faq_on_digest", "*", "figures", "*.svg")))
+    figures |= faq_figures
+    referenced: set[str] = set()
+    for p in doc_files():
+        for m in LINK.finditer(read(p)):
+            target = m.group(1).split("#")[0]
+            if not target.lower().endswith(".svg"):
+                continue
+            resolved = os.path.normpath(os.path.join(os.path.dirname(p), unquote(target)))
+            referenced.add(resolved)
+            if os.path.exists(resolved) and resolved not in figures:
+                add("cross", rel(p), "-", f"SVG '{target}' is outside _digest/figures/ or a FAQ figures/ dir")
+    for p in sorted(figures - referenced):
+        add("cross", rel(p), "-", "figure is not referenced by any page")
+    for p in sorted(faq_figures):
+        r = rel(p)
+        if not re.fullmatch(r"_faq_on_digest/\d\d_[^/]+/figures/[^/]+\.svg", r):
+            add("cross", r, "-", "FAQ figure must live at _faq_on_digest/NN_slug/figures/")
+
+
 # ---------------------------------------------------------------- 5. facts
 def check_facts() -> None:
     setup = read(os.path.join(ROOT, "skills/setup-pstack/SKILL.md"))
@@ -417,18 +443,6 @@ def check_facts() -> None:
             stripped = re.sub(r"`[^`]*`", "", LINK.sub("", line))
             if re.search(r"https?://", stripped):
                 add("cross", r, i, "external URL outside _digest/landscape/ and _change_log/")
-
-    # Every figure must be referenced, and every reference must resolve.
-    figure_dir = os.path.join(ROOT, "_digest", "figures")
-    svgs = {os.path.basename(p) for p in glob.glob(os.path.join(figure_dir, "*.svg"))}
-    referenced: set[str] = set()
-    for p in doc_files():
-        for m in re.finditer(r"!\[[^\]]*\]\(([^)\s]+)\)", read(p)):
-            referenced.add(os.path.basename(m.group(1)))
-    for name in sorted(svgs - referenced):
-        add("cross", f"_digest/figures/{name}", "-", "figure is not referenced by any page")
-    for name in sorted(referenced - svgs):
-        add("cross", "_digest/figures", "-", f"referenced figure {name} does not exist")
 
     # Every numbered FAQ directory must appear in the FAQ index, with no gaps.
     faq_dirs = sorted(
@@ -723,6 +737,7 @@ def main() -> int:
         print("! guard skipped (--no-git): non-underscore paths were NOT compared to origin/main")
     check_links_and_anchors()
     check_counts()
+    check_figures()
     check_facts()
     check_contract()
     check_terms()

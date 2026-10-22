@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-label="按能力层选择安装范围">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 12px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; fill: #334155; }
+      .side { font-size: 12px; fill: #7c3aed; }
+    </style>
+  </defs>
+  <rect width="960" height="620" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" class="t h">先选一层能力，再决定装多少</text>
+  <text x="480" y="64" text-anchor="middle" class="t s">从轻到重；前四层都能单独用，只有完整 mode 需要全量</text>
+
+  <text x="58" y="150" text-anchor="middle" class="t side">轻</text>
+  <line x1="58" y1="168" x2="58" y2="540" stroke="#c4b5fd" stroke-width="1.6"/>
+  <path d="M 58 552 L 53 540 L 63 540 z" fill="#c4b5fd"/>
+  <text x="58" y="580" text-anchor="middle" class="t side">重</text>
+
+  <rect x="110" y="92" width="740" height="86" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="130" y="120" class="t bt">1 · 写作纪律</text>
+  <text x="130" y="146" class="t mono">unslop · technical-writing · bro · ketchup</text>
+  <text x="130" y="166" class="t bs">最小：unslop；technical-writing 依赖 unslop</text>
+
+  <rect x="110" y="188" width="740" height="86" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="130" y="216" class="t bt">2 · 理解与解释</text>
+  <text x="130" y="242" class="t mono">how · why · teach · recall</text>
+  <text x="130" y="262" class="t bs">teach 依赖 how + why；blast-radius 还要 arena 与 unslop</text>
+
+  <rect x="110" y="284" width="740" height="86" rx="12" fill="#faf5ff" stroke="#e9d5ff"/>
+  <text x="130" y="312" class="t bt">3 · 设计与对抗评审</text>
+  <text x="130" y="338" class="t mono">architect · arena · interrogate</text>
+  <text x="130" y="358" class="t bs">architect 依赖 arena + how</text>
+
+  <rect x="110" y="380" width="740" height="86" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="130" y="408" class="t bt">4 · 验证与交付</text>
+  <text x="130" y="434" class="t mono">create-verification-skill · maintain-verification-skill</text>
+  <text x="130" y="454" class="t bs">benchmark-checklist · show-me-your-work；两个验证 skill 成对使用</text>
+
+  <rect x="110" y="476" width="740" height="86" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="130" y="504" class="t bt">5 · 完整 mode 流程</text>
+  <text x="130" y="530" class="t mono">poteto-mode + 全部 principle-* + 大多数其他 skill</text>
+  <text x="130" y="550" class="t bs">playbook 会在步骤里点名它们；缺一个就走不到那一步</text>
+
+  <rect x="150" y="582" width="660" height="30" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="480" y="602" text-anchor="middle" class="t bs">只试一个能力时，单点 skill 比残缺的 mode 更稳。</text>
+</svg>

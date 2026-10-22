@@ -39,7 +39,7 @@
 
 源码：[`skills/poteto-mode/SKILL.md#writing-the-reply`](../../skills/poteto-mode/SKILL.md#writing-the-reply)。
 
-## 三种文字面，三种规则
+## 四类文字，四条规则
 
 不是所有文字都用同一套：
 
