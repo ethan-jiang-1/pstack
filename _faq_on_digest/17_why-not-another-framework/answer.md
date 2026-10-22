@@ -11,6 +11,8 @@
 
 pstack 不是这些工具的超集，它甚至明确不写 spec。选错层，功能再多你也用不上。
 
+**想看它具体擅长什么：** [七个局面](./strength-00-index.md) 把机制落到场景里；[什么时候划算](./when-it-pays.md) 给一个两周试用方案。
+
 ## 三种路线
 
 | 路线 | 意图放在哪 | 完成怎么收口 | 代表 | 主要代价 |
@@ -109,6 +111,8 @@ pstack 里离它最近的是三样，但都不是同一件事：
 
 ## 继续阅读
 
+- [七个具体局面](./strength-00-index.md)：pstack 到底替人挡了什么
+- [什么时候划算](./when-it-pays.md)：五个信号、五个不适合、两周试用
 - [同类做法](../../_digest/landscape/alternatives.md)：带来源强度的对比图景
 - [反面的声音](../../_digest/landscape/critiques.md)：对 pstack 的七条批评
 - [共鸣与分歧](../../_digest/landscape/corroboration.md)：六个赌注的外部印证

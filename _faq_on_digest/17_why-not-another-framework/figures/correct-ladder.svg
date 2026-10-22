@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="修复重复错误的层级阶梯">
+  <defs>
+    <marker id="f6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11.5px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
+    </style>
+  </defs>
+  <rect width="960" height="520" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" class="t h">在能生效的最高层修</text>
+  <text x="480" y="62" text-anchor="middle" class="t s">同一个错出现两次，就不再是判断失误，而是结构漏洞</text>
+
+  <line x1="92" y1="390" x2="92" y2="150" stroke="#c4b5fd" stroke-width="1.6" marker-end="url(#f6a)"/>
+  <text x="78" y="280" text-anchor="middle" class="t bs" style="fill:#7c3aed" transform="rotate(-90 78 280)">越高越难绕过</text>
+
+  <rect x="120" y="372" width="380" height="54" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="138" y="396" class="t bt">文档 / agent 规则（最后）</text>
+  <text x="138" y="416" class="t bs">跳过它不会有东西失败；只写判断类教训</text>
+
+  <rect x="120" y="306" width="380" height="54" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="138" y="330" class="t bt">测试</text>
+  <text x="138" y="350" class="t bs">行为坏了就红；不测实现细节</text>
+
+  <rect x="120" y="240" width="380" height="54" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="138" y="264" class="t bt">类型 / lint</text>
+  <text x="138" y="284" class="t bs">错误信息直接说该用哪个文件、类型、函数</text>
+
+  <rect x="120" y="174" width="380" height="54" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="138" y="198" class="t bt">架构</text>
+  <text x="138" y="218" class="t bs">每份状态一个 owner；删掉会被抄走的旧写法</text>
+
+  <rect x="540" y="100" width="360" height="326" rx="12" fill="#faf5ff" stroke="#e9d5ff"/>
+  <text x="560" y="128" class="t bt">每条新检查都要证明</text>
+  <text x="560" y="160" class="t bs">在一个真实的历史错误上</text>
+  <text x="560" y="180" class="t bs">先跑失败，再在现行代码上跑过。</text>
+  <text x="560" y="210" class="t bs">本地和 CI 跑同一条命令。</text>
+  <text x="560" y="244" class="t bt">例外</text>
+  <text x="560" y="268" class="t bs">写在出错行上：</text>
+  <text x="560" y="288" class="t bs">原因、到期时间、人的批准。</text>
+  <text x="560" y="322" class="t bt">最后维护一张表</text>
+  <text x="560" y="346" class="t bs">每条规则配一个强制它的东西；</text>
+  <text x="560" y="366" class="t bs">没有强制物的规则，是重复，</text>
+  <text x="560" y="386" class="t bs">按最高层再修一次。</text>
+
+  <text x="480" y="470" text-anchor="middle" class="t bs">规则写在文档里，下一个 agent 可以看不到；写在类型、lint、测试里，它绕不过去。</text>
+</svg>

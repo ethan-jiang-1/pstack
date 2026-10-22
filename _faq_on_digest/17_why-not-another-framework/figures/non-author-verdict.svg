@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="作者自证与非作者 verdict 的区别">
+  <defs>
+    <marker id="f3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 12px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
+      .x { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+      .ok { font-size: 13px; font-weight: 700; fill: #15803d; }
+    </style>
+  </defs>
+  <rect width="960" height="500" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" class="t h">作者自证不算 verdict</text>
+  <text x="480" y="62" text-anchor="middle" class="t s">只有没写这份代码的人，像用户一样跑过，才算</text>
+
+  <rect x="50" y="96" width="330" height="300" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="70" y="126" class="t bt">作者侧</text>
+  <text x="70" y="162" class="t bs">"我测过了"</text>
+  <text x="70" y="192" class="t bs">单测：mock 了 API</text>
+  <text x="70" y="222" class="t bs">CI：绿</text>
+  <text x="70" y="252" class="t bs">bot：approve</text>
+  <text x="70" y="292" class="t x">都不是 verdict</text>
+  <text x="70" y="322" class="t bs">作者检查的是</text>
+  <text x="70" y="342" class="t bs">"我想建的东西"。</text>
+
+  <rect x="620" y="96" width="290" height="300" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="640" y="126" class="t bt">非作者 verifier</text>
+  <text x="640" y="162" class="t bs">用 control skill 驱动</text>
+  <text x="640" y="184" class="t bs">真实 UI / CLI / API</text>
+  <text x="640" y="214" class="t bs">parent against head</text>
+  <text x="640" y="244" class="t mono">PASS / PASS+NOTES / FAIL</text>
+  <text x="640" y="284" class="t ok">只有这个算数</text>
+  <text x="640" y="314" class="t bs">它检查的是</text>
+  <text x="640" y="334" class="t bs">"跑起来对不对"。</text>
+
+  <line x1="380" y1="246" x2="620" y2="246" stroke="#475569" stroke-width="1.6" marker-end="url(#f3a)"/>
+  <text x="500" y="236" text-anchor="middle" class="t bs">PR head</text>
+
+  <rect x="220" y="420" width="520" height="48" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="480" y="442" text-anchor="middle" class="t bs">verifier 打开真实表面，发现空状态是空白的；</text>
+  <text x="480" y="460" text-anchor="middle" class="t bs">作者的单测因为 mock 了 API，一直是绿的。</text>
+</svg>

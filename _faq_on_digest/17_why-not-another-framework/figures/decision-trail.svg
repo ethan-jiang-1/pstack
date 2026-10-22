@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="decision trail 与 transcript 审计">
+  <defs>
+    <marker id="f7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; fill: #334155; }
+    </style>
+  </defs>
+  <rect width="960" height="500" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" class="t h">长任务：轨迹要能被别人审计</text>
+  <text x="480" y="62" text-anchor="middle" class="t s">decisions.tsv 只追加；交回前用 transcript 对一遍；再让不同模型家族复查</text>
+
+  <rect x="35" y="96" width="215" height="310" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="55" y="122" class="t bt">transcript</text>
+  <text x="55" y="150" class="t mono">user: fix the migration</text>
+  <text x="55" y="172" class="t mono">tool: run tests</text>
+  <text x="55" y="194" class="t mono">assistant: skipped...</text>
+  <text x="55" y="216" class="t mono">tool: verify --live</text>
+  <text x="55" y="238" class="t mono">assistant: done</text>
+  <text x="55" y="278" class="t bs">它是原始记录，</text>
+  <text x="55" y="298" class="t bs">不是总结。</text>
+  <text x="55" y="330" class="t bs">审计看的是</text>
+  <text x="55" y="350" class="t bs">"行 vs 实际发生"。</text>
+
+  <rect x="285" y="96" width="410" height="310" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="305" y="122" class="t bt">decisions.tsv</text>
+  <text x="305" y="148" class="t mono">ts  phase  decision  why</text>
+  <text x="305" y="164" class="t mono">    evidence  result</text>
+  <text x="305" y="192" class="t mono">09:02 frame  count work  size</text>
+  <text x="305" y="208" class="t mono">    commit a1b2  found 5</text>
+  <text x="305" y="236" class="t mono">11:15 widget  move styles  keep</text>
+  <text x="305" y="252" class="t mono">    commit 7c21  diff 0</text>
+  <text x="305" y="280" class="t mono">12:30 widget  drop helper  blank</text>
+  <text x="305" y="296" class="t mono">    worktree     reverted</text>
+  <text x="305" y="328" class="t bs">evidence 是指针：commit、PR、</text>
+  <text x="305" y="346" class="t bs">file:line、artifact；不是一段话。</text>
+  <text x="305" y="374" class="t bs">错误不删，写新行覆盖。</text>
+
+  <rect x="725" y="96" width="200" height="310" rx="10" fill="#faf5ff" stroke="#e9d5ff"/>
+  <text x="745" y="122" class="t bt">不同模型家族</text>
+  <text x="745" y="148" class="t bs">读 log + transcript</text>
+  <text x="745" y="178" class="t bs">找：</text>
+  <text x="745" y="200" class="t bs">弱证据</text>
+  <text x="745" y="220" class="t bs">没证明的验证</text>
+  <text x="745" y="240" class="t bs">事后看很冒险的选择</text>
+  <text x="745" y="260" class="t bs">随手扫会漏的缺口</text>
+  <text x="745" y="294" class="t bs">回复末尾给</text>
+  <text x="745" y="314" class="t bt">Attention</text>
+  <text x="745" y="338" class="t bs">"No flags" 也可以。</text>
+
+  <line x1="250" y1="250" x2="285" y2="250" stroke="#475569" stroke-width="1.4" marker-end="url(#f7a)"/>
+  <text x="267" y="240" text-anchor="middle" class="t bs">审计</text>
+  <line x1="695" y1="250" x2="725" y2="250" stroke="#475569" stroke-width="1.4" marker-end="url(#f7a)"/>
+  <text x="710" y="240" text-anchor="middle" class="t bs">复查</text>
+
+  <text x="480" y="456" text-anchor="middle" class="t bs">总结可以写得通顺；轨迹必须能被别人沿着指针走一遍。这就是 verdict 之外的另一个收口。</text>
+</svg>
