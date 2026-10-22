@@ -46,10 +46,15 @@
 | 6.1 | `correct` | `skills/correct/SKILL.md` |
 | 6.2 | `reflect` | `skills/reflect/SKILL.md` |
 | 6.3 | `encode-lessons-in-structure`；`create-verification-skill` / `maintain-verification-skill` 与 feature map | 对应 SKILL.md |
+| 7.1 | 不写 spec；prompt 五项、plan 文件、brief 三处意图 | `README.md#why-are-there-no-planning-skills`、`docs/guide/02-poteto-mode.md`、`playbooks/multi-phase-plan.md`、`playbooks/orchestrate.md#The brief` |
+| 7.2 | 单一手动 router；步骤进 todo；`skip` | `skills/poteto-mode/SKILL.md#Playbooks`、`#Non-negotiables` |
+| 7.3 | 非作者 verdict、patch-id、连续段 | `playbooks/shipping.md` 第 1–3 步 |
+| 7.4 | 拥有流程但保留单点：mode、`figure-it-out`、`sharpen` | `skills/poteto-mode/SKILL.md`、`skills/figure-it-out/SKILL.md`、`skills/sharpen/SKILL.md` |
+| 7.5 | 买什么 / 不买什么 | 7.1–7.4 的源码，加 `_digest/system/harness-portability.md` |
 
 ## 明确不覆盖
 
-- **spec**：pstack 不写 spec。`docs/guide/02-poteto-mode.md` 的原话是 "You don't write a spec"；根 `README.md` 说 "the best spec is code"。手册只讲 prompt 五项和 `multi-phase-plan` 的计划文件。
+- **spec**：pstack 不写 spec。`docs/guide/02-poteto-mode.md` 的原话是 "You don't write a spec"；根 `README.md` 说 "the best spec is code"。手册只讲 prompt 五项、`multi-phase-plan` 的计划文件和 brief；第 7 章解释为什么不写 spec。
 - **发布 / 灰度 / 回滚 / 发布后监控**：pstack 停在 verified landing。部署只是 **Always pause** 里的一个不可逆动作（`skills/poteto-mode/SKILL.md#Autonomy`）。
 
 这些话题如果出现在别的方法里，不要写成 pstack 的能力；手册里只保留一句边界说明。

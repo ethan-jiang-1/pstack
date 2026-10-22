@@ -23,7 +23,7 @@
 
 教程后导航：`tutorial/after-tutorial.md`。
 
-## 手册：6 章
+## 手册：7 章
 
 | 章 | 单元 | 主要源码 |
 |---|---|---|
@@ -33,6 +33,7 @@
 | 4 验证与 verdict | 4.1 tdd；4.2 prove-it-works；4.3 benchmark-checklist；4.4 verdict / patch-id / contiguous run | `tdd`、`prove-it-works`、`benchmark-checklist`、`shipping.md` |
 | 5 评审与落地 | 5.1 interrogate；5.2 no-comments；5.3 shipping；5.4 babysit / session pickup / pause safely | `interrogate`、`no-comments`、`shipping.md`、`babysit.md`、`session-pickup.md`、`pause-safely.md` |
 | 6 环境 | 6.1 correct；6.2 reflect；6.3 encode-lessons-in-structure + create/maintain-verification-skill | `correct`、`reflect`、`encode-lessons-in-structure`、`create-verification-skill` |
+| 7 定位 | 7.1 不写 spec；7.2 单一手动 router；7.3 非作者 verdict；7.4 拥有流程但保留单点；7.5 买什么 / 不买什么 | `README.md#why-are-there-no-planning-skills`、`poteto-mode`、`shipping.md`、`figure-it-out`、`sharpen` |
 
 ## 明确不覆盖
 

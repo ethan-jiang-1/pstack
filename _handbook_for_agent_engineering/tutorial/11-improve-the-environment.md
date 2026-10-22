@@ -56,4 +56,4 @@ pstack 用两个 skill 处理它们：`correct` 改仓库，让一类错误不�
 
 ## 下一段
 
-[教程之后](./after-tutorial.md)：按卡点查手册的六章。
+[教程之后](./after-tutorial.md)：按卡点查手册的七章。

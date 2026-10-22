@@ -1,6 +1,6 @@
 # pstack 手册目录
 
-手册按 pstack 的机制组织。不要顺读；从你卡住的地方进入，拿到一个 skill、playbook 或字段，再回到工作。
+手册按 pstack 的机制与取舍组织。不要顺读；从你卡住的地方进入，拿到一个 skill、playbook 或字段，再回到工作。
 
 > 只使用 pstack 的 skill、playbook、字段、角色与状态；没有 pstack 依据的章节不建。结构见 [PLAN.md](../PLAN.md)，术语见 [CONTEXT.md](../CONTEXT.md)。
 
@@ -29,8 +29,10 @@
 | 同一个错误反复出现 | [6.1 correct](./evolve-the-environment.md) | 一条会失败的检查 |
 | 会话经验留不下来 | [6.2 reflect](./evolve-the-environment.md) | Accepted / Rejected / Backlog |
 | 能编码的规则还停留在文字 | [6.3 encode-lessons-in-structure](./evolve-the-environment.md) | 结构约束或验证 skill |
+| 不知道为什么没有 spec、router 为什么是手动的 | [7.1 不写 spec](./positioning.md) / [7.2 单一手动 router](./positioning.md) | 取舍与代价 |
+| 不知道 verdict 为什么必须非作者、流程为什么保留单点 | [7.3 非作者 verdict](./positioning.md) / [7.4 拥有流程但保留单点](./positioning.md) | 取舍与边界 |
 
-## 六章
+## 七章
 
 ### [1 定义：prompt、mode 与 todo](./define.md)
 
@@ -72,10 +74,18 @@
 6.2 `reflect`。
 6.3 `encode-lessons-in-structure` 与验证 skill。
 
+### [7 定位：pstack 为什么长成这样](./positioning.md)
+
+7.1 不写 spec：code 是事实源。
+7.2 单一手动 router。
+7.3 非作者 verdict：为什么必须不是作者。
+7.4 拥有流程，但保留单点。
+7.5 一张表：买什么，不买什么。
+
 ## 怎么读
 
 1. 先看卡点表，找到最接近的一行。
 2. 读对应单元，拿走 skill 名、字段或判断规则。
 3. 只有需要完整机制、例外或源码位置时，再读同章其他单元。
 4. 教程是另一条读法，见 [教程地图](../tutorial/README.md)。
-5. 需要机制层解释（为什么这样拆、源码位置、代价）时，去 [系统总览](../../_digest/system/README.md) 与 [机制索引](../../_digest/patterns/README.md)；需要按当下情境做决定时，去 [FAQ](../../_faq_on_digest/README.md)。手册只讲 pstack 的概念与用法，不重复这两层。
+5. 需要机制层解释（为什么这样拆、源码位置、代价）时，去 [系统总览](../../_digest/system/README.md) 与 [机制索引](../../_digest/patterns/README.md)；需要按当下情境做决定时，去 [FAQ](../../_faq_on_digest/README.md)。手册只讲 pstack 的概念、用法与取舍，不重复这两层。

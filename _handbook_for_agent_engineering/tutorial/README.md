@@ -63,7 +63,7 @@
 | [`09` 用 interrogate 评审](./09-review-for-merge.md) | 多模型评审与四桶 | 一个 lead verdict |
 | [`10` 把验证过的一段栈落地](./10-land-the-verified-run.md) | shipping / babysit | 一段 contiguous verified run |
 | [`11` 用 correct 与 reflect 改环境](./11-improve-the-environment.md) | 结构约束与 skill 修改 | 一条会失败的检查或一次 reflect 结论 |
-| [`教程之后`](./after-tutorial.md) | 按卡点查手册 | 六章入口 |
+| [`教程之后`](./after-tutorial.md) | 按卡点查手册 | 七章入口 |
 
 ## 与手册的关系
 

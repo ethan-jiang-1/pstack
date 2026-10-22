@@ -373,3 +373,4 @@ plan 文件是让 owner 一行一行跑、让 operator 从证据审的 checklist
 - [教程 01：从一句模糊的话开始](../tutorial/01-define.md)
 - [教程 02：给共同语言一个位置](../tutorial/02-playbook-steps-into-todo.md)
 - [术语表：prompt 的五项、playbook、brief、plan 文件](../CONTEXT.md)
+- [定位：为什么没有 spec、为什么 router 是手动的](./positioning.md)

@@ -150,3 +150,5 @@ PR 绿了，bot approve 了，作者说"我测过了"。这三样都不是 verdi
 ## 本章与 pstack 的边界
 
 pstack 没有额外的验证层名字；它就是 `tdd`、`prove-it-works`、`benchmark-checklist`、`shipping` 的 verdict。直接用这些 skill 名和字段名。
+
+verdict 为什么必须由非作者给出、为什么只落地连续段，见 [第 7 章 7.3](./positioning.md)。

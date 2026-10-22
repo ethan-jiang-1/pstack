@@ -152,3 +152,5 @@ pstack 停在 verified landing。部署、灰度、回滚、发布后监控不�
 ## 本章与 pstack 的边界
 
 pstack 到落地为止。本章只讲 `interrogate`、`no-comments`、`shipping`、`babysit`、`session pickup`、`pause safely`；部署是 Always pause，不是本章的流程。
+
+shipping 的取舍见 [第 7 章 7.3/7.4](./positioning.md)。

@@ -46,6 +46,7 @@ NNNN-{descriptor}.md
 | [0008](./0008-faq-completeness.md) | 补数据与隐私、团队试点两条 FAQ；09/10/11 复用 digest 图；05 补语言说明 |
 | [0009](./0009-spec-driven-landscape.md) | 重写 FAQ 17：SpecKit / OpenSpec / grill-me / Superpowers / BMAD 的对比图景与来源登记 |
 | [0010](./0010-strength-series.md) | 把 pstack 的擅长场景拆成七个单页，每页一图；补适用信号与两周试用 |
+| [0011](./0011-handbook-positioning.md) | 手册新增第 7 章「定位与取舍」；入口、PLAN、PROVENANCE 同步到七章 |
 
 ## 目录结构
 
@@ -63,6 +64,7 @@ _change_log/
 ├── 0008-faq-completeness.md       # 数据边界、团队试点与复用图
 ├── 0009-spec-driven-landscape.md  # spec-first 同类框架对比图景
 ├── 0010-strength-series.md        # pstack 擅长场景的七个单页
+├── 0011-handbook-positioning.md   # 手册第 7 章：定位与取舍
 └── 后续每次同步按编号递增
 ```
 
