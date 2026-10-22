@@ -23,6 +23,12 @@
 | 第一次用 pstack，想知道一次任务怎样从 prompt 走到落地 | [教程](./tutorial/README.md) | 一条连续路径：prompt 五项 → mode/playbook → todo → architect/tdd → brief → verdict → shipping → correct/reflect |
 | 已经用过，想查某个机制 | [手册](./manual/README.md) | 按机制组织的源码解释与操作边界 |
 
+## 与 `docs/guide/` 的分工
+
+pstack 自带的 [`docs/guide/`](../docs/guide/README.md) 是英文操作教程，面向"今天要跑一遍"的读者；本手册是中文的概念与用法教程，讲每个机制怎么用、字段与边界是什么。手册把 guide 当来源引用，但不复制它的流程步骤。两者说法不一致时，以 `skills/**/SKILL.md` 和 guide 为准，改手册。
+
+guide 与 digest 的分工见 [digest README](../_digest/README.md) 里「与 `docs/guide/` 的分工」一节。
+
 ## 教程
 
 教程从 [00 用 prompt 说清一件事](./tutorial/00-start-here.md) 走到 `11`，每页只处理一个 pstack 机制，并给出来源：

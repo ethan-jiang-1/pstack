@@ -10,6 +10,7 @@ Checks, in order:
   6. contract    page section contracts from _digest/MAINTAINING.md
   7. terms       handbook banned terms from _handbook_for_agent_engineering/STYLE.md
   8. cross       handbook links into _digest and _faq_on_digest
+  9. coverage    every non-principle skill / playbook / principle has a page or index row
 
 Usage: python3 _digest/tools/check_docs.py [--no-git]
 Exit code 0 means every check passed. Each finding prints as
@@ -62,18 +63,21 @@ def repo_text(paths):
 
 
 # ---------------------------------------------------------------- 1. guard
+def git_paths(args: list[str]) -> list[str]:
+    """Paths from a git command. `-z` keeps names containing spaces intact."""
+    raw = subprocess.run(
+        ["git", *args],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    ).stdout
+    return [p for p in raw.split("\0") if p]
+
+
 def check_guard(no_git: bool) -> None:
     if no_git:
         return
     try:
-        out = subprocess.run(
-            ["git", "diff", "--name-only", "origin/main"],
-            cwd=ROOT, capture_output=True, text=True, check=True,
-        ).stdout.split()
-        out += subprocess.run(
-            ["git", "ls-files", "--others", "--exclude-standard"],
-            cwd=ROOT, capture_output=True, text=True, check=True,
-        ).stdout.split()
+        out = git_paths(["diff", "--name-only", "-z", "origin/main"])
+        out += git_paths(["ls-files", "--others", "--exclude-standard", "-z"])
     except subprocess.CalledProcessError as e:  # pragma: no cover - needs origin/main
         add("guard", "git", "-", f"cannot diff against origin/main: {e.stderr.strip()}")
         return
@@ -657,6 +661,55 @@ def relinks(text: str) -> bool:
     return bool(re.search(r"\]\([^)]*_digest/", text) or re.search(r"\]\([^)]*_faq_on_digest/", text))
 
 
+# ---------------------------------------------------------------- 9. coverage
+def index_links(page: str, pattern: str) -> set[str]:
+    return set(re.findall(pattern, read(os.path.join(ROOT, page))))
+
+
+def check_coverage() -> None:
+    """Upstream artifacts and the pages or index rows that interpret them must agree."""
+    skill_dirs = {
+        os.path.basename(p.rstrip(os.sep))
+        for p in glob.glob(os.path.join(ROOT, "skills", "*", ""))
+        if os.path.isdir(p) and not os.path.basename(p.rstrip(os.sep)).startswith("principle-")
+    }
+    skill_pages = {
+        os.path.splitext(os.path.basename(p))[0]
+        for p in glob.glob(os.path.join(ROOT, "_digest", "skills", "*.md"))
+        if os.path.basename(p) != "README.md"
+    }
+    for name in sorted(skill_dirs - skill_pages):
+        add("coverage", f"_digest/skills/{name}.md", "-", "upstream non-principle skill has no page")
+    for name in sorted(skill_pages - skill_dirs):
+        add("coverage", f"_digest/skills/{name}.md", "-", "page has no upstream non-principle skill")
+
+    playbooks = {
+        os.path.basename(p)
+        for p in glob.glob(os.path.join(ROOT, "skills", "poteto-mode", "playbooks", "*.md"))
+    }
+    indexed_playbooks = {
+        f"{name}.md"
+        for name in index_links("_digest/playbooks/README.md", r"playbooks/([a-z0-9-]+)\.md")
+    }
+    for name in sorted(playbooks - indexed_playbooks):
+        add("coverage", "_digest/playbooks/README.md", "-", f"playbook '{name}' missing from index")
+    for name in sorted(indexed_playbooks - playbooks):
+        add(
+            "coverage", "_digest/playbooks/README.md", "-",
+            f"index names '{name}', not in skills/poteto-mode/playbooks/",
+        )
+
+    principles = {
+        os.path.basename(p.rstrip(os.sep))
+        for p in glob.glob(os.path.join(ROOT, "skills", "principle-*", ""))
+    }
+    indexed_principles = index_links("_digest/principles/README.md", r"skills/(principle-[a-z0-9-]+)")
+    for name in sorted(principles - indexed_principles):
+        add("coverage", "_digest/principles/README.md", "-", f"principle '{name}' missing from index")
+    for name in sorted(indexed_principles - principles):
+        add("coverage", "_digest/principles/README.md", "-", f"index names '{name}', not in skills/")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument(
@@ -675,6 +728,7 @@ def main() -> int:
     check_terms()
     check_orphans()
     check_cross()
+    check_coverage()
     for f in findings:
         print(f)
     total, principles, model_invoked, playbooks = count_skills()

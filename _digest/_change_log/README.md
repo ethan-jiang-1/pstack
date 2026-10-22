@@ -40,6 +40,7 @@ NNNN-{descriptor}.md
 | [0002](./0002-0.15.25-validation.md) | 0.15.25 消化层自检：结构重复、死引用、计数与脚本漏检的修复记录 |
 | [0003](./0003-external-corroboration.md) | 首次引入外部材料：立 `_digest/landscape/` 一层，登记来源与强度，三棵树同步补外部对照 |
 | [0004](./0004-review-fixes.md) | 26 个未推送提交的全量 review 修复：幻影引用、跨页矛盾、分级对齐、文件名遗留、脚本 bug |
+| [0005](./0005-coverage-and-guard.md) | 覆盖检查与守卫加固：三组集合等式进脚本；手册入口补与 `docs/guide/` 的分工 |
 
 ## 目录结构
 
@@ -51,6 +52,7 @@ _change_log/
 ├── 0002-0.15.25-validation.md     # 0.15.25 消化层自检
 ├── 0003-external-corroboration.md # 外部材料与来源登记处
 ├── 0004-review-fixes.md           # 未推送批次的全量 review 修复
+├── 0005-coverage-and-guard.md     # 覆盖检查、守卫 NUL 分隔、手册与 guide 的分工
 └── 后续每次同步按编号递增
 ```
 
@@ -87,7 +89,7 @@ _change_log/
    python3 _digest/tools/check_docs.py
    ```
 
-   它检查八类：下划线守卫、链接（含引用式）、锚点、计数、事实（模型 slug、role line 取值、brief 字段、playbook 骨架计数）、页面契约（含 `landscape/` 页）、手册禁止词、跨树连线（孤儿页、图引用、FAQ 编号）。退出码 0 才能提交。
+   它检查九类：下划线守卫、链接（含引用式）、锚点、计数、事实（模型 slug、role line 取值、brief 字段、playbook 骨架计数）、页面契约（含 `landscape/` 页）、手册禁止词、跨树连线（孤儿页、图引用、FAQ 编号）、覆盖（非 principle skill 与单页，playbook / principle 与索引行）。退出码 0 才能提交。
 
 7. 提交并推送：
 

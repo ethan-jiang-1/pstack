@@ -81,7 +81,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
    python3 _digest/tools/check_docs.py
    ```
 
-   退出码 0 才能提交。脚本检查八类：下划线守卫、链接（含引用式）、锚点、计数、事实（模型 slug 与 role line 取值）、页面必备小节、手册禁止词、手册到另两层的连线。`--no-git` 会跳过守卫并以退出码 2 结束，避免"跳过了守卫"被误当成通过。详见 [`_change_log/0002-0.15.25-validation.md`](./_change_log/0002-0.15.25-validation.md#新增的检查脚本)。
+   退出码 0 才能提交。脚本检查九类：下划线守卫、链接（含引用式）、锚点、计数、事实（模型 slug 与 role line 取值）、页面必备小节、手册禁止词、手册到另两层的连线、覆盖（非 principle skill ↔ 单页，playbook / principle ↔ 索引行）。`--no-git` 会跳过守卫并以退出码 2 结束，避免"跳过了守卫"被误当成通过。详见 [`_change_log/0002-0.15.25-validation.md`](./_change_log/0002-0.15.25-validation.md#新增的检查脚本)。
 
 7. 提交并推送两条线。
 
