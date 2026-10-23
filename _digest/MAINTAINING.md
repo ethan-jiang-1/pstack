@@ -167,7 +167,7 @@ FAQ 首页同时承担两件事，两者不能重复：表格给每个问题的*
 - 允许批评，但批评必须指向具体机制或代价，并给出证据位置。不写"感觉""可能不太好"。
 - 不复制 pstack 的行为规则。解释"为什么这样定"，规则本身让读者去读 `SKILL.md`。
 - 不把会变的东西写成永恒事实：skill 数、模型 slug、默认预算、上游版本都要带日期或版本号。**计数的权威值由脚本现算**：索引页写带基线的数字；机制页只有在数字本身是论点时才写（例如"54 个 skill 对 23 个 playbook"），否则写"多个"或指向索引页。任何写出的数字都会被 `tools/check_docs.py` 对源码重数，不一致即失败。
-- 三层之间要连线：`_digest` 往 FAQ 与 handbook 连，FAQ 往 `_digest` 与 handbook 连，handbook 的入口页往 `_digest` 与 FAQ 连。手册只讲用法，读者要知道"为什么会这样"或"我现在该怎么办"时必须有路可走。
+- **三层各自自说明。** 每个下划线目录必须能独立回答自己的问题；同一目录内部可以自由连接。跨目录链接只能作为延伸阅读，不能成为理解本页的前提。手册只讲用法，读者要知道"为什么会这样"或"我现在该怎么办"时可以有路可走，但不能只有那条路。
 - 引用来源优先用相对链接指向源码文件；行号会漂移，页码内用小节名定位。
 - 外部来源只进 `_digest/landscape/` 与 `_change_log/`。FAQ 与手册提到外部结论时写一句判断并链过去，不写 URL、不复制来源清单；`system/` 与 `patterns/` 同理，最多一句。
 
@@ -179,7 +179,7 @@ FAQ 首页同时承担两件事，两者不能重复：表格给每个问题的*
 4. handbook 只讲 pstack 自身的概念，不引入外部方法。
 5. 新增或删除非 principle 的 pstack skill 时，三处必须同时改：`_digest/skills/README.md`、对应单页、`_change_log` 的最新记录；`principle-*` 没有单页，改 `_digest/principles/README.md` 和 change-log 计数。
 6. 所有相对链接与锚点在提交前由 `tools/check_docs.py` 验过，不靠人工点开。系统页要有"一句话 / 边界 / 关键洞察 / 源码"，机制页要有"代价（或边界）/ 关键洞察"，脚本会拦。
-7. 手册的入口页（`README.md`、`tutorial/README.md`、`manual/README.md`、`tutorial/after-tutorial.md`）至少各有一条指向 `_digest` 或 `_faq_on_digest` 的链接。
+7. 手册的入口页（`README.md`、`tutorial/README.md`、`manual/README.md`、`tutorial/after-tutorial.md`）至少各有一条指向 `_digest` 或 `_faq_on_digest` 的**延伸阅读**链接；它不是理解入口页的前提。
 8. 页面只描述当前状态，不写"某日已完成""评审已修正"这类写作过程记录；过程放 `_change_log`。
 9. `system/` 与 `patterns/` 的每句断言都要能落回 `skills/**/SKILL.md`；外部评价、同类对比、反面意见一律放 `landscape/`，不混进机制页。
 10. `landscape/` 每页每条结论都要标明来源强度并写出它在哪里不成立；外部 URL 只在 `_change_log` 的登记表里出现一次。

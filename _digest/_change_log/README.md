@@ -47,6 +47,7 @@ NNNN-{descriptor}.md
 | [0009](./0009-spec-driven-landscape.md) | 重写 FAQ 17：SpecKit / OpenSpec / grill-me / Superpowers / BMAD 的对比图景与来源登记 |
 | [0010](./0010-strength-series.md) | 把 pstack 的擅长场景拆成七个单页，每页一图；补适用信号与两周试用 |
 | [0011](./0011-handbook-positioning.md) | 手册新增第 7 章「定位与取舍」；入口、PLAN、PROVENANCE 同步到七章 |
+| [0012](./0012-self-contained-trees.md) | 三个下划线目录改为各自自说明；跨目录链接只作延伸阅读 |
 
 ## 目录结构
 
@@ -65,6 +66,7 @@ _change_log/
 ├── 0009-spec-driven-landscape.md  # spec-first 同类框架对比图景
 ├── 0010-strength-series.md        # pstack 擅长场景的七个单页
 ├── 0011-handbook-positioning.md   # 手册第 7 章：定位与取舍
+├── 0012-self-contained-trees.md   # 三个目录各自自说明
 └── 后续每次同步按编号递增
 ```
 

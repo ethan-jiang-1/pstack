@@ -6,7 +6,7 @@
 
 前六章讲 pstack 怎么工作；这一章讲它为什么这样拆。它不重复完整流程，只把四个取舍摆出来：不写 spec、单一手动 router、非作者 verdict、拥有流程但保留单点。每个单元先回指机制所在的章节，再讲它买什么、不买什么；没读过也能看懂，细节以那一章为准。
 
-外部框架的对照不在这里：见 [FAQ 17](../../_faq_on_digest/17_why-not-another-framework/answer.md) 与 digest 的 [同类做法](../../_digest/landscape/alternatives.md)。
+本章的四个取舍在手册内讲完；[FAQ 17](../../_faq_on_digest/17_why-not-another-framework/answer.md) 与 digest 的 [同类做法](../../_digest/landscape/alternatives.md) 只作延伸对照，不是理解本章的前提。
 
 ## 背后的判断：把信任放在落地，而不是规格
 
