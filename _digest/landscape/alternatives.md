@@ -8,7 +8,7 @@
 
 这一页开始引入 pstack 之外的具名框架。规则不变：**pstack 那一列可以逐条落回 `skills/`；外面那几列是别人的自述、评测或社区讨论，不是本仓库的断言。**
 
-来源强度与 URL 统一登记在 [`_change_log/0009-spec-driven-landscape.md`](../_change_log/0009-spec-driven-landscape.md)。读的时候先看强度：官方文档只能证明"它声称如此"，独立评测只能证明"在这个版本、这个任务上如此"，社区讨论只能证明"有人在吵这个"。
+来源强度与 URL 统一登记在 [`_change_log/local/0009-spec-driven-landscape.md`](../_change_log/local/0009-spec-driven-landscape.md)。读的时候先看强度：官方文档只能证明"它声称如此"，独立评测只能证明"在这个版本、这个任务上如此"，社区讨论只能证明"有人在吵这个"。
 
 ## 一张矩阵
 
@@ -129,4 +129,4 @@ pstack 的四个定义性选择：
 ## 来源
 
 - pstack 那一列：`skills/poteto-mode/SKILL.md`、`skills/arena/SKILL.md`、`skills/interrogate/SKILL.md`、`skills/poteto-mode/playbooks/shipping.md`、`README.md#why-are-there-no-planning-skills`。
-- 外部来源的 URL、强度与"它在哪里不成立"，统一登记在 [`_change_log/0009-spec-driven-landscape.md`](../_change_log/0009-spec-driven-landscape.md)。
+- 外部来源的 URL、强度与"它在哪里不成立"，统一登记在 [`_change_log/local/0009-spec-driven-landscape.md`](../_change_log/local/0009-spec-driven-landscape.md)。

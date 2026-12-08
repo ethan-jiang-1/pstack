@@ -102,4 +102,4 @@ pstack 的六个设计赌注，各自都有来自 pstack 之外的人独立得�
 ## 来源
 
 - 源码断言：`skills/poteto-mode/SKILL.md`、`skills/poteto-mode/playbooks/shipping.md`、`skills/arena/SKILL.md`、`skills/show-me-your-work/SKILL.md`、`skills/benchmark-checklist/SKILL.md`、`skills/correct/SKILL.md`。
-- 外部链接、它们各自的强度与局限，集中在 [`_change_log/0003-external-corroboration.md`](../_change_log/0003-external-corroboration.md) 维护。当前页只给判断，不重复引用清单。
+- 外部链接、它们各自的强度与局限，集中在 [`_change_log/local/0003-external-corroboration.md`](../_change_log/local/0003-external-corroboration.md) 维护。当前页只给判断，不重复引用清单。

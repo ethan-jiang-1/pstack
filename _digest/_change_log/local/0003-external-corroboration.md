@@ -1,10 +1,10 @@
-# Sync 0003: 外部材料的引入
+# 本地修订 0003: 外部材料的引入
 
 **日期**: 2026-10-20
 
 **上游版本**: `0.15.25`（`plugin.json`），未变化
 
-**同步窗口**: `6f131f1`（`origin/main` 的 tip），没有新的上游提交
+**上游位置**: `6f131f1`（`origin/main` 的 tip），没有新的上游提交
 
 **本地合入**: 无。本次只改三个下划线目录，首次把 pstack 之外的来源引入消化层
 
@@ -23,7 +23,7 @@
 | 位置 | 回答什么 | 可信度来源 | 被允许引用外部来源 |
 |---|---|---|---|
 | `_digest/system/`、`_digest/patterns/` | 系统怎样组织、为什么这样拆 | 源码 | **否**，只在需要时说一句并链到 `landscape/` |
-| [`_digest/landscape/`](../landscape/README.md) | 有没有独立证据、同类怎样、批评成立在哪 | 来源分级 | 是，本目录唯一一处 |
+| [`_digest/landscape/`](../../landscape/README.md) | 有没有独立证据、同类怎样、批评成立在哪 | 来源分级 | 是，本目录唯一一处 |
 | `_faq_on_digest/` | 我此刻该怎么做 | 结论对齐源码 | 间接，只链到 `landscape/` |
 | `_handbook_for_agent_engineering/` | pstack 的概念与用法 | pstack 源码，逐页映射 | 间接，每章一节「外部对照」给出判断与链接 |
 

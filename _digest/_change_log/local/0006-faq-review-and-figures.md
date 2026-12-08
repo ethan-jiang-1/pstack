@@ -1,10 +1,10 @@
-# Sync 0006: FAQ 全量审查与配图
+# 本地修订 0006: FAQ 全量审查与配图
 
 **日期**: 2026-10-22
 
 **上游版本**: `0.15.25`（`plugin.json`），未变化
 
-**同步窗口**: `6f131f1`（`origin/main` 的 tip），没有新的上游提交
+**上游位置**: `6f131f1`（`origin/main` 的 tip），没有新的上游提交
 
 **本地合入**: 无。本批只改三个下划线目录
 
@@ -21,7 +21,7 @@
 | `12_why-the-writing-rules` | 标题"三种文字面，三种规则"，表有四行 | 改为"四类文字，四条规则" |
 | `14_adapting-pstack` | 正文与 `question.md` 说"四条路径"，表有五条；`figure-it-out` 不是改造路径 | 表收敛为四条；`figure-it-out` 移到表前，作为"不要改造"的出口 |
 | `17_why-not-another-framework` | "第一种派生的第四种"指代错位，第四行是移植 | 改为"由它派生的验证问题" |
-| `15_is-it-over-engineered` | 30 分钟 / 1 小时的对比没有就近出处 | 补链到 [`landscape/critiques.md`](../landscape/critiques.md) |
+| `15_is-it-over-engineered` | 30 分钟 / 1 小时的对比没有就近出处 | 补链到 [`landscape/critiques.md`](../../landscape/critiques.md) |
 
 ## 新增图
 

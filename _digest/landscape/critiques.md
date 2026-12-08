@@ -94,4 +94,4 @@ pstack 对这个批评的回应不是辩解，是给了两个 skill：`automate-
 ## 来源
 
 - 源码侧：`skills/correct/SKILL.md`、`skills/principle-explain-the-number/SKILL.md`、`skills/automate-me/SKILL.md`、`skills/unslop/SKILL.md`、`skills/poteto-mode/playbooks/orchestrate.md`。
-- 外部批评的原始出处与它们各自的可信度，见 [`_change_log/0003-external-corroboration.md`](../_change_log/0003-external-corroboration.md)。
+- 外部批评的原始出处与它们各自的可信度，见 [`_change_log/local/0003-external-corroboration.md`](../_change_log/local/0003-external-corroboration.md)。

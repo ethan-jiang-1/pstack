@@ -24,7 +24,7 @@
 | [`_digest/`](./README.md) | 系统怎样组织、为什么这样拆 | 以上源码 | 否，只写当前态 |
 | [`_faq_on_digest/`](../_faq_on_digest/README.md) | 我此刻该怎么做 | 结论对齐源码 | 否，只写当前态 |
 | [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md) | pstack 的概念与用法 | pstack 源码，逐页映射 | 否，只写当前态 |
-| [`_change_log/`](./_change_log/README.md) | 从什么变成什么、为什么 | 上游 diff 与 PR | 是，历史只在这里 |
+| [`_change_log/`](./_change_log/README.md) | 上游从什么变成什么、为什么 | 上游 diff 与 PR | 是，历史只在这里；只记上游变化，本地修订不占号 |
 
 一条硬规则：**digest 与源码冲突时，改 digest，不改源码。** 如果源码本身可疑，在 `_change_log` 或 FAQ 里记为观察，不要把它写成"设计意图"。
 
@@ -71,7 +71,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
    git merge main
    ```
 
-4. 写一条变更记录。复制 [`_change_log/_TEMPLATE.md`](./_change_log/_TEMPLATE.md)，编号递增，填三张影响矩阵：`_digest`、`_faq_on_digest`、`_handbook_*`。
+4. 写一条变更记录。只有上游确实变了才有这一步：编号 = 第几次同步，本地修订不占号、不写进 change log（规则变化写进本文件或对应目录的说明）。复制 [`_change_log/_TEMPLATE.md`](./_change_log/_TEMPLATE.md)，填三张影响矩阵：`_digest`、`_faq_on_digest`、`_handbook_*`。
 
 5. 按影响矩阵改页面。先改索引（`skills/README.md`、`playbooks/README.md`、`principles/README.md`）和路由相关页（`system/mode-and-playbooks.md`），再改单页。
 
@@ -81,7 +81,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
    python3 _digest/tools/check_docs.py
    ```
 
-   退出码 0 才能提交。脚本检查九类：下划线守卫、链接（含引用式）、锚点、计数、事实（模型 slug 与 role line 取值）、页面必备小节、手册禁止词、手册到另两层的连线、覆盖（非 principle skill ↔ 单页，playbook / principle ↔ 索引行）。`--no-git` 会跳过守卫并以退出码 2 结束，避免"跳过了守卫"被误当成通过。详见 [`_change_log/0002-0.15.25-validation.md`](./_change_log/0002-0.15.25-validation.md#新增的检查脚本)。
+   退出码 0 才能提交。脚本检查九类：下划线守卫、链接（含引用式）、锚点、计数、事实（模型 slug 与 role line 取值）、页面必备小节、手册禁止词、手册到另两层的连线、覆盖（非 principle skill ↔ 单页，playbook / principle ↔ 索引行）。`--no-git` 会跳过守卫并以退出码 2 结束，避免"跳过了守卫"被误当成通过。详见 [`_change_log/local/0002-0.15.25-validation.md`](./_change_log/local/0002-0.15.25-validation.md#新增的检查脚本)。
 
 7. 提交并推送两条线。
 
@@ -128,7 +128,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
 - `一句话` 后面紧跟一段说清这一页管到哪、不管什么。它不解释 pstack；要解释就链到 `system/` 或 `patterns/`。
 - 每条外部结论都要标出**来源强度**：可复现实验 / 独立重建 / 论文 / 生产实践 / 一手自述 / 社区讨论 / 二手转述（分级表在 [`landscape/README.md`](./landscape/README.md) 维护）。只写"有人说"不算。
 - 每条外部结论后面要跟一句**它在哪里不成立**。只列印证不列裂缝的页面按维护缺陷处理。
-- `来源` 一节只给判断和指向 [`_change_log/0003-external-corroboration.md`](_change_log/0003-external-corroboration.md) 的链接；**外部 URL 只登记在那份 change log 里**，不散落到正文。链接失效时改一处即可。
+- `来源` 一节只给判断和指向 [`_change_log/local/0003-external-corroboration.md`](_change_log/local/0003-external-corroboration.md) 的链接；**外部 URL 只登记在那份 change log 里**，不散落到正文。链接失效时改一处即可。
 - 外部材料与源码冲突时，源码优先，并在页面上写清冲突点，不要悄悄按外部材料改。
 
 ### 单 skill 页

@@ -1,12 +1,23 @@
 # Change Log / 上游同步记录
 
-这个目录记录每次从上游同步 pstack 到本仓库的变更摘要，以及这些变更对消化层的影响。
+这个目录**只记录上游同步**：每次把上游 [`cursor/plugins` 的 `pstack/`](https://github.com/cursor/plugins/tree/main/pstack) 拉到本仓库，就在这里记下变了什么、为什么需要改解读。上游没有变化，就没有记录，也不占编号。
+
+> 本地对 `_digest/`、`_faq_on_digest/`、`_handbook_for_agent_engineering/` 的修订**不属于这里**。2026-10-19 至 10-23 期间按当时一条自相矛盾的规则写下的 11 条本地批次记录，已原样移入 [`local/`](./local/README.md) 存档；它们不代表上游变过。此后本地修订只留在 git 提交里。
 
 ## 与当前解读的边界
 
-`_change_log/` 回答"从什么变成什么、为什么需要改解读"；[`_digest/system/`](../system/README.md)、[`_digest/patterns/`](../patterns/README.md)、[`_digest/skills/`](../skills/README.md) 只描述当前行为与当前结构。
+`_change_log/` 回答"上游从什么变成什么、为什么需要改解读"；[`_digest/system/`](../system/README.md)、[`_digest/patterns/`](../patterns/README.md)、[`_digest/skills/`](../skills/README.md) 只描述当前行为与当前结构。
 
-版本对比、旧行为、同步批次和"新增/删除/改写"等时间性解释写在这里。同步完成后，当前解读页要改写成不依赖历史背景也能成立的说明。
+版本对比、旧行为、同步批次等时间性解释写在这里。同步完成后，当前解读页要改写成不依赖历史背景也能成立的说明。
+
+## 编号就是同步次数
+
+| 编号 | 含义 |
+|---|---|
+| `0001` | 消化层建立时的上游基线：`0.15.25`（`e5136d8`） |
+| `0002` | 第二次同步：`0.15.25` → `0.15.51`（`e5136d8..ecaecf2`） |
+
+下一个上游变化才轮得到 `0003`。批次、review、改错别字都不占号。
 
 ## 为什么需要这个
 
@@ -16,10 +27,10 @@ pstack 以上游 PR 与版本号的形式持续演进：新增 skill、重写 pl
 
 - 同步窗口（日期 + 上游版本号 + commit 跨度）
 - 核心主题
-- 按文件域的变更拆解（skills / playbooks / agents / docs / 配置）
+- 按文件域拆解（skills / playbooks / agents / docs / 配置）
 - 对 `_digest` 的影响评估（🟢🟡🔴）
 - 对 `_faq_on_digest` 的影响评估
-- 对 `_handbook_for_agent_engineering` 的影响评估
+- 对 `_handbook_for_agent_engineering/` 的影响评估
 - 优先级建议
 
 ## 命名约定
@@ -28,26 +39,16 @@ pstack 以上游 PR 与版本号的形式持续演进：新增 skill、重写 pl
 NNNN-{descriptor}.md
 ```
 
-- `NNNN`：递增序号，4 位补零。
+- `NNNN`：同步序号，4 位补零。第一次同步是基线 `0001`，此后每次上游变化递增。
 - `descriptor`：简短、kebab-case，描述这次同步的主题或版本。
 - 补充的执行计划用下划线前缀，例如 `_plan-N-{描述}.md`；只有影响面很大时才单独建文件。
+- [`local/`](./local/README.md) 里的编号是历史批次号，与这里的同步序号无关，也不再新增。
 
 ## 已有记录
 
 | 编号 | 内容 |
 |---|---|
-| [0001](./0001-baseline.md) | 消化层建立时的上游基线（`0.15.25` 的形状与第一版结构） |
-| [0002](./0002-0.15.25-validation.md) | 0.15.25 消化层自检：结构重复、死引用、计数与脚本漏检的修复记录 |
-| [0003](./0003-external-corroboration.md) | 首次引入外部材料：立 `_digest/landscape/` 一层，登记来源与强度，三棵树同步补外部对照 |
-| [0004](./0004-review-fixes.md) | 26 个未推送提交的全量 review 修复：幻影引用、跨页矛盾、分级对齐、文件名遗留、脚本 bug |
-| [0005](./0005-coverage-and-guard.md) | 覆盖检查与守卫加固：三组集合等式进脚本；手册入口补与 `docs/guide/` 的分工 |
-| [0006](./0006-faq-review-and-figures.md) | FAQ 全量审查：六处计数/指代修正，七张条目本地图，脚本支持 `NN_slug/figures/` |
-| [0007](./0007-faq-structure.md) | FAQ 结构复查：首页补结论列与新手入口，17 条答案补概念手册链接 |
-| [0008](./0008-faq-completeness.md) | 补数据与隐私、团队试点两条 FAQ；09/10/11 复用 digest 图；05 补语言说明 |
-| [0009](./0009-spec-driven-landscape.md) | 重写 FAQ 17：SpecKit / OpenSpec / grill-me / Superpowers / BMAD 的对比图景与来源登记 |
-| [0010](./0010-strength-series.md) | 把 pstack 的擅长场景拆成七个单页，每页一图；补适用信号与两周试用 |
-| [0011](./0011-handbook-positioning.md) | 手册新增第 7 章「定位与取舍」；入口、PLAN、PROVENANCE 同步到七章 |
-| [0012](./0012-self-contained-trees.md) | 三个下划线目录改为各自自说明；跨目录链接只作延伸阅读 |
+| [0001](./0001-baseline.md) | 消化层建立时的上游基线（`0.15.25`，`e5136d8`） |
 
 ## 目录结构
 
@@ -55,19 +56,12 @@ NNNN-{descriptor}.md
 _change_log/
 ├── README.md
 ├── _TEMPLATE.md
-├── 0001-baseline.md               # 消化层建立时的上游基线
-├── 0002-0.15.25-validation.md     # 0.15.25 消化层自检
-├── 0003-external-corroboration.md # 外部材料与来源登记处
-├── 0004-review-fixes.md           # 未推送批次的全量 review 修复
-├── 0005-coverage-and-guard.md     # 覆盖检查、守卫 NUL 分隔、手册与 guide 的分工
-├── 0006-faq-review-and-figures.md # FAQ 全量审查与条目本地图
-├── 0007-faq-structure.md          # FAQ 结构复查与新手入口
-├── 0008-faq-completeness.md       # 数据边界、团队试点与复用图
-├── 0009-spec-driven-landscape.md  # spec-first 同类框架对比图景
-├── 0010-strength-series.md        # pstack 擅长场景的七个单页
-├── 0011-handbook-positioning.md   # 手册第 7 章：定位与取舍
-├── 0012-self-contained-trees.md   # 三个目录各自自说明
-└── 后续每次同步按编号递增
+├── 0001-baseline.md          # 第 1 次同步：0.15.25 基线
+└── local/                    # 本地修订存档（不是同步记录，不再新增）
+    ├── README.md
+    ├── 0002-0.15.25-validation.md
+    ├── 0003-external-corroboration.md
+    └── …（0004–0012）
 ```
 
 ## 每次同步的流程
@@ -93,7 +87,7 @@ _change_log/
    git merge main
    ```
 
-4. 读上游 diff，按 [`_TEMPLATE.md`](./_TEMPLATE.md) 写新一条记录，编号递增。
+4. 读上游 diff，按 [`_TEMPLATE.md`](./_TEMPLATE.md) 写新一条记录，编号取下一个同步序号。
 
 5. 按影响矩阵更新 `_digest/`、`_faq_on_digest/`、`_handbook_for_agent_engineering/`。先改索引与路由页，再改单页。
 
@@ -117,4 +111,4 @@ _change_log/
 - 影响矩阵里每个 🔴/🟡 都要写"需要改什么"，不能只标颜色。
 - 不涉及也要写"核对过哪里"，避免下次重复判断。
 - 删除或重命名的 skill，要在影响矩阵里单独列一行，并检查所有 `../<name>/SKILL.md` 引用。
-- 没有上游变更、只改消化层的批次（例如 `0002`）也写一条记录：写清改了什么规则、为什么，避免下一个人重新推导。
+- 上游没变就不写、不编号。本地修订也不写：理由进 `MAINTAINING.md` 或对应目录的说明，成批的历史只留在 [`local/`](./local/README.md)。

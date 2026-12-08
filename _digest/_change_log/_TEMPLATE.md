@@ -1,12 +1,12 @@
-# Sync NNNN: {descriptor}
+# Sync NNNN: {from_version} → {to_version}
 
-> 复制本文件为新一条变更记录，替换所有占位符。编号递增。
+> 只在上游 `pstack/` 有变化时使用本模板。编号 = 第几次上游同步；本地修订不进这个序列，也不写进 change log（见 [`local/`](./local/README.md)）。
 
 **日期**: YYYY-MM-DD
 
-**上游版本**: `x.y.z`（`plugin.json`）
+**上游版本**: `x.y.z` → `x.y.z`（`plugin.json`）
 
-**同步窗口**: `{start_hash_short}` → `{end_hash_short}`（共 N 个提交）
+**同步窗口**: `{start_hash_short}` → `{end_hash_short}`（共 N 个提交，只算 `pstack/` 路径）
 
 **本地合入**: `main` 跟随 `origin/main`，再 `git merge main` 到 `ethan`
 
