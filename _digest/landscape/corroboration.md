@@ -23,7 +23,7 @@ pstack 的六个设计赌注，各自都有来自 pstack 之外的人独立得�
 
 ## 赌注 1：让一个人来选路，别让模型猜
 
-**pstack 做的**：54 个 skill 里 53 个写了 `disable-model-invocation: true`，只有装模型用的 `setup-pstack` 留给模型。所有路由发生在一个手动输入的 `poteto-mode` 里。
+**pstack 做的**：60 个 skill 里 59 个写了 `disable-model-invocation: true`，只有装模型用的 `setup-pstack` 留给模型。所有路由发生在一个手动输入的 `poteto-mode` 里。
 
 **外部证实**：有人真的搭了对照实验，把 pstack 的 router 搬到 Claude Code 上，造两个 description 高度重叠的 skill（一个判断 PR 状态、一个盯着 PR），跨三个模型各跑十次：
 
@@ -63,7 +63,7 @@ pstack 的六个设计赌注，各自都有来自 pstack 之外的人独立得�
 - **学术侧**：有论文专门测量"LLM 评判者偏好自己的输出"这一偏差，并且给了可计算的分数。这直接说明为什么"自己验自己"不能算数。
 - **生产侧**：另一个做 coding agent 的团队从完全相反的方向出发（他们先公开反对多 agent），最后收敛到同一结构：**写入必须单线程，其他 agent 只提供智能**。他们发现干净的上下文审查者平均每个 PR 能抓出两个问题，且审查者**最好不共享**作者的上下文。
 
-**裂缝**：pstack 把跨模型写成条件性的，不是硬要求。`arena` 的 cross-judge 是 prefer，`orchestrate` 的 verifier 只在验证昂贵或高风险时才要专用 agent。所以"默认单模型跑全流程"时，verifier 的独立性是名义上的。外部追问正是这一点。
+**裂缝**：跨模型只在两处是硬要求：`arena` 的 cross-judge 不选父会话的 vendor，`show-me-your-work` 交回前要另一个 vendor 复查。`shipping` 只要求 verifier 没写这份代码，不要求换 vendor。所以"默认单模型跑全流程"时，verifier 的独立性仍是流程上的，不是模型上的。外部追问正是这一点。
 
 ## 赌注 5：能删的删掉，能变成检查的变成检查
 

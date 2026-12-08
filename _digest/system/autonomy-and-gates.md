@@ -35,7 +35,7 @@ grant 不覆盖的 call 按 product/preference call、operator-only call、named
 | 规则 | 行为 | 出处 |
 |---|---|---|
 | **full grant** | "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" 把授权延长到整个任务。`Autopilot-full` 是它的结构化形式；`Autopilot-stack` 只授权构建与验证，落地仍归 operator。grant 覆盖的 call 自己做，报告结果，不请求确认。 | `SKILL.md#Autonomy`、`#Non-negotiables` |
-| **merge 授权** | 合并默认不在授权内，只有两种情况例外：明确要求 merge / land / ship / merge when ready，或 grant 覆盖合并（`Autopilot-full` 与 `Orchestrate` 会合并，`Autopilot-stack` 不会）。 | `#Non-negotiables`、`playbooks/autopilot-full.md`、`playbooks/autopilot-stack.md` |
+| **merge 授权** | 合并默认不在授权内，只有两种情况例外：明确要求 merge / land / ship / merge when ready，或 grant 覆盖合并（`Autopilot-full` 会合并，`Autopilot-stack` 不会）。 | `#Non-negotiables`、`playbooks/autopilot-full.md`、`playbooks/autopilot-stack.md` |
 
 ## 提问的细节
 
@@ -80,7 +80,7 @@ ts  phase  decision  why  evidence  result
 - **授权有范围。** "going to bed" 覆盖这个任务，不覆盖下一个任务；`Autopilot-full` 的 grant 只覆盖队列里的 item。
 - **gate 不因授权消失。** 用户说"全自动"不等于放弃 shipping 的独立验证；它只改变了"要不要问"，没有改变"什么算完成"。
 - **死路要报。** 谓词达不到时说清楚，不要把谓词改松再宣布成功。
-- **Always pause 与 landing 有张力。** `shipping` 会合并 PR，`Autopilot-full` 会落地队列；源码没有统一回答合并算不算不可逆写入。安全读法是：只有用户明确要求 merge/land/ship/merge when ready，或开启 `Autopilot-full` / `Orchestrate` 时，合并才在授权内；`Autopilot-stack` 停在待 operator 落地的栈。
+- **Always pause 与 landing 有张力。** `shipping` 会合并 PR，`Autopilot-full` 会落地队列；源码没有统一回答合并算不算不可逆写入。安全读法是：只有用户明确要求 merge/land/ship/merge when ready，或开启 `Autopilot-full` 时，合并才在授权内；`Autopilot-stack` 停在待 operator 落地的栈。
 - **decision trail 是自报的。** 所以才有 transcript 审计和跨模型复查；单靠轨迹本身不能证明轨迹是真的。
 
 ## 关键洞察

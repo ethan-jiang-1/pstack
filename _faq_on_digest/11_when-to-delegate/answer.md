@@ -27,30 +27,27 @@
 
 源码：[`skills/poteto-mode/SKILL.md#subagents`](../../skills/poteto-mode/SKILL.md#subagents)、[`principle-guard-the-context-window`](../../skills/principle-guard-the-context-window/SKILL.md)。
 
-## 派之前：brief 的九个字段
+## 派之前：kickoff 写什么
 
-`orchestrate` 的 brief 模板是 pstack 里最完整的一份，九个字段缺一个都会在回来时暴露：
+pstack 没有九字段模板，它把契约拆成 `worker.md` 的共享规则加一份只写本次任务的 kickoff；少写目标或验收，回来时一定暴露：
 
 ```text
-GOAL        一句话说清结果，陌生人没有聊天记录也能执行
-SCOPE       可以写哪些路径、不能写哪些、独占的 worktree 或分支
-CONTEXT     文件和 PR 的指针；依赖上游时把上游报告原文贴进来
-ACCEPTANCE  可检查的验收条件，一行一条
-VERIFY      确切的命令，或 control skill 的路径，以及已知的坑
-TIMEBOX     运行时间上限；到点返回部分结论并停下，不要继续跑
-FORBIDDEN   不许 retarget、不许合并、不许 rebase、不许 force-push、
-            不许改 scope 外的代码，外加这个 unit 特有的禁令
-REPORT      状态、分支、head SHA、PR、verdict、实际跑了什么、偏差、建议的后续
-STANDING    长期偏好，原文照贴
+Read <path>/worker.md before anything else.
+
+目标        一句话说清结果，陌生人没有聊天记录也能执行
+范围        可以写哪些路径、不能写哪些、独占的 worktree 或分支
+上下文      文件和 PR 的指针；依赖上游时把上游报告原文贴进来
+验收        可检查的验收条件，一行一条
+验证        确切的命令，或 control skill 的路径，以及已知的坑
 ```
 
 三个最常被省掉、也最致命：
 
-- **`ACCEPTANCE` 与 `VERIFY` 分开**：前者是"什么算对"，后者是"用什么命令证明"。只有 `VERIFY` 没有 `ACCEPTANCE`，会得到一个能跑但不对的结果。
-- **`TIMEBOX`**：没有它，一个跑不完的 unit 会一直跑到上下文耗尽。
-- **`FORBIDDEN`**：默认的破坏是 retarget、rebase、force-push，这些必须显式禁掉。
+- **验收与验证分开**：前者是"什么算对"，后者是"用什么命令证明"。只有验证没有验收，会得到一个能跑但不对的结果。
+- **范围与禁止分开**：范围说"做哪里"，禁止说"哪里不能碰"；默认的破坏是 retarget、rebase、force-push，这些必须显式禁掉。
+- **目标一句话**：写不出一句话的目标，说明这个 unit 还没切好；先别派。
 
-源码里还有一条硬规则：**填不满的字段意味着这个 unit 还没 scope 清楚**；缺字段是拒绝 spawn 的条件，不是"先派出去看看"。源码：[`playbooks/orchestrate.md#the-brief`](../../skills/poteto-mode/playbooks/orchestrate.md)。
+源码里还有一条硬规则：**写不出一句话的目标或能通过/失败的验收，意味着这个 unit 还没 scope 清楚**；先别派，而不是"先派出去看看"。源码：[`skills/poteto-mode/worker.md`](../../skills/poteto-mode/worker.md)。
 
 ## 派的时候：默认值
 

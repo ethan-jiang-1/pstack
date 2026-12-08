@@ -2,7 +2,7 @@
 
 > 教程终点 · 上一页：[11 用 correct 与 reflect 改环境](./11-improve-the-environment.md) · [教程地图](./README.md) · [手册目录](../manual/README.md)
 
-教程走完了一条 pstack 路径：prompt → mode/playbook → todo → data shape → `architect` → 切片 → `tdd` → brief → verdict → `interrogate` → `shipping` → `correct` / `reflect`。
+教程走完了一条 pstack 路径：prompt → mode/playbook → todo → data shape → `architect` → 切片 → `tdd` → kickoff → verdict → `interrogate` → `shipping` → `correct` / `reflect`。
 
 真实工作不会每次都从头走一遍。你更可能卡在某一处，需要一个字段、一条规则或一个源码位置。手册按机制组织，不按教程顺序。
 

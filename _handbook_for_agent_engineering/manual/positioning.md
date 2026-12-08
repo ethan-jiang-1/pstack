@@ -12,7 +12,7 @@
 
 pstack 的起点不是"让 agent 更会写代码"，而是"能不能信任一次落地"。
 
-`README.md` 的原话是：i don't believe in planning. the best spec is code. 这不是一句口号，它决定了后面所有取舍：意图不冻结在一份 spec 里，而是压进 prompt、plan 文件和 brief；选择不交给模型的 description 匹配，而是收回到一个手动 router；完成不由作者自证，而是交给一个没写这份代码的 verifier；重复错误不靠再写一条规则，而是变成会失败的检查。
+`README.md` 的原话是：i don't believe in planning. the best spec is code. 这不是一句口号，它决定了后面所有取舍：意图不冻结在一份 spec 里，而是压进 prompt、plan 文件和 kickoff；选择不交给模型的 description 匹配，而是收回到一个手动 router；完成不由作者自证，而是交给一个没写这份代码的 verifier；重复错误不靠再写一条规则，而是变成会失败的检查。
 
 共同点只有一句：**把判断从执行者手里拿走一部分，交给一个不会替它说话的东西。**
 
@@ -34,27 +34,27 @@ pstack 的起点不是"让 agent 更会写代码"，而是"能不能信任一次
 
 ## 7.1 不写 spec：code 是事实源
 
-机制已在 [1.4 brief 与 spec 边界](./define.md) 讲过；这里只讲为什么把意图放在 prompt、plan、brief 三处。
+机制已在 [1.4 kickoff 与 spec 边界](./define.md) 讲过；这里只讲为什么把意图放在 prompt、plan、kickoff 三处。
 
 pstack 不要求先写一份 spec。`docs/guide/02` 直接写 "You don't write a spec."。意图被压进三个更靠近执行的位置：
 
 - prompt 的五项：goal、done check、proof、what you already know、real constraints。
 - `multi-phase-plan` 的 plan 文件：跨多个 PR 时，把这次工作切成可检查的段。
-- 派 subagent 时的 brief：九个字段把一次委派固定下来。
+- 派 subagent 时的 kickoff：第一行读 worker.md，再把目标与验收写死。
 
-三者都不是 spec：prompt 是一次请求，plan 是这次工作的切片，brief 是一次委派的输入。它们不需要在实现之后继续维护，也不会和代码形成两份事实源。
+三者都不是 spec：prompt 是一次请求，plan 是这次工作的切片，kickoff 是一次委派的输入。它们不需要在实现之后继续维护，也不会和代码形成两份事实源。
 
 **它买什么。** 没有第二份需要同步的意图工件；代码、测试、verdict 在同一层收口。spec 不会在实现之后悄悄过期，也不需要"先改 spec 再改代码"的双写。
 
 **它不买什么。** 需求歧义、需求可追溯、合规工件。如果你的返工主要是"做完了不是用户要的"，pstack 没有一套需求访谈来帮你把它问出来；它只能靠产品岔口的提问和开工后的返工暴露。见 [FAQ 17](../../_faq_on_digest/17_why-not-another-framework/answer.md)。
 
-源码：[`README.md`](../../README.md#why-are-there-no-planning-skills)、[`docs/guide/02-poteto-mode.md`](../../docs/guide/02-poteto-mode.md)、[`multi-phase-plan`](../../skills/poteto-mode/playbooks/multi-phase-plan.md)、[`orchestrate` 的 brief](../../skills/poteto-mode/playbooks/orchestrate.md#the-brief)。
+源码：[`README.md`](../../README.md#why-are-there-no-planning-skills)、[`docs/guide/02-poteto-mode.md`](../../docs/guide/02-poteto-mode.md)、[`multi-phase-plan`](../../skills/poteto-mode/playbooks/multi-phase-plan.md)、[`worker.md` 的 kickoff 契约](../../skills/poteto-mode/worker.md)。
 
 ## 7.2 单一手动 router
 
 机制已在 [1.2 mode、playbook 与 todo](./define.md) 讲过；这里只讲为什么把选择收回到人手里。
 
-pstack 只有一个 router 决定一次多步任务走哪条 playbook：`poteto-mode`。它读请求，匹配 23 个 playbook 之一，把该 playbook 的步骤逐字复制进 todo；其余 skill 默认由人手动触发，不由模型按 description 自动挑。
+pstack 只有一个 router 决定一次多步任务走哪条 playbook：`poteto-mode`。它读请求，匹配 22 个 playbook 之一，把该 playbook 的步骤逐字复制进 todo；其余 skill 默认由人手动触发，不由模型按 description 自动挑。
 
 **它买什么。** 顺序和可见性。步骤在开工前就进了 todo，跳过的步骤写 `skip: <reason>`；选择发生在开工前，选错了可以打断或换 playbook，而不是等结果出来才发现。
 
@@ -94,13 +94,13 @@ pstack 拥有流程：mode 选 playbook，playbook 约束步骤。但它不要�
 
 | 维度 | pstack 买什么 | pstack 不买什么 | 源码 |
 |---|---|---|---|
-| 意图 | prompt 五项、plan 文件、brief | spec 生命周期、需求访谈 | [`guide/02`](../../docs/guide/02-poteto-mode.md)、[`multi-phase-plan`](../../skills/poteto-mode/playbooks/multi-phase-plan.md)、[`orchestrate`](../../skills/poteto-mode/playbooks/orchestrate.md#the-brief) |
+| 意图 | prompt 五项、plan 文件、kickoff | spec 生命周期、需求访谈 | [`guide/02`](../../docs/guide/02-poteto-mode.md)、[`multi-phase-plan`](../../skills/poteto-mode/playbooks/multi-phase-plan.md)、[`worker.md`](../../skills/poteto-mode/worker.md) |
 | 顺序 | playbook 步骤进 todo、`skip` 留痕 | 按 description 自动选路 | [`poteto-mode`](../../skills/poteto-mode/SKILL.md#playbooks) |
 | 完成 | 非作者 verdict、patch-id、连续段 | 作者自证、绿 CI、bot approval | [`shipping`](../../skills/poteto-mode/playbooks/shipping.md) |
-| 并行 | one writer per worktree、单一 stacker、ledger | 独立的多人协作协议 | [`orchestrate`](../../skills/poteto-mode/playbooks/orchestrate.md) |
+| 并行 | 写者分离（[`principle-separate-before-serializing-shared-state`](../../skills/principle-separate-before-serializing-shared-state/SKILL.md)）、`shipping` 的连续段 | 独立的多人协作协议 | [`shipping`](../../skills/poteto-mode/playbooks/shipping.md) |
 | 落地 | verified landing | 部署、灰度、回滚、发布后监控 | [`README.md`](../../README.md#why-are-there-no-planning-skills)、[`PLAN.md`](../PLAN.md) |
 | 移植 | Cursor 原生 + 跨 harness 映射 | 跨 harness 原生支持 | [harness 可移植性](../../_digest/system/harness-portability.md) |
 
 右列是 pstack 明确不覆盖的；要不要因此选它，是 [FAQ 17](../../_faq_on_digest/17_why-not-another-framework/answer.md) 的问题。这一章不引入外部方法名；它只把 pstack 自己的取舍摆在一起。
 
-源码：[`shipping`](../../skills/poteto-mode/playbooks/shipping.md)、[`orchestrate`](../../skills/poteto-mode/playbooks/orchestrate.md)、[`poteto-mode`](../../skills/poteto-mode/SKILL.md)、[`README.md`](../../README.md#why-are-there-no-planning-skills)。
+源码：[`shipping`](../../skills/poteto-mode/playbooks/shipping.md)、[`poteto-mode`](../../skills/poteto-mode/SKILL.md)、[`worker.md`](../../skills/poteto-mode/worker.md)、[`README.md`](../../README.md#why-are-there-no-planning-skills)。

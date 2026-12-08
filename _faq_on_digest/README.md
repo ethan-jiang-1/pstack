@@ -20,7 +20,7 @@
 | 04 | role line 怎么配，budget 选哪个？ | 先探测 slug；预算 large；角色别全填同一模型 | [04：模型与预算](./04_model-panel-and-budget/answer.md) | [role line](../_digest/system/model-panel.md) |
 | 05 | 能只装几个 skill 吗？要装哪些？ | 按能力层装；跑 mode 就要全量 | [05：安装范围](./05_which-skills-to-install/answer.md) | [分发与安装](../_digest/system/distribution.md) |
 | 06 | 全自动、自主运行安全吗？怎么审？ | 小授权起步；证据与门不随授权缩水 | [06：自主边界](./06_how-much-autonomy-is-safe/answer.md) | [自主与门](../_digest/system/autonomy-and-gates.md) |
-| 07 | 为什么要搞 23 份 playbook？直接让 agent 做不行吗？ | playbook 买的是顺序、可归责和交付面 | [07：为什么要 playbook](./07_why-playbooks-exist/answer.md) | [为什么会有 playbook 这个类别](../_digest/playbooks/why-playbooks.md) |
+| 07 | 为什么要搞 22 份 playbook？直接让 agent 做不行吗？ | playbook 买的是顺序、可归责和交付面 | [07：为什么要 playbook](./07_why-playbooks-exist/answer.md) | [为什么会有 playbook 这个类别](../_digest/playbooks/why-playbooks.md) |
 | 08 | 24 条 principle 背后在思考什么？为什么不写成规则？ | 名字保留判断；写成规则会拿走判断 | [08：为什么要 principle](./08_why-principles-exist/answer.md) | [为什么会有 principle 这个类别](../_digest/principles/why-principles.md) |
 | 09 | 测试都绿了、CI 也过了，为什么还不能说完成？ | 绿只证明没弄坏；完成要真实表面与非作者 verdict | [09：什么算完成](./09_when-is-it-actually-done/answer.md) | [验证与 verdict](../_digest/patterns/evidence-first.md) |
 | 10 | 碰到岔口，我该问人还是自己扛？ | 先分五类；只有两类要问人 | [10：问还是做](./10_ask-or-decide/answer.md) | [自主与 gate](../_digest/system/autonomy-and-gates.md) |
@@ -42,7 +42,7 @@
 
 **想知道这些设计为什么长成这样。** 先读 [07](./07_why-playbooks-exist/answer.md)（为什么要 23 份流程）和 [08](./08_why-principles-exist/answer.md)（为什么把判断做成名字），再读 [03](./03_do-i-need-to-memorize-principles/answer.md) 看实际怎么用。
 
-**想跑长任务或自主运行。** 从 [06](./06_how-much-autonomy-is-safe/answer.md) 开始，再读 [09](./09_when-is-it-actually-done/answer.md) 与 [`orchestrate`](../skills/poteto-mode/playbooks/orchestrate.md)、[`shipping`](../skills/poteto-mode/playbooks/shipping.md)。先确认验证与审计，再谈自动化程度。
+**想跑长任务或自主运行。** 从 [06](./06_how-much-autonomy-is-safe/answer.md) 开始，再读 [09](./09_when-is-it-actually-done/answer.md) 与 [`autonomous-run`](../skills/poteto-mode/playbooks/autonomous-run.md)、[`shipping`](../skills/poteto-mode/playbooks/shipping.md)。先确认验证与审计，再谈自动化程度。
 
 **想带团队用。** 先读 [19](./19_team-rollout/answer.md) 的分层，再读 [18](./18_data-and-privacy/answer.md) 确认数据边界，最后用 [06](./06_how-much-autonomy-is-safe/answer.md) 与 [09](./09_when-is-it-actually-done/answer.md) 定授权和验收。
 

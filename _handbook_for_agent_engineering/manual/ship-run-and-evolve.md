@@ -45,7 +45,7 @@ verdict 证明"能用"，评审判断"值不值得合"，`shipping` 决定"哪�
 
 ### 工作情境
 
-一个 diff，测试绿了，执行者说"按 brief 做完了"。你读一遍，挑了几个命名问题；另一个模型可能看到你漏掉的权限路径。
+一个 diff，测试绿了，执行者说"按 kickoff 做完了"。你读一遍，挑了几个命名问题；另一个模型可能看到你漏掉的权限路径。
 
 `interrogate` 用模型多样性换独立性：同一段 diff、同一段 intent、同一套 rubric，发给多个 reviewer；再由 lead reviewer 按工程判断收成一个结论。源码：`skills/interrogate/SKILL.md`。
 

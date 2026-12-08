@@ -59,7 +59,7 @@ pstack 里离它最近的是三样，但都不是同一件事：
 - `architect`：把设计画成 public surface，但它是设计，不是需求追问。
 - `interrogate`：多模型对抗评审，但它评的是**已经写出来的 diff**，不是开工前的意图。
 
-所以：**如果你还没想清要什么，grill-me 比 pstack 更对路。** pstack 假设意图已经能压进 prompt 五项或 brief 的九个字段；压不进去时，它没有一套需求访谈来帮你把它问出来，只能靠 `sharpen`，或者等开工后用返工来暴露。
+所以：**如果你还没想清要什么，grill-me 比 pstack 更对路。** pstack 假设意图已经能压进 prompt 五项或 kickoff 的目标与验收；压不进去时，它没有一套需求访谈来帮你把它问出来，只能靠 `sharpen`，或者等开工后用返工来暴露。
 
 ## Superpowers 与 BMAD 也在抢"流程"
 

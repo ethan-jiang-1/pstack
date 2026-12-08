@@ -1,6 +1,6 @@
 # 教程地图
 
-教程从一条 prompt 开始，走一遍 pstack 的实际流程：prompt 五项 → mode/playbook → todo → data shape → `architect` → 切片 → `tdd` → brief → verdict → `interrogate` → `shipping` → `correct` / `reflect`。每页只处理一个机制，并给源码位置。
+教程从一条 prompt 开始，走一遍 pstack 的实际流程：prompt 五项 → mode/playbook → todo → data shape → `architect` → 切片 → `tdd` → kickoff → verdict → `interrogate` → `shipping` → `correct` / `reflect`。每页只处理一个机制，并给源码位置。
 
 > 只使用 pstack 的 skill、playbook、字段、角色与状态；没有 pstack 依据的概念不写。结构见 [PLAN.md](../PLAN.md)，术语见 [CONTEXT.md](../CONTEXT.md)。
 
@@ -14,7 +14,7 @@
   → 04 用 architect 画 public surface
   → 05 把工作切成可委派的单元
   → 06 用 tdd 先看见红
-  → 07 用 brief 派 subagent
+  → 07 用 kickoff 派 subagent
   → 08 用 verdict 证明
   → 09 用 interrogate 评审
   → 10 把验证过的一段栈落地
@@ -58,7 +58,7 @@
 | [`04` 用 architect 画 public surface](./04-architect-the-public-surface.md) | Phase B 草图 | 一个 `not implemented` 草图 |
 | [`05` 把工作切成可委派的单元](./05-cut-work-into-delegable-units.md) | throughput checkpoint / plan | 四条 checkpoint 或一个 plan |
 | [`06` 用 tdd 先看见红](./06-tdd-red-first.md) | red-green 与 skip | 一条先失败后通过的检查 |
-| [`07` 用 brief 派 subagent](./07-delegate-and-keep-control.md) | brief 九字段 | 一份可独立执行的 brief |
+| [`07` 用 kickoff 派 subagent](./07-delegate-and-keep-control.md) | kickoff 与 worker.md | 一份可独立执行的 kickoff |
 | [`08` 用 verdict 证明](./08-prove-the-promise.md) | verdict / patch-id | 非作者 `PASS` 或 `PASS+NOTES` |
 | [`09` 用 interrogate 评审](./09-review-for-merge.md) | 多模型评审与四桶 | 一个 lead verdict |
 | [`10` 把验证过的一段栈落地](./10-land-the-verified-run.md) | shipping / babysit | 一段 contiguous verified run |

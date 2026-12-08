@@ -40,7 +40,7 @@ color: yellow
 |---|---|
 | `name` | 调用名，必须与目录名一致（kebab-case） |
 | `description` | 面向人的识别文本，也写触发条件 |
-| `disable-model-invocation` | 默认值，表示只有人能触发；53 / 54 写了它，只有 `setup-pstack` 省略 |
+| `disable-model-invocation` | 默认值，表示只有人能触发；59 / 60 写了它，只有 `setup-pstack` 省略 |
 | `icon` / `color` | Cursor 的 UI 装饰，`poteto-mode` 使用 |
 | `paths` | 按文件类型限定，`typescript-best-practices` 用 `["**/*.ts", "**/*.tsx"]` |
 
@@ -75,15 +75,13 @@ pointer 通常写成"读 `references/x.md`，把它逐字作为 prompt"，并说
 pstack 把一部分协议做成脚本，而不是散文：
 
 - `show-me-your-work/scripts/log.sh`：追加一行 TSV，处理表头、转义和公式注入。
-- `poteto-mode/scripts/orch/orch.ts`：orchestrate 的队列与 frontier 记账。
 - `poteto-mode/scripts/watch-pr/`：GitHub PR 状态轮询。
-- `poteto-mode/scripts/check-plan.mjs`：计划检查。
 
 脚本是可重跑的证据，对应 `build-the-lever` 原则：能让脚本每次同样执行的事，不要靠手。
 
 ## 边界
 
-- **harness 映射在五个 skill 里重复。** `how`、`why`、`reflect`、`swarm`、`interrogate` 各写了一段 Other harnesses 的 spawn 映射；`arena`、`architect` 只写设置文件路径。另有 `automate-me` 用同一个标签写会话目录，不含 spawn 映射。重复带来漂移风险。
+- **harness 映射集中在 `poteto-mode` 的 Harness 一节。** 各 skill 正文仍按 Cursor 写，换 harness 时按那一节映射；上游另有一份 `docs/harness/claude-code.md` 适配层，二者要人工保持同步。
 - **物理路径引用。** 正文直接写 `../how/SKILL.md`，目录一动就断。
 - **没有格式校验器。** frontmatter 拼错、description 缺引号、相对链接失效，都不会在提交时被拦住。
 - **`disable-model-invocation` 在各 harness 的执行方式仓库没有说明。** 见 [调用模型](./invocation-model.md)。

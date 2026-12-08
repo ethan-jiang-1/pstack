@@ -17,9 +17,9 @@
 | 代码跨函数边界，不知道接口怎么定 | [2.2 architect Phase B](./design-and-plan.md) | public surface 与 `not implemented` 草图 |
 | 工作太大，不知道怎样切 | [2.3 throughput checkpoint 与 plan](./design-and-plan.md) | `feature` step 3 与 `multi-phase-plan` |
 | 派了 subagent，回来失控 | [3.1 Subagents 默认值](./delegate-and-collaborate.md) | 默认值与父 agent 复核 |
-| brief 写完还是做偏 | [3.2 brief 九字段](./delegate-and-collaborate.md) | GOAL / … / REPORT / STANDING |
+| kickoff 写完还是做偏 | [3.2 kickoff 与 worker.md](./delegate-and-collaborate.md) | 目标、范围、验收与共享规则 |
 | 不知道 fresh 还是 resume | [3.3 fresh、resume 与角色](./delegate-and-collaborate.md) | 判断与 role line |
-| 多个 agent 跑多天 program | [3.4 orchestrate roles](./delegate-and-collaborate.md) | coordinator / worker / verifier 与单一 stacker |
+| 工作跨很多天、很多 PR | [3.4 多天项目与队列](./delegate-and-collaborate.md) | `figure-it-out` 与 autopilot 队列 |
 | 测试绿了但不确定兑现 | [4.1 tdd](./verify.md) / [4.2 prove-it-works](./verify.md) | 红绿检查或真实表面证据 |
 | 性能数字没有方法 | [4.3 benchmark-checklist](./verify.md) | 七问与 ballpark 例外 |
 | 绿 CI 被当成可以合 | [4.4 verdict 与 patch-id](./verify.md) | 非作者 verdict 与 contiguous run |
@@ -39,7 +39,7 @@
 1.1 prompt 的五项。
 1.2 mode、playbook 与 todo。
 1.3 AskQuestion 分类。
-1.4 brief；pstack 不写 spec。
+1.4 kickoff；pstack 不写 spec。
 
 ### [2 设计与计划：data shape、architect、feature](./design-and-plan.md)
 
@@ -47,12 +47,12 @@
 2.2 `architect` Phase B。
 2.3 `feature` step 3 与 `multi-phase-plan`。
 
-### [3 委派：Subagent 与 brief](./delegate-and-collaborate.md)
+### [3 委派：Subagent 与 kickoff](./delegate-and-collaborate.md)
 
 3.1 Subagents 默认值。
-3.2 brief 九字段。
+3.2 kickoff 与 `worker.md`。
 3.3 fresh、resume 与角色。
-3.4 `orchestrate` 的 roles、one writer 与单一 stacker。
+3.4 多天项目与队列。
 
 ### [4 验证与 verdict](./verify.md)
 

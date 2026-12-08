@@ -6,10 +6,10 @@ playbook 与 principle 这两个机制各自有足够的内容，单独放在 [`
 
 | 机制 | 页面 | 源码 |
 |---|---|---|
-| Playbooks 一节把请求匹配到 23 份步骤协议 | [为什么会有 playbook 这个类别](../playbooks/why-playbooks.md) | [`SKILL.md#playbooks`](../../skills/poteto-mode/SKILL.md#playbooks) |
+| Playbooks 一节把请求匹配到 22 份步骤协议 | [为什么会有 playbook 这个类别](../playbooks/why-playbooks.md) | [`SKILL.md#playbooks`](../../skills/poteto-mode/SKILL.md#playbooks) |
 | 24 个 `principle-*` 在回复里被点名 | [为什么会有 principle 这个类别](../principles/why-principles.md) | [`SKILL.md#principles`](../../skills/poteto-mode/SKILL.md#principles) |
 | role line 与列表长度决定模型和 fan-out | [模型角色](./model-diversity.md) | [`setup-pstack`](../../skills/setup-pstack/SKILL.md) |
-| `poteto-agent` 与 `orchestrate` 的 brief 字段 | [Subagent 与 brief](./subagent-topology.md) | [`orchestrate.md#the-brief`](../../skills/poteto-mode/playbooks/orchestrate.md#the-brief) |
+| `poteto-agent` 与 `worker.md` 的 kickoff 契约 | [Subagent 与 kickoff](./subagent-topology.md) | [`worker.md`](../../skills/poteto-mode/worker.md) |
 | verdict、patch-id 与 decision trail | [验证与 verdict](./evidence-first.md) | [`shipping.md`](../../skills/poteto-mode/playbooks/shipping.md) |
 | `unslop`、`technical-writing` 与回复的写法 | [unslop 与 technical-writing](./prose-discipline.md) | [`unslop`](../../skills/unslop/SKILL.md) |
 | `correct`、`reflect` 与项目本地的 verification skill | [correct、reflect 与验证 skill](./correct-reflect-verification.md) | [`correct`](../../skills/correct/SKILL.md) |

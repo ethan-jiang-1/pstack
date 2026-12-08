@@ -1,8 +1,8 @@
 # 技能索引
 
-这里收录 30 个非 principle skill 的解读。24 条 `principle-*` 不逐个建页，见 [principles 索引](../principles/README.md)。
+这里收录 36 个非 principle skill 的解读。24 条 `principle-*` 不逐个建页，见 [principles 索引](../principles/README.md)。
 
-标记说明：**U** = user-invoked，只有人显式触发；**M** = model-invoked，人和模型都可触发。pstack 里 53/54 是 **U**，唯一没有设置 `disable-model-invocation` 的是 `setup-pstack`。
+标记说明：**U** = user-invoked，只有人显式触发；**M** = model-invoked，人和模型都可触发。pstack 里 59/60 是 **U**，唯一没有设置 `disable-model-invocation` 的是 `setup-pstack`。
 
 > 这些计数由 [`tools/check_docs.py`](../tools/check_docs.py) 对 `skills/` 与 `playbooks/` 现算，不靠人工维护。数字变化时先修页面，不是改脚本。
 
@@ -16,9 +16,11 @@
 | 要做一件需要严谨工程流程的事 | [`poteto-mode`](./poteto-mode.md) **U** | 匹配 playbook 并执行 |
 | 第一次配置模型与预算 | [`setup-pstack`](./setup-pstack.md) **M** | 写出角色到模型的设置文件 |
 | 任务还没说清，先想想要什么 | [`sharpen`](./sharpen.md) **U** | 专家路径、真实目标、规格松紧 |
+| 叫不出自己要建的东西，缺领域词 | [`reframe`](./reframe.md) **U** | 专家术语清单与重写后的描述 |
 | 只想让 agent 复述它理解的目标 | [`in-your-own-words`](./in-your-own-words.md) **U** | 一段自己的话复述 |
 | 上一段回复太绕，需要人话 | [`bro`](./bro.md) **U** | 去掉术语的重述 |
 | 离开一阵，要补这段对话的变化 | [`ketchup`](./ketchup.md) **U** | 平实语言的变更摘要 + 行动项上下文 |
+| 同上，但想用一段视频看完 | [`ketchup-video`](./ketchup-video.md) **U** | 幻灯片视频 + 行动项文字 |
 
 ## 理解与解释
 
@@ -46,6 +48,7 @@
 | bug 有便宜、清晰的测试路径 | [`tdd`](./tdd.md) **U** | 先红后绿的回归测试 |
 | 想清掉注释里的噪音 | [`no-comments`](./no-comments.md) **U** | Comment Sicko 的发现与处理 |
 | 任何英文写作表面 | [`unslop`](./unslop.md) **U** | 去掉 AI 痕迹的文本 |
+| agent-facing 文本膨胀（`AGENTS.md`、rules、skills） | [`no-prose`](./no-prose.md) **U** | 删掉过不了盲测的 prose |
 | 文档、RFC、README、PR 描述、提交信息 | [`technical-writing`](./technical-writing.md) **U** | 按四层标准写出的技术文本 |
 | 读或改 `.ts` / `.tsx` | [`typescript-best-practices`](./typescript-best-practices.md) **U** | 类型纪律与边界解析 |
 
@@ -55,7 +58,10 @@
 |---|---|---|
 | 要报告一个性能数字 | [`benchmark-checklist`](./benchmark-checklist.md) **U** | 七问逐项有真实运行证据 |
 | 项目没有可脚本化驱动真实应用的方式 | [`create-verification-skill`](./create-verification-skill.md) **U** | 项目本地的 `verify-*` skill |
+| 想用模型检查或证明守住一条属性 | [`create-formal-verification-skill`](./create-formal-verification-skill.md) **U** | 项目级形式验证 skill |
 | 验证 skill 与 feature map 开始腐烂 | [`maintain-verification-skill`](./maintain-verification-skill.md) **U** | 一次审计与至多一个修正 PR |
+| 形式验证覆盖的代码变了 | [`maintain-formal-verification-skill`](./maintain-formal-verification-skill.md) **U** | 区分验证漂移与代码 bug |
+| 要把 TLA+ 模型或 Lean 证明画成状态图 | [`statechart`](./statechart.md) **U** | 状态图、bug path、证明树 |
 | 长任务、自主运行或离开后要复查 | [`show-me-your-work`](./show-me-your-work.md) **U** | 可审计的 TSV decision trail |
 | 没有更窄的 playbook 可用 | [`figure-it-out`](./figure-it-out.md) **U** | 一份一次性 rigor playbook |
 

@@ -44,7 +44,7 @@
 
 用 playbook 不是免费的，这些代价是真的：
 
-- **23 份要选。** 而且 `babysit` / `shipping`、`autonomous-run` / `orchestrate` 这几对必须读描述才分得对，选错往往到流程中段才暴露。
+- **23 份要选。** 而且 `babysit` / `shipping`、`autopilot-full` / `autopilot-stack` 这几对必须读描述才分得对，选错往往到流程中段才暴露。
 - **"逐字复制进 todo"没有机械校验。** 靠执行者自觉，没有脚本比对。
 - **骨架不统一。** 三个例外（`worktree-cleanup`、`babysit`、`opening-a-pr`）要单独认。
 - **会显得笨重。** 复制一份长协议进 todo，比"直接干"啰嗦得多；这笔啰嗦是买上面那三样东西的价钱。

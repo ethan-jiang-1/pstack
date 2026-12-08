@@ -22,7 +22,7 @@
 
 竞速和混合形状必须在派出之前声明收敛规则：`first pass`、`rank all`、`best-of`。这三者对应三种完全不同的读法，事后选一个会让结果偏向当时看起来最好的那份。
 
-N 是 worker 总数，不是云的并发上限。worker 模型取设置文件 `swarm workers` 行，默认 `grok-4.7-xhigh-fast`；`auto` / `inherit-parent` 时省略 `model`。竞速里每一臂的模型要提前点名。
+N 是 worker 总数，不是云的并发上限。worker 模型取设置文件 `swarm workers` 行，默认 `claude-opus-5-5-high-fast`；`auto` / `inherit-parent` 时省略 `model`。竞速里每一臂的模型要提前点名。
 
 ### 2. brief 是产品
 
@@ -56,7 +56,7 @@ N 是 worker 总数，不是云的并发上限。worker 模型取设置文件 `s
 - **上游**：`poteto-mode` 的并行风扇路由（覆盖矩阵、竞速、gauntlet、探索分区）指向 swarm；`multi-phase-plan` 要求每个 PR 的 live 验证跑十条 lane，每 lane 一个场景、一张截图、一个 pass 谓词，按 swarm 的形状扇出；`autopilot-full` 在 code-ready head 上跑一次完整 swarm 验证。用户也可以直接 `/swarm`。
 - **下游**：父 agent 把 lane 结果和截图路径写进 PR 的验证块或 merge-ready 报告；`multi-phase-plan` 的 live block 就是按这个形状消费结果的。
 - **共享**：设置文件 `swarm workers` 行；`poteto-mode` 的 **Subagents** 规则；Cursor 的 cloud agent 参数；principle 词汇 `prove-it-works`、`separate-before-serializing-shared-state`。
-- **对照**：`arena` 同样并行，但要选 base 并 graft；`orchestrate` 是长期 program，有队列、frontier 与 in-flight 上限；`interrogate` 是对一个改动的多模型评审。
+- **对照**：`arena` 同样并行，但要选 base 并 graft；`autopilot-full` / `autopilot-stack` 管队列；`interrogate` 是对一个改动的多模型评审。
 
 ## 使用边界
 

@@ -46,19 +46,19 @@ P1 与 P2 都改了交互（勾选/下载、无勾选提示），所以都带 **
 
 **You see** 必须是能看见的结果，不是"改完了"。框只在证据存在时才勾：一个文件、一行日志、一张截图、一次测试运行或一个 SHA。源码：骨架的 How to read 段。
 
-### 3. 从 Depends on 读出当前 ready work
+### 3. 从 Depends on 读出当前可开始的单元
 
-P1 和 P3 没有未完成的前置，是当前 **ready work**；P2 等 P1。ready work 不是"最重要的那一段"，而是"现在就能开始的那一段"。
+P1 和 P3 没有未完成的前置，是当前**可以开始**的单元；P2 等 P1。可开始的单元不是"最重要的那一段"，而是"前置已经完成的那一段"。
 
-`orchestrate` 在每轮排空后重新计算 ready work，并在依赖图里写明：依赖的工作等父 PR 合并后再开始，执行 playbook 允许 stacking 时也可以基于父分支。源码：`skills/poteto-mode/playbooks/multi-phase-plan.md` 的 Spawn owners；`skills/poteto-mode/playbooks/orchestrate.md` Steps 第 4 步（Recompute ready work）。
+依赖图写明：依赖的工作等父 PR 合并后再开始，执行 playbook 允许 stacking 时也可以基于父分支。源码：`skills/poteto-mode/playbooks/multi-phase-plan.md` 的 Spawn owners。
 
-ready work 不是 frontier。frontier 只指 PR 栈的合并前沿，`babysit` 每轮只处理最低的未合并 PR。源码：`skills/poteto-mode/playbooks/babysit.md` 第 2 步、`orchestrate.md#Stack safety`。
+**可开始**不是 frontier。frontier 只指 PR 栈的合并前沿，`babysit` 每轮只处理最低的未合并 PR。源码：`skills/poteto-mode/playbooks/babysit.md` 第 2 步。
 
 ### 4. 先定谁写，再定谁验
 
 `feature` 第 4 步把"把代码写作派给 subagent"写成强制项：不能用一行 `skip: <reason>` 绕过；一个被禁止派 subagent 的 owner 就自己拥有 diff，保持同样的评审分离。第 5 步要求在匹配的表面上验证，inconclusive 或 wrong surface 都不算通过。
 
-所以切分的目的是让每一段有一个 owner、一个能验的表面，不是让更多人同时写。派出去时把 checkpoint 这一段作为输入，07 会把它写成 brief。
+所以切分的目的是让每一段有一个 owner、一个能验的表面，不是让更多人同时写。派出去时把 checkpoint 这一段作为输入，07 会把它写成 kickoff。
 
 源码：`skills/poteto-mode/playbooks/feature.md` 第 4、5 步。
 
@@ -85,7 +85,7 @@ throughput checkpoint
 - [x] 最小安全切分：一个 feature 一个 owner，阻塞步骤后 owner 自己 fan-out
 
 当前 ready work：P1、P3；P2 等 P1。
-执行 playbook：计划里写明（autopilot-full、autopilot-stack 或 orchestrate）。
+执行 playbook：计划里写明（autopilot-full 或 autopilot-stack）。
 ```
 
 ## 休息点

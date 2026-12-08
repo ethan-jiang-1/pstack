@@ -97,7 +97,7 @@ _digest/
 ├── system/          系统级机制：分发、路由、调用、模型、结构、可移植性、自主
 ├── principles/      索引 + 为什么会有 principle + 怎么用
 ├── playbooks/       索引 + 为什么会有 playbook + 一份的解剖
-├── skills/          30 个非 principle skill 的单页解读
+├── skills/          36 个非 principle skill 的单页解读
 ├── patterns/        按机制组织的解释页
 ├── landscape/       外部图景：共鸣、同类做法、反面声音（唯一引用外部来源）
 ├── figures/         机制图（手写 SVG）

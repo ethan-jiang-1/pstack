@@ -58,7 +58,7 @@ pstack 把回复、PR 正文、提交信息、决策日志和代码注释都当�
 
 ## 注释
 
-同一个规则：只保留代码本身说不出的 non-obvious why。禁止 `// Phase 1: add cards` 这类叙述阶段的注释；步骤由 assertion 或 log 字符串体现，例如 `assert(ok, 'persisted across restart')`。源码：[`skills/poteto-mode/SKILL.md#comments`](../../skills/poteto-mode/SKILL.md#comments)、[`no-comments` 单页](../skills/no-comments.md)。
+同一个规则：只保留代码本身说不出的 non-obvious why。禁止 `// Phase 1: add cards` 这类叙述阶段的注释；步骤由 assertion 或 log 字符串体现，例如 `assert(ok, 'persisted across restart')`。源码：[`agents/comment-sicko.md`](../../agents/comment-sicko.md)、[`no-comments` 单页](../skills/no-comments.md)。
 
 ## 代价
 

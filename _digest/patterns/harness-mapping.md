@@ -14,7 +14,7 @@
 
 ### 模型设置
 
-Cursor 自动加载 `~/.cursor/rules/pstack-models.mdc`。别处由 `/setup-pstack` 写 `~/.agents/pstack-models.md`，task 开始时如果存在就先读。slug 在本地不解析时，用最接近的等价物。Cursor 把推理档位和速度写进 slug（`-xhigh`、`-fast`）；别处用子代理工具的 effort 选项，工具设不了的就跳过。
+Cursor 自动加载 `~/.cursor/rules/pstack-models.mdc`。Claude Code 读 `~/.claude/rules/pstack-models.md`（由 `/setup-pstack` 写入，slug 经 adapter 映射成 `model` 与 `effort`）。其他 harness 由 `/setup-pstack` 写 `~/.agents/pstack-models.md`，task 开始时如果存在就先读。slug 在本地不解析时，用最接近的等价物。Cursor 把推理档位和速度写进 slug（`-xhigh`、`-fast`）；别处用子代理工具的 effort 选项，工具设不了的就跳过。
 
 ### 会话记录
 
@@ -47,12 +47,12 @@ Cursor 自动加载 `~/.cursor/rules/pstack-models.mdc`。别处由 `/setup-psta
 
 ## 代价
 
-- 同一段映射在多处重复。上游改一处，本地要跟多处。
-- 没有单一事实来源，几份映射会逐渐不一致。
+- 这张表是镜像侧新增的；上游正文仍按 Cursor 写，`docs/harness/claude-code.md` 是上游自己的适配层，两者可能逐渐不一致。
+- 映射不覆盖上游新增的 harness 专用字段时，只能落到"跳过并说明"。
 - "能跑"不等于"等价"。没有云端 agent，隔离假设就变了；没有 control skill，验证走的是另一条路径。
 
 ## 关键洞察
 
 1. 换 harness 时要改的是工具名、路径和缺失能力的替代，不是 playbook 的步骤。
-2. 显式映射比抽象层更容易执行，代价是重复。
+2. 映射集中在一节，比散在各 skill 正文里更容易维护；代价是它与上游正文的 drift 要人工跟。
 3. 降级不说出来，就会变成错误的证据。

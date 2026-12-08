@@ -4,7 +4,7 @@
 
 ## 一句话
 
-pstack 的主入口是 `poteto-mode`。它把请求匹配到 23 个 playbook 之一，把该 playbook 的步骤逐字复制进 todo，再按步骤调用 skill、派 subagent。模型从设置文件里的 role line 开始，每个 spawn 前再按任务调整；完成的依据是 `verdict`、`benchmark-checklist` 和 `show-me-your-work` 的 decision trail。以下计数取自 plugin `0.15.25`（2026-10-19）：54 个 skill（其中 24 个 `principle-*`）和 23 个 playbook。
+pstack 的主入口是 `poteto-mode`。它把请求匹配到 22 个 playbook 之一，把该 playbook 的步骤逐字复制进 todo，再按步骤调用 skill、派 subagent。模型从设置文件里的 role line 开始，每个 spawn 前再按任务调整；完成的依据是 `verdict`、`benchmark-checklist` 和 `show-me-your-work` 的 decision trail。以下计数取自 plugin `0.15.25`（2026-10-19）：60 个 skill（其中 24 个 `principle-*`）和 22 个 playbook。
 
 ## 一次运行
 
@@ -18,7 +18,7 @@ pstack 的主入口是 `poteto-mode`。它把请求匹配到 23 个 playbook 之
 
 ### 2. 在步骤里调用 skill
 
-playbook 只规定顺序和交接点。例如 Bug fix 的步骤点名 `how`、`why`、`architect`、`tdd`，每一步的具体协议在各自的 `SKILL.md`。skill 默认不会自己触发：54 个里有 53 个写了 `disable-model-invocation: true`，只有 `setup-pstack` 例外。见 [调用模型](./invocation-model.md)。
+playbook 只规定顺序和交接点。例如 Bug fix 的步骤点名 `how`、`why`、`architect`、`tdd`，每一步的具体协议在各自的 `SKILL.md`。skill 默认不会自己触发：54 个里有 59 个写了 `disable-model-invocation: true`，只有 `setup-pstack` 例外。见 [调用模型](./invocation-model.md)。
 
 ### 3. 派 subagent
 
@@ -53,8 +53,8 @@ playbook 步骤里的委派默认用 `poteto-agent`；`how`、`why`、`interroga
 
 ## 容易误读的地方
 
-1. **它几乎不自动触发。** 54 个 skill 里 53 个写了 `disable-model-invocation: true`。模型不会自己挑 skill；要么人输入命令，要么 mode 在 playbook 步骤里点名。
-2. **23 个 playbook 不是一条单链。** mode 按请求选一个；`figure-it-out` 是跨切面大改或离开后复查的出口（即使 Feature 能套），`Orchestrate` 是 standing program 的出口。
+1. **它几乎不自动触发。** 60 个 skill 里 59 个写了 `disable-model-invocation: true`。模型不会自己挑 skill；要么人输入命令，要么 mode 在 playbook 步骤里点名。
+2. **22 个 playbook 不是一条单链。** mode 按请求选一个；`figure-it-out` 是跨切面大改、离开后复查与 standing program 的出口（即使 Feature 能套）。
 3. **playbook 不是 prompt 模板。** 步骤要逐字复制，跳过的步骤要写原因；多数 playbook 带 gate、失败出口和 `Reply:`（`babysit`、`Opening a PR` 例外）。
 4. **多模型不是所有流程的前提。** `arena` 和 `interrogate` 的收益来自不同模型；`swarm` 默认让每个 worker 用 `swarm workers` 的模型，模型竞速是可选。
 5. **文档是交接接口。** PR 正文、回复、`show-me-your-work` 的 decision trail 都要能被下一位（人或 agent）复核。

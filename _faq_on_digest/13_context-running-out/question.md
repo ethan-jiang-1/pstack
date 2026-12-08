@@ -10,6 +10,6 @@
 
 ## 不在本问题范围内
 
-- 多天、几十个 subagent 的 program 怎么编排：见 [`orchestrate`](../../skills/poteto-mode/playbooks/orchestrate.md)。
+- 多天、几十个 subagent 的 program 怎么设计流程：见 [`figure-it-out`](../../skills/figure-it-out/SKILL.md)。
 - 全自动运行能授权到哪：见 [06：自主边界](../06_how-much-autonomy-is-safe/answer.md)。
 - 并行时怎么防止互相污染：见 [`principle-separate-before-serializing-shared-state`](../../skills/principle-separate-before-serializing-shared-state/SKILL.md)。

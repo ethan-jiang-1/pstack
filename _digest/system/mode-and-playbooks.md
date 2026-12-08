@@ -4,7 +4,7 @@
 
 为什么 pstack 需要"流程"这个独立类别、`skip` 与 `figure-it-out` 各解决什么，见 [为什么会有 playbook 这个类别](../playbooks/why-playbooks.md)。
 
-`poteto-mode` 同时是路由器和执行者：它读请求，匹配 23 个 playbook 之一，把步骤逐字复制进 todo，再按步骤调用其他 skill 和 subagent。流程由 playbook 决定，不由模型的临场发挥决定。
+`poteto-mode` 同时是路由器和执行者：它读请求，匹配 22 个 playbook 之一，把步骤逐字复制进 todo，再按步骤调用其他 skill 和 subagent。流程由 playbook 决定，不由模型的临场发挥决定。
 
 ## 一次运行
 
@@ -22,17 +22,15 @@
 - **让跳过可见。** 不做的步骤不能删，要留 `skip: <reason>`。同理，不适用的维度写 `n/a: <reason>`。这让"没做"和"忘了"可区分。
 - **让进度可审计。** todo list 是最便宜的状态记录；用户扫一眼就知道现在在第几步。
 
-## 23 个 playbook
+## 22 个 playbook
 
 按请求信号选哪一份、几对容易混的怎么分，只在 [playbook 索引](../playbooks/README.md#按处境找) 维护，本节不重复。这一节只讲匹配之后发生什么。
 
 三个按名字就能选、不需要信号的：`Authoring or modifying a skill`（写或改 `SKILL.md`）、`Pause safely`（显式暂停）、`Worktree and simulator cleanup`（回收磁盘）。`Opening a PR` 是共享收尾，不由请求直接选。
 
-`Orchestrate` 的 landing 从第一个 verified unit 开始，与剩余 wave 并行，不是最后一步；在本地 git 便宜的仓库，coordinator 可以自己落地 verified unit。源码：`skills/poteto-mode/playbooks/orchestrate.md` step 6。
-
 ## 什么时候交给 `figure-it-out`
 
-跨切面的大改（跨多个 call site 的迁移、宏大的多部分改动），或用户会离开后复查的工作，即使有更窄的 playbook（如 Feature）能覆盖，也交给 `figure-it-out`：它为这一件事设计一份一次性 playbook。完全没有 bundled playbook 能用时，也用它。持续多天、多个 PR、几十上百个 subagent 的 standing program 交给 `Orchestrate`。区别是：`figure-it-out` 设计一次 run，`Orchestrate` 跑一个 program；`Autonomous run` 是把一个任务跑到谓词。这几条边界在正文里比名字清楚，选错时先读描述。
+跨切面的大改（跨多个 call site 的迁移、宏大的多部分改动），或用户会离开后复查的工作，即使有更窄的 playbook（如 Feature）能覆盖，也交给 `figure-it-out`：它为这一件事设计一份一次性 playbook。完全没有 bundled playbook 能用时，也用它。持续多天、多个 PR、几十上百个 subagent 的 standing program 也走 `figure-it-out`，由它为这次工作现设计流程；`Autonomous run` 是把一个任务跑到谓词，队列类工作走 `autopilot-full` / `autopilot-stack`。这几条边界在正文里比名字清楚，选错时先读描述。
 
 ## gate 写在步骤里
 
@@ -56,7 +54,7 @@ playbook 的约束不是结尾一句"请谨慎"，而是步骤内的可检查条
 
 ## 边界
 
-- **23 个 playbook 本身是发现成本。** mode 不做交互式澄清，它直接选。选错的代价在长流程里会被放大。
+- **22 个 playbook 本身是发现成本。** mode 不做交互式澄清，它直接选。选错的代价在长流程里会被放大。
 - **描述承担了路由。** playbook 的标题和描述是唯一的匹配信号，措辞变化会影响选择；这里没有单独的 router skill。
 - **`poteto-mode` 是重依赖入口。** 它要求大多数 skill 同时在场；部分安装时，步骤会走到不存在的 skill。
 - **"逐字复制"依赖执行者愿意照做。** 没有机械检查保证 todo 与 playbook 一致；这是纪律，不是编译器。
@@ -65,7 +63,7 @@ playbook 的约束不是结尾一句"请谨慎"，而是步骤内的可检查条
 
 1. 路由器同时是执行器。选完流程后不换手，减少了"选完就忘"的损耗。
 2. 步骤是状态。把步骤搬进 todo，比让模型记住一段长提示更可靠。
-3. 兜底不是分类，而是三个真实出口：更窄的 playbook、`figure-it-out`、`Orchestrate`。
+3. 兜底不是分类，而是两个真实出口：更窄的 playbook、`figure-it-out`。
 4. gate 要贴着转移写。抽象成"要谨慎"没有用；写成"在哪个表面、看到什么、才允许下一步"才有用。
 
 ## 源码

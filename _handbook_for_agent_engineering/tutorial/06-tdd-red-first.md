@@ -1,6 +1,6 @@
 # 用 `tdd` 先看见红
 
-> 教程 06 / 12 · 上一页：[05 把工作切成可委派的单元](./05-cut-work-into-delegable-units.md) · 下一页：[07 用 brief 派 subagent](./07-delegate-and-keep-control.md)
+> 教程 06 / 12 · 上一页：[05 把工作切成可委派的单元](./05-cut-work-into-delegable-units.md) · 下一页：[07 用 kickoff 派 subagent](./07-delegate-and-keep-control.md)
 
 ## 眼前困惑
 
@@ -50,4 +50,4 @@ bug 修到最后，测试绿了。但绿可能只证明测试和实现互相一�
 
 ## 下一段
 
-[07 用 brief 派 subagent](./07-delegate-and-keep-control.md)：委派不是把任务丢出去，而是写一份能让陌生执行者独立完成的 brief。
+[07 用 kickoff 派 subagent](./07-delegate-and-keep-control.md)：委派不是把任务丢出去，而是写一份能让陌生执行者独立完成的 kickoff。

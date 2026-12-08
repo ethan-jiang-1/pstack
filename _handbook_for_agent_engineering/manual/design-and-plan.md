@@ -4,7 +4,7 @@
 
 ## 这一章解决什么
 
-第 1 章把请求变成了 prompt、playbook 和 brief。这一章处理下一个问题：在写实现之前，代码里该有什么形状，以及这些形状怎样变成一组带证据的 PR。
+第 1 章把请求变成了 prompt、playbook 和 kickoff。这一章处理下一个问题：在写实现之前，代码里该有什么形状，以及这些形状怎样变成一组带证据的 PR。
 
 pstack 没有一份要先写好的架构文档。它的设计动作集中在几处：
 
@@ -29,7 +29,7 @@ prompt 的五项（1.1）
   → architect Phase B 草图（2.2）
   → feature step 3 throughput checkpoint（2.3）
   → multi-phase-plan 的 plan 文件：一个 PR 一个变更，一个 PR 一节（2.3）
-  → 派 worker 时的 brief（第 3 章）与每个 PR 的 verdict（第 4 章）
+  → 派 worker 时的 kickoff（第 3 章）与每个 PR 的 verdict（第 4 章）
 ```
 
 ---
@@ -244,7 +244,7 @@ Smallest safe decomposition. 如果一个 worker 最好，写明为什么。
 
 **第七步，跨 PR 时先关开放问题。** 每个开放问题先跑 Prototype，保留分支、SHA 和截图，写进 plan 的 Appendix A；只有产品与偏好决定才问 operator，并且给选项。（`skills/poteto-mode/playbooks/multi-phase-plan.md` step 2）
 
-**第八步，把 skeleton 复制成 plan 文件。** 每个 placeholder 都填；每个 PR 一节；在 "How to read this" 里点名执行 playbook（`autopilot-full` / `autopilot-stack`，常驻项目用 `orchestrate`）；一个 PR 是一个变更，带自己的证据。plan 是交付物，写 plan 的阶段不实现。（`skills/poteto-mode/playbooks/multi-phase-plan.md`）
+**第八步，把 skeleton 复制成 plan 文件。** 每个 placeholder 都填；每个 PR 一节；在 "How to read this" 里点名执行 playbook（`autopilot-full` / `autopilot-stack`，常驻项目用 `figure-it-out`）；一个 PR 是一个变更，带自己的证据。plan 是交付物，写 plan 的阶段不实现。（`skills/poteto-mode/playbooks/multi-phase-plan.md`）
 
 **第九步，让每个 PR 自带证据。** 每个 PR 的 Verify 分 unit、live、perf 三块，验证规则写在每一块开头：测试本身不算验证，只有 unit、live、perf 三块都勾上，PR 才算 verified。live 块是强制的，用 `control-ui` / `control-cli` 这类 control skill 在 PR head 上驱动真实表面；perf 块是双向的，trunk 与 head 都要产出同一个 metric。（`skills/poteto-mode/playbooks/multi-phase-plan.md` Verification）
 
@@ -274,7 +274,7 @@ Smallest safe decomposition. 如果一个 worker 最好，写明为什么。
 
 ### 进阶
 
-plan 文件按执行 playbook 落地：`autopilot-full` 是独立 PR 队列、一个 owner 管到 merge；`autopilot-stack` 是一条线性 reviewed 栈、由 operator 落地；常驻项目走 `orchestrate`。选哪个写在 plan 的 "How to read this" 里，不靠记忆。（`skills/poteto-mode/playbooks/multi-phase-plan.md` step 4）
+plan 文件按执行 playbook 落地：`autopilot-full` 是独立 PR 队列、一个 owner 管到 merge；`autopilot-stack` 是一条线性 reviewed 栈、由 operator 落地；常驻项目走 `figure-it-out`。选哪个写在 plan 的 "How to read this" 里，不靠记忆。（`skills/poteto-mode/playbooks/multi-phase-plan.md` step 4）
 
 `feature` step 3 的 checkpoint 在单次运行内有效；`multi-phase-plan` 的 plan 文件跨 phase 有效。两者不要互相替代：checkpoint 决定这一轮谁先做，plan 决定哪个 PR 带哪份证据。
 
@@ -287,7 +287,7 @@ plan 文件按执行 playbook 落地：`autopilot-full` 是独立 PR 队列、�
   → 2.2 architect Phase B：public surface、not implemented、design-red-flags
   → 2.3 feature step 3 throughput checkpoint
   → 2.3 multi-phase-plan 的 plan 文件：一个 PR 一个变更，一个 PR 一节
-  → 第 3 章派 worker 时的 brief
+  → 第 3 章派 worker 时的 kickoff
   → 第 4 章每个 PR 的 verdict
 ```
 
@@ -311,4 +311,4 @@ data shape 是接口的输入，接口是 checkpoint 的输入，checkpoint 是 
 - [教程 03：让一个承诺变成可观察行为](../tutorial/03-name-the-data-shape.md)
 - [教程 04：设计一个可测试的形状](../tutorial/04-architect-the-public-surface.md)
 - [教程 05：把工作切成可委派的单元](../tutorial/05-cut-work-into-delegable-units.md)
-- [术语表：principle、playbook、brief、verdict](../CONTEXT.md)
+- [术语表：principle、playbook、kickoff、verdict](../CONTEXT.md)

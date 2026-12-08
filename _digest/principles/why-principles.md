@@ -38,7 +38,7 @@ use laziness protocol here. this refactor doesn't need the abstraction.
 
 **24 条里有 21 条关于"一个 agent 做一次改动"。** 只有 2 条关于委派与自主，1 条关于元层面。
 
-这个分布是刻意的分工。并行、自治、多 agent 编排这些事，pstack 放在 playbook 和 skill 里（`orchestrate`、`swarm`、`autopilot-*`）；principle 管的是**单次判断的质量**。
+这个分布是刻意的分工。并行、自治、多 agent 编排这些事，pstack 放在 playbook 和 skill 里（`figure-it-out`、`swarm`、`autopilot-*`）；principle 管的是**单次判断的质量**。
 
 所以别指望 principles 教你怎样组织一场多天的 program——那不是它的职责。它的职责是：当你要决定"这里要不要加一层"时，有一个名字能把这个决定拉回到一条共同的规则上。
 
@@ -96,7 +96,7 @@ Meta            让下一次起步更好              ← 做完之后
 
 ## `disable-model-invocation`：判断是被调用的，不是常驻的
 
-24 个 `principle-*` 全部写了 `disable-model-invocation: true`（全仓库 53/54 都是，唯一例外是 `setup-pstack`）。模型不能自己发现并调用它们。
+24 个 `principle-*` 全部写了 `disable-model-invocation: true`（全仓库 59/60 都是，唯一例外是 `setup-pstack`）。模型不能自己发现并调用它们。
 
 这不是实现细节，是一个关于**品味该怎样部署**的声明：
 

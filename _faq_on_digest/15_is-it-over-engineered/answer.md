@@ -20,7 +20,7 @@
 
 第二份最容易被忽略，也最贵：这套东西的效果有很大一部分来自"你的项目已经有能触发失败的东西"。没有的话，你得先建那个东西，那才是真正的前置投入。
 
-源码：[`skills/poteto-mode/SKILL.md#autonomy`](../../skills/poteto-mode/SKILL.md#autonomy)、[`skills/poteto-mode/playbooks/orchestrate.md#verification`](../../skills/poteto-mode/playbooks/orchestrate.md#verification)。
+源码：[`skills/poteto-mode/SKILL.md#autonomy`](../../skills/poteto-mode/SKILL.md#autonomy)、[`skills/poteto-mode/worker.md`](../../skills/poteto-mode/worker.md)。
 
 ## 什么时候它就是不值
 
@@ -29,7 +29,7 @@
 - **验证成本高于改动本身。** 为了确认一个错别字去起 dev server，是仪式不是验证。
 - **你还在探索阶段，方向没定。** 这时候需要的是快点错，不是审得严。
 
-对应到源码里的写法：`orchestrate` 明确说"整个产物只是重跑一条命令"的 verifier 是仪式；`prove-it-works` 说的是"证据要指向真实产物"，而不是"证据要最多"。
+对应到源码里的写法：`worker.md` 说没有额外 bar 时，改动不劣于基线并通过自己的测试，不必再加一轮签收；`prove-it-works` 说的是"证据要指向真实产物"，而不是"证据要最多"。
 
 ## 什么时候它才值
 

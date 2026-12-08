@@ -6,7 +6,7 @@
 
 大多数返工不是从代码开始的，而是从一句没有被执行过的请求开始的：目标含糊，完成判据缺失，事实和猜测混在一起。等代码写出来，纠正的单位已经从一个词变成一个 diff。
 
-pstack 没有单独的"定义"阶段，也没有一份要先写好的文档。它把请求压进 prompt 的五项，让 `poteto-mode` 匹配一个 playbook 并把步骤逐字复制进 todo，在向人提问之前先给岔口分类，交给别的 agent 时用 `brief` 的字段把意图固定住。pstack 不写 spec；离固定意图最近的产物，是 prompt 加 `multi-phase-plan` 的 plan 文件。（`docs/guide/02-poteto-mode.md`、`skills/poteto-mode/SKILL.md#Playbooks`）
+pstack 没有单独的"定义"阶段，也没有一份要先写好的文档。它把请求压进 prompt 的五项，让 `poteto-mode` 匹配一个 playbook 并把步骤逐字复制进 todo，在向人提问之前先给岔口分类，交给别的 agent 时用 `kickoff` 的内容把意图固定住。pstack 不写 spec；离固定意图最近的产物，是 prompt 加 `multi-phase-plan` 的 plan 文件。（`docs/guide/02-poteto-mode.md`、`skills/poteto-mode/SKILL.md#Playbooks`）
 
 四个单元对应四种卡点：
 
@@ -15,7 +15,7 @@ pstack 没有单独的"定义"阶段，也没有一份要先写好的文档。�
 | 1.1 | 请求在脑子里，说不清什么算完成 | prompt 的五项 |
 | 1.2 | 不知道这是 Investigation 还是 Feature，步骤散在聊天里 | 匹配到的 playbook 和逐字复制的 todo |
 | 1.3 | 一到岔口就停下来问人 | `AskQuestion` 之前的分类 |
-| 1.4 | 要交给另一个 agent，意图装不下 | `brief` 的字段；跨 PR 时的 plan 文件 |
+| 1.4 | 要交给另一个 agent，意图装不下 | `kickoff` 的内容；跨 PR 时的 plan 文件 |
 
 四个单元不是流水线。一个 Bug fix 的 prompt 可能只写三项；一个跨多个 PR 的工作会在 1.3 停很多次；1.2 则在每次 `new task` 之后重来一次。
 
@@ -27,7 +27,7 @@ pstack 没有单独的"定义"阶段，也没有一份要先写好的文档。�
 
 一份 spec 写完就开始和代码分叉：它不在执行路径上，没有东西强迫它更新，也没有东西在它过时时失败。等到有人按它做决定，它已经是历史版本。pstack 的选择是把意图压进**会被真正执行的那段文本**——prompt 的五项，以及 `multi-phase-plan` 的计划文件。
 
-这个选择的代价是意图不能长期存储：prompt 只在这次会话里活着，换一个人接手就没了。所以第 3 章要用 `brief` 把意图再压一次，压进委派通道。**意图不是在文档里保管，是在每次交接时重新固定。**
+这个选择的代价是意图不能长期存储：prompt 只在这次会话里活着，换一个人接手就没了。所以第 3 章要用 `kickoff` 把意图再压一次，压进委派通道。**意图不是在文档里保管，是在每次交接时重新固定。**
 
 它换来的东西是：任何被引用的意图，都是当下正在跑的那一份。
 
@@ -35,7 +35,7 @@ pstack 没有单独的"定义"阶段，也没有一份要先写好的文档。�
 
 ### 它不解决什么
 
-没有 spec，就少了一个「事后可以拿出来看」的锚点。pstack 用两条替代：`multi-phase-plan` 的计划文件（可以重读），和 `brief` 的 CONTEXT / STANDING（把意图在交接时重新说一遍）。这两条能代替一部分，但替代不了「三个月后新来的人想看懂当初为什么这么做」——那个需求 pstack 明确不管。
+没有 spec，就少了一个「事后可以拿出来看」的锚点。pstack 用两条替代：`multi-phase-plan` 的计划文件（可以重读），和 `kickoff` 的 CONTEXT / STANDING（把意图在交接时重新说一遍）。这两条能代替一部分，但替代不了「三个月后新来的人想看懂当初为什么这么做」——那个需求 pstack 明确不管。
 
 它也不解决「需求本身是错的」：prompt 的五项让意图更清楚，不判断意图值不值得做。
 
@@ -118,7 +118,7 @@ agent 不应该用默认值填 goal 或 done check。它可以把缺项写成一
 
 prompt 最多五项，不是每次都要写满。小改动可以只留 goal、done check 和 proof，另外两项在对话里已经成立。
 
-需要写满五项的情况：你说不清"不做什么"；你说不清怎样算完成；你要把证据留给自己以后看；或者这项工作会被交给另一个 agent。最后一种情况，五项会变成 `brief` 的一部分，见 1.4。
+需要写满五项的情况：你说不清"不做什么"；你说不清怎样算完成；你要把证据留给自己以后看；或者这项工作会被交给另一个 agent。最后一种情况，五项会变成 `kickoff` 的一部分，见 1.4。
 
 ---
 
@@ -143,7 +143,7 @@ prompt 发出去了，接下来最常见的问题不是"agent 不干活"，而�
 
 ### 做法
 
-**第一步，把请求交给 `poteto-mode`，不手工写步骤。** 它是入口：读请求，读 Principles 一节，匹配 23 个 playbook 中的一个，把该 playbook 的步骤逐字复制进 todo，再在步骤需要时调用其他 skill。（`skills/poteto-mode/SKILL.md`、`docs/guide/02-poteto-mode.md`）
+**第一步，把请求交给 `poteto-mode`，不手工写步骤。** 它是入口：读请求，读 Principles 一节，匹配 22 个 playbook 中的一个，把该 playbook 的步骤逐字复制进 todo，再在步骤需要时调用其他 skill。（`skills/poteto-mode/SKILL.md`、`docs/guide/02-poteto-mode.md`）
 
 **第二步，确认匹配对。** 常见路由是：
 
@@ -165,7 +165,7 @@ prompt 发出去了，接下来最常见的问题不是"agent 不干活"，而�
 
 **第五步，换话题时说 `new task`。** 长对话会累积上一个任务的上下文；`new task` 让 `/poteto-mode` 重新匹配，而不是继续原来的 playbook。（`docs/guide/02-poteto-mode.md`）
 
-**第六步，按规模选对入口。** 一个 agent 在当前会话预算内能完成的一项任务，走对应的 playbook；一次需要专门流程设计的复杂运行，走 `figure-it-out`；跨 phase 或跨 PR 的计划，走 `multi-phase-plan`；多天、多栈、几十到几百个 subagent 的常驻项目，走 `orchestrate`。（`skills/poteto-mode/SKILL.md#Playbooks`）
+**第六步，按规模选对入口。** 一个 agent 在当前会话预算内能完成的一项任务，走对应的 playbook；一次需要专门流程设计的复杂运行，走 `figure-it-out`；跨 phase 或跨 PR 的计划，走 `multi-phase-plan`；多天、多栈、几十到几百个 subagent 的常驻项目，走 `figure-it-out` 或 `autopilot-full` / `autopilot-stack` 这类队列 playbook。（`skills/poteto-mode/SKILL.md#Playbooks`）
 
 ### 人机边界
 
@@ -174,7 +174,7 @@ prompt 发出去了，接下来最常见的问题不是"agent 不干活"，而�
 | 匹配 playbook，复制步骤，逐步执行 | 在匹配错时用一句话纠正 |
 | 把不做的步骤标成 `skip:` | 确认这确实不是本次任务的一部分 |
 | 在 `new task` 后重新匹配 | 说清换的是什么任务 |
-| 在 `figure-it-out`、`multi-phase-plan`、`orchestrate` 之间路由 | 决定工作要跨多久、要不要拆分 |
+| 在 `figure-it-out`、`multi-phase-plan` 与 autopilot 队列之间路由 | 决定工作要跨多久、要不要拆分 |
 
 匹配错了，纠正的成本是一条消息；不纠正，成本是整轮按错误的步骤走完。
 
@@ -188,7 +188,7 @@ prompt 发出去了，接下来最常见的问题不是"agent 不干活"，而�
 
 ### 进阶
 
-`figure-it-out` 是兜底：没有 bundled playbook 适配时，它给这个任务设计一套专门的 playbook。`orchestrate` 不是"更大的 Feature"，它是把整个项目交给一个 coordinator chat；一个 agent 能在会话预算内做完的工作不该路由到那里。（`skills/poteto-mode/SKILL.md#Playbooks`）
+`figure-it-out` 是兜底：没有 bundled playbook 适配时，它给这个任务设计一套专门的 playbook。多天的常驻项目也一样——pstack 没有专门的 `orchestrate` playbook，也没有单独的 coordinator 层：长期工作的流程由 `figure-it-out` 现设计，队列由 `autopilot-full` / `autopilot-stack` 承担。（`skills/poteto-mode/SKILL.md#Playbooks`）
 
 ---
 
@@ -263,33 +263,31 @@ pstack 在 `poteto-mode` 的 Non-negotiables 里给这条岔口加了分类：�
 
 ---
 
-## 1.4 交给别人时写 brief；pstack 不写 spec
+## 1.4 交给别人时写 kickoff；pstack 不写 spec
 
-> **边界。** pstack 不写 spec。`docs/guide/02-poteto-mode.md` 的原话是 "You don't write a spec"，pstack 根目录的 `README.md` 写 "the best spec is code"。意图的近处是 prompt 的五项；跨多个 PR 时是 `multi-phase-plan` 的 plan 文件；交给 subagent 时是 `brief`。
+> **边界。** pstack 不写 spec。`docs/guide/02-poteto-mode.md` 的原话是 "You don't write a spec"，pstack 根目录的 `README.md` 写 "the best spec is code"。意图的近处是 prompt 的五项；跨多个 PR 时是 `multi-phase-plan` 的 plan 文件；交给 subagent 时是 `kickoff`。
 
 ### 工作情境
 
 意图已经清楚，你要把它交给另一个 subagent。它没有你的聊天记录，看不到你刚才读的文件，也不能在卡住时回头问你一句。它只能读你给它的那段文字。
 
-旧习惯是写一份 spec，把目标、行为、边界、验收都固定下来。pstack 不这么做，它把同样的意图放进三个更靠近执行的位置：prompt、plan 文件和 `brief`。（`docs/guide/02-poteto-mode.md`、`skills/poteto-mode/playbooks/orchestrate.md#The brief`）
+旧习惯是写一份 spec，把目标、行为、边界、验收都固定下来。pstack 不这么做，它把同样的意图放进三个更靠近执行的位置：prompt、plan 文件和 `kickoff`。（`docs/guide/02-poteto-mode.md`、`skills/poteto-mode/worker.md`）
 
 ### 带走什么
 
-一个填满九个字段的 `brief`：
+一份 `kickoff`：
 
 ```text
-GOAL        一句话，结果，一个没有聊天记录的人也能执行
-SCOPE       这个 unit 可以写的路径；不可以写的路径；独占的 worktree 或分支
-CONTEXT     文件和 PR 的指针；依赖的上游报告逐字粘贴，因为 worker 看不到兄弟
-ACCEPTANCE  可检查的判据，一行一条
-VERIFY      确切的命令或 control skill 路径，加上已知的坑
-TIMEBOX     运行时间上限；到点返回部分发现并停下，不要跑过头
-FORBIDDEN   不 retarget 或 merge PR、不 rebase、不 force-push、不修 scope 外的代码，加 unit 专属的禁令
-REPORT      status、branch、head SHA、PR、verdict、实际跑了什么、偏离、建议的后续
-STANDING    preferences.md 逐字粘贴
+Read <path>/worker.md before anything else.
+
+目标        一句话，结果，一个没有聊天记录的人也能执行
+范围        这个 unit 可以写的路径；不可以写的路径；独占的 worktree 或分支
+上下文      文件和 PR 的指针；依赖的上游报告逐字粘贴，因为 worker 看不到兄弟
+验收        可检查的判据，一行一条
+验证        确切的命令或 control skill 路径，加上已知的坑
 ```
 
-`STANDING` 是 `preferences.md` 的内容；每次 resume 和 cloud spawn 都逐字粘贴，local spawn 可以按 store path 引用。字段填不满，说明这个 unit 还没有被 scope 好；缺字段是拒绝 spawn 的条件。（`skills/poteto-mode/playbooks/orchestrate.md#The brief`）
+`worker.md` 承载所有任务共享的规则：kickoff 的 bar 就是全部 bar；不向人提问，能撤销的选择自己选并说明；只有 deploy、删数据、force-push 共享分支、给外部人发消息才停；PR 一律 ready、标题 `type(scope): subject`、正文 40 行内按 Why / What changed / Scope / Tradeoffs / Blast Radius / Verification 顺序。写不出一句话的目标或能通过/失败的验收，说明这个 unit 还没有被 scope 好。（`skills/poteto-mode/worker.md`）
 
 跨多个 PR 时，离意图最近的固定产物是 `multi-phase-plan` 的 plan 文件：每个 PR 一节，一个 PR 是一个变更，带自己的证据。（`skills/poteto-mode/playbooks/multi-phase-plan.md`）
 
@@ -305,19 +303,19 @@ STANDING    preferences.md 逐字粘贴
 
 **第五步，写 CONTEXT。** 文件和 PR 用指针；这个 unit 依赖的上游报告逐字粘贴，因为 worker 看不到兄弟 agent。依赖不只是顺序，它还是上下文转发；没有声明的上游上下文，worker 只能猜。
 
-**第六步，写 ACCEPTANCE 和 VERIFY。** ACCEPTANCE 一行一条，能检查；VERIFY 给确切命令或 control skill 路径，加上已知的坑。`orchestrate` 的验证按 unit 规模缩放：一条便宜命令就让 worker 跑完报输出，昂贵、要判断或高 blast-radius 的才上独立的 verifier。（`skills/poteto-mode/playbooks/orchestrate.md`）
+**第六步，写 ACCEPTANCE 和 VERIFY。** ACCEPTANCE 一行一条，能检查；VERIFY 给确切命令或 control skill 路径，加上已知的坑。验证按 unit 规模缩放：一条便宜命令就让 worker 跑完报输出；昂贵、要判断或高 blast-radius 的才上独立的 verifier。（`skills/poteto-mode/worker.md`、`playbooks/shipping.md`）
 
 **第七步，写 TIMEBOX、FORBIDDEN、REPORT。** 到时间上限就返回部分发现并停；FORBIDDEN 至少包含不 retarget、不 merge、不 rebase、不 force-push、不修 scope 外。REPORT 固定成 status、branch、head SHA、PR、verdict、跑了什么、偏离、后续。
 
-**第八步，按 unit 大小收放。** 一条命令的 unit 把模板压成一段，仍要点名 goal、scope、verify 命令和 report 形状。给两行编辑套 4KB 的脚手架，写和遵守的成本都高于编辑本身。（`skills/poteto-mode/playbooks/orchestrate.md#The brief`）
+**第八步，按 unit 大小收放。** 一条命令的 unit 把 kickoff 压成一段，仍要点名目标、边界、验证命令和报告形状。给两行编辑套 4KB 的脚手架，写和遵守的成本都高于编辑本身。（`skills/poteto-mode/worker.md`）
 
-**第九步，不要 resume-chain 一个 brief。** 新工作默认开新 subagent，带 consolidated scope：原始 brief、后续指令、上一个 agent 的报告和分支。只有新工作严格依赖旧 agent 的本地 checkout、未提交改动或还在跑的进程时才 resume。（`skills/poteto-mode/SKILL.md#Subagents`）
+**第九步，不要 resume-chain 一个 kickoff。** 新工作默认开新 subagent，带 consolidated scope：原始 kickoff、后续指令、上一个 agent 的报告和分支。只有新工作严格依赖旧 agent 的本地 checkout、未提交改动或还在跑的进程时才 resume。（`skills/poteto-mode/SKILL.md#Subagents`）
 
 ### 人机边界
 
 | agent 可以做 | 人必须做 |
 |---|---|
-| 起草 brief，指出缺哪个字段 | 定 GOAL 与 FORBIDDEN |
+| 起草 kickoff，指出缺哪个字段 | 定 GOAL 与 FORBIDDEN |
 | 查代码与上游报告，填 CONTEXT | 给 ACCEPTANCE 里属于产品判断的判据 |
 | 写 plan 文件并跑检查脚本 | 给 operator 的 explicit go |
 | 派 worker 与 verifier | 接受 plan 的范围与顺序 |
@@ -326,7 +324,7 @@ STANDING    preferences.md 逐字粘贴
 
 ### 质量门
 
-- brief 按 unit 大小收放；一条命令的 unit 可压成一段，仍点名 goal、scope、verify、report。填不满的字段被当成"这个 unit 还没 scope 好"，拒绝 spawn。
+- kickoff 按 unit 大小收放；一条命令的 unit 可压成一段，仍点名 goal、scope、verify、report。填不满的字段被当成"这个 unit 还没 scope 好"，拒绝 spawn。
 - GOAL 能被一个没有聊天记录的人执行。
 - SCOPE 同时写了可写与不可写。
 - ACCEPTANCE 一行一条、可检查；VERIFY 是确切命令或 control skill 路径。
@@ -338,7 +336,7 @@ STANDING    preferences.md 逐字粘贴
 
 plan 文件是让 owner 一行一行跑、让 operator 从证据审的 checklist；plan 本身就是交付物，写 plan 的阶段不实现。（`skills/poteto-mode/playbooks/multi-phase-plan.md`）
 
-这也是为什么 pstack 不需要 spec：能固定意图的东西已经分散在 prompt、plan 文件和 `brief` 里，而代码本身是最终的那份。
+这也是为什么 pstack 不需要 spec：能固定意图的东西已经分散在 prompt、plan 文件和 `kickoff` 里，而代码本身是最终的那份。
 
 ---
 
@@ -349,7 +347,7 @@ plan 文件是让 owner 一行一行跑、让 operator 从证据审的 checklist
   → prompt 的五项（1.1）
   → poteto-mode 匹配 playbook，步骤逐字进 todo（1.2）
   → 岔口先分类：Prototype / Investigation / AskQuestion / 全自主（1.3）
-  → 交给 subagent 时写 brief；跨 PR 时写 multi-phase-plan 的 plan 文件（1.4）
+  → 交给 subagent 时写 kickoff；跨 PR 时写 multi-phase-plan 的 plan 文件（1.4）
   → 第 2 章：data shape 与 architect 的 Phase B 草图
 ```
 
@@ -364,13 +362,13 @@ plan 文件是让 owner 一行一行跑、让 operator 从证据审的 checklist
 | 手写 skill 顺序 | playbook 的步骤被重排或丢掉 | 回到 1.2，只写 goal 与约束 |
 | 跳过步骤不留痕 | 后来的人分不清是有意还是漏了 | 保留步骤，写 `skip: <reason>` |
 | 能跑一次的问题去问人 | 人凭偏好选了一个 | 回到 1.3，用 Prototype 让结果决定 |
-| brief 缺字段 | worker 用猜的 | 补齐字段；缺字段就拒绝 spawn |
-| 想先写一份 spec | 意图被复制到另一份会过期的文档 | 用 prompt 的五项、plan 文件和 brief |
+| kickoff 缺字段 | worker 用猜的 | 补齐字段；缺字段就拒绝 spawn |
+| 想先写一份 spec | 意图被复制到另一份会过期的文档 | 用 prompt 的五项、plan 文件和 kickoff |
 
 ## 继续阅读
 
 - [设计与计划：让工作可兑现、可委派](./design-and-plan.md)
 - [教程 01：从一句模糊的话开始](../tutorial/01-define.md)
 - [教程 02：给共同语言一个位置](../tutorial/02-playbook-steps-into-todo.md)
-- [术语表：prompt 的五项、playbook、brief、plan 文件](../CONTEXT.md)
+- [术语表：prompt 的五项、playbook、kickoff、plan 文件](../CONTEXT.md)
 - [定位：为什么没有 spec、为什么 router 是手动的](./positioning.md)

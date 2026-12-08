@@ -1,6 +1,6 @@
 # 验证与 verdict
 
-> 本章 4 个单元 · [手册目录](./README.md) · [上一章：Subagent 与 brief](./delegate-and-collaborate.md) · [下一章：评审与落地](./ship-run-and-evolve.md)
+> 本章 4 个单元 · [手册目录](./README.md) · [上一章：Subagent 与 kickoff](./delegate-and-collaborate.md) · [下一章：评审与落地](./ship-run-and-evolve.md)
 
 ## 这一章解决什么
 

@@ -271,7 +271,7 @@ def check_facts() -> None:
     setup = read(os.path.join(ROOT, "skills/setup-pstack/SKILL.md"))
     defaults = set(re.findall(r"[a-z]-?[a-z0-9.\-]*(?:claude|grok)-[a-z0-9.\-]+|\b(?:claude|grok)-[a-z0-9.\-]+", setup))
     source = setup + "\n" + repo_text(["skills/*/SKILL.md", "skills/*/references/*.md"])
-    known_slugs = set(re.findall(r"\b(?:claude|grok)-[a-z0-9.\-]+", setup))
+    known_slugs = set(re.findall(r"\b(?:claude|grok|gemini)-[a-z0-9.\-]+", setup))
     # Slugs the setup budget table produces (e.g. `small` turns the default into medium).
     families = sorted({re.sub(r"-(?:xhigh|high|medium|low|max)(?:-fast)?$", "", s) for s in list(known_slugs)})
     for fam in families:
@@ -279,10 +279,10 @@ def check_facts() -> None:
             known_slugs.add(f"{fam}-{effort}")
             known_slugs.add(f"{fam}-{effort}-fast")
     # Strict set: only slugs that actually appear in the plugin sources.
-    strict_slugs = set(re.findall(r"\b(?:claude|grok)-[a-z0-9.\-]+", source))
-    slug_re = re.compile(r"`(claude-[a-z0-9.\-]+|grok-[a-z0-9.\-]+)`")
+    strict_slugs = set(re.findall(r"\b(?:claude|grok|gemini)-[a-z0-9.\-]+", source))
+    slug_re = re.compile(r"`((?:claude|grok|gemini)-[a-z0-9.\-]+)`")
     # Unbackticked slugs (settings-file examples inside fenced blocks) must also be real.
-    bare_slug_re = re.compile(r"(?<![\w`])((?:claude|grok)-[a-z0-9.\-]+)(?![\w`])")
+    bare_slug_re = re.compile(r"(?<![\w`])((?=(?:[a-z0-9.\-]*\d))((?:claude|grok|gemini)-[a-z0-9.\-]+))(?![\w`])")
     for p in doc_files():
         if "/_change_log/" in rel(p):
             continue
@@ -334,8 +334,10 @@ def check_facts() -> None:
                     expected = vals[0]
             if expected is None:
                 continue
-            if got.startswith(("claude-", "grok-")):
-                if got not in [x.strip() for x in expected.split(",")]:
+            if got.startswith(("claude-", "grok-", "gemini-")):
+                got_list = [x.strip() for x in got.split(",")]
+                exp_list = [x.strip() for x in expected.split(",")]
+                if got_list != exp_list and got not in exp_list:
                     add("facts", rel(p), i, f"role '{role}' is {got} here, setup-pstack says {expected}")
             elif "," in expected and got not in {"opus + grok", "两者", "opus、grok"}:
                 # a list role written as prose should still name both families or say so
@@ -343,35 +345,6 @@ def check_facts() -> None:
                     add("facts", rel(p), i, f"list role '{role}' should describe {expected}, got '{got}'")
             elif "," not in expected and got != expected:
                 add("facts", rel(p), i, f"role '{role}' is {got} here, setup-pstack says {expected}")
-
-    # The brief template's field names are a source fact; docs that quote them
-    # must use the real names, not paraphrases like "CONSTRAINTS".
-    brief_src = read(os.path.join(ROOT, "skills/poteto-mode/playbooks/orchestrate.md"))
-    brief_block = brief_src[brief_src.index("GOAL        ") :]
-    brief_block = brief_block[: brief_block.index("```")]
-    brief_fields = {
-        m.group(1)
-        for m in re.finditer(r"^([A-Z]{3,})\s{2,}", brief_block, re.M)
-    }
-    if brief_fields:
-        for p in doc_files():
-            if "/_change_log/" in rel(p):
-                continue
-            body = read(p)
-            for block in re.findall(r"```text\n(.*?)```", body, re.S):
-                names = {m.group(1) for m in re.finditer(r"^([A-Z]{3,})\s{2,}", block, re.M)}
-                if len(names & brief_fields) >= 3 and not names <= brief_fields:
-                    extra = sorted(names - brief_fields)
-                    add("facts", rel(p), "-", f"brief field names not in orchestrate.md: {extra}")
-            for m in re.finditer(r"([一二三四五六七八九十\d]+)\s*个字段", body):
-                window = body[max(0, m.start() - 30) : m.end() + 30]
-                if "brief" not in window.lower():
-                    continue  # "一个字段" in general prose is not a brief claim
-                n = m.group(1)
-                cn = {"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9,"十":10}
-                val = cn.get(n) if n in cn else (int(n) if n.isdigit() else None)
-                if val is not None and val != len(brief_fields):
-                    add("facts", rel(p), "-", f"'{m.group(0)}' but brief has {len(brief_fields)} fields")
 
     # Every system/ and patterns/ page must explain WHY the thing exists,
     # either in place or by linking a page that does.
@@ -512,38 +485,20 @@ def check_facts() -> None:
                     add("facts", rel(p), i,
                         f"claims {nums[-1]} playbooks end in Opening a PR, source has {shape['opens_pr']}")
 
-    # The set of skills carrying an "Other harnesses" spawn-mapping paragraph is a
-    # source fact. Docs that enumerate it must list exactly that set.
-    spawn_map = set()
-    for d in glob.glob(os.path.join(ROOT, "skills", "*")):
-        body = read(os.path.join(d, "SKILL.md"))
-        for para in re.split(r"\n\s*\n", body):
-            if "Other harnesses" in para and "subagent tool" in para:
-                spawn_map.add(os.path.basename(d))
-    map_re = re.compile(
-        r"((?:`[a-z][a-z\-]*`[、，, ]*){3,})(?:各自的?|各写|三个|五个|六个)?[^\n]{0,20}Other harnesses"
-    )
-    for p in doc_files():
-        if "/_change_log/" in rel(p):
-            continue
-        for i, line in enumerate(read(p).splitlines(), 1):
-            for m in map_re.finditer(line):
-                named = set(re.findall(r"`([a-z][a-z\-]*)`", m.group(1)))
-                named &= {os.path.basename(d) for d in glob.glob(os.path.join(ROOT, "skills", "*"))}
-                if named and named != spawn_map:
-                    add("facts", rel(p), i,
-                        f"harness spawn-map set {sorted(named)} but source has {sorted(spawn_map)}")
-            # A count stated next to the phrase must match too.
-            for m in re.finditer(r"([一二三四五六七八九十\d]+)\s*个 skill[^\n]{0,12}Other harnesses", line):
-                n = m.group(1)
-                cn = {"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9,"十":10}
-                val = cn.get(n) if n in cn else (int(n) if n.isdigit() else None)
-                if val is not None and val != len(spawn_map):
-                    add("facts", rel(p), i, f"'{m.group(0).strip()}' says {val} skills with Other harnesses, source has {len(spawn_map)}")
+    # The mirror's harness mapping is centralized in poteto-mode's Harness section.
+    # That section is the one place that maps Cursor's names to another harness.
+    mode_body = read(os.path.join(ROOT, "skills/poteto-mode/SKILL.md"))
+    harness = re.search(r"^## Harness\n(.*?)(?=^## |\Z)", mode_body, re.S | re.M)
+    required = ["Subagents", "Model settings", "Transcripts", "Skill folders"]
+    if not harness or any(k not in harness.group(1) for k in required):
+        add("facts", "skills/poteto-mode/SKILL.md", "-",
+            "mirror Harness section is missing or incomplete")
 
     # role names quoted as `x` or in the role table must appear in setup-pstack.
     role_re = re.compile(r"`([a-z][a-z ,'\-]+)`")
     for p in doc_files():
+        if "/_change_log/" in rel(p):
+            continue
         for i, line in enumerate(read(p).splitlines(), 1):
             if "| `" in line or re.search(r"role line|角色行|面板角色", line):
                 for m in role_re.finditer(line):

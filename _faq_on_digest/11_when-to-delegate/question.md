@@ -10,6 +10,6 @@
 
 ## 不在本问题范围内
 
-- 多个 agent 跑多天的 program 怎么编排：见 [`orchestrate`](../../skills/poteto-mode/playbooks/orchestrate.md)。
+- 多天、多 agent 的 program 怎么设计流程：见 [`figure-it-out`](../../skills/figure-it-out/SKILL.md)。
 - 模型怎么选、role line 怎么配：见 [04：模型与预算](../04_model-panel-and-budget/answer.md)。
 - 为什么这整套设计要这样拆：见 [Subagent 与 brief](../../_digest/patterns/subagent-topology.md)。

@@ -4,7 +4,7 @@
 
 ## 问题要解决什么
 
-pstack 会把工作派给 subagent；`orchestrate` 默认用 cloud worker，`shipping` 的独立 verifier 也是 Cursor cloud agent；`recall`、`reflect`、`session-pickup` 会读 transcript，`show-me-your-work` 会写 decision log。团队采用前需要知道：哪些数据留在本地，哪些会离开这台机器，哪些是自己在 brief 里放进去的。
+pstack 会把工作派给 subagent；`swarm` 默认用 cloud worker，`shipping` 的独立 verifier 也是 Cursor cloud agent；`recall`、`reflect`、`session-pickup` 会读 transcript，`show-me-your-work` 会写 decision log。团队采用前需要知道：哪些数据留在本地，哪些会离开这台机器，哪些是自己在 brief 里放进去的。
 
 这个问题讨论**数据流出边界**与可控动作。它不讨论某个 harness 的服务条款、合规认证或数据保留政策——那由 harness 提供方决定，pstack 不替它作答。
 

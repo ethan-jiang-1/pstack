@@ -78,7 +78,7 @@ decision trail 把"我做了什么"变成可逐行检查的记录：每个决定
 
 ## 依赖关系
 
-- **上游**：`figure-it-out` 的 Phase D 把日志路由到这里，并且通常提交轨迹；`poteto-mode` 对长跑、自主、多阶段、或用户离开后复查的工作要求轨迹；`autonomous-run` 每次 iteration 写一行 checkpoint；`autopilot-full` 在 root agent 的 store 里开轨迹并每个单元后推送；`orchestrate` 用 `decisions.tsv` 作为 program 的轨迹；`hillclimb` 每次尝试写一行；`pause-safely` 指向已有轨迹而不是复制它。
+- **上游**：`figure-it-out` 的 Phase D 把日志路由到这里，并且通常提交轨迹；`poteto-mode` 对长跑、自主、多阶段、或用户离开后复查的工作要求轨迹；`autonomous-run` 每次 iteration 写一行 checkpoint；`autopilot-full` 在 root agent 的 store 里开轨迹并每个单元后推送；`hillclimb` 每次尝试写一行；`pause-safely` 指向已有轨迹而不是复制它。
 - **下游**：跨模型复查的 subagent；PR reviewer 读提交后的 TSV。
 - **共享**：`scripts/log.sh`、`references/decision-log-template.tsv`；`poteto-mode` 的 **Harness** 一节里的 transcript 路径表；`unslop`；principle `encode-lessons-in-structure`。
 - **对照**：`ketchup` 是给人读的变更叙述，这个是给审计的行记录；`pause-safely` 的 resume note 是给下一个 agent 的上下文，它应当指向轨迹，而不是重复轨迹。其他 skill 把轨迹路由到这里、按名字引用，不重述列。

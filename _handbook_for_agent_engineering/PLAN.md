@@ -15,7 +15,7 @@
 | 04 | `architect` Phase B：public surface、`not implemented` 草图、design red flags | `skills/architect/SKILL.md` |
 | 05 | `feature` step 3 的 throughput checkpoint；`multi-phase-plan` 的 one PR = one change | `feature.md`、`multi-phase-plan.md` |
 | 06 | `tdd` 的红绿回路，以及测试路径不便宜时跳过 | `skills/tdd/SKILL.md` |
-| 07 | 用 brief 派 subagent；`poteto-agent`、fresh、角色行 | `poteto-mode#Subagents`、`orchestrate.md#The brief` |
+| 07 | 用 kickoff 派 subagent；`poteto-agent`、fresh、角色行 | `poteto-mode#Subagents`、`worker.md` |
 | 08 | `prove-it-works`；`shipping` 的 verdict、PASS / PASS+NOTES / FAIL、patch-id | `principle-prove-it-works`、`shipping.md` |
 | 09 | `interrogate`：scope、frozen intent、rubric + code-quality、四个桶 | `skills/interrogate/SKILL.md` |
 | 10 | `shipping` 落地；`babysit` 推到 merge-ready；部署只是 Always pause | `shipping.md`、`babysit.md` |
@@ -27,9 +27,9 @@
 
 | 章 | 单元 | 主要源码 |
 |---|---|---|
-| 1 Prompt、mode 与 todo | 1.1 prompt 五项；1.2 mode/playbook/todo/skip；1.3 AskQuestion 分类；1.4 brief 与 spec 边界 | `docs/guide/02`、`poteto-mode` |
+| 1 Prompt、mode 与 todo | 1.1 prompt 五项；1.2 mode/playbook/todo/skip；1.3 AskQuestion 分类；1.4 kickoff 与 spec 边界 | `docs/guide/02`、`poteto-mode` |
 | 2 Architect、feature 与 multi-phase-plan | 2.1 data shape；2.2 architect Phase B；2.3 feature step 3 + multi-phase plan | `architect`、`feature.md`、`multi-phase-plan.md` |
-| 3 Subagent 与 brief | 3.1 Subagents 默认值；3.2 brief 九字段；3.3 fresh / resume；3.4 orchestrate roles | `poteto-mode#Subagents`、`orchestrate.md` |
+| 3 Subagent 与 kickoff | 3.1 Subagents 默认值；3.2 kickoff 与 worker.md；3.3 fresh / resume；3.4 多天项目与队列 | `poteto-mode#Subagents`、`worker.md`、`figure-it-out` |
 | 4 验证与 verdict | 4.1 tdd；4.2 prove-it-works；4.3 benchmark-checklist；4.4 verdict / patch-id / contiguous run | `tdd`、`prove-it-works`、`benchmark-checklist`、`shipping.md` |
 | 5 评审与落地 | 5.1 interrogate；5.2 no-comments；5.3 shipping；5.4 babysit / session pickup / pause safely | `interrogate`、`no-comments`、`shipping.md`、`babysit.md`、`session-pickup.md`、`pause-safely.md` |
 | 6 环境 | 6.1 correct；6.2 reflect；6.3 encode-lessons-in-structure + create/maintain-verification-skill | `correct`、`reflect`、`encode-lessons-in-structure`、`create-verification-skill` |

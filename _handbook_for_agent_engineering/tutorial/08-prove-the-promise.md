@@ -1,6 +1,6 @@
 # 用 verdict 证明
 
-> 教程 08 / 12 · 上一页：[07 用 brief 派 subagent](./07-delegate-and-keep-control.md) · 下一页：[09 用 interrogate 评审](./09-review-for-merge.md)
+> 教程 08 / 12 · 上一页：[07 用 kickoff 派 subagent](./07-delegate-and-keep-control.md) · 下一页：[09 用 interrogate 评审](./09-review-for-merge.md)
 
 ## 眼前困惑
 

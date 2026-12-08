@@ -5,11 +5,11 @@
 ## 允许的术语（只用这些）
 
 - mode、`poteto-mode`
-- playbook、`investigation`、`bug fix`、`feature`、`refactoring`、`multi-phase plan`、`prototype`、`visual parity`、`perf issue`、`hillclimb`、`runtime forensics`、`trace forensics`、`eval`、`babysit`、`shipping`、`autonomous run`、`orchestrate`、`autopilot-full`、`autopilot-stack`、`session pickup`、`pause safely`、`opening a PR`、`worktree cleanup`、`authoring a skill`
+- playbook、`investigation`、`bug fix`、`feature`、`refactoring`、`multi-phase plan`、`prototype`、`visual parity`、`perf issue`、`hillclimb`、`runtime forensics`、`trace forensics`、`eval`、`babysit`、`shipping`、`autonomous run`、`autopilot-full`、`autopilot-stack`、`session pickup`、`pause safely`、`opening a PR`、`worktree cleanup`、`authoring a skill`
 - skill、`architect`、`arena`、`swarm`、`interrogate`、`how`、`why`、`teach`、`recall`、`ketchup`、`sharpen`、`in-your-own-words`、`tdd`、`prove-it-works`、`benchmark-checklist`、`show-me-your-work`、`figure-it-out`、`correct`、`reflect`、`encode-lessons-in-structure`、`create-verification-skill`、`maintain-verification-skill`、`setup-pstack`、`unslop`、`technical-writing`、`no-comments`、`poteto-help`、`automate-me`、`blast-radius`、`make-bot-ui`、`bro`、`typescript-best-practices`
 - principle、24 个 `principle-*`
 - subagent、`poteto-agent`、`comment-sicko`
-- brief、GOAL / SCOPE / CONTEXT / ACCEPTANCE / VERIFY / TIMEBOX / FORBIDDEN / REPORT / STANDING
+- kickoff、GOAL / SCOPE / CONTEXT / ACCEPTANCE / VERIFY / TIMEBOX / FORBIDDEN / REPORT / STANDING
 - prompt 的五项：goal、done check、proof、what you already know、real constraints
 - frontier（只指 PR 栈的 merge frontier）、ready work
 - verdict、`PASS` / `PASS+NOTES` / `FAIL`
@@ -19,7 +19,7 @@
 - control surface / control skill（`control-ui` / `control-cli`，或项目本地的 `verify-*` skill）
 - Always pause
 - todo、`skip: <reason>`
-- role：`judgment and prose`、`hardest tasks`、`how explorer`、`how explainer`、`why investigators`、`why synthesizer`、`reflect tooling`、`reflect judgment, divergent, synthesizer`、`arena runners`、`arena cross-judge pool`、`swarm workers`、`architect runners`、`interrogate reviewers`
+- role：`feature, refactoring`、`bug-fix`、`perf-issue`、`hillclimb`、`judgment and prose`、`arena runners`、`arena cross-judge pool`、`swarm workers`、`interrogate reviewers`
 
 ## 禁止的术语（不再使用）
 
@@ -27,7 +27,7 @@ request card、change card、word card、behavior card、behavior map、module s
 
 ## 写法
 
-1. 先给 pstack 的原词，再解释。例：“`brief` 的 SCOPE 字段……”，不写“任务上下文包”。
+1. 先给 pstack 的原词，再解释。例：“`kickoff` 的 SCOPE 字段……”，不写“任务上下文包”。
 2. 不给概念起新名字。要描述一组动作时，直接写 skill 名、playbook 名或字段名。
 3. 没有 pstack 对应物的话题（spec、发布、运行监控、承诺退役），写成“pstack 不覆盖这个；它的边界是……”，不发明方法。
 4. 每个方法段落末尾给源码位置：`skills/<name>/SKILL.md`、`skills/poteto-mode/playbooks/<name>.md`、`agents/<name>.md`、`docs/guide/<n>.md`。

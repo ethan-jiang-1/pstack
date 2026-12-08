@@ -1,6 +1,6 @@
 # Playbook
 
-23 份步骤协议（基线：pstack `0.15.25`，由 [`tools/check_docs.py`](../tools/check_docs.py) 对 `skills/poteto-mode/playbooks/` 现算）。这一页只做**跳转**，深度内容在本目录另外两页：
+22 份步骤协议（基线：pstack `0.15.25`，由 [`tools/check_docs.py`](../tools/check_docs.py) 对 `skills/poteto-mode/playbooks/` 现算）。这一页只做**跳转**，深度内容在本目录另外两页：
 
 | 想知道 | 读 |
 |---|---|
@@ -30,7 +30,6 @@
 | PR 要推到可合并 | Babysit | [`babysit.md`](../../skills/poteto-mode/playbooks/babysit.md) |
 | 栈已绿，要落地 | Shipping | [`shipping.md`](../../skills/poteto-mode/playbooks/shipping.md) |
 | 一个任务跑到可检查的谓词 | Autonomous run | [`autonomous-run.md`](../../skills/poteto-mode/playbooks/autonomous-run.md) |
-| 一个项目跑多天、几十上百个 subagent | Orchestrate | [`orchestrate.md`](../../skills/poteto-mode/playbooks/orchestrate.md) |
 | 一批独立 PR 全自动落地 | Autopilot-full | [`autopilot-full.md`](../../skills/poteto-mode/playbooks/autopilot-full.md) |
 | 一批改动要形成待人工落地的栈 | Autopilot-stack | [`autopilot-stack.md`](../../skills/poteto-mode/playbooks/autopilot-stack.md) |
 | 接管别人未完成的工作 | Session pickup | [`session-pickup.md`](../../skills/poteto-mode/playbooks/session-pickup.md) |
@@ -45,7 +44,6 @@
 这几组必须读描述才能分对，选错会在流程中段才暴露。
 
 - **`babysit` vs `shipping`。** Babysit 推到可合并就停，不合并；Shipping 从可合并处开始，验证并落地。
-- **`autonomous-run` vs `orchestrate`。** 前者一个任务到一个谓词；后者一个项目反复出活。一个 agent 能在预算内做完的，走前者。
 - **`autopilot-full` vs `autopilot-stack`。** 前者自己合并，后者只交出栈、落地归 operator。
 - **`perf-issue` vs `hillclimb`。** 区别是循环还是单次，不是指标类型。
 - **`runtime-forensics` vs `trace-forensics`。** 区别是能不能在活体上注入 instrumentation，不是症状种类。

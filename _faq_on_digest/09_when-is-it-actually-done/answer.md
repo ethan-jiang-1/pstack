@@ -57,12 +57,12 @@ pstack 的要求可以压成一句：**每个"做完了"都要有落在真实表
 证据按风险缩放，不是一律拉满：
 
 - **纯文档改动**：真实产物就是渲染出来的页面，不需要 verifier 跑一遍产品。
-- **单条便宜命令就能验证的单元**：worker 自己跑、贴收据即可，不必派专用 verifier——`orchestrate` 明确说"整个产物只是重跑一条命令"的 verifier 是仪式。
+- **单条便宜命令就能验证的单元**：worker 自己跑、贴收据即可，不必派专用 verifier。`worker.md` 的规则是：没有额外 bar 时，改动不劣于基线并通过自己的测试。
 - **可逆的小改动**：跑通即可，不必补 benchmark。
 
 反过来，**不可逆、跨用户路径、或者数字要发给别人**的，证据要拉满。
 
-源码：[`playbooks/orchestrate.md#verification`](../../skills/poteto-mode/playbooks/orchestrate.md)。
+源码：[`skills/poteto-mode/worker.md`](../../skills/poteto-mode/worker.md)。
 
 ## 代价
 

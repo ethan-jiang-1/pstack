@@ -2,7 +2,7 @@
 
 ## 一句话
 
-pstack 的 skill 几乎都只能由人触发。截至 plugin `0.15.25`（2026-10-19），54 个 skill 里有 53 个的 frontmatter 写了 `disable-model-invocation: true`，只有 `setup-pstack` 省略了它。模型不会自己发现并调用 skill；路由由人输入 `/poteto-mode` 或单点命令，或 mode 在 playbook 步骤里点名后读对应的 `SKILL.md`。
+pstack 的 skill 几乎都只能由人触发。截至 plugin `0.15.25`（2026-10-19），60 个 skill 里有 59 个的 frontmatter 写了 `disable-model-invocation: true`，只有 `setup-pstack` 省略了它。模型不会自己发现并调用 skill；路由由人输入 `/poteto-mode` 或单点命令，或 mode 在 playbook 步骤里点名后读对应的 `SKILL.md`。
 
 ## 两种身份
 
@@ -13,7 +13,7 @@ pstack 的 skill 几乎都只能由人触发。截至 plugin `0.15.25`（2026-10
 | description 的读者 | 浏览菜单或文档的人 | 判断是否调用的模型 |
 | 模型可见成本（按字段语义） | 不进入隐式调用索引 | 参与 skill 发现 |
 | 能否被其他 skill 隐式触发 | 不能 | 能 |
-| pstack 中的数量 | 53 / 54 | 1 / 54（`setup-pstack`） |
+| pstack 中的数量 | 59 / 60 | 1 / 60（`setup-pstack`） |
 
 pstack 的 `description` 仍写得像触发条件（"Use for /architect, 'architect this'…"），但它的主要读者是人：帮人在菜单里认出它，或让 mode 在正文里点名时有个稳定的名字。
 
@@ -59,7 +59,7 @@ pstack 不用调用名做符号引用，而是用正文点名加物理路径：
 
 ## 边界
 
-- **约束力随 harness 变。** 仓库没有说明 `disable-model-invocation` 在各 harness 里怎样执行；能确认的只有 53 个 skill 写了它。以下是常见 harness 的一般性观察，不是仓库的承诺：
+- **约束力随 harness 变。** 仓库没有说明 `disable-model-invocation` 在各 harness 里怎样执行；能确认的只有 59 个 skill 写了它。以下是常见 harness 的一般性观察，不是仓库的承诺：
 
   - 有 Skill 工具的 harness（如 Claude Code）：模型无法通过该工具调用这些 skill，"只能人来触发"是硬约束。
   - Cursor：用户通过 `/` 菜单附着 skill；"不能隐式调用"更多是产品行为，不是同一条代码路径。
@@ -70,7 +70,7 @@ pstack 不用调用名做符号引用，而是用正文点名加物理路径：
 
 ## 关键洞察
 
-1. 调用身份是成本开关，不只是分类标签。53 个 skill 设成 user-invoked，等于把"什么时候花钱"留在人手里。
+1. 调用身份是成本开关，不只是分类标签。59 个 skill 设成 user-invoked，等于把"什么时候花钱"留在人手里。
 2. user-invoked 不等于零上下文。skill 被触发后正文照样加载；省掉的是 description 常驻模型索引的那部分。
 3. 路由需要替代品。关掉隐式发现，就必须给一个 `poteto-mode` 这样的单一入口，否则人的记忆负担会失控。
 4. 物理路径引用是可移植性的债。单仓安装时最省事，拆装、换 harness、改目录时最脆弱。

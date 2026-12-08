@@ -1,4 +1,4 @@
-# 为什么要搞 23 份 playbook？直接让 agent 做不行吗？
+# 为什么要搞 22 份 playbook？直接让 agent 做不行吗？
 
 > [FAQ 首页](../README.md) · [直接回答](./answer.md)
 

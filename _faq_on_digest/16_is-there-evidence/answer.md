@@ -8,7 +8,7 @@
 
 | 层 | 你能怎样检验 | 例子 |
 |---|---|---|
-| **结构事实** | 直接读源码，`grep` 就能确认 | 54 个 skill 里 53 个写了 `disable-model-invocation: true`；brief 有九个字段；23 份 playbook |
+| **结构事实** | 直接读源码，`grep` 就能确认 | 60 个 skill 里 59 个写了 `disable-model-invocation: true`；`worker.md` 定义了所有 subagent 的共享规则；22 份 playbook |
 | **设计判断** | 读源码能确认"它这么做了"，但"为什么"是作者的取舍 | 为什么不写 spec、为什么 principle 要抽成名字、为什么证据按风险缩放 |
 | **外部证据** | 有别人的独立来源，但要看清是哪一类 | router 的对照实验、自评偏差的论文、只读源码的第三方重建 |
 

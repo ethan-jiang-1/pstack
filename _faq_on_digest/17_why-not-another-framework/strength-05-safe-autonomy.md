@@ -18,7 +18,7 @@ grant 改变的是"要不要问"，不是"什么算完成、什么不能做"；o
 
 1. **full grant 覆盖 grant 明确覆盖的产品 / operator 选择。** 能自己定的自己定，然后报告；只有 operator 能做的选择，用一个默认值推进，并说明可以改成什么。
 2. **点名 gate 和 Always pause 不动。** force-push 共享分支、部署、删除数据、给客户发消息，仍然等人；operator 明确点名的 gate，即使有 full grant 也要等。
-3. **按形态区分落地权。** `Autopilot-stack` 只构建和验证，落地仍归 operator；`Autopilot-full` 的 owner 可以在验证后合并；`Orchestrate` 的 coordinator 不写代码。
+3. **按形态区分落地权。** `Autopilot-stack` 只构建和验证，落地仍归 operator；`Autopilot-full` 的 owner 可以在验证后合并。
 4. **换任务要重新判断授权。** "going to bed, keep going" 覆盖当前任务，不继承给下一个任务。
 
 ## 一个具体走法

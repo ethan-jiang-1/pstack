@@ -58,7 +58,7 @@ Outputs 要求一份 synthesis note：base 及理由、裁判结论、每处 gra
 
 ## 依赖关系
 
-- **上游**：`architect` 的 Phase B 直接调用 arena，传入设计草图任务和 Phase A 的 grounding，并用 `architect runners` 替换 `arena runners`、以 `references/runner-prompt.md` 作为 runner 的 prompt。`figure-it-out` 在 one-way-door 设计决定上跑 `architect`，因此间接走这条路。`poteto-mode` 的路由也说设计或代码 bakeoff 用 arena。
+- **上游**：`architect` 的 Phase B 直接调用 arena，传入设计草图任务和 Phase A 的 grounding，使用 `arena runners`。`interrogate` 复用 arena 的 Phase A 步骤 3、4 与 Phase B，只把 `arena runners` 换成 `interrogate reviewers`。`figure-it-out` 在 one-way-door 设计决定上跑 `architect`，因此间接走这条路。
 - **下游**：`architect` 拿 arena 的 synthesis decision 填自己 rationale 的 "Synthesis decision" 一节，再在 Phase D 按草图实现。
 - **共享**：设置文件的 `arena runners`、`arena cross-judge pool` 两行；`poteto-mode` 的 **Subagents** 规则（档位、后台、fresh）；principle 词汇 `separate-before-serializing-shared-state`、`redesign-from-first-principles`、`prove-it-works`、`laziness-protocol`。
 - **对照**：`swarm` 也是并行 fan-out，但它要覆盖或竞速，收敛规则是事先声明的 `first pass` / `rank all` / `best-of`，没有 base 选择与 graft。`interrogate` 评审已存在的改动，不产生候选。
@@ -75,7 +75,7 @@ Outputs 要求一份 synthesis note：base 及理由、裁判结论、每处 gra
 - **裁判与父 agent 信息不对称。** 裁判只看候选文本和 rubric，父 agent 有对话上下文。Phase D 把分歧解释成"一方有偏差或 rubric 有歧义"，但还有第三种可能：两边看到的信息不同。源码没有给这种情形的处理规则。
 - **N 没有上限。** 源码只说覆盖多个设计方向时可以多派；每个候选一个输出位置，再加一个裁判，成本线性增长，源码没有给数量上限。
 - **graft 的"一两样"是经验值。** 没有可检查的标准区分"值得搬的洞察"和"顺手也搬过来的实现细节"。
-- **面板配置带着 harness 补丁。** `composer-*` 被归进 `grok-*` 家族、被拒后跑 `grok-4.7-xhigh-fast`，这类规则说明默认 slug 在真实 harness 里会漂移，多模型假设需要持续维护。
+- **家族归一化有隐藏成本。** 源码按前缀归家族（`claude-fable-*`、`claude-*`、`gemini-*`），并对其他 slug 取第一个连字符前的文本；跨 vendor 的别名一旦命名不合约定，judge 的"非父供应商"检查就会失效。
 
 ## 关键洞察
 

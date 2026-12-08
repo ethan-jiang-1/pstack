@@ -73,10 +73,10 @@ verdict 只有三种：`VERIFIED`、`NOT VERIFIED`、`INCONCLUSIVE`。inconclusi
 
 ## 依赖关系
 
-- **上游**：`poteto-mode` 在没有更窄 playbook 匹配、或工作很大/跨切面、或用户走开后再看时路由到这里；它明说 `figure-it-out` 设计一次 bespoke run，`orchestrate` 运行长期 program。`refactoring` 把大型结构改动路由过来。
+- **上游**：`poteto-mode` 在没有更窄 playbook 匹配、或工作很大/跨切面、或用户走开后再看时路由到这里；它把大改、跨切面与 standing program 都交给 `figure-it-out` 现设计流程。`refactoring` 把大型结构改动路由过来。
 - **下游**：`architect`（one-way door 设计，内部再调 `arena`）；`show-me-your-work`（Phase D 的轨迹）。
 - **共享**：todolist 机制；`poteto-mode` 的 **Subagents** 规则；principle 词汇 `prove-it-works`、`foundational-thinking`、`laziness-protocol`、`never-block-on-the-human`、`separate-before-serializing-shared-state`、`sequence-verifiable-units`、`encode-lessons-in-structure`。
-- **对照**：`orchestrate` 是项目级 program，有队列、frontier 和协调者；`figure-it-out` 只设计一次运行。`autonomous-run` 是把一个任务驱到谓词，流程相对固定。
+- **对照**：`autonomous-run` 是把一个任务驱到谓词，流程相对固定；`figure-it-out` 连流程本身都要设计。队列类工作走 `autopilot-full` / `autopilot-stack`。
 
 ## 使用边界
 

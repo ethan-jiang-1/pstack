@@ -22,14 +22,11 @@ goal、done check、proof、what you already know、real constraints。pstack �
 **todo 与 `skip`**：
 todo 的最前面是匹配到的 playbook 步骤，逐字复制；不做的步骤留在列表里，写 `skip: <reason>`。源码：`skills/poteto-mode/SKILL.md#Playbooks`。
 
-**brief**：
-派给 subagent 的最小输入，字段是 GOAL / SCOPE / CONTEXT / ACCEPTANCE / VERIFY / TIMEBOX / FORBIDDEN / REPORT / STANDING；STANDING 把 `preferences.md` 带进去；cloud spawn 与 resume 逐字粘贴，local spawn 可按 store path 引用。源码：`skills/poteto-mode/playbooks/orchestrate.md#The brief`。
+**kickoff**：
+派给 subagent 的最小输入：第一行 `Read <path>/worker.md before anything else.`，然后写这一次任务的目标、范围、验收与验证。所有任务共享的规则（不加门、不提问、PR 形状）在 `worker.md`，不在每条 kickoff 里重抄。源码：`skills/poteto-mode/worker.md`。
 
 **frontier**：
-PR 栈的合并前沿：最低的未合并 PR 是唯一要处理的，直到它合并。只在这个意义上用 frontier。源码：`skills/poteto-mode/playbooks/babysit.md`、`orchestrate.md#Stack safety`。
-
-**ready work**：
-`orchestrate` 每轮排空后重新计算的可开始工作。不要把它叫 frontier。源码：`skills/poteto-mode/playbooks/orchestrate.md#Steps`。
+PR 栈的合并前沿：最低的未合并 PR 是唯一要处理的，直到它合并。只在这个意义上用 frontier。源码：`skills/poteto-mode/playbooks/babysit.md`。
 
 ## 委派与模型
 
@@ -37,7 +34,7 @@ PR 栈的合并前沿：最低的未合并 PR 是唯一要处理的，直到它�
 由主 agent 派出的执行单元。playbook 步骤里的委派用 `poteto-agent`；`how`、`why`、`interrogate`、`reflect`、`swarm` 自带 `subagent_type`，不被覆盖。源码：`skills/poteto-mode/SKILL.md#Subagents`。
 
 **fresh subagent**：
-默认给新任务开新 subagent，带 consolidated scope（原始 brief、后续指令、上一个 agent 的报告和分支）。只有新工作依赖旧 agent 的本地 checkout、未提交改动或仍在跑的进程时才 resume。源码：`skills/poteto-mode/SKILL.md#Subagents`。
+默认给新任务开新 subagent，带 consolidated scope（原始 kickoff、后续指令、上一个 agent 的报告和分支）。只有新工作依赖旧 agent 的本地 checkout、未提交改动或仍在跑的进程时才 resume。源码：`skills/poteto-mode/SKILL.md#Subagents`。
 
 **role line**：
 设置文件里“角色 → 模型”的一行，例如 `judgment and prose`、`swarm workers`。role 缺失时退回 skill 内默认值。源码：`skills/setup-pstack/SKILL.md`。

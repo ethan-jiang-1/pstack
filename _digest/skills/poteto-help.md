@@ -10,7 +10,7 @@
 
 ## 它解决什么
 
-pstack 有 54 个 skill、23 个 playbook、24 条 principle（plugin 0.15.25 的计数），其中 53 个只能由人触发。入口收得很紧（一个 `/poteto-mode` 加少数单点工具），代价是名字得靠人记。`poteto-help` 补的就是这部分记忆负担，但它的定位很窄：回答怎么用，不替用户跑。
+pstack 有 60 个 skill、22 个 playbook、24 条 principle（plugin 0.15.25 的计数），其中 53 个只能由人触发。入口收得很紧（一个 `/poteto-mode` 加少数单点工具），代价是名字得靠人记。`poteto-help` 补的就是这部分记忆负担，但它的定位很窄：回答怎么用，不替用户跑。
 
 这个区分有成本理由。一个 help 问题如果被当成任务执行，会拉起 playbook、subagent 和评审面板，而用户只是想知道该输入什么。所以整页的第一条行为约束就是"help 问题不要开工"。
 

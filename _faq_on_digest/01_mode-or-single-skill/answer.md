@@ -10,7 +10,7 @@
 
 mode 真正提供的不是"更聪明"，而是三件事：
 
-1. **选路**：从 23 个 playbook 里选一个。
+1. **选路**：从 22 个 playbook 里选一个。
 2. **状态**：把步骤逐字复制进 todo，跳过要写原因。
 3. **收口**：验证、PR、回复形状都有固定要求。
 
@@ -49,5 +49,5 @@ mode 真正提供的不是"更聪明"，而是三件事：
 ## 继续阅读
 
 - [当前行为的源码](../../skills/poteto-mode/SKILL.md)
-- [23 个 playbook 的索引](../../_digest/playbooks/README.md)
+- [22 个 playbook 的索引](../../_digest/playbooks/README.md)
 - [为什么会有 playbook 这个类别](../../_digest/playbooks/why-playbooks.md)

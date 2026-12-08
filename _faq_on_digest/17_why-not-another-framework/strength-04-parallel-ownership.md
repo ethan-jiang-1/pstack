@@ -16,22 +16,22 @@ pstack 不靠"agent 自觉"来并行；它先把**写权限、拓扑权、验证
 
 ## pstack 怎么做
 
-1. **one writer per worktree / branch。** worker 只写自己那份；不 rebase、不 retarget、不 merge。
-2. **一个 stack 只有一个 stacker。** 只有它能改拓扑：chain rebase、force-push、base retarget、merge；其他角色只报告冲突。
-3. **ledger 是验证的事实。** 一行一个 verdict，键是 PR + head SHA：`live-ui-verified`、`unit-test-verified`、`type-check-only`、`verifier-blocked`、`verifier-failed`。CI 绿只是输入，不是 verdict；新 head 让旧行失效；verifier 可以覆盖 worker 的自报。
-4. **coordinator 不写代码（机械落地除外）。** 它写 brief、排空队列、做判断；brief 的九个字段填不满就拒绝 spawn。
+1. **写者分离。** worker 只写自己那份；共享文件要么拆 unit，要么串行。
+2. **非作者 verdict。** 每个 PR 一个没写这份代码的 verifier；作者自证、绿 CI、bot approval 都不算。
+3. **patch-id 让旧 verdict 失效。** rebase 之后 head SHA 变了，旧 verdict 不能直接信；比对 patch-id，或对新 SHA 重跑。
+4. **决策轨迹可审计。** 关键判断写进 `show-me-your-work` 的 decision trail，交付前用另一个 vendor 的 subagent 复查。
 5. **fresh 优先于 resume。** 只有新工作严格依赖旧 agent 的本地 checkout、未提交改动或还在跑的进程时才 resume。
 
 ## 一个具体走法
 
 - 两个 unit 都要改 `config.ts` → 拆成一个 unit，或让其中一个先等；不允许两个 worker 同时写。
-- 三个 worktree 各自推进；完成后把 branch + head SHA 交给 stacker。
-- stacker rebase 链，ledger 里旧 head 的行失效；verifier 对新 head 重跑。
-- 一个 worker 自报"done" → ledger 里是 `verifier-blocked` → coordinator 不合并，先修环境或重新验。
+- 三个 worktree 各自推进；完成后把 branch + head SHA 交给没写这份代码的 verifier。
+- rebase 链之后，旧 verdict 的 patch-id 与新 head 失配；对新 SHA 重跑。
+- 一个 worker 自报"done" → verifier 判 `FAIL` → 不合并，先修。
 
 ## 没有它会怎样
 
-两个 worker 互相踩文件；stacker 和 babysitter 同时改拓扑；rebase 之后旧 verdict 还在被信任；一个"done"的自报被当成完成。最后不是慢，而是乱。
+两个 worker 互相踩文件；作者自己验自己；rebase 之后旧 verdict 还在被信任；一个"done"的自报被当成完成。最后不是慢，而是乱。
 
 ## 谁会被救到
 
@@ -39,8 +39,8 @@ pstack 不靠"agent 自觉"来并行；它先把**写权限、拓扑权、验证
 
 ## 边界
 
-- 一个 agent 能做完的活，不要上 orchestrate；见 [06](../06_how-much-autonomy-is-safe/answer.md) 的四级。
-- 一个 writer per worktree 是硬规则；共享文件要么拆 unit，要么串行。
+- 一个 agent 能做完的活，不要开多 agent program；见 [06](../06_how-much-autonomy-is-safe/answer.md) 的四级。
+- 写者分离是硬规则（[`principle-separate-before-serializing-shared-state`](../../skills/principle-separate-before-serializing-shared-state/SKILL.md)）；共享文件要么拆 unit，要么串行。
 - 它不替你决定 unit 怎么切；切分是 `feature` / `multi-phase-plan` 的事。
 
-源码：[`orchestrate`](../../skills/poteto-mode/playbooks/orchestrate.md) 的 Roles、Stack safety、Verification；[`pause-safely`](../../skills/poteto-mode/playbooks/pause-safely.md)。
+源码：[`skills/swarm/SKILL.md`](../../skills/swarm/SKILL.md)、[`playbooks/shipping.md`](../../skills/poteto-mode/playbooks/shipping.md)、[`playbooks/pause-safely.md`](../../skills/poteto-mode/playbooks/pause-safely.md)。
