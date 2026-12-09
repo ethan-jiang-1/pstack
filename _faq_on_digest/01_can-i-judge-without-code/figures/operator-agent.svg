@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="操作者负责判断，agent 负责生产">
+  <defs>
+    <marker id="oa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 12px; fill: #475569; }
+      .lbl { font-size: 12px; font-weight: 700; fill: #7c3aed; }
+      .note { font-size: 13px; fill: #064e3b; }
+    </style>
+  </defs>
+  <rect width="960" height="520" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" class="t h">你负责判断，agent 负责生产</text>
+  <text x="480" y="64" text-anchor="middle" class="t s">不读 diff，也能通过承诺与证据管住一次工作</text>
+
+  <rect x="46" y="96" width="330" height="300" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="66" y="128" class="t bt">你（operator）</text>
+  <text x="66" y="176" class="t bt">问题</text>
+  <text x="66" y="196" class="t bs">要解决什么，不解决什么</text>
+  <text x="66" y="232" class="t bt">取舍</text>
+  <text x="66" y="252" class="t bs">速度 / 完整 / 简单 / 以后</text>
+  <text x="66" y="288" class="t bt">验收</text>
+  <text x="66" y="308" class="t bs">什么算对，用什么证明</text>
+  <text x="66" y="344" class="t bt">放行</text>
+  <text x="66" y="364" class="t bs">什么时候可以合并、发布</text>
+
+  <rect x="584" y="96" width="330" height="300" rx="12" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="604" y="128" class="t bt">agent</text>
+  <text x="604" y="176" class="t bt">理解</text>
+  <text x="604" y="196" class="t bs">读代码、读记录、复述问题</text>
+  <text x="604" y="232" class="t bt">设计</text>
+  <text x="604" y="252" class="t bs">原型、形状、候选</text>
+  <text x="604" y="288" class="t bt">实现</text>
+  <text x="604" y="308" class="t bs">写代码、跑检查、修问题</text>
+  <text x="604" y="344" class="t bt">自检</text>
+  <text x="604" y="364" class="t bs">测试、真实产物、报告</text>
+
+  <text x="480" y="150" text-anchor="middle" class="t lbl">承诺</text>
+  <text x="480" y="168" text-anchor="middle" class="t bs">目标 + 完成条件</text>
+  <text x="480" y="185" text-anchor="middle" class="t bs">+ 证据 + 约束</text>
+  <line x1="388" y1="206" x2="572" y2="206" stroke="#475569" stroke-width="1.6" marker-end="url(#oa)"/>
+
+  <line x1="572" y1="318" x2="388" y2="318" stroke="#475569" stroke-width="1.6" marker-end="url(#oa)"/>
+  <text x="480" y="298" text-anchor="middle" class="t lbl">证据</text>
+  <text x="480" y="340" text-anchor="middle" class="t bs">真实产物</text>
+  <text x="480" y="357" text-anchor="middle" class="t bs">+ 独立 verdict</text>
+  <text x="480" y="374" text-anchor="middle" class="t bs">+ 决策轨迹</text>
+
+  <rect x="96" y="430" width="768" height="52" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="480" y="461" text-anchor="middle" class="t note">你不需要读 diff。你读的是真实使用里的结果，和能被别人重跑的证据。</text>
+</svg>

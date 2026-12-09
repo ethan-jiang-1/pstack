@@ -11,8 +11,8 @@
 | 你在问 | 去哪里 |
 |---|---|
 | 这套设计有没有外部依据？ | digest 的 [共鸣与分歧](../_digest/landscape/corroboration.md) |
-| 它是不是太重了？ | [FAQ 15](../_faq_on_digest/15_is-it-over-engineered/answer.md)、digest 的 [反面的声音](../_digest/landscape/critiques.md) |
-| 同类框架这么多，为什么用它？ | [FAQ 17](../_faq_on_digest/17_why-not-another-framework/answer.md)、digest 的 [同类做法](../_digest/landscape/alternatives.md) |
+| 它是不是太重了？ | [pstack 思路：成本与边界](../_faq_on_digest/05_when-should-i-stop/answer.md)、digest 的 [反面的声音](../_digest/landscape/critiques.md) |
+| 同类框架这么多，为什么用它？ | [pstack 思路：路线与边界](../_faq_on_digest/05_when-should-i-stop/answer.md)、digest 的 [同类做法](../_digest/landscape/alternatives.md) |
 
 这是有意的分工：手册里每一句都能落回源码，所以它能被 `grep` 验证；外部评价、对照与采用决定不能被这样验证，所以它们不放进来。
 
@@ -72,8 +72,8 @@ guide 与 digest 的分工见 [digest README](../_digest/README.md) 里「与 `d
 |---|---|
 | 系统为什么这样组织、每个机制在源码的哪个位置 | [系统总览](../_digest/system/README.md)、[机制索引](../_digest/patterns/README.md) |
 | pstack 为什么这样取舍 | [第 7 章：定位](./manual/positioning.md) |
-| 什么时候不该用它 | [FAQ 17](../_faq_on_digest/17_why-not-another-framework/answer.md) |
+| 什么时候不该用它 | [pstack 思路：什么时候别用](../_faq_on_digest/05_when-should-i-stop/answer.md#什么时候别用) |
 | 某个 skill / playbook / principle 的逐页解读 | [技能索引](../_digest/skills/README.md)、[playbook 索引](../_digest/playbooks/README.md)、[principles 索引](../_digest/principles/README.md) |
-| 此刻该用 mode 还是单 skill、能否只装几个、自主到什么程度 | [FAQ](../_faq_on_digest/README.md) |
+| 此刻该用 mode 还是单 skill、能否只装几个、自主到什么程度 | [pstack 思路](../_faq_on_digest/README.md) |
 | 外部怎么看它、有没有独立证据、和同类框架比怎样 | [外部图景](../_digest/landscape/README.md) |
 | 上游更新后这些解读怎么跟上 | [维护约定](../_digest/MAINTAINING.md)、[Change Log](../_digest/_change_log/README.md) |

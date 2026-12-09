@@ -243,8 +243,8 @@ def check_counts() -> None:
 # ---------------------------------------------------------------- 4b. figures
 def check_figures() -> None:
     """Every SVG lives in an allowed home and is referenced from a page."""
-    # A FAQ answer owns its visuals: those SVGs live one level deeper, in
-    # _faq_on_digest/NN_slug/figures/, so the shared figures/ stays digest-only.
+    # Each tree owns its figures. A FAQ answer owns its visuals in
+    # _faq_on_digest/NN_slug/figures/, while _digest/figures/ stays shared.
     figures = set(glob.glob(os.path.join(ROOT, "_digest", "figures", "*.svg")))
     faq_figures = set(glob.glob(os.path.join(ROOT, "_faq_on_digest", "*", "figures", "*.svg")))
     figures |= faq_figures
@@ -417,20 +417,6 @@ def check_facts() -> None:
             if re.search(r"https?://", stripped):
                 add("cross", r, i, "external URL outside _digest/landscape/ and _change_log/")
 
-    # Every numbered FAQ directory must appear in the FAQ index, with no gaps.
-    faq_dirs = sorted(
-        d for d in glob.glob(os.path.join(ROOT, "_faq_on_digest", "[0-9][0-9]_*"))
-        if os.path.isdir(d)
-    )
-    faq_index = read(os.path.join(ROOT, "_faq_on_digest", "README.md"))
-    nums = [int(os.path.basename(d)[:2]) for d in faq_dirs]
-    if nums and nums != list(range(1, len(nums) + 1)):
-        add("cross", "_faq_on_digest/README.md", "-", f"FAQ numbering has gaps or duplicates: {nums}")
-    for d in faq_dirs:
-        name = os.path.basename(d)
-        if name not in faq_index:
-            add("cross", f"_faq_on_digest/{name}", "-", "FAQ entry is not listed in _faq_on_digest/README.md")
-
     # Only one page may hold the playbook selection table. Two copies drift.
     titles = ["Investigation","Bug fix","Perf issue","Hillclimb","Runtime forensics",
               "Trace forensics","Feature","Refactoring","Prototype","Visual parity",
@@ -521,6 +507,7 @@ PATTERN_PAGE_REQUIRED = ["代价", "关键洞察"]
 COST_HEADINGS = {"边界", "代价", "使用边界"}
 INDEX_PAGES = {"README.md"}
 FAQ_ANSWERS_REQUIRED = ["直接回答", "继续阅读"]
+FAQ_QUESTIONS_REQUIRED = ["问题要解决什么"]
 
 
 def headings(p: str) -> list[str]:
@@ -557,6 +544,10 @@ def check_contract() -> None:
             missing = [h for h in FAQ_ANSWERS_REQUIRED if h not in hs]
             if missing:
                 add("contract", r, "-", f"FAQ answer missing sections {missing}")
+        if r.startswith("_faq_on_digest/") and r.endswith("question.md"):
+            missing = [h for h in FAQ_QUESTIONS_REQUIRED if h not in hs]
+            if missing:
+                add("contract", r, "-", f"FAQ question missing sections {missing}")
 
 
 # ---------------------------------------------------------------- 7. terms
@@ -624,6 +615,20 @@ def check_cross() -> None:
         r = rel(p)
         if r in ENTRY_PAGES and not relinks(read(p)):
             add("cross", r, "-", "entry page has no link into _digest or _faq_on_digest")
+
+    # Every numbered FAQ directory must appear in the FAQ index, with no gaps.
+    faq_dirs = sorted(
+        d for d in glob.glob(os.path.join(ROOT, "_faq_on_digest", "[0-9][0-9]_*"))
+        if os.path.isdir(d)
+    )
+    faq_index = read(os.path.join(ROOT, "_faq_on_digest", "README.md"))
+    nums = [int(os.path.basename(d)[:2]) for d in faq_dirs]
+    if nums and nums != list(range(1, len(nums) + 1)):
+        add("cross", "_faq_on_digest/README.md", "-", f"FAQ numbering has gaps or duplicates: {nums}")
+    for d in faq_dirs:
+        name = os.path.basename(d)
+        if name not in faq_index:
+            add("cross", f"_faq_on_digest/{name}", "-", "FAQ entry is not listed in _faq_on_digest/README.md")
 
 
 def relinks(text: str) -> bool:

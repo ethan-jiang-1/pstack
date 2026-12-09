@@ -33,7 +33,7 @@ pstack 的 `description` 仍写得像触发条件（"Use for /architect, 'archit
 1. **router 是开工前就付的固定成本。** `poteto-mode/SKILL.md` 是一份完整的匹配表加分流规则，在任何一步工作发生之前就要进上下文。这也解释了为什么它值得写得长：它替掉的是一整套"每个 skill 的 description 常驻索引"。但预算确实是在第一个 token 产出之前就花掉的。
 2. **失效是静默的。** 忘输入 `/poteto-mode`，不会有任何报错——只是所有 skill 都退回"手动、不自动触发"，mode 的门、`skip` 留痕、playbook 顺序一概不生效。用户看到的是一个"好像能用但不太灵"的会话，而不是一条错误。
 
-第二条比第一条更危险，因为它没有症状。这也说明为什么 `poteto-help` 存在，以及为什么本仓库要单独写 [FAQ 01](../../_faq_on_digest/01_mode-or-single-skill/answer.md)：真正需要被解决的问题不是"怎样让模型自己选对"，而是"怎样让人不要忘了输入入口"。
+第二条比第一条更危险，因为它没有症状。这也说明为什么 `poteto-help` 存在，以及为什么本仓库要单独写 [FAQ：方法与执行](../../_faq_on_digest/03_how-should-i-run-it/answer.md)：真正需要被解决的问题不是"怎样让模型自己选对"，而是"怎样让人不要忘了输入入口"。
 
 外部有人对同一套做法做过对照实验，结论与上面一致：移除 router 后，模型在名字相近的 skill 上几乎每次都选错；加上 router 后全对。材料与局限见 [共鸣与分歧](../landscape/corroboration.md)。
 

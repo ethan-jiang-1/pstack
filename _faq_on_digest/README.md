@@ -1,86 +1,107 @@
-# pstack FAQ
+# 用 pstack 的思路做事
 
-> **第一次来？** pstack 是一套给 coding agent 的工作流 skill 集：mode 选流程，playbook 约束步骤，principle 提供判断词汇，验证负责收口。完全陌生时，按 [15](./15_is-it-over-engineered/answer.md) → [01](./01_mode-or-single-skill/answer.md) → [05](./05_which-skills-to-install/answer.md) 读，其余等碰到再查；术语见 [CONTEXT.md](../_handbook_for_agent_engineering/CONTEXT.md)。
+> 从模糊意图，到一次你真正敢信的完成。
 
-这里回答"现在该怎么做"、"它值不值得用"的具体问题。要理解系统为什么这样设计，读 [系统导读](../_digest/README.md)；要学 pstack 的概念与用法，读 [agent engineering 手册](../_handbook_for_agent_engineering/README.md)；要确认某个 skill 今天究竟会做什么，回到对应的 [`SKILL.md`](../skills/) 或 [`docs/guide/`](../docs/guide/README.md)。四者分工不同：FAQ 给决策，digest 给模型，手册给用法，源码给当前行为。
+这个目录按问题组织。一个子目录一个问题：`question.md` 写这个问题的边界，`answer.md` 给结论和展开。五个问题覆盖从判断、承诺、方法与执行到收口和复利的整条链，合起来是一张图。
 
-要判断它的外部评价、有没有依据、跟同类框架比怎样，读 digest 的 [外部图景](../_digest/landscape/README.md) 一层——那是三个目录里唯一引用 pstack 之外材料的地方。
+pstack 表面上是一堆 skill、playbook 和 principle。把这些名字拿掉，它其实在回答三个问题：
 
-> 基线：pstack `0.15.25`，2026-10-19。涉及版本、模型 slug 或默认值的答案，都要按当前仓库重新核对。
+1. **你要的"对"是什么？** 能不能写成一句可以判真假的话？
+2. **为了让它变成真的，该用哪种办法？** 理解、原型、设计、对抗、覆盖，各买的是哪一种确定性？
+3. **它说"做完了"的时候，你凭什么信？** 证据落在哪，谁给的，能不能重跑？
 
-## 从问题进入
+## 一张图
 
-编号即目录号。下表给每个问题的结论和深入方向；"问题的边界"一节只列 `question.md` 入口，不重复结论。
+```text
+你（operator）                         agent
+问题 · 取舍 · 验收 · 放行   ──────▶   理解 · 设计 · 实现 · 自检
+        │                                  │
+        └────── 承诺：目标 + 完成条件 + 证据 + 约束 ──────┘
+                           │
+                           ▼
+              方法：理解 / 原型 / 设计 / 对抗 / 覆盖
+                           │
+                           ▼
+              证据：真实产物 / 独立 verdict / 决策轨迹
+                           │
+                你，或者另一个独立的人来判断
+                           │
+                           ▼
+                   放行 ──▶ 写回环境
+                              （下一次默认更好）
+```
 
-| 编号 | 你的问题 | 结论 | 先读 | 再深入 |
-|---|---|---|---|---|
-| 01 | 我该用 `/poteto-mode`，还是直接调单个 skill？ | 有顺序用 mode；没顺序用单 skill | [01：mode 还是单 skill](./01_mode-or-single-skill/answer.md) | [mode 与 playbook](../_digest/system/mode-and-playbooks.md) |
-| 02 | 只有一个模型、没有子代理，还能用吗？ | 能用；并行改串行，自己补独立性 | [02：单模型、无子代理](./02_single-model-no-subagents/answer.md) | [harness 可移植性](../_digest/system/harness-portability.md) |
-| 03 | 24 条 principle 要背下来吗？ | 不用背；触发时读 leaf 并说明它改了什么 | [03：principle 怎么用](./03_do-i-need-to-memorize-principles/answer.md) | [principles 索引](../_digest/principles/README.md) |
-| 04 | role line 怎么配，budget 选哪个？ | 先探测 slug；预算 large；角色别全填同一模型 | [04：模型与预算](./04_model-panel-and-budget/answer.md) | [role line](../_digest/system/model-panel.md) |
-| 05 | 能只装几个 skill 吗？要装哪些？ | 按能力层装；跑 mode 就要全量 | [05：安装范围](./05_which-skills-to-install/answer.md) | [分发与安装](../_digest/system/distribution.md) |
-| 06 | 全自动、自主运行安全吗？怎么审？ | 小授权起步；证据与门不随授权缩水 | [06：自主边界](./06_how-much-autonomy-is-safe/answer.md) | [自主与门](../_digest/system/autonomy-and-gates.md) |
-| 07 | 为什么要搞 22 份 playbook？直接让 agent 做不行吗？ | playbook 买的是顺序、可归责和交付面 | [07：为什么要 playbook](./07_why-playbooks-exist/answer.md) | [为什么会有 playbook 这个类别](../_digest/playbooks/why-playbooks.md) |
-| 08 | 24 条 principle 背后在思考什么？为什么不写成规则？ | 名字保留判断；写成规则会拿走判断 | [08：为什么要 principle](./08_why-principles-exist/answer.md) | [为什么会有 principle 这个类别](../_digest/principles/why-principles.md) |
-| 09 | 测试都绿了、CI 也过了，为什么还不能说完成？ | 绿只证明没弄坏；完成要真实表面与非作者 verdict | [09：什么算完成](./09_when-is-it-actually-done/answer.md) | [验证与 verdict](../_digest/patterns/evidence-first.md) |
-| 10 | 碰到岔口，我该问人还是自己扛？ | 先分五类；只有两类要问人 | [10：问还是做](./10_ask-or-decide/answer.md) | [自主与 gate](../_digest/system/autonomy-and-gates.md) |
-| 11 | 什么时候该派 subagent，派了跑偏怎么办？ | 四种情况才派；brief 缺字段就别派 | [11：什么时候派](./11_when-to-delegate/answer.md) | [Subagent 与 brief](../_digest/patterns/subagent-topology.md) |
-| 12 | 为什么连我怎么写回复都要管？ | 回复是交付面；规则各防一种失真 | [12：文字纪律](./12_why-the-writing-rules/answer.md) | [unslop 与 technical-writing](../_digest/patterns/prose-discipline.md) |
-| 13 | 上下文快满了，停下来还是硬撑？ | 先分派；真停用 Pause safely；接手用 Session pickup | [13：上下文与暂停](./13_context-running-out/answer.md) | [`pause-safely`](../skills/poteto-mode/playbooks/pause-safely.md) |
-| 14 | 怎么把 pstack 改成适合我们团队的样子？ | 按会不会再发生选路径；一次性别建 skill | [14：改造 pstack](./14_adapting-pstack/answer.md) | [correct、reflect 与验证 skill](../_digest/patterns/correct-reflect-verification.md) |
-| 15 | 这套东西是不是太重了？改一行字也要走一遍？ | 按风险缩放；能自己发现、能撤回就别启动 | [15：是不是过度设计](./15_is-it-over-engineered/answer.md) | [反面的声音](../_digest/landscape/critiques.md) |
-| 16 | 这些规则是拍脑袋定的，还是有依据？ | 分三层看：结构事实、设计判断、外部证据 | [16：有没有依据](./16_is-there-evidence/answer.md) | [共鸣与分歧](../_digest/landscape/corroboration.md) |
-| 17 | 同类框架这么多，为什么要选 pstack？ | 先看返工是做错东西还是不敢合；pstack 只修后者 | [17：为什么不用别的](./17_why-not-another-framework/answer.md) | [同类做法](../_digest/landscape/alternatives.md) |
-| 18 | 用 pstack 会把代码、对话或 secret 发到哪里去？ | 本地默认；brief 与 cloud verifier 是外流面 | [18：数据与隐私](./18_data-and-privacy/answer.md) | [harness 可移植性](../_digest/system/harness-portability.md) |
-| 19 | 怎么在团队里试点和推广 pstack？ | 先共享约束与验收，再共享流程与授权 | [19：团队试点](./19_team-rollout/answer.md) | [分发与安装](../_digest/system/distribution.md) |
+这份文档只在这张图上加细节，不加分支。
 
-## 阅读路径
+## 五个问题
 
-**只想马上开始。** 先读 [05](./05_which-skills-to-install/answer.md) 决定装什么，再读 [01](./01_mode-or-single-skill/answer.md) 决定用 mode 还是单 skill。模型配置见 [04](./04_model-panel-and-budget/answer.md)。
+| 维度 | 问题 | 一句话结论 |
+|---|---|---|
+| 视角 | [我不写代码，怎么判断 agent 做得对不对？](./01_can-i-judge-without-code/answer.md) | 看真实使用里的行为，看证据能不能被别人重跑 |
+| 承诺 | [怎么把模糊想法变成一句可检验的完成条件？](./02_what-counts-as-done/answer.md) | 五个位置，done check 要可观察、可失败、在真实产物上 |
+| 方法与执行 | [面对一个任务，该用哪种方法、哪些事该交出去？](./03_how-should-i-run-it/answer.md) | 先诊断缺哪种确定性，再把顺序、权力和上下文摆清楚 |
+| 质量 | [它说做完了，我凭什么信？](./04_how-do-i-know-it-works/answer.md) | 没写这份代码的人，在真实产物上跑出证据 |
+| 复利与边界 | [这套东西怎么越用越省力，什么时候该停？](./05_when-should-i-stop/answer.md) | 纠正变结构；按"错了能不能兜住"缩放 |
 
-**想理解完整系统。** 先读 [系统总览](../_digest/system/README.md)，再读 [mode 与 playbook](../_digest/system/mode-and-playbooks.md) 和 [验证与 verdict](../_digest/patterns/evidence-first.md)。需要落到具体动作时，回到本目录。
+每一问都配了图。先看关系，再读文字。
 
-**想知道这些设计为什么长成这样。** 先读 [07](./07_why-playbooks-exist/answer.md)（为什么要 23 份流程）和 [08](./08_why-principles-exist/answer.md)（为什么把判断做成名字），再读 [03](./03_do-i-need-to-memorize-principles/answer.md) 看实际怎么用。
+## 为什么这套东西对不写代码的人特别有用
 
-**想跑长任务或自主运行。** 从 [06](./06_how-much-autonomy-is-safe/answer.md) 开始，再读 [09](./09_when-is-it-actually-done/answer.md) 与 [`autonomous-run`](../skills/poteto-mode/playbooks/autonomous-run.md)、[`shipping`](../skills/poteto-mode/playbooks/shipping.md)。先确认验证与审计，再谈自动化程度。
+工程师的默认监督方式是读 diff。你不读 diff，或者读得慢。这看起来是劣势。
 
-**想带团队用。** 先读 [19](./19_team-rollout/answer.md) 的分层，再读 [18](./18_data-and-privacy/answer.md) 确认数据边界，最后用 [06](./06_how-much-autonomy-is-safe/answer.md) 与 [09](./09_when-is-it-actually-done/answer.md) 定授权和验收。
+但它逼出另一种监督方式，而且这种方式更接近 agent 时代的真实瓶颈：**不看它写了什么，看它在真实使用里做了什么；不听它说做完了，看证据能不能被别人重跑。**
 
-**每天都在撞的四个决定。** 什么算完成 [09](./09_when-is-it-actually-done/answer.md)、要不要问人 [10](./10_ask-or-decide/answer.md)、要不要派 subagent [11](./11_when-to-delegate/answer.md)、上下文满了怎么办 [13](./13_context-running-out/answer.md)。
+代码是 agent 的母语。你的母语是"什么算对"。这两件事刚好可以分工。
 
-**想判断它值不值得用。** 先读 [16](./16_is-there-evidence/answer.md) 看依据分几层，再读 [15](./15_is-it-over-engineered/answer.md) 看代价，最后读 [17](./17_why-not-another-framework/answer.md) 确认瓶颈是否在同一层。
+pstack 的重心不在工程技巧。它更像一个产品经理会设计出来的系统：先定义验收，再组织生产；先问"怎么证明"，再问"怎么实现"。
 
-**想改 pstack。** 读 [`_digest/MAINTAINING.md`](../_digest/MAINTAINING.md) 和 [`authoring-a-skill`](../skills/poteto-mode/playbooks/authoring-a-skill.md)，再用 [`reflect`](../skills/reflect/SKILL.md) 决定改动是否值得。
+产品经理的几个习惯，在这套东西里都有对应：
 
-## 问题的边界
+| 习惯 | pstack 里的对应 |
+|---|---|
+| 先定义用户看到什么 | done check 与 proof |
+| 用原型代替争论 | `prototype`，能跑就不问 |
+| 验收不由做的人签字 | 非作者 verdict |
+| 把重复的反馈变成规范 | `correct` 与 `reflect` |
 
-每个问题都在自己的 `question.md` 里写清前提与不在范围内的事。下面逐条是这些边界的摘要，**以各自的 `question.md` 为准**：
+## 怎么读
 
-- **01** [用 mode 还是单 skill？](./01_mode-or-single-skill/question.md)：比较一次任务的开场选择，不讨论长任务的编排。
-- **02** [单模型、无子代理时的可用性](./02_single-model-no-subagents/question.md)：假设只有一个模型、没有 subagent 工具，不讨论如何获取更多模型。
-- **03** [principle 的用法](./03_do-i-need-to-memorize-principles/question.md)：怎么按需调用 24 条 principle；完整正文在各 leaf skill 里，本文不逐条重述。
-- **04** [role line 与预算](./04_model-panel-and-budget/question.md)：角色怎么分、预算怎么选，不涉及具体 agent 的任务委派。
-- **05** [安装范围与依赖](./05_which-skills-to-install/question.md)：装哪些目录、依赖怎么跟，不涉及模型配置。
-- **06** [自主边界与审计](./06_how-much-autonomy-is-safe/question.md)：可以授权到哪一步、事后怎么审，不讨论具体代码质量。
-- **07** [为什么要 playbook](./07_why-playbooks-exist/question.md)：讨论这个类别换来什么、什么时候可以不用；不讨论具体选哪一份，也不展开 gate 的写法。
-- **08** [为什么要 principle](./08_why-principles-exist/question.md)：讨论"名字而不是规则"这个设计赌注；不讨论要不要背、某次任务用哪条（那是 03）。
-- **09** [什么算完成](./09_when-is-it-actually-done/question.md)：讨论哪几样能算证据；不讨论授权到哪一步（那是 06），也不展开每个验证 skill 的步骤。
-- **10** [问还是做](./10_ask-or-decide/question.md)：讨论提问之前的五类分类；不讨论长任务的 grant 怎么给（那是 06）。
-- **11** [什么时候派 subagent](./11_when-to-delegate/question.md)：讨论派与不派、brief 怎么让成果收得回来；不讨论多天 program 的编排。
-- **12** [文字纪律](./12_why-the-writing-rules/question.md)：讨论回复为什么算交付面、规则各防什么；不逐条列写作规则（见 `unslop`）。
-- **13** [上下文与暂停](./13_context-running-out/question.md)：讨论分派 / 暂停 / 接管三种情况怎么分；不讨论并行时的隔离。
-- **14** [改造 pstack](./14_adapting-pstack/question.md)：讨论四条改造路径怎么选；不讨论安装与模型配置（见 05、04）。
-- **15** [是不是过度设计](./15_is-it-over-engineered/question.md)：讨论这套流程该在什么规模上启动、从哪里退出；不讨论授权程度（见 06），也不讨论证据要几层（见 09）。
-- **16** [有没有依据](./16_is-there-evidence/question.md)：讨论依据分成哪几层、各自怎样检验；不列举外部材料本身（见 digest 的图景层）。
-- **17** [为什么不用别的](./17_why-not-another-framework/question.md)：讨论 spec-first / 访谈式 / evidence-first 三条路线与返工分层；不做逐项功能评测，也不评比具体框架的高下。
-- **18** [数据与隐私边界](./18_data-and-privacy/question.md)：讨论数据流出与可控动作；不讨论 harness 的条款、合规认证或保留政策。
-- **19** [团队试点](./19_team-rollout/question.md)：讨论小团队从一个人到多人的落地顺序；不讨论采购、合规、培训，也不改 pstack 本身（那是 14）。
+**只有五分钟。** 读完这张图和五个问题表，再挑一个最像你此刻处境的问题。
 
-## 以后怎样追加问题
+**第一次用。** 先读 [承诺](./02_what-counts-as-done/answer.md)，把下一次任务的完成条件写出来；再读 [方法与执行](./03_how-should-i-run-it/answer.md)，决定怎么跑、哪些事交出去；做完之后读 [质量](./04_how-do-i-know-it-works/answer.md)，看证据够不够。
 
-1. 用 [`_TEMPLATE.md`](./_TEMPLATE.md) 建 `NN_slug/` 目录，编号递增。
-2. `question.md` 写读者真正会问的问题，不是代号。
-3. `answer.md` 先给一句可执行结论，再解释条件、例外和下一步。
-4. 只有一个维度会让主回答明显变长时，才加补充页。
-5. 结论必须与 `README.md`、相关 `SKILL.md` 和相邻 FAQ 一致；涉及版本或模型名时标注基线。
-6. 需要图时放 `NN_slug/figures/*.svg`，用相对路径嵌进 `answer.md`；每张图至少被引用一次，路径由 `check_docs.py` 验。
+**想判断值不值得用。** 读 [复利与边界](./05_when-should-i-stop/answer.md) 的"成本"和"什么时候别用"。
+
+**想带团队。** 读 [方法与执行](./03_how-should-i-run-it/answer.md) 的授权与数据边界，再读 [复利与边界](./05_when-should-i-stop/answer.md) 的团队一节。
+
+**想知道它为什么这样设计。** 这份文档讲"怎么想、怎么做"，机制与源码位置在 [`_digest/`](../_digest/README.md)，概念与用法在 [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)。三层分工：这里给判断，digest 给机制，handbook 给用法。
+
+## pstack 是什么
+
+一句话：一套给 coding agent 的工作流 skill 集。`poteto-mode` 读请求，匹配一个 playbook，把步骤逐字复制进 todo；步骤里再调用 skill 或派 subagent；证据与独立验证负责收口。
+
+本仓库的基线是 pstack 0.15.51：60 个 skill、22 个 playbook、24 条 principle。数字会随上游变化，页内涉及版本的地方以仓库当前状态为准。
+
+安装、模型与预算不在本文展开。安装见 [`docs/guide/01-setup.md`](../docs/guide/01-setup.md)，分发与部分安装的代价见 [`_digest/system/distribution.md`](../_digest/system/distribution.md)，模型角色见 [`_digest/system/model-panel.md`](../_digest/system/model-panel.md)。
+
+## 这份文档不做什么
+
+它不逐条解释每个 skill。那在 [`_digest/skills/`](../_digest/skills/README.md)。
+
+它不教你 pstack 的字段和状态机。那在 [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)。
+
+它不做外部框架评测。那在 [`_digest/landscape/`](../_digest/landscape/README.md)。
+
+它也不解决"该不该做这个功能"。那是你的工作，pstack 从你说得清"什么算对"开始。
+
+## 怎么维护这五个问题
+
+五个问题是主线的五层，不再往下切。新问题先看它是不是现有某一问的一部分：是，就补进那一问的 `answer.md`，不建新目录。只有整层判断缺失，或者两个问题可以被一个更好的问题替代时，才调整这五个。
+
+每一问的 `question.md` 写边界，`answer.md` 先给 `## 直接回答`，最后 `## 继续阅读`。改完跑 `python3 _digest/tools/check_docs.py`。
+
+## 继续阅读
+
+- [系统总览](../_digest/system/README.md)：pstack 由哪些部分组成
+- [概念手册](../_handbook_for_agent_engineering/README.md)：pstack 的术语与用法
+- [维护约定](../_digest/MAINTAINING.md)：这三层文档怎样与上游同步

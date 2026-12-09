@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="一份 subagent brief 的五件事">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 12px; fill: #475569; }
+      .num { font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .note { font-size: 13px; fill: #1e3a8a; }
+    </style>
+  </defs>
+  <rect width="960" height="500" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" class="t h">一份 brief 的五件事</text>
+  <text x="480" y="64" text-anchor="middle" class="t s">让成果收得回来，不把上下文搬回主线程</text>
+
+  <line x1="70" y1="118" x2="70" y2="372" stroke="#c4b5fd" stroke-width="2"/>
+
+  <circle cx="70" cy="118" r="14" fill="#7c3aed"/>
+  <text x="70" y="123" text-anchor="middle" class="t num">1</text>
+  <text x="100" y="112" class="t bt">第一行：读 worker.md</text>
+  <text x="100" y="134" class="t bs">操作者的规则不会自动到达 subagent</text>
+
+  <circle cx="70" cy="180" r="14" fill="#2563eb"/>
+  <text x="70" y="185" text-anchor="middle" class="t num">2</text>
+  <text x="100" y="174" class="t bt">目标与范围</text>
+  <text x="100" y="196" class="t bs">这次做什么，不做什么</text>
+
+  <circle cx="70" cy="242" r="14" fill="#15803d"/>
+  <text x="70" y="247" text-anchor="middle" class="t num">3</text>
+  <text x="100" y="236" class="t bt">验收</text>
+  <text x="100" y="258" class="t bs">什么算完成，要什么证据</text>
+
+  <circle cx="70" cy="304" r="14" fill="#b45309"/>
+  <text x="70" y="309" text-anchor="middle" class="t num">4</text>
+  <text x="100" y="298" class="t bt">指针</text>
+  <text x="100" y="320" class="t bs">文件路径、分支、日志位置；不要把大段内容内联</text>
+
+  <circle cx="70" cy="366" r="14" fill="#b91c1c"/>
+  <text x="70" y="371" text-anchor="middle" class="t num">5</text>
+  <text x="100" y="360" class="t bt">权限</text>
+  <text x="100" y="382" class="t bs">哪些可以直接做，哪些必须停下来</text>
+
+  <rect x="560" y="96" width="350" height="290" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="580" y="128" class="t bt">常见错误</text>
+  <text x="580" y="168" class="t bs">× 把大段代码或日志内联</text>
+  <text x="580" y="208" class="t bs">× 在 kickoff 里重抄 worker.md</text>
+  <text x="580" y="248" class="t bs">× 额外加一层 review gate</text>
+  <text x="580" y="288" class="t bs">× 目标写成"做得更好一点"</text>
+  <text x="580" y="328" class="t bs">× 验收没有可判真假的证据</text>
+
+  <rect x="96" y="418" width="768" height="48" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="480" y="447" text-anchor="middle" class="t note">kickoff 里的 bar 就是全部 bar。不要再加检查、gate 或 sign-off。</text>
+</svg>

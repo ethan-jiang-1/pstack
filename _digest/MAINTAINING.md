@@ -4,7 +4,7 @@
 
 ## 一句话
 
-源码说当前行为，digest 说结构与理由，FAQ 说现在怎么做，handbook 说 pstack 的概念与用法，change log 说历史。五者不能互相冒充。
+源码说当前行为，digest 说结构与理由，FAQ 说操作者的判断与动作，handbook 说 pstack 的概念与用法，change log 说历史。五者不能互相冒充。
 
 ## 只改下划线目录
 
@@ -22,7 +22,7 @@
 |---|---|---|---|
 | `skills/**/SKILL.md`、`skills/poteto-mode/playbooks/`、`agents/`、`docs/guide/` | 今天实际会怎样 | 它们自己 | 只在自身的 CHANGELOG/历史里 |
 | [`_digest/`](./README.md) | 系统怎样组织、为什么这样拆 | 以上源码 | 否，只写当前态 |
-| [`_faq_on_digest/`](../_faq_on_digest/README.md) | 我此刻该怎么做 | 结论对齐源码 | 否，只写当前态 |
+| [`_faq_on_digest/`](../_faq_on_digest/README.md) | 操作者该怎么想、怎么做 | 判断对齐源码 | 否，只写当前态 |
 | [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md) | pstack 的概念与用法 | pstack 源码，逐页映射 | 否，只写当前态 |
 | [`_change_log/`](./_change_log/README.md) | 上游从什么变成什么、为什么 | 上游 diff 与 PR | 是，历史只在这里；只记上游变化，本地修订不占号 |
 
@@ -155,11 +155,11 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
 
 ### FAQ 页
 
-沿用 [`_faq_on_digest/_TEMPLATE.md`](../_faq_on_digest/_TEMPLATE.md)：`question.md` 记录范围与前提，`answer.md` 先给可执行结论，再给条件、例外和下一步。只有"直接回答"和"继续阅读"两个标题是固定的，中间几节按问题自拟，不要照抄占位标题。
+`_faq_on_digest/` 是五个问题，一个子目录一个：`question.md` 写边界，`answer.md` 给结论与展开。五个问题覆盖视角、承诺、方法与执行、质量、复利与边界；`README.md` 给整张图和这五个问题的索引。
 
-需要图时，SVG 放在 `NN_slug/figures/`，不放进 `_digest/figures/`：每条 FAQ 自己持有它的图，共享图仍归 digest。`tools/check_docs.py` 会检查图被引用、路径在允许位置。
+每问固定有 `## 直接回答` 与 `## 继续阅读`；`question.md` 固定有 `## 问题要解决什么`。`answer.md` 末尾的 `## 继续阅读` 要链回相邻问题与源码。图放在 `NN_slug/figures/`，每张至少被本条目引用一次；路径由 `tools/check_docs.py` 验。
 
-FAQ 首页同时承担两件事，两者不能重复：表格给每个问题的**结论与深入方向**，"问题的边界"一节给每个问题的**前提与不在范围内的事**。
+新增问题时，先问它是不是一个独立的判断层。只是把一个现有回答拆细，不建新目录；确实是一个独立问题，才加 `NN_slug/` 并在 README 的问题表里登记。
 
 ## 写作约定
 
@@ -175,7 +175,7 @@ FAQ 首页同时承担两件事，两者不能重复：表格给每个问题的*
 
 1. 每个解释页都有指回源码的链接。
 2. 历史只写在 `_change_log`；当前页改写后要能脱离历史独立成立。
-3. FAQ 与 digest 不互相抄结论：FAQ 负责决策，digest 负责机制。
+3. FAQ 与 digest 不互相抄结论：FAQ 负责判断与动作，digest 负责机制。
 4. handbook 只讲 pstack 自身的概念，不引入外部方法。
 5. 新增或删除非 principle 的 pstack skill 时，三处必须同时改：`_digest/skills/README.md`、对应单页、`_change_log` 的最新记录；`principle-*` 没有单页，改 `_digest/principles/README.md` 和 change-log 计数。
 6. 所有相对链接与锚点在提交前由 `tools/check_docs.py` 验过，不靠人工点开。系统页要有"一句话 / 边界 / 关键洞察 / 源码"，机制页要有"代价（或边界）/ 关键洞察"，脚本会拦。

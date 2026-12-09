@@ -6,7 +6,7 @@
 
 前六章讲 pstack 怎么工作；这一章讲它为什么这样拆。它不重复完整流程，只把四个取舍摆出来：不写 spec、单一手动 router、非作者 verdict、拥有流程但保留单点。每个单元先回指机制所在的章节，再讲它买什么、不买什么；没读过也能看懂，细节以那一章为准。
 
-本章的四个取舍在手册内讲完；[FAQ 17](../../_faq_on_digest/17_why-not-another-framework/answer.md) 与 digest 的 [同类做法](../../_digest/landscape/alternatives.md) 只作延伸对照，不是理解本章的前提。
+本章的四个取舍在手册内讲完；[pstack 思路：路线与边界](../../_faq_on_digest/05_when-should-i-stop/answer.md#和同类做法的差别) 与 digest 的 [同类做法](../../_digest/landscape/alternatives.md) 只作延伸对照，不是理解本章的前提。
 
 ## 背后的判断：把信任放在落地，而不是规格
 
@@ -30,7 +30,7 @@ pstack 的起点不是"让 agent 更会写代码"，而是"能不能信任一次
 
 ### 这一节的外部对照
 
-外面有把意图先写成 spec 的做法，也有把流程做小、把控制权留给人的做法。本手册不展开它们，也不把外部方法映射成 pstack 的机制；只给一个可核对的判断：**同类做法的分歧不在功能多少，而在把意图放在哪、把完成交给谁。** pstack 的答案写在 7.1–7.4；具体对照、来源强度与"它在哪里不成立"，在 [FAQ 17](../../_faq_on_digest/17_why-not-another-framework/answer.md) 与 [同类做法](../../_digest/landscape/alternatives.md)。
+外面有把意图先写成 spec 的做法，也有把流程做小、把控制权留给人的做法。本手册不展开它们，也不把外部方法映射成 pstack 的机制；只给一个可核对的判断：**同类做法的分歧不在功能多少，而在把意图放在哪、把完成交给谁。** pstack 的答案写在 7.1–7.4；具体对照、来源强度与"它在哪里不成立"，在 [pstack 思路：路线与边界](../../_faq_on_digest/05_when-should-i-stop/answer.md#和同类做法的差别) 与 [同类做法](../../_digest/landscape/alternatives.md)。
 
 ## 7.1 不写 spec：code 是事实源
 
@@ -46,7 +46,7 @@ pstack 不要求先写一份 spec。`docs/guide/02` 直接写 "You don't write a
 
 **它买什么。** 没有第二份需要同步的意图工件；代码、测试、verdict 在同一层收口。spec 不会在实现之后悄悄过期，也不需要"先改 spec 再改代码"的双写。
 
-**它不买什么。** 需求歧义、需求可追溯、合规工件。如果你的返工主要是"做完了不是用户要的"，pstack 没有一套需求访谈来帮你把它问出来；它只能靠产品岔口的提问和开工后的返工暴露。见 [FAQ 17](../../_faq_on_digest/17_why-not-another-framework/answer.md)。
+**它不买什么。** 需求歧义、需求可追溯、合规工件。如果你的返工主要是"做完了不是用户要的"，pstack 没有一套需求访谈来帮你把它问出来；它只能靠产品岔口的提问和开工后的返工暴露。见 [pstack 思路：它不解决什么](../../_faq_on_digest/05_when-should-i-stop/answer.md#它不解决什么)。
 
 源码：[`README.md`](../../README.md#why-are-there-no-planning-skills)、[`docs/guide/02-poteto-mode.md`](../../docs/guide/02-poteto-mode.md)、[`multi-phase-plan`](../../skills/poteto-mode/playbooks/multi-phase-plan.md)、[`worker.md` 的 kickoff 契约](../../skills/poteto-mode/worker.md)。
 
@@ -58,7 +58,7 @@ pstack 只有一个 router 决定一次多步任务走哪条 playbook：`poteto-
 
 **它买什么。** 顺序和可见性。步骤在开工前就进了 todo，跳过的步骤写 `skip: <reason>`；选择发生在开工前，选错了可以打断或换 playbook，而不是等结果出来才发现。
 
-**它不买什么。** 固定上下文成本；忘了 `/poteto-mode`，整套机制不会启动；只装一部分时，playbook 会点到不存在的 skill。见 [FAQ 05](../../_faq_on_digest/05_which-skills-to-install/answer.md)。
+**它不买什么。** 固定上下文成本；忘了 `/poteto-mode`，整套机制不会启动；只装一部分时，playbook 会点到不存在的 skill。见 [分发与安装](../../_digest/system/distribution.md)。
 
 源码：[`poteto-mode`](../../skills/poteto-mode/SKILL.md#playbooks) 的 Playbooks 与 Non-negotiables。
 
@@ -74,7 +74,7 @@ pstack 把"落地"当成一个需要独立证据的事件。`shipping` 的三步
 
 **它买什么。** 两个容易被漏掉的洞：作者检查的是"我想建的东西"；栈中间缺一个 verdict，上面再绿也不能先合。
 
-**它不买什么。** 每个 PR 一个 verifier 的成本；verifier 需要能跑起来的环境；默认 cloud verifier 的数据边界。见 [FAQ 09](../../_faq_on_digest/09_when-is-it-actually-done/answer.md) 与 [FAQ 18](../../_faq_on_digest/18_data-and-privacy/answer.md)。
+**它不买什么。** 每个 PR 一个 verifier 的成本；verifier 需要能跑起来的环境；默认 cloud verifier 的数据边界。见 [pstack 思路：质量](../../_faq_on_digest/04_how-do-i-know-it-works/answer.md) 与 [执行与数据边界](../../_faq_on_digest/03_how-should-i-run-it/answer.md#数据边界)。
 
 源码：[`shipping`](../../skills/poteto-mode/playbooks/shipping.md) 第 1–3 步。
 
@@ -86,7 +86,7 @@ pstack 拥有流程：mode 选 playbook，playbook 约束步骤。但它不要�
 
 **它买什么。** 多步工作有顺序和收口；小任务有退出通道，不必为一次改动启动整套协议。
 
-**它不买什么。** 流程本身的成本。小、可逆、单文件的改动，任何重流程都像仪式；见 [FAQ 15](../../_faq_on_digest/15_is-it-over-engineered/answer.md)。pstack 不判断"这件事值不值得走流程"，那是你的判断。
+**它不买什么。** 流程本身的成本。小、可逆、单文件的改动，任何重流程都像仪式；见 [pstack 思路：什么时候别用](../../_faq_on_digest/05_when-should-i-stop/answer.md#什么时候别用)。pstack 不判断"这件事值不值得走流程"，那是你的判断。
 
 源码：[`poteto-mode`](../../skills/poteto-mode/SKILL.md)、[`figure-it-out`](../../skills/figure-it-out/SKILL.md)、[`sharpen`](../../skills/sharpen/SKILL.md)。
 
@@ -101,6 +101,6 @@ pstack 拥有流程：mode 选 playbook，playbook 约束步骤。但它不要�
 | 落地 | verified landing | 部署、灰度、回滚、发布后监控 | [`README.md`](../../README.md#why-are-there-no-planning-skills)、[`PLAN.md`](../PLAN.md) |
 | 移植 | Cursor 原生 + 跨 harness 映射 | 跨 harness 原生支持 | [harness 可移植性](../../_digest/system/harness-portability.md) |
 
-右列是 pstack 明确不覆盖的；要不要因此选它，是 [FAQ 17](../../_faq_on_digest/17_why-not-another-framework/answer.md) 的问题。这一章不引入外部方法名；它只把 pstack 自己的取舍摆在一起。
+右列是 pstack 明确不覆盖的；要不要因此选它，是 [pstack 思路：路线与边界](../../_faq_on_digest/05_when-should-i-stop/answer.md#和同类做法的差别) 的问题。这一章不引入外部方法名；它只把 pstack 自己的取舍摆在一起。
 
 源码：[`shipping`](../../skills/poteto-mode/playbooks/shipping.md)、[`poteto-mode`](../../skills/poteto-mode/SKILL.md)、[`worker.md`](../../skills/poteto-mode/worker.md)、[`README.md`](../../README.md#why-are-there-no-planning-skills)。

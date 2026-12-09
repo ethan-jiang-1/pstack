@@ -88,4 +88,4 @@
 2. 读对应单元，拿走 skill 名、字段或判断规则。
 3. 只有需要完整机制、例外或源码位置时，再读同章其他单元。
 4. 教程是另一条读法，见 [教程地图](../tutorial/README.md)。
-5. 需要机制层解释（为什么这样拆、源码位置、代价）时，去 [系统总览](../../_digest/system/README.md) 与 [机制索引](../../_digest/patterns/README.md)；需要按当下情境做决定时，去 [FAQ](../../_faq_on_digest/README.md)。手册只讲 pstack 的概念、用法与取舍，不重复这两层。
+5. 需要机制层解释（为什么这样拆、源码位置、代价）时，去 [系统总览](../../_digest/system/README.md) 与 [机制索引](../../_digest/patterns/README.md)；需要按操作者的判断与动作来想时，去 [pstack 思路](../../_faq_on_digest/README.md)。手册只讲 pstack 的概念、用法与取舍，不重复这两层。

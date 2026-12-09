@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="先诊断不确定，再选方法">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .ct { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .cm { font-size: 12.5px; fill: #334155; }
+      .cs { font-size: 11.5px; fill: #64748b; }
+      .note { font-size: 13px; fill: #4c1d95; }
+    </style>
+  </defs>
+  <rect width="960" height="600" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" class="t h">先诊断不确定，再选方法</text>
+  <text x="480" y="64" text-anchor="middle" class="t s">方法跟着不确定性走，不跟着任务的声势走</text>
+
+  <rect x="40" y="92" width="280" height="200" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="60" y="124" class="t ct">理解问题</text>
+  <text x="60" y="156" class="t cm">复述 · reframe</text>
+  <text x="60" y="182" class="t cm">Investigation</text>
+  <text x="60" y="214" class="t cs">拿到：一段可以纠正的复述</text>
+  <text x="60" y="238" class="t cs">先确认你解的是不是这个问题</text>
+
+  <rect x="340" y="92" width="280" height="200" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="360" y="124" class="t ct">理解系统</text>
+  <text x="360" y="156" class="t cm">how · why · teach</text>
+  <text x="360" y="182" class="t cm">recall · ketchup</text>
+  <text x="360" y="214" class="t cs">拿到：带引用的解释</text>
+  <text x="360" y="238" class="t cs">让 agent 把机制讲成你能检验的话</text>
+
+  <rect x="640" y="92" width="280" height="200" rx="12" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="660" y="124" class="t ct">设计形状</text>
+  <text x="660" y="156" class="t cm">prototype · architect</text>
+  <text x="660" y="182" class="t cm">arena</text>
+  <text x="660" y="214" class="t cs">拿到：能比较的产物、形状、候选</text>
+  <text x="660" y="238" class="t cs">能跑就别争；贵的决定多看几个</text>
+
+  <rect x="40" y="316" width="280" height="200" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="60" y="348" class="t ct">确认行为</text>
+  <text x="60" y="380" class="t cm">tdd · verify-*</text>
+  <text x="60" y="406" class="t cm">真实运行</text>
+  <text x="60" y="438" class="t cs">拿到：红绿、录屏、读回的值</text>
+  <text x="60" y="462" class="t cs">在用户会碰到的表面跑一遍</text>
+
+  <rect x="340" y="316" width="280" height="200" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="360" y="348" class="t ct">评估风险</text>
+  <text x="360" y="380" class="t cm">blast-radius · interrogate</text>
+  <text x="360" y="406" class="t cm">形式验证 · statechart</text>
+  <text x="360" y="438" class="t cs">拿到：被跑出来的事实、反例</text>
+  <text x="360" y="462" class="t cs">让别的模型来拆，不要自证</text>
+
+  <rect x="640" y="316" width="280" height="200" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="660" y="348" class="t ct">保证过程</text>
+  <text x="660" y="380" class="t cm">decision trail</text>
+  <text x="660" y="406" class="t cm">非作者 verdict · benchmark</text>
+  <text x="660" y="438" class="t cs">拿到：可审计的轨迹、独立的结论</text>
+  <text x="660" y="462" class="t cs">你回来能查它跳过了什么</text>
+
+  <rect x="96" y="542" width="768" height="40" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="480" y="567" text-anchor="middle" class="t note">越贵的方法，越要确认它买的是你真正缺的那种确定性。</text>
+</svg>

@@ -70,7 +70,7 @@ pstack 对这个批评的回应不是辩解，是给了两个 skill：`automate-
 
 **"principle 只是把工程常识换个名字。"** 名字本身不是重点，重点是引用义务：用了一条就要说清它改变了哪个决定。这让"你凭什么这么判断"变成可审计的。常识没有这个性质。
 
-**"24 条太多，记不住。"** 部分成立。但它的设计是反记忆的——流程里点名，你被点到才去读那一条。要背下来是误读，见 [FAQ 03](../../_faq_on_digest/03_do-i-need-to-memorize-principles/answer.md)。
+**"24 条太多，记不住。"** 部分成立。但它的设计是反记忆的——流程里点名，你被点到才去读那一条。要背下来是误读，见 [principles 索引](../principles/README.md)。
 
 **"它让 agent 变得更啰嗦。"** 不成立。它有一整套反向的写作纪律，`unslop` 就是删 AI 腔的；它要的是更少但更可反驳的句子。
 
@@ -89,7 +89,7 @@ pstack 对这个批评的回应不是辩解，是给了两个 skill：`automate-
 - [同类做法](./alternatives.md)：这些代价换来的是什么，以及什么时候该选别的。
 - [共鸣与分歧](./corroboration.md)：每条批评对应哪个赌注的裂缝。
 - [自主与门](../system/autonomy-and-gates.md)：风险缩放具体怎么缩放。
-- [FAQ 06：自主边界](../../_faq_on_digest/06_how-much-autonomy-is-safe/answer.md)：授权到哪一步。
+- [FAQ：授权与边界](../../_faq_on_digest/03_how-should-i-run-it/answer.md#授权可逆就做不可逆就停)：授权到哪一步。
 
 ## 来源
 

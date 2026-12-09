@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="一份承诺的五个位置">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 12px; fill: #475569; }
+      .num { font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .note { font-size: 13px; fill: #1e3a8a; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" class="t h">一份承诺的五个位置</text>
+  <text x="480" y="64" text-anchor="middle" class="t s">不必都填满，但 done check 和 proof 别省</text>
+
+  <rect x="40" y="100" width="280" height="128" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <circle cx="66" cy="126" r="12" fill="#2563eb"/>
+  <text x="66" y="131" text-anchor="middle" class="t num">1</text>
+  <text x="88" y="132" class="t bt">goal</text>
+  <text x="60" y="164" class="t bs">哪里不对，或你要什么</text>
+  <text x="60" y="190" class="t bs">例：导出在重试后出现重复行</text>
+
+  <rect x="340" y="100" width="280" height="128" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <circle cx="366" cy="126" r="12" fill="#15803d"/>
+  <text x="366" y="131" text-anchor="middle" class="t num">2</text>
+  <text x="388" y="132" class="t bt">done check</text>
+  <text x="360" y="164" class="t bs">一句能判真假的话</text>
+  <text x="360" y="190" class="t bs">例：6 万行导出后不重复</text>
+
+  <rect x="640" y="100" width="280" height="128" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+  <circle cx="666" cy="126" r="12" fill="#b45309"/>
+  <text x="666" y="131" text-anchor="middle" class="t num">3</text>
+  <text x="688" y="132" class="t bt">proof</text>
+  <text x="660" y="164" class="t bs">你能打开看的证据</text>
+  <text x="660" y="190" class="t bs">例：行数 + 三次重试日志</text>
+
+  <rect x="40" y="258" width="430" height="128" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <circle cx="66" cy="284" r="12" fill="#475569"/>
+  <text x="66" y="289" text-anchor="middle" class="t num">4</text>
+  <text x="88" y="290" class="t bt">known</text>
+  <text x="60" y="322" class="t bs">症状、复现步骤、日志、链接</text>
+  <text x="60" y="348" class="t bs">例：job 4812，昨天部署后开始</text>
+
+  <rect x="490" y="258" width="430" height="128" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+  <circle cx="516" cy="284" r="12" fill="#b91c1c"/>
+  <text x="516" y="289" text-anchor="middle" class="t num">5</text>
+  <text x="538" y="290" class="t bt">constraints</text>
+  <text x="510" y="322" class="t bs">不能动的边界</text>
+  <text x="510" y="348" class="t bs">例：先复现；不改 schema；合并前让我看</text>
+
+  <rect x="96" y="430" width="768" height="52" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="480" y="461" text-anchor="middle" class="t note">agent 在这五个位置划出的范围里，自己选路线。</text>
+</svg>

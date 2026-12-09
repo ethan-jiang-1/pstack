@@ -69,4 +69,4 @@
 
 教程给一条连续路径；手册按机制给完整字段、例外和源码位置。卡住时，从 [手册目录](../manual/README.md) 的卡点表进入。
 
-教程只走一条路。想先看系统全貌再决定读不读，去 [系统总览](../../_digest/system/README.md)；想按"我现在该怎么办"直接拿结论，去 [FAQ](../../_faq_on_digest/README.md)。
+教程只走一条路。想先看系统全貌再决定读不读，去 [系统总览](../../_digest/system/README.md)；想按操作者的判断与动作来想，去 [pstack 思路](../../_faq_on_digest/README.md)。

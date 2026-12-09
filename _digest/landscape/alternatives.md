@@ -88,7 +88,7 @@ pstack 的四个定义性选择：
 
 它明确不做的：spec 生命周期、需求可追溯、多仓库 spec store、合规工件、需求访谈。它停在 verified landing；部署、灰度、回滚不在范围内。
 
-**它在哪里不成立**：需求歧义它不解决；流程本身重；换 harness 要付映射成本；cloud verifier 依赖 harness 的数据边界（见 [FAQ 18](../../_faq_on_digest/18_data-and-privacy/answer.md)）。
+**它在哪里不成立**：需求歧义它不解决；流程本身重；换 harness 要付映射成本；cloud verifier 依赖 harness 的数据边界（见 [执行与数据边界](../../_faq_on_digest/03_how-should-i-run-it/answer.md#数据边界)）。
 
 ## 社区在吵什么
 
@@ -109,7 +109,7 @@ pstack 的四个定义性选择：
 - 顺序乱、做完不敢合、合了才发现漏 → pstack。
 - 要跨 harness、要轻、要自己掌控 → Matt 的 skills、Superpowers、SpecKit / OpenSpec。
 - 要可追溯、合规、多团队共享需求 → SpecKit 的 spec 工件，或 OpenSpec 的 spec / Stores。
-- 只是改一行字 → 直接单 skill 或 plan mode；见 [FAQ 15](../../_faq_on_digest/15_is-it-over-engineered/answer.md)。
+- 只是改一行字 → 直接单 skill 或 plan mode；见 [FAQ：什么时候别用](../../_faq_on_digest/05_when-should-i-stop/answer.md#什么时候别用)。
 
 组合是可行的，但胶水自己写：grill-me / to-spec 的结论要压成 prompt 或 brief；SpecKit / OpenSpec 的 spec 要另存一份，pstack 不读它。组合的成本是双份记账，不是安装。
 
@@ -124,7 +124,7 @@ pstack 的四个定义性选择：
 - [共鸣与分歧](./corroboration.md)：六个赌注各自的外部印证与裂缝。
 - [反面的声音](./critiques.md)："太重"这条批评到底成立在哪。
 - [harness 可移植性](../system/harness-portability.md)：绑死一个 harness 的真实代价。
-- [FAQ 17：选哪个](../../_faq_on_digest/17_why-not-another-framework/answer.md)：按返工类型做的决策版。
+- [FAQ：路线与边界](../../_faq_on_digest/05_when-should-i-stop/answer.md#和同类做法的差别)：按返工类型做的决策版。
 
 ## 来源
 
