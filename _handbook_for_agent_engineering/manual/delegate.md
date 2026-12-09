@@ -34,7 +34,7 @@ playbook 步骤里直接派的 subagent，默认用 `poteto-agent`。它会先�
 
 ## 3.2 brief 与 worker.md
 
-一份 brief 只写五件事：
+一份够用的 brief 写五件事。它不是固定 schema：源码只要求第一行和 bar，其余按任务写。
 
 1. **第一行：`Read <path>/worker.md before anything else.`** 操作者的规则不会自动到达 subagent。
 2. **目标与范围。** 这次做什么，不做什么。
