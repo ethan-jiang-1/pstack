@@ -40,7 +40,7 @@ PR 栈的合并前沿：最低的未合并 PR 是唯一要处理的，直到它�
 设置文件里“角色 → 模型”的一行，例如 `judgment and prose`、`swarm workers`。role 缺失时退回 skill 内默认值。源码：`skills/setup-pstack/SKILL.md`。
 
 **model panel**：
-`arena runners`、`arena cross-judge pool`、`interrogate reviewers`、`swarm workers` 等角色行；列表长度决定 fan-out。源码：`skills/setup-pstack/SKILL.md`。
+`arena runners` 与 `interrogate reviewers` 的列表长度决定 fan-out；`arena cross-judge pool` 只跑一个 judge；`swarm workers` 是每个 worker 的默认模型。源码：`skills/setup-pstack/SKILL.md`。
 
 ## 验证、评审与落地
 

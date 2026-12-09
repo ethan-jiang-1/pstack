@@ -64,7 +64,7 @@ pstack 把"完成"拆成几层，每层堵一个不同的洞。越往下越贵�
 
 `shipping` 要求每个 PR 一个没写这份代码的 verifier。默认是一个 Cursor cloud agent，用匹配的 control skill 驱动真实表面，parent 对 head 跑，然后在这条 PR 上贴 `PASS`、`PASS+NOTES` 或 `FAIL`。
 
-作者自证、绿 CI、bot approval 都不是 verdict，因为它们没有像用户那样把功能跑一遍。
+作者自证不是 verdict，因为作者检查的是"我想建的东西"。绿 CI 和 bot approval 也不是，因为它们没有像用户那样把功能跑一遍。
 
 `PASS+NOTES` 是"通过，但有注意事项"。注意事项往往就是下一次事故的伏笔，要读。
 
@@ -98,7 +98,7 @@ verdict 记的是 patch，不是 commit。rebase 之后 SHA 变了，但 patch-i
 
 ## 4.5 长任务的审计
 
-`show-me-your-work` 要求一行一个决定，文件是 `decisions.tsv`，列是：
+`show-me-your-work` 要求一行一个决定，文件默认是 `decisions.tsv`；多个任务同时跑时用 `.audit/<task-slug>.tsv`。列是：
 
 ```text
 ts  phase  decision  why  evidence  result
@@ -109,7 +109,7 @@ ts  phase  decision  why  evidence  result
 交付前三件事：
 
 1. 用原始 transcript 对一遍：每行是否对应真实的决定或动作，证据是否能解析。
-2. 派一个不同模型家族的 subagent 读轨迹和 transcript，列出你该注意什么。
+2. 派一个不同厂商的模型的 subagent 读轨迹和 transcript，列出你该注意什么。
 3. 回复末尾给 `Attention` 段，第一行写 `reviewed by <model>`，再列具体行和风险。"No flags" 是合法值，模型名不是。
 
 你早上回来读的是"它跳过了什么"，不是"它做了什么"。
@@ -121,7 +121,7 @@ ts  phase  decision  why  evidence  result
 ### 它不解决什么
 
 - **verdict 不证明部署后没问题。** 它证明这次 patch 在真实表面上跑过。
-- **验证需要能跑起来的环境。** 环境起不来时，verifier 给 `verifier-blocked`，那不叫通过。
+- **验证需要能跑起来的环境。** 环境起不来时，verifier 给不出 `PASS` 或 `PASS+NOTES`；那不叫通过。
 - **独立 verifier 慢且贵。** 每个 PR 一个 verifier，栈越长成本越高。
 - **`PASS+NOTES` 需要读。** 只看 `PASS` 会漏掉注意事项。
 - **decision trail 是自述。** 所以还要 transcript 审计和跨模型复查。

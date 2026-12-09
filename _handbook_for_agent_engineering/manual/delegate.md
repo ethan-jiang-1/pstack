@@ -64,7 +64,7 @@ playbook 步骤里直接派的 subagent，默认用 `poteto-agent`。它会先�
 | `interrogate reviewers` | `claude-fable-5-2-high`、`claude-opus-5-5-high-fast`、`gemini-4-neon-xhigh` |
 | `swarm workers` | `claude-opus-5-5-high-fast` |
 
-预算决定起点：`large` = xhigh，`medium` = high，`small` = medium。等级从低到高是 low、medium、high、xhigh；没有角色能高于 xhigh。`-fast` 只用在 Opus 5.5 上；Fable 5.2 和 Gemini 没有 fast slug。
+预算按角色默认移动：`large` 保持默认，`medium` 降一档，`small` 降两档。等级从低到高是 low、medium、high、xhigh；没有角色能高于 xhigh。`-fast` 只用在 Opus 5.5 上；Fable 5.2 和 Gemini 没有 fast slug。
 
 **跨厂商。** `arena` 的 judge 不能来自父模型的厂商；Fable 算 Claude，取第一个其他厂商的条目。同一家族的模型会犯相似的错，所以独立性是模型层面的要求，不是礼貌。
 

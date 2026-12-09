@@ -14,7 +14,7 @@
   </defs>
   <rect width="960" height="500" fill="#ffffff"/>
   <text x="480" y="38" text-anchor="middle" class="t h">长任务：轨迹要能被别人审计</text>
-  <text x="480" y="62" text-anchor="middle" class="t s">decisions.tsv 只追加；交回前用 transcript 对一遍；再让不同模型家族复查</text>
+  <text x="480" y="62" text-anchor="middle" class="t s">decisions.tsv 只追加；交回前用 transcript 对一遍；再让不同厂商的模型复查</text>
 
   <rect x="35" y="96" width="215" height="310" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
   <text x="55" y="122" class="t bt">transcript</text>
@@ -43,7 +43,7 @@
   <text x="305" y="374" class="t bs">错误不删，写新行覆盖。</text>
 
   <rect x="725" y="96" width="200" height="310" rx="10" fill="#faf5ff" stroke="#e9d5ff"/>
-  <text x="745" y="122" class="t bt">不同模型家族</text>
+  <text x="745" y="122" class="t bt">不同厂商的模型</text>
   <text x="745" y="148" class="t bs">读 log + transcript</text>
   <text x="745" y="178" class="t bs">找：</text>
   <text x="745" y="200" class="t bs">弱证据</text>
