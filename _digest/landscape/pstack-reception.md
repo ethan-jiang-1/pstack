@@ -10,6 +10,8 @@
 
 ## 谁在推荐
 
+人物是谁、这条评价该打几折，见 [FAQ 07](../../_faq_on_digest/07_what-do-outsiders-see/answer.md) 的"他们是谁"；本页只记来源强度。
+
 | 声音 | 来源强度 | 看到了什么 | 局限 |
 |---|---|---|---|
 | Theo | 一手自述（评测者实测） | 花一周同时试 pstack 和 Matt Pocock 的 skills；称 pstack 是 underrated gem，自己更接近它 | 明确反对照单全收；版本较早 |

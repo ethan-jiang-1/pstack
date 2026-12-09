@@ -34,17 +34,26 @@
 
 保留意见集中在两处：**成本**（小任务不值得）和**维护**（文档会过时）。这两条都不是"它没用"，是"别用错场景"。
 
-## 他们是谁
+## 他们是谁：背景是为了定权重
 
-- **Theo**：T3 Stack / create-t3-app 的作者，t3.gg 的开发者频道主。他的评价风格是先讲 tradeoff，再给结论；所以他说"underrated gem"时，后面紧跟的是"别照单全收"。
-- **Flavio Copes**：意大利软件工程师，flaviocopes.com 的教程作者，写过《The JavaScript Handbook》。他不是 AI 工具博主，长年在写 Web 开发教程；他的保留意见来自实际项目，不是评测流量。
-- **Damon Chen**：Testimonial（testimonial.to）的创始人/CEO，独立开发者。他的例子是单点：把 CWV 截图丢进 Cursor，开 `/poteto-mode`，指标全绿。
-- **Kayvane**：kayvane.com 的技术博主，从"skill orchestration"的角度拆 pstack；他看重的是 shape（orchestrator / playbook / principle 三层）和 principle 层的可扩展性，而不是单个 skill。
-- **Matt Pocock**：TypeScript 教育者，Total TypeScript 的作者；也做开发者访谈，访谈过 Poteto。他的保留意见针对"文档会过时"，不是说 pstack 的方法不对。
-- **Rob Shocks**：做 agent skills 对比的 YouTube 创作者；他把 pstack 和 Matt Pocock、Addy Osmani 的 skills 放在一起比较，结论是"仪式要配风险"。
-- **Zenn 作者（jnst）**：Zenn 上的开发者，写了 pstack 的逐条解读；那是教程，不是使用报告。
-- **中文媒体**：香港经济日报专栏作者邓进一（RhinoX CTO）；V2EX 和 HN 是匿名社区讨论，身份不重要，立场和样本更重要。
-- **Poteto（Lauren Tan）**：pstack 作者。仓库 README 自述在 Meta、Netflix、Cursor 工作，React core team；外部资料另有 xAI/SpaceX 说法，仓库没有确认。**用仓库，不用人物传记。**
+背景不是履历陈列，是让你知道这句话该信几分。同一条"好用"，从长期做工程的人嘴里说出来，和从一次演示里说出来，权重不同。
+
+| 人 | 是谁 | 凭什么有分量 | 该打几折 |
+|---|---|---|---|
+| **Theo** | T3 Stack / create-t3-app 作者，t3.gg 频道主 | 大量真实项目和开发者受众；评价基于一周实测 | 一周、单一工作流、旧版本；"gem" 是品味判断，不是对照实验 |
+| **Flavio Copes** | 意大利软件工程师，flaviocopes.com 教程作者，写过《The JavaScript Handbook》 | 25+ 年做软件、长期写教程；"深活留 pstack、小活 fstack"是使用分工 | 单人、旧版本；不是受控实验 |
+| **Damon Chen** | Testimonial（testimonial.to）创始人/CEO，独立开发者 | 产品/增长视角；CWV 是真实页面指标 | 单例；只证明"这一次能用" |
+| **Kayvane** | kayvane.com 技术博主 | 逐层拆了 orchestrator / playbook / principle 结构，属于独立重建 | 读源码多、长跑少；"可扩展"是结构判断 |
+| **Matt Pocock** | TypeScript 教育者，Total TypeScript 作者；访谈过 Poteto | 教学和文档是他的本行，"文档会过时"权重高 | 他评的是文档维护，不是运行时效果 |
+| **Rob Shocks** | 做 agent skills 对比的 YouTube 创作者 | 把 pstack 和 Pocock、Osmani 放在一起做成本/收益比较 | 一个任务、30 分钟 vs 1 小时；样本小、旧版本 |
+| **Zenn（jnst）** | Zenn 上的开发者 | 逐条解释当时的 skill / agent 结构 | 教程不是使用报告；版本旧 |
+| **中文媒体** | 香港经济日报专栏，作者邓进一（RhinoX CTO） | 说明 pstack 进入主流中文技术媒体 | 二手；2,500 PR 未审计；可能有付费墙 |
+| **V2EX / HN** | 匿名社区讨论 | 提供真实反对意见和误读样本 | 匿名、单例、立场先行 |
+| **Poteto** | pstack 作者，Lauren Tan；README 自述 Meta、Netflix、Cursor，React core team | 设计意图的一手来源 | 自报数字、有推广立场；机制看她，效果数字打折 |
+
+读这张表的方式：**先看"凭什么"，再看"打几折"，最后才看结论。** 背景不能替一句话作证，但能告诉你这句话是"长期实践"还是"一次演示"。
+
+外部人物稿还有 xAI / SpaceX 的说法；仓库 README 没有确认。**用仓库，不用人物传记。**
 
 ## pstack 自己没强调、但外面先看到的三个洞察
 
