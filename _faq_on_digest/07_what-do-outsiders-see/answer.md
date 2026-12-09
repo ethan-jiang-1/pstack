@@ -34,6 +34,18 @@
 
 保留意见集中在两处：**成本**（小任务不值得）和**维护**（文档会过时）。这两条都不是"它没用"，是"别用错场景"。
 
+## 他们是谁
+
+- **Theo**：T3 Stack / create-t3-app 的作者，t3.gg 的开发者频道主。他的评价风格是先讲 tradeoff，再给结论；所以他说"underrated gem"时，后面紧跟的是"别照单全收"。
+- **Flavio Copes**：意大利软件工程师，flaviocopes.com 的教程作者，写过《The JavaScript Handbook》。他不是 AI 工具博主，长年在写 Web 开发教程；他的保留意见来自实际项目，不是评测流量。
+- **Damon Chen**：Testimonial（testimonial.to）的创始人/CEO，独立开发者。他的例子是单点：把 CWV 截图丢进 Cursor，开 `/poteto-mode`，指标全绿。
+- **Kayvane**：kayvane.com 的技术博主，从"skill orchestration"的角度拆 pstack；他看重的是 shape（orchestrator / playbook / principle 三层）和 principle 层的可扩展性，而不是单个 skill。
+- **Matt Pocock**：TypeScript 教育者，Total TypeScript 的作者；也做开发者访谈，访谈过 Poteto。他的保留意见针对"文档会过时"，不是说 pstack 的方法不对。
+- **Rob Shocks**：做 agent skills 对比的 YouTube 创作者；他把 pstack 和 Matt Pocock、Addy Osmani 的 skills 放在一起比较，结论是"仪式要配风险"。
+- **Zenn 作者（jnst）**：Zenn 上的开发者，写了 pstack 的逐条解读；那是教程，不是使用报告。
+- **中文媒体**：香港经济日报专栏作者邓进一（RhinoX CTO）；V2EX 和 HN 是匿名社区讨论，身份不重要，立场和样本更重要。
+- **Poteto（Lauren Tan）**：pstack 作者。仓库 README 自述在 Meta、Netflix、Cursor 工作，React core team；外部资料另有 xAI/SpaceX 说法，仓库没有确认。**用仓库，不用人物传记。**
+
 ## pstack 自己没强调、但外面先看到的三个洞察
 
 1. **验证是限制步骤，不是并行。** README 最响的口号是 fearless parallelism；Poteto 自己的长文却说，验证才是 software development 的 limiting step。外部读者（Flavio、Rob）也是按这个标准决定什么时候用它：深度调查、对抗评审、真实运行时证据可以上；小改动不必。
