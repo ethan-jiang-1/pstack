@@ -82,6 +82,17 @@
 | [Flavio Copes 的 pstack 深读](http://daily.dev/posts/a-deep-dive-into-pstack-evqbnto9j) | 二手 | 拿更轻的 `fstack` 作对比 | 未逐条核对 |
 | [shiwenbin1617/pstack](https://github.com/shiwenbin1617/pstack)、[antigravity-potatoes](https://github.com/theBenForce/antigravity-potatoes)、[pstack-claude](https://github.com/michael-denyer/pstack-claude) | 第三方移植 | 移植需求真实存在，移植成本也真实 | 未读代码，只看描述 |
 | [Agent Skills 规范](https://agentskills.io) | 一手规范 | skill 目录与 frontmatter 的通用格式；`patterns/harness-mapping.md` 与 `reflect`、`automate-me` 两份 skill 解读页把它当作没有 skill-authoring 工具时的手写依据 | 是格式规范，不是对 pstack 的评价；页面里只出现名字，URL 只登记在本表 |
+| [pstack 中文学习站：大家怎么说](https://pstack.ganhai.cloud/en/voices) | 二手聚合（社区评价） | 收集 Theo、Flavio、Matt Pocock、Rob Shocks、Damon Chen、kayvane、Zenn、HN 等评价，正反都收 | 非官方站点；引文经过节选，版本多为较早 |
+| [pstack 中文学习站：i shipped 1000 PRs last month](https://pstack.ganhai.cloud/en/from-poteto/shipped-1000-prs-zh/) | 一手自述（非官方翻译） | 作者说上个月 1,000 个 PR、这个月有望翻倍；提到 `/goal`、`/loop`、`/swarm` 与 cloud agents | 非官方翻译；数字自报；文章时间 2026-08-19 |
+| [pstack 中文学习站：Loops You Can Trust](https://pstack.ganhai.cloud/en/from-poteto/loops-you-can-trust-zh/) | 一手自述（非官方翻译） | 验证是 limiting step；早餐工厂/管理杠杆；每个重复失败变成 skill；每个阶段能停线 | 非官方翻译；长文，引用需回原文；作者有立场 |
+| [pstack 中文学习站：The Complete Guide to pstack Pt. 1](https://pstack.ganhai.cloud/en/from-poteto/complete-guide-pt-1-zh/) | 一手自述（非官方翻译） | 每月 2,000 个 PR；verification skill 是 critical infra；feature map 是 materialized memory；非工程师也能验证 | 非官方翻译；数字自报；写于 2026-09-01 |
+| [V2EX：编程已死，编程万岁](https://global.v2ex.co/t/1247995) | 社区讨论 | 中文社区对作者文章的讨论；支持、质疑营销、质疑前后说法矛盾都有 | 匿名论坛；单帖；立场先行 |
+| [香港经济日报：驾驭 AI 黄金战队](https://paper.hket.com/article/4222348) | 二手转述（媒体） | 称 Lauren Tan 为「土豆姐」；2,500 PR/月；信任曲线；从人肉传声筒到抽身 | 媒体稿；数字未审计；抓取返回 403，只能据搜索摘要 |
+| [Aperture wiki: pstack](https://aperture-daq.pages.dev/wiki/ai-tools/pstack) | 二手转述（wiki） | 把 pstack 解释为可组合 skill + 少量确定性 CLI；trust ladder、厨房隐喻、verification CLI、非工程师放大 | AI 起草的候选页；SpaceX AI 等人物说法与仓库不一致；数字自报 |
+| [Theo 的 pstack 评测（YouTube）](https://www.youtube.com/watch?v=0oXOOlqVu5M) | 一手自述（评测者实测） | 称 pstack 是 underrated gem，自己更接近它；反对照单全收 | 一周体验；版本较早；未独立复跑 |
+| [Damon Chen 的 /poteto-mode 实测](https://x.com/damonchen/status/2092428977495503104) | 一手自述（单例） | CWV 截图进 Cursor，开 `/poteto-mode`，指标全绿 | 单例；版本较早 |
+| [kayvane: Building a multi-skill system](https://kayvane.com/posts/building-a-multi-skill-system) | 一手自述（单例） | 两天约 12 个 PR，diff 3–200 行，容易 review；看重 `poteto-agent` 与 principle 层 | 单例；当时 15 playbooks / 19 principles |
+| [Zenn: pstack の skill 解説](https://zenn.dev/jnst/articles/pstack-cursor-plugin) | 二手教程 | 解释当时的 2 个 subagent 和 45 个 skill | 教程不是使用报告；版本较早 |
 
 无法获取的来源（403 或不可达）：知乎专栏、`cio.com` 相关文章、`youtube.com` 直连。不引用这些，避免凭标题写论证。
 

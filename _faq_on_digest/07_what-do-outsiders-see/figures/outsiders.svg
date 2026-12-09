@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="外部回声：推荐与保留">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 12px; fill: #475569; }
+      .tag { font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .note { font-size: 13px; fill: #4c1d95; }
+    </style>
+  </defs>
+  <rect width="960" height="520" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" class="t h">外部回声：推荐与保留</text>
+  <text x="480" y="64" text-anchor="middle" class="t s">最值得听的，不是好用 / 不好用，是它在什么条件下好用</text>
+
+  <rect x="40" y="100" width="420" height="150" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <rect x="60" y="116" width="70" height="22" rx="11" fill="#15803d"/>
+  <text x="95" y="131" text-anchor="middle" class="t tag">推荐 · 深度</text>
+  <text x="60" y="170" class="t bt">Theo / Flavio Copes</text>
+  <text x="60" y="198" class="t bs">Theo：underrated gem，但不要照单全收</text>
+  <text x="60" y="224" class="t bs">Flavio：深度调查、对抗评审、真实运行时证据留下</text>
+
+  <rect x="500" y="100" width="420" height="150" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <rect x="520" y="116" width="70" height="22" rx="11" fill="#2563eb"/>
+  <text x="555" y="131" text-anchor="middle" class="t tag">推荐 · 结果</text>
+  <text x="520" y="170" class="t bt">Damon Chen / kayvane</text>
+  <text x="520" y="198" class="t bs">Damon：CWV 截图进 Cursor，指标全绿</text>
+  <text x="520" y="224" class="t bs">kayvane：两天 12 个 PR，diff 3–200 行，容易 review</text>
+
+  <rect x="40" y="280" width="420" height="150" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+  <rect x="60" y="296" width="70" height="22" rx="11" fill="#b45309"/>
+  <text x="95" y="311" text-anchor="middle" class="t tag">保留 · 成本</text>
+  <text x="60" y="350" class="t bt">Rob Shocks</text>
+  <text x="60" y="378" class="t bs">同一任务 1 小时 vs 30 分钟；结果更稳，多抓三条假声明</text>
+  <text x="60" y="404" class="t bs">小 UI 改动不需要这套；重，但有效</text>
+
+  <rect x="500" y="280" width="420" height="150" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+  <rect x="520" y="296" width="70" height="22" rx="11" fill="#b91c1c"/>
+  <text x="555" y="311" text-anchor="middle" class="t tag">保留 · 维护</text>
+  <text x="520" y="350" class="t bt">Matt Pocock</text>
+  <text x="520" y="378" class="t bs">这类文档很容易过时；feature map 不维护会误导 agent</text>
+  <text x="520" y="404" class="t bs">是维护问题，不是设计问题</text>
+
+  <rect x="96" y="456" width="768" height="40" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="480" y="482" text-anchor="middle" class="t note">验证是瓶颈；它像管理方法；文档会过时。</text>
+</svg>

@@ -2,7 +2,7 @@
 
 > 从模糊意图，到一次你真正敢信的完成。
 
-这个目录按问题组织。一个子目录一个问题：`question.md` 写这个问题的边界，`answer.md` 给结论和展开。五个问题覆盖从判断、承诺、方法与执行到收口和复利的整条链，合起来是一张图。
+这个目录按问题组织。一个子目录一个问题：`question.md` 写这个问题的边界，`answer.md` 给结论和展开。五个问题是主线，覆盖从判断、承诺、方法与执行到收口和复利；另加两个回声：pstack 的思考精髓是什么，外面的人怎么看它。
 
 pstack 表面上是一堆 skill、playbook 和 principle。把这些名字拿掉，它其实在回答三个问题：
 
@@ -45,6 +45,15 @@ pstack 表面上是一堆 skill、playbook 和 principle。把这些名字拿掉
 
 五问是一条链，不是菜单：先判断，再定义，再跑，再验收，最后才谈复利和边界。每一问都配了图，先看关系，再读文字。
 
+### 两个回声
+
+| 回声 | 问题 | 一句话结论 |
+|---|---|---|
+| 精髓 | [pstack 的思考精髓是什么？](./06_what-is-the-essence/answer.md) | 先深再快；先证明再并行；写更少但更好 |
+| 外部 | [外面的人怎么看 pstack？](./07_what-do-outsiders-see/answer.md) | 验证是瓶颈；它像管理方法；文档会过时 |
+
+两个回声是延伸，不增加主线的层数。
+
 ## 为什么这套东西对不写代码的人特别有用
 
 工程师的默认监督方式是读 diff。你不读 diff，或者读得慢。这看起来是劣势。
@@ -74,7 +83,7 @@ pstack 的重心不在工程技巧。它更像一个产品经理会设计出来�
 
 **想带团队。** 读 [方法与执行](./03_how-should-i-run-it/answer.md) 的授权与数据边界，再读 [复利与边界](./05_when-should-i-stop/answer.md) 的团队一节。
 
-**想知道它为什么这样设计。** 这份文档讲"怎么想、怎么做"，机制与源码位置在 [`_digest/`](../_digest/README.md)，概念与用法在 [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)。三层分工：这里给判断，digest 给机制，handbook 给用法。
+**想知道它为什么这样设计、外面怎么看。** 先读 [06 精髓](./06_what-is-the-essence/answer.md) 和 [07 外部回声](./07_what-do-outsiders-see/answer.md)，再看 [`_digest/landscape/pstack-reception.md`](../_digest/landscape/pstack-reception.md) 的来源与强度。这份文档讲"怎么想、怎么做"，机制与源码位置在 [`_digest/`](../_digest/README.md)，概念与用法在 [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)。
 
 ## pstack 是什么
 
@@ -90,13 +99,13 @@ pstack 的重心不在工程技巧。它更像一个产品经理会设计出来�
 
 它不教你 pstack 的字段和状态机。那在 [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)。
 
-它不做外部框架评测。那在 [`_digest/landscape/`](../_digest/landscape/README.md)。
+它不收集外部来源；外部回声的判断在 [07](./07_what-do-outsiders-see/answer.md)，来源与强度在 [`_digest/landscape/pstack-reception.md`](../_digest/landscape/pstack-reception.md)。
 
 它也不解决"该不该做这个功能"。那是你的工作，pstack 从你说得清"什么算对"开始。
 
-## 怎么维护这五个问题
+## 怎么维护这五个问题和两个回声
 
-五个问题是主线的五层，不再往下切。新问题先看它是不是现有某一问的一部分：是，就补进那一问的 `answer.md`，不建新目录。只有整层判断缺失，或者两个问题可以被一个更好的问题替代时，才调整这五个。
+五个问题是主线的五层，两个回声是延伸；都不再往下切。新问题先看它是不是现有某一问的一部分：是，就补进那一问的 `answer.md`，不建新目录。只有整层判断缺失，或者两个问题可以被一个更好的问题替代时，才调整这五个。
 
 每一问的 `question.md` 写边界，`answer.md` 先给 `## 直接回答`，最后 `## 继续阅读`。改完跑 `python3 _digest/tools/check_docs.py`。
 

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="pstack 的六个判断">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 12px; fill: #475569; }
+      .note { font-size: 13px; fill: #1e3a8a; }
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" class="t h">pstack 的六个判断</text>
+  <text x="480" y="64" text-anchor="middle" class="t s">先深，再快；先证明，再并行；写更少，但更好</text>
+
+  <rect x="40" y="100" width="280" height="130" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="60" y="132" class="t bt">1 先深，再快</text>
+  <text x="60" y="164" class="t bs">信任一个 agent，再并行</text>
+  <text x="60" y="190" class="t bs">深不是慢；快不是省验证</text>
+
+  <rect x="340" y="100" width="280" height="130" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="360" y="132" class="t bt">2 验证是限制步骤</text>
+  <text x="360" y="164" class="t bs">verification 是长杆</text>
+  <text x="360" y="190" class="t bs">证据是 artifact，不是解释</text>
+
+  <rect x="640" y="100" width="280" height="130" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="660" y="132" class="t bt">3 写更少，但更好</text>
+  <text x="660" y="164" class="t bs">不是二十个 slop 艺术家</text>
+  <text x="660" y="190" class="t bs">小 diff 是质量</text>
+
+  <rect x="40" y="260" width="280" height="130" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="60" y="292" class="t bt">4 最好的 spec 是代码</text>
+  <text x="60" y="324" class="t bs">不写 spec，写证据</text>
+  <text x="60" y="350" class="t bs">代码、测试、verdict 同层收口</text>
+
+  <rect x="340" y="260" width="280" height="130" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="360" y="292" class="t bt">5 像管理人一样管理</text>
+  <text x="360" y="324" class="t bs">瓶颈、杠杆、停线</text>
+  <text x="360" y="350" class="t bs">在最低价值阶段抓缺陷</text>
+
+  <rect x="640" y="260" width="280" height="130" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="660" y="292" class="t bt">6 每个厨师有自己的刀</text>
+  <text x="660" y="324" class="t bs">fork，不要照单全收</text>
+  <text x="660" y="350" class="t bs">pstack 是起点，不是标准答案</text>
+
+  <rect x="96" y="440" width="768" height="48" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="480" y="470" text-anchor="middle" class="t note">pstack 的"多"是结果，不是目标。</text>
+</svg>
