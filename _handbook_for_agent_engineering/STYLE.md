@@ -6,10 +6,10 @@
 
 - mode、`poteto-mode`
 - playbook、`investigation`、`bug fix`、`feature`、`refactoring`、`multi-phase plan`、`prototype`、`visual parity`、`perf issue`、`hillclimb`、`runtime forensics`、`trace forensics`、`eval`、`babysit`、`shipping`、`autonomous run`、`autopilot-full`、`autopilot-stack`、`session pickup`、`pause safely`、`opening a PR`、`worktree cleanup`、`authoring a skill`
-- skill、`architect`、`arena`、`swarm`、`interrogate`、`how`、`why`、`teach`、`recall`、`ketchup`、`sharpen`、`in-your-own-words`、`tdd`、`prove-it-works`、`benchmark-checklist`、`show-me-your-work`、`figure-it-out`、`correct`、`reflect`、`encode-lessons-in-structure`、`create-verification-skill`、`maintain-verification-skill`、`setup-pstack`、`unslop`、`technical-writing`、`no-comments`、`poteto-help`、`automate-me`、`blast-radius`、`make-bot-ui`、`bro`、`typescript-best-practices`
+- skill、`architect`、`arena`、`swarm`、`interrogate`、`how`、`why`、`teach`、`recall`、`ketchup`、`ketchup-video`、`sharpen`、`reframe`、`in-your-own-words`、`tdd`、`prove-it-works`、`benchmark-checklist`、`show-me-your-work`、`figure-it-out`、`correct`、`reflect`、`encode-lessons-in-structure`、`create-verification-skill`、`maintain-verification-skill`、`create-formal-verification-skill`、`maintain-formal-verification-skill`、`statechart`、`setup-pstack`、`unslop`、`no-prose`、`technical-writing`、`no-comments`、`poteto-help`、`automate-me`、`blast-radius`、`make-bot-ui`、`bro`、`typescript-best-practices`
 - principle、24 个 `principle-*`
 - subagent、`poteto-agent`、`comment-sicko`
-- kickoff、GOAL / SCOPE / CONTEXT / ACCEPTANCE / VERIFY / TIMEBOX / FORBIDDEN / REPORT / STANDING
+- kickoff（第一行 `Read <path>/worker.md before anything else.`；其余是目标与任务）
 - prompt 的五项：goal、done check、proof、what you already know、real constraints
 - frontier（只指 PR 栈的 merge frontier）、ready work
 - verdict、`PASS` / `PASS+NOTES` / `FAIL`
@@ -18,7 +18,7 @@
 - decision trail / decision log（`decisions.tsv`）
 - control surface / control skill（`control-ui` / `control-cli`，或项目本地的 `verify-*` skill）
 - Always pause
-- todo、`skip: <reason>`
+- todo、`n/a: <reason>`（只用于 `feature` 第 3 步的 checkpoint 维度）
 - role：`feature, refactoring`、`bug-fix`、`perf-issue`、`hillclimb`、`judgment and prose`、`arena runners`、`arena cross-judge pool`、`swarm workers`、`interrogate reviewers`
 
 ## 禁止的术语（不再使用）

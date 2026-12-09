@@ -116,6 +116,6 @@ pstack 自带的 `docs/guide/` 是**操作教程**：英文，面向"今天要�
 姊妹目录：
 
 - [`_faq_on_digest/`](../_faq_on_digest/README.md)：操作者的判断与动作，从承诺到证据。
-- [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)：pstack 的概念与用法（教程 12 步 + 手册 7 章）。
+- [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)：pstack 的概念、用法与源码级细节（教程 10 页 + 手册 7 章 + 硬核 2 页）。
 
 历史变化只在本目录的 [`_change_log/`](./_change_log/README.md) 里，不另设目录。

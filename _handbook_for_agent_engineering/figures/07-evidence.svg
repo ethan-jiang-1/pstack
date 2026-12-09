@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="三层证据：红绿、真实产物、非作者 verdict">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 12px; fill: #475569; }
+      .note { font-size: 13px; fill: #1e3a8a; }
+    </style>
+  </defs>
+  <rect width="960" height="460" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" class="t h">三层证据</text>
+  <text x="480" y="64" text-anchor="middle" class="t s">每层证明不同的事，不能互相替代</text>
+
+  <rect x="60" y="96" width="560" height="84" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="80" y="126" class="t bt">1 红绿（tdd）</text>
+  <text x="80" y="154" class="t bs">这条行为有检查，而且检查真的会失败</text>
+
+  <rect x="60" y="196" width="560" height="84" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="80" y="226" class="t bt">2 真实产物</text>
+  <text x="80" y="254" class="t bs">这条路径在真实使用里跑通</text>
+
+  <rect x="60" y="296" width="560" height="84" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="80" y="326" class="t bt">3 非作者 verdict</text>
+  <text x="80" y="354" class="t bs">一个没写这份代码的人，像用户一样跑过</text>
+
+  <text x="660" y="126" class="t bs">不证明：</text>
+  <text x="660" y="148" class="t bs">用户会感知的行为</text>
+  <text x="660" y="226" class="t bs">不证明：</text>
+  <text x="660" y="248" class="t bs">相邻路径没坏</text>
+  <text x="660" y="326" class="t bs">不证明：</text>
+  <text x="660" y="348" class="t bs">部署后不出问题</text>
+
+  <rect x="96" y="408" width="768" height="36" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="480" y="431" text-anchor="middle" class="t note">绿 CI 只证明既有断言仍成立，不证明这次改动在真实使用里成立。</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="mode 还是单 skill 的入口选择">
+  <defs>
+    <marker id="e1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 12px; fill: #475569; }
+      .note { font-size: 13px; fill: #1e3a8a; }
+    </style>
+  </defs>
+  <rect width="960" height="460" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" class="t h">有顺序走 mode，没顺序直接调 skill</text>
+  <text x="480" y="64" text-anchor="middle" class="t s">入口决定你买多少流程</text>
+
+  <rect x="280" y="100" width="400" height="58" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="480" y="135" text-anchor="middle" class="t bt">有多步顺序、验证门或交付收口？</text>
+
+  <line x1="400" y1="158" x2="250" y2="210" stroke="#475569" stroke-width="1.6" marker-end="url(#e1)"/>
+  <text x="300" y="184" text-anchor="middle" class="t bs" style="fill:#15803d">有</text>
+  <line x1="560" y1="158" x2="710" y2="210" stroke="#475569" stroke-width="1.6" marker-end="url(#e1)"/>
+  <text x="660" y="184" text-anchor="middle" class="t bs" style="fill:#b91c1c">没有</text>
+
+  <rect x="40" y="220" width="380" height="150" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="60" y="252" class="t bt">/poteto-mode</text>
+  <text x="60" y="282" class="t bs">匹配一个 playbook</text>
+  <text x="60" y="306" class="t bs">步骤原样进 todo</text>
+  <text x="60" y="330" class="t bs">步骤里再调用 skill 或派 subagent</text>
+
+  <rect x="540" y="220" width="380" height="150" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="560" y="252" class="t bt">单 skill</text>
+  <text x="560" y="282" class="t bs">只做一个动作，结果形状已经清楚</text>
+  <text x="560" y="306" class="t bs">how / why / tdd / interrogate / unslop</text>
+  <text x="560" y="330" class="t bs">不套外层编排</text>
+
+  <rect x="96" y="400" width="768" height="40" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="480" y="426" text-anchor="middle" class="t note">拿不准就用 mode。说不清要哪个单 skill，也用 mode。</text>
+</svg>

@@ -1,72 +1,50 @@
-# 教程地图
+# 教程：一次任务从 prompt 走到落地
 
-教程从一条 prompt 开始，走一遍 pstack 的实际流程：prompt 五项 → mode/playbook → todo → data shape → `architect` → 切片 → `tdd` → kickoff → verdict → `interrogate` → `shipping` → `correct` / `reflect`。每页只处理一个机制，并给源码位置。
+10 页，一条连续的路。每页只做一件事，配一张图，结尾给一个可以马上用的动作。
 
-> 只使用 pstack 的 skill、playbook、字段、角色与状态；没有 pstack 依据的概念不写。结构见 [PLAN.md](../PLAN.md)，术语见 [CONTEXT.md](../CONTEXT.md)。
+教程不讲全部字段。它只让你走通一次：把要求写清、选入口、看见顺序、定形状、做设计、切单元、交出去、拿证据、落地、把经验写回环境。要查字段和例外时，回到[手册](../manual/README.md)。
 
-## 一条连续的路径
+## 两个例子
 
-```text
-00 把 prompt 写成 pstack 能接住的样子
-  → 01 用 mode 还是单 skill
-  → 02 把 playbook 步骤放进 todo
-  → 03 先命名 data shape
-  → 04 用 architect 画 public surface
-  → 05 把工作切成可委派的单元
-  → 06 用 tdd 先看见红
-  → 07 用 kickoff 派 subagent
-  → 08 用 verdict 证明
-  → 09 用 interrogate 评审
-  → 10 把验证过的一段栈落地
-  → 11 用 correct 与 reflect 改环境
-  → 教程之后
-```
+- **00–02** 用"导出丢最后一行"讲入口与顺序。
+- **03–09** 用"列表页批量归档"讲数据形状、设计、切片、委派、证据、落地和复利。
 
-## 为什么这条路径是这个顺序
+同一个例子从头走到尾，是为了让你看见每一步在同一条线上，而不是十页互不相关的技巧。
 
-十二步的顺序不是教学编排，而是**一次改动必须依次通过的四道关**：
+## 十页
 
-1. **意图能不能被固定**（00–02）。说不清的请求，后面每一步都在替它猜。
-2. **形状能不能先定**（03–05）。数据形状决定后面每个决定的可逆性；切片决定每一步能不能被单独证明。
-3. **有没有独立的证据**（06–08）。红绿、真实产物、非作者 verdict，堵的是三个不同的洞。
-4. **能不能安全地交出去**（09–11）。评审、落地、把经验写回环境。
-
-这个顺序里最容易被跳过的是第二道：直接开始写实现，等发现形状不对时，前面所有代码都成了沉没成本。第 03–05 步存在的理由就是把这个错误提前到最便宜的地方。
-
-反过来，如果任务小到只有一步，不要走完整条路径。路径是给"跨多步、会被别人接手"的工作准备的；单点任务直接调对应的 skill。
-
-源码：`skills/poteto-mode/SKILL.md#Playbooks`、`skills/poteto-mode/playbooks/feature.md`、`skills/principle-model-the-domain/SKILL.md`。
-
-## 每页的五个区块
-
-| 区块 | 问题 |
-|---|---|
-| 眼前困惑 | 这一页要解决的具体卡点 |
-| 现在动作 | 这一页只让读者做的一件事 |
-| 可见成果 | 十分钟后能看见、复述或留下的东西 |
-| 休息点 | 为什么现在可以停 |
-| 下一段 | 下一页处理哪个机制 |
-
-## 台阶清单
-
-| 台阶 | 主题 | 可见成果 |
+| 页 | 讲什么 | 你会拿到 |
 |---|---|---|
-| [`00` 从这里开始](./00-start-here.md) | prompt 五项 | 一条能进 mode 的 prompt |
-| [`01` 用 mode 还是单 skill](./01-define.md) | 入口选择与 AskQuestion 分类 | 一个入口决定 |
-| [`02` 把 playbook 步骤放进 todo](./02-playbook-steps-into-todo.md) | playbook 匹配与 `skip` | 一个带步骤的 todo |
-| [`03` 先命名 data shape](./03-name-the-data-shape.md) | 类型与可观察结果 | 输入 / 输出 / 失败出口 |
-| [`04` 用 architect 画 public surface](./04-architect-the-public-surface.md) | Phase B 草图 | 一个 `not implemented` 草图 |
-| [`05` 把工作切成可委派的单元](./05-cut-work-into-delegable-units.md) | throughput checkpoint / plan | 四条 checkpoint 或一个 plan |
-| [`06` 用 tdd 先看见红](./06-tdd-red-first.md) | red-green 与 skip | 一条先失败后通过的检查 |
-| [`07` 用 kickoff 派 subagent](./07-delegate-and-keep-control.md) | kickoff 与 worker.md | 一份可独立执行的 kickoff |
-| [`08` 用 verdict 证明](./08-prove-the-promise.md) | verdict / patch-id | 非作者 `PASS` 或 `PASS+NOTES` |
-| [`09` 用 interrogate 评审](./09-review-for-merge.md) | 多模型评审与四桶 | 一个 lead verdict |
-| [`10` 把验证过的一段栈落地](./10-land-the-verified-run.md) | shipping / babysit | 一段 contiguous verified run |
-| [`11` 用 correct 与 reflect 改环境](./11-improve-the-environment.md) | 结构约束与 skill 修改 | 一条会失败的检查或一次 reflect 结论 |
-| [`教程之后`](./after-tutorial.md) | 按卡点查手册 | 七章入口 |
+| [00 先把"什么算对"说清楚](./00-start-here.md) | prompt 的五个位置 | 一条能进 mode 的 prompt |
+| [01 选入口](./01-choose-entry.md) | `/poteto-mode` 还是单 skill | 一个入口决定 |
+| [02 把顺序摆出来](./02-order.md) | playbook 步骤进 todo | 一个开工前就能看见的路线 |
+| [03 先给数据一个形状](./03-shape.md) | 输入、输出、失败出口 | 一张数据形状草图 |
+| [04 先画形状再写代码](./04-design.md) | `architect`、`prototype`、`arena` | 两个候选形状，或一个可比较的原型 |
+| [05 切成可验证的单元](./05-slice.md) | 四个 checkpoint，或一个 plan | 一组能逐个证明的单元 |
+| [06 把工作交出去](./06-delegate.md) | kickoff 与 `worker.md` | 一份能独立执行的 brief |
+| [07 用证据收口](./07-evidence.md) | `tdd`、真实产物、非作者 verdict | 一条能打开看的证据 |
+| [08 落地](./08-land.md) | 连续段、patch-id、`babysit` | 一段 verified run |
+| [09 把经验写回环境](./09-learn.md) | `correct`、`reflect`、`automate-me` | 一条会失败的检查，或一次环境改动 |
 
-## 与手册的关系
+## 每页的写法
 
-教程给一条连续路径；手册按机制给完整字段、例外和源码位置。卡住时，从 [手册目录](../manual/README.md) 的卡点表进入。
+每页只做四件事：
 
-教程只走一条路。想先看系统全貌再决定读不读，去 [系统总览](../../_digest/system/README.md)；想按操作者的判断与动作来想，去 [pstack 思路](../../_faq_on_digest/README.md)。
+1. **一句话判断。** 先给结论，再解释。
+2. **一个例子。** 用同一条任务线，不换场景。
+3. **一个动作。** 这一页读完，你能立刻做的一件事。
+4. **源码。** 这一页依据的文件，方便你核对。
+
+## 怎么读
+
+**第一次。** 从 [00](./00-start-here.md) 顺读到 [09](./09-learn.md)。每页读完可以停，下一页不依赖你记住上一页的细节。
+
+**只想知道怎么开工。** 读 [00](./00-start-here.md) 和 [01](./01-choose-entry.md)，然后回到你的任务。
+
+**已经用过，卡在某一步。** 直接跳那一页；每页开头的一句话会告诉你这一页管不管你的问题。
+
+## 和手册的关系
+
+教程给一条连续的路；[手册](../manual/README.md) 按机制给完整字段、例外和源码位置。教程里出现但不展开的词，手册里有定义；手册里出现但教程没讲的例外，硬核附录里有精确规则。
+
+想先看系统全貌，去 [系统总览](../../_digest/system/README.md)；想按操作者的判断与动作来想，去 [pstack 思路](../../_faq_on_digest/README.md)。

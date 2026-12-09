@@ -244,10 +244,13 @@ def check_counts() -> None:
 def check_figures() -> None:
     """Every SVG lives in an allowed home and is referenced from a page."""
     # Each tree owns its figures. A FAQ answer owns its visuals in
-    # _faq_on_digest/NN_slug/figures/, while _digest/figures/ stays shared.
+    # _faq_on_digest/NN_slug/figures/; the handbook keeps its teaching
+    # figures in _handbook_for_agent_engineering/figures/.
     figures = set(glob.glob(os.path.join(ROOT, "_digest", "figures", "*.svg")))
     faq_figures = set(glob.glob(os.path.join(ROOT, "_faq_on_digest", "*", "figures", "*.svg")))
+    handbook_figures = set(glob.glob(os.path.join(ROOT, "_handbook_for_agent_engineering", "figures", "*.svg")))
     figures |= faq_figures
+    figures |= handbook_figures
     referenced: set[str] = set()
     for p in doc_files():
         for m in LINK.finditer(read(p)):
@@ -257,7 +260,7 @@ def check_figures() -> None:
             resolved = os.path.normpath(os.path.join(os.path.dirname(p), unquote(target)))
             referenced.add(resolved)
             if os.path.exists(resolved) and resolved not in figures:
-                add("cross", rel(p), "-", f"SVG '{target}' is outside _digest/figures/ or a FAQ figures/ dir")
+                add("cross", rel(p), "-", f"SVG '{target}' is outside the allowed figures/ directories")
     for p in sorted(figures - referenced):
         add("cross", rel(p), "-", "figure is not referenced by any page")
     for p in sorted(faq_figures):
@@ -378,7 +381,9 @@ def check_facts() -> None:
         body = read(p)
         if not re.search(r"^## 背后的判断", body, re.M):
             add("contract", rel(p), "-", "manual chapter has no 背后的判断 section")
-        for needle in ("### 它不解决什么", "### 这一节的外部对照"):
+        if not re.search(r"^## 代价与边界", body, re.M):
+            add("contract", rel(p), "-", "manual chapter has no 代价与边界 section")
+        for needle in ("### 它不解决什么", "## 源码"):
             if needle not in body:
                 add("contract", rel(p), "-", f"manual chapter has no '{needle.strip('# ')}' section")
 
@@ -590,7 +595,6 @@ ENTRY_PAGES = {
     "_handbook_for_agent_engineering/README.md",
     "_handbook_for_agent_engineering/tutorial/README.md",
     "_handbook_for_agent_engineering/manual/README.md",
-    "_handbook_for_agent_engineering/tutorial/after-tutorial.md",
 }
 
 

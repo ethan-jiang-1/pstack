@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="手册的三段阅读路径">
+  <defs>
+    <marker id="arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 17px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 12px; fill: #475569; }
+      .note { font-size: 13px; fill: #1e3a8a; }
+    </style>
+  </defs>
+  <rect width="960" height="360" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" class="t h">三段：从通俗到硬核</text>
+  <text x="480" y="64" text-anchor="middle" class="t s">先用教程走一遍；卡住查手册；要改再进硬核</text>
+
+  <rect x="40" y="100" width="270" height="150" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="60" y="132" class="t bt">教程</text>
+  <text x="60" y="162" class="t bs">10 页 · 一条连续的路</text>
+  <text x="60" y="190" class="t bs">一次任务从 prompt 到落地</text>
+  <text x="60" y="218" class="t bs">第一次用，从这里开始</text>
+
+  <rect x="345" y="100" width="270" height="150" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="365" y="132" class="t bt">手册</text>
+  <text x="365" y="162" class="t bs">7 章 · 机制与取舍</text>
+  <text x="365" y="190" class="t bs">每个机制怎么用、代价是什么</text>
+  <text x="365" y="218" class="t bs">用过之后，卡住时查</text>
+
+  <rect x="650" y="100" width="270" height="150" rx="12" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="670" y="132" class="t bt">硬核附录</text>
+  <text x="670" y="162" class="t bs">2 页 · 源码级规则</text>
+  <text x="670" y="190" class="t bs">字段、边界、异常、检查器</text>
+  <text x="670" y="218" class="t bs">要改 pstack 或审它时进</text>
+
+  <line x1="318" y1="175" x2="337" y2="175" stroke="#475569" stroke-width="1.6" marker-end="url(#arc)"/>
+  <line x1="623" y1="175" x2="642" y2="175" stroke="#475569" stroke-width="1.6" marker-end="url(#arc)"/>
+
+  <rect x="96" y="286" width="768" height="44" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="480" y="314" text-anchor="middle" class="t note">先用教程把一次任务走完；卡住时查手册；要核对源码再进硬核附录。</text>
+</svg>

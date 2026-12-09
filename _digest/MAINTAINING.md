@@ -23,7 +23,7 @@
 | `skills/**/SKILL.md`、`skills/poteto-mode/playbooks/`、`agents/`、`docs/guide/` | 今天实际会怎样 | 它们自己 | 只在自身的 CHANGELOG/历史里 |
 | [`_digest/`](./README.md) | 系统怎样组织、为什么这样拆 | 以上源码 | 否，只写当前态 |
 | [`_faq_on_digest/`](../_faq_on_digest/README.md) | 操作者该怎么想、怎么做 | 判断对齐源码 | 否，只写当前态 |
-| [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md) | pstack 的概念与用法 | pstack 源码，逐页映射 | 否，只写当前态 |
+| [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md) | pstack 的概念、用法与源码级细节 | pstack 源码，逐页映射 | 否，只写当前态 |
 | [`_change_log/`](./_change_log/README.md) | 上游从什么变成什么、为什么 | 上游 diff 与 PR | 是，历史只在这里；只记上游变化，本地修订不占号 |
 
 一条硬规则：**digest 与源码冲突时，改 digest，不改源码。** 如果源码本身可疑，在 `_change_log` 或 FAQ 里记为观察，不要把它写成"设计意图"。
@@ -81,7 +81,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
    python3 _digest/tools/check_docs.py
    ```
 
-   退出码 0 才能提交。脚本检查九类：下划线守卫、链接（含引用式）、锚点、计数、事实（模型 slug 与 role line 取值）、页面必备小节、手册禁止词、手册到另两层的连线、覆盖（非 principle skill ↔ 单页，playbook / principle ↔ 索引行）。`--no-git` 会跳过守卫并以退出码 2 结束，避免"跳过了守卫"被误当成通过。详见 [`_change_log/local/0002-0.15.25-validation.md`](./_change_log/local/0002-0.15.25-validation.md#新增的检查脚本)。
+   退出码 0 才能提交。脚本检查十项：下划线守卫、链接（含引用式）、锚点、计数、图、事实（模型 slug 与 role line 取值）、页面必备小节、手册禁止词、手册到另两层的连线、覆盖（非 principle skill ↔ 单页，playbook / principle ↔ 索引行）。`--no-git` 会跳过守卫并以退出码 2 结束，避免"跳过了守卫"被误当成通过。详见 [`_change_log/local/0002-0.15.25-validation.md`](./_change_log/local/0002-0.15.25-validation.md#新增的检查脚本)。
 
 7. 提交并推送两条线。
 
@@ -161,13 +161,17 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
 
 新增问题时，先问它是不是一个独立的判断层。只是把一个现有回答拆细，不建新目录；确实是一个独立问题，才加 `NN_slug/` 并在 README 的问题表里登记。
 
+### 手册章
+
+每个 `_handbook_for_agent_engineering/manual/*.md`（`README.md` 除外）必须有 `## 背后的判断`、`## 代价与边界`、`### 它不解决什么`、`## 源码`。教程页不强制这四节，但每页至少有一句话判断、一个例子、一个动作和源码位置；硬核附录按页自定，但每页至少有一张图和源码位置。
+
 ## 写作约定
 
 - 正文以中文为主。关键术语第一次出现写作 `English（中文）`，例如 `verdict（结论）`；同页重复不再加注。pstack 自带的 skill、playbook、角色名和命令保留原写法，不加翻译。
 - 允许批评，但批评必须指向具体机制或代价，并给出证据位置。不写"感觉""可能不太好"。
 - 不复制 pstack 的行为规则。解释"为什么这样定"，规则本身让读者去读 `SKILL.md`。
 - 不把会变的东西写成永恒事实：skill 数、模型 slug、默认预算、上游版本都要带日期或版本号。**计数的权威值由脚本现算**：索引页写带基线的数字；机制页只有在数字本身是论点时才写（例如"60 个 skill 对 22 个 playbook"），否则写"多个"或指向索引页。任何写出的数字都会被 `tools/check_docs.py` 对源码重数，不一致即失败。
-- **三层各自自说明。** 每个下划线目录必须能独立回答自己的问题；同一目录内部可以自由连接。跨目录链接只能作为延伸阅读，不能成为理解本页的前提。手册只讲用法，读者要知道"为什么会这样"或"我现在该怎么办"时可以有路可走，但不能只有那条路。
+- **三层各自自说明。** 每个下划线目录必须能独立回答自己的问题；同一目录内部可以自由连接。跨目录链接只能作为延伸阅读，不能成为理解本页的前提。手册讲概念、用法与取舍，硬核附录给源码级细节；读者要知道"为什么会这样"或"我现在该怎么办"时可以有路可走，但不能只有那条路。
 - 引用来源优先用相对链接指向源码文件；行号会漂移，页码内用小节名定位。
 - 外部来源只进 `_digest/landscape/` 与 `_change_log/`。FAQ 与手册提到外部结论时写一句判断并链过去，不写 URL、不复制来源清单；`system/` 与 `patterns/` 同理，最多一句。
 
@@ -179,7 +183,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
 4. handbook 只讲 pstack 自身的概念，不引入外部方法。
 5. 新增或删除非 principle 的 pstack skill 时，三处必须同时改：`_digest/skills/README.md`、对应单页、`_change_log` 的最新记录；`principle-*` 没有单页，改 `_digest/principles/README.md` 和 change-log 计数。
 6. 所有相对链接与锚点在提交前由 `tools/check_docs.py` 验过，不靠人工点开。系统页要有"一句话 / 边界 / 关键洞察 / 源码"，机制页要有"代价（或边界）/ 关键洞察"，脚本会拦。
-7. 手册的入口页（`README.md`、`tutorial/README.md`、`manual/README.md`、`tutorial/after-tutorial.md`）至少各有一条指向 `_digest` 或 `_faq_on_digest` 的**延伸阅读**链接；它不是理解入口页的前提。
+7. 手册的入口页（`README.md`、`tutorial/README.md`、`manual/README.md`）至少各有一条指向 `_digest` 或 `_faq_on_digest` 的**延伸阅读**链接；它不是理解入口页的前提。
 8. 页面只描述当前状态，不写"某日已完成""评审已修正"这类写作过程记录；过程放 `_change_log`。
 9. `system/` 与 `patterns/` 的每句断言都要能落回 `skills/**/SKILL.md`；外部评价、同类对比、反面意见一律放 `landscape/`，不混进机制页。
 10. `landscape/` 每页每条结论都要标明来源强度并写出它在哪里不成立；外部 URL 只在 `_change_log` 的登记表里出现一次。

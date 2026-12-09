@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="先给数据一个形状：输入、输出、失败出口">
+  <defs>
+    <marker id="s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 12px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
+      .note { font-size: 13px; fill: #4c1d95; }
+    </style>
+  </defs>
+  <rect width="960" height="480" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" class="t h">先给数据一个形状</text>
+  <text x="480" y="64" text-anchor="middle" class="t s">输入、输出、失败出口，写代码之前先写出来</text>
+
+  <rect x="40" y="100" width="250" height="180" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="60" y="132" class="t bt">输入</text>
+  <text x="60" y="164" class="t mono">Selection =</text>
+  <text x="60" y="188" class="t mono">  page</text>
+  <text x="60" y="212" class="t mono">  all</text>
+  <text x="60" y="236" class="t mono">  ids: Id[]</text>
+  <text x="60" y="264" class="t bs">空选择是哪个状态？</text>
+
+  <rect x="355" y="100" width="250" height="180" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="375" y="132" class="t bt">数据形状</text>
+  <text x="375" y="164" class="t mono">ArchiveResult = {</text>
+  <text x="375" y="188" class="t mono">  archived: Id[],</text>
+  <text x="375" y="212" class="t mono">  skipped: {</text>
+  <text x="375" y="236" class="t mono">    id, reason</text>
+  <text x="375" y="260" class="t mono">  }[]</text>
+  <text x="375" y="284" class="t mono">}</text>
+
+  <rect x="670" y="100" width="250" height="180" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="690" y="132" class="t bt">输出</text>
+  <text x="690" y="164" class="t mono">archived: Id[]</text>
+  <text x="690" y="188" class="t mono">skipped: {</text>
+  <text x="690" y="212" class="t mono">  id, reason</text>
+  <text x="690" y="236" class="t mono">}[]</text>
+  <text x="690" y="264" class="t bs">失败不是布尔值，是清单。</text>
+
+  <line x1="292" y1="190" x2="349" y2="190" stroke="#475569" stroke-width="1.6" marker-end="url(#s3)"/>
+  <line x1="607" y1="190" x2="664" y2="190" stroke="#475569" stroke-width="1.6" marker-end="url(#s3)"/>
+
+  <rect x="96" y="320" width="768" height="52" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="480" y="351" text-anchor="middle" class="t note">失败出口：空选择、全部已归档、没权限。三个都写出来，代码就不用猜。</text>
+
+  <rect x="96" y="396" width="768" height="40" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="480" y="422" text-anchor="middle" class="t note">形状对了，后面的代码会变简单；形状错了，每个分支都在补丁。</text>
+</svg>

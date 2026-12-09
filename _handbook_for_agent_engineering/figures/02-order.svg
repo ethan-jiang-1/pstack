@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="请求匹配 playbook，步骤复制进 todo">
+  <defs>
+    <marker id="o2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 12px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: #334155; }
+      .note { font-size: 13px; fill: #1e3a8a; }
+    </style>
+  </defs>
+  <rect width="960" height="420" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" class="t h">请求 → playbook → todo</text>
+  <text x="480" y="64" text-anchor="middle" class="t s">先看见路线，再开工</text>
+
+  <rect x="30" y="110" width="180" height="110" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="50" y="142" class="t bt">请求</text>
+  <text x="50" y="170" class="t bs">一句目标 + 完成条件</text>
+  <text x="50" y="194" class="t bs">+ 证据 + 约束</text>
+
+  <rect x="250" y="110" width="190" height="110" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="270" y="142" class="t bt">匹配 playbook</text>
+  <text x="270" y="170" class="t bs">标题与描述就是匹配信号</text>
+  <text x="270" y="194" class="t bs">不自己发明顺序</text>
+
+  <rect x="480" y="100" width="250" height="150" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="500" y="130" class="t bt">步骤进 todo</text>
+  <text x="500" y="158" class="t mono">1  在真实表面复现</text>
+  <text x="500" y="180" class="t mono">2  找根因</text>
+  <text x="500" y="202" class="t mono">3  写失败测试</text>
+  <text x="500" y="224" class="t mono">4  修，并在同一表面验证</text>
+
+  <rect x="770" y="110" width="160" height="110" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="790" y="142" class="t bt">按步骤工作</text>
+  <text x="790" y="170" class="t bs">每步有产出</text>
+  <text x="790" y="194" class="t bs">走错可以现在打断</text>
+
+  <line x1="212" y1="165" x2="244" y2="165" stroke="#475569" stroke-width="1.6" marker-end="url(#o2)"/>
+  <line x1="442" y1="165" x2="474" y2="165" stroke="#475569" stroke-width="1.6" marker-end="url(#o2)"/>
+  <line x1="732" y1="165" x2="764" y2="165" stroke="#475569" stroke-width="1.6" marker-end="url(#o2)"/>
+
+  <rect x="96" y="330" width="768" height="52" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="480" y="361" text-anchor="middle" class="t note">概括会丢步骤。复现、验证、收口这些门，原样复制才留得住。</text>
+</svg>

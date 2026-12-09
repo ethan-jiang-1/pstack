@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="四类评审对象与对应方法">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 12px; fill: #475569; }
+      .note { font-size: 13px; fill: #1e3a8a; }
+    </style>
+  </defs>
+  <rect width="960" height="480" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" class="t h">四类评审对象，四种方法</text>
+  <text x="480" y="64" text-anchor="middle" class="t s">只留跑得出来的发现；评审不等于合</text>
+
+  <rect x="40" y="100" width="430" height="140" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="60" y="132" class="t bt">改动本身</text>
+  <text x="60" y="162" class="t bs">interrogate：对手用一次真实运行打破它</text>
+  <text x="60" y="188" class="t bs">只留被证实的 Findings；Dropped 也要读</text>
+  <text x="60" y="214" class="t bs">它不应用修改</text>
+
+  <rect x="490" y="100" width="430" height="140" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="510" y="132" class="t bt">小改动的影响面</text>
+  <text x="510" y="162" class="t bs">blast-radius：找出让改动安全的那一个事实</text>
+  <text x="510" y="188" class="t bs">用跑代码证明，不靠论证</text>
+  <text x="510" y="214" class="t bs">产物是一条事实，不是风险清单</text>
+
+  <rect x="40" y="260" width="430" height="140" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="60" y="292" class="t bt">注释噪音</text>
+  <text x="60" y="322" class="t bs">no-comments：Comment Sicko 只读审查</text>
+  <text x="60" y="348" class="t bs">报告 MUST KILL、skips、删除数</text>
+  <text x="60" y="374" class="t bs">它不改文件；接受的由 no-comments 修</text>
+
+  <rect x="490" y="260" width="430" height="140" rx="12" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="510" y="292" class="t bt">PR 卡住</text>
+  <text x="510" y="322" class="t bs">babysit：drive / threads-only / check</text>
+  <text x="510" y="348" class="t bs">冲突 → 线程 → CI；不 rebase、不 force-push</text>
+  <text x="510" y="374" class="t bs">停在 merge-ready，从不合并</text>
+
+  <rect x="96" y="424" width="768" height="36" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="480" y="447" text-anchor="middle" class="t note">评审的独立性不是礼貌，是换一双没有同样盲点的眼睛。</text>
+</svg>

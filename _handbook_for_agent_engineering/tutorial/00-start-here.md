@@ -1,74 +1,71 @@
-# 从这里开始：把 prompt 写成 pstack 能接住的样子
+# 00 先把"什么算对"说清楚
 
-> 教程 00 / 12 · 上一页：[教程地图](./README.md) · 下一页：[01 用 mode 还是单 skill](./01-define.md)
+> 教程 00 · 上一页：[教程地图](./README.md) · 下一页：[01 选入口](./01-choose-entry.md)
 
-## 眼前困惑
+## 一个常见的失败
 
-你给 agent 一句"给导出功能加个筛选，只导出我选中的行"，它很快给了方案，甚至直接改了文件。但你看完不确定：它是不是理解成了"给导出页加一个筛选器"？没勾选任何行时会导出什么？列顺序会不会变？
+你发："把导出修一下，最近老丢数据。"
 
-pstack 不要求你先写一份 spec。`docs/guide/02-poteto-mode.md` 的原话是 "You don't write a spec." 它建议把意图尽量放进 prompt 的最多五个位置，让 agent 有足够约束开工。
+Agent 很快改了一个地方，说"已修复"。你问它怎么确认的，它说测试过了。你打开导出的文件，最后一行还是不在。
 
-## 现在动作
+问题不在 agent 聪不聪明，在这句话里没有一个能判真假的终点。"修一下"可以是改代码、加日志、重跑一次、改配置。你们对"修好"的理解不一样。
 
-### 1. 写 goal
+pstack 不要求你先写 spec。它要求把意图压进五个位置，让 agent 有东西可执行，你有东西可验收。
 
-说清要改什么，或者想要什么。一句话就够：
+## 五个位置
 
-```text
-导出的 CSV 从昨天开始会丢掉最后一行。
-```
+![一条 prompt 的五个位置](../figures/00-five-slots.svg)
 
-### 2. 写 done check
+| 位置 | 回答什么 | 这次写什么 |
+|---|---|---|
+| goal | 哪里不对，或你要什么 | 导出从昨天开始丢最后一行 |
+| done check | 哪句话能判真假 | 6 万行 fixture 导出后，行数与源数据一致，最后一行在 |
+| proof | 你打开什么来看 | 导出前后的行数、最后一行的内容、命令输出 |
+| known | 你已经知道什么 | 昨天部署后开始；失败 job id 4812 |
+| constraints | 什么不能动 | 先复现；不改列顺序；合并前让我看 |
 
-如果写了 done check，它必须能通过或失败。"更好用"不是判据。
+五个位置不必都填。一个清楚的 bug 报告可能只需要前三个。但 **done check 和 proof 最值得写**：一个告诉你终点在哪，一个让你能自己检查。
 
-```text
-done means the 60k-row fixture exports every row.
-```
+## 把五格拼起来
 
-### 3. 写你要看到的 proof
-
-要真实命令输出、录屏、存下来的值，或 before/after 数字。
-
-```text
-show me the row counts before and after.
-```
-
-### 4. 写你 already know 的信息
-
-症状、复现步骤、日志行、链接。每一条都省掉一次搜索。
+反例：
 
 ```text
-failing job id is 4812.
+/poteto-mode 把导出修一下，最近老丢数据。
 ```
 
-### 5. 写 real constraints
+Agent 只能猜"修一下"是修什么，"老丢数据"是哪条路径。你最后也只能凭感觉说"好像好了"。
 
-会改变 agent 行为的硬约束：`repro first`、`don't change any code yet`、`zero behavior change`、`let me review before proceeding`。
+正例：
 
 ```text
-repro first, then fix.
+/poteto-mode 导出的 CSV 从昨天开始丢最后一行，失败 job id 4812。
+先复现。done 是 6 万行 fixture 导出后行数与源数据一致，最后一行在。
+给我导出前后的行数、最后一行的内容，和跑这条检查的命令输出。
+不改列顺序。合并前让我看。
 ```
 
-把它们拼起来：
+这条 prompt 没有写怎么做。它只说了终点、证据和边界。agent 自己决定读哪里、改哪里、先做什么。
 
-```text
-/poteto-mode the csv export drops its last row since yesterday's deploy.
-failing job id is 4812. repro first, then fix.
-done means the 60k-row fixture exports every row.
-show me the row counts before and after.
-```
+## 为什么这两格最重要
 
-## 可见成果
+**done check 是终点。** "更好用"没法验收，"行数与源数据一致，最后一行在"可以。写不出这句话，说明你还没想清要什么；先别让它写代码。
 
-一条可以直接发给 `/poteto-mode` 的 prompt，最多包含五项：goal、done check、proof、what you already know、real constraints。
+**proof 是你能打开看的证据。** 不是"我测过了"，是前后行数、最后一行内容、命令输出。agent 可以说得很有道理，证据不会。
 
-写不出 done check 也可以进 mode：用复述或一个 Prototype 先把问题显形。但一旦要验收，done check 必须能通过或失败。
+这两格写好，后面的方法、验证和审计才有落脚点。写不好，后面每一步都在替一个模糊目标补仪式。
 
-## 休息点
+## 你现在能做什么
 
-可以停在这里。你已经有了一条 pstack 能接住的 prompt，不需要先写 spec，也不需要先建一套术语。
+写一条最多五行的 prompt，包含 goal、done check、proof、known、constraints。
 
-## 下一段
+如果 done check 写不出来，先别让它改代码。让它复述问题，或者做一个原型把问题显形；等你看到"什么算对"，再进下一步。
 
-下一页 [01 用 mode 还是单 skill](./01-define.md) 处理入口选择：什么时候用 `/poteto-mode`，什么时候直接调一个 skill。
+## 下一页
+
+[01 选入口](./01-choose-entry.md)：这条 prompt 该用 `/poteto-mode`，还是直接调一个 skill。
+
+## 源码
+
+- [`docs/guide/02-poteto-mode.md`](../../docs/guide/02-poteto-mode.md) 的 "What goes in a prompt"
+- [`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md) 的 Non-negotiables

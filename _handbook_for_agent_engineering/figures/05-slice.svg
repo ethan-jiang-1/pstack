@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="四个 checkpoint，把大工作切成可验证的单元">
+  <defs>
+    <marker id="sl5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 12px; fill: #475569; }
+      .note { font-size: 13px; fill: #1e3a8a; }
+    </style>
+  </defs>
+  <rect width="960" height="480" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" class="t h">四个 checkpoint，把大工作切小</text>
+  <text x="480" y="64" text-anchor="middle" class="t s">每个单元结束时，都要能被证明</text>
+
+  <rect x="40" y="100" width="220" height="240" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="60" y="132" class="t bt">一个 feature</text>
+  <text x="60" y="164" class="t bs">选择、权限</text>
+  <text x="60" y="188" class="t bs">归档接口</text>
+  <text x="60" y="212" class="t bs">失败清单</text>
+  <text x="60" y="236" class="t bs">默认列表移除</text>
+  <text x="60" y="260" class="t bs">已归档筛选</text>
+  <text x="60" y="284" class="t bs">刷新后保持</text>
+
+  <line x1="264" y1="220" x2="306" y2="220" stroke="#475569" stroke-width="1.6" marker-end="url(#sl5)"/>
+
+  <rect x="320" y="100" width="280" height="100" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="340" y="130" class="t bt">1 阻塞先行</text>
+  <text x="340" y="158" class="t bs">fan-out 之前必须先跑完什么门</text>
+
+  <rect x="320" y="214" width="280" height="100" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="340" y="244" class="t bt">2 独立工作流</text>
+  <text x="340" y="272" class="t bs">哪些文件、服务、层互不重叠</text>
+
+  <rect x="620" y="100" width="300" height="100" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="640" y="130" class="t bt">3 共享可变状态</text>
+  <text x="640" y="158" class="t bs">哪些状态会被多个 worker 写</text>
+
+  <rect x="620" y="214" width="300" height="100" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="640" y="244" class="t bt">4 最小安全分解</text>
+  <text x="640" y="272" class="t bs">一个 worker 最好时，说明为什么</text>
+
+  <rect x="320" y="344" width="600" height="52" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="620" y="375" text-anchor="middle" class="t bs">不适用的一项不删，写 n/a: &lt;reason&gt;</text>
+
+  <rect x="96" y="420" width="768" height="40" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="480" y="446" text-anchor="middle" class="t note">跨多个 PR 时，一个 PR 一个 change，每个 PR 带自己的证据。</text>
+</svg>

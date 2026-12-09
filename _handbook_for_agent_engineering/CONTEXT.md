@@ -8,19 +8,19 @@
 主入口。读请求，匹配一个 playbook，把该 playbook 的步骤逐字复制进 todo，再按步骤调用其他 skill 或派 subagent。源码：`skills/poteto-mode/SKILL.md`。
 
 **playbook**：
-`poteto-mode` 下的步骤协议，共 23 个。匹配后整份复制，不概括。源码：`skills/poteto-mode/playbooks/`。
+`poteto-mode` 下的步骤协议，共 22 个。匹配后整份复制，不概括。源码：`skills/poteto-mode/playbooks/`。
 
 **skill**：
-一个目录，含 `SKILL.md`，可带 `references/`、`playbooks/`、`scripts/`。共 54 个。源码：`skills/`。
+一个目录，含 `SKILL.md`，可带 `references/`、`playbooks/`、`scripts/`。共 60 个（24 个 `principle-*`，36 个非 principle）。源码：`skills/`。
 
 **principle**：
 24 个 `principle-*` skill，每个是一条可点名的判断规则。应用时读完整 leaf skill，并在回复里说明它改变了哪个决定。源码：`skills/poteto-mode/SKILL.md#Principles`。
 
 **prompt 的五项**：
-goal、done check、proof、what you already know、real constraints。pstack 不写 spec，意图压在这五项里。源码：`docs/guide/02-poteto-mode.md#What goes in a prompt`。
+goal、done check、proof、what you already know、real constraints。最多五项；上下文足够时，`do it`、`continue` 也是完整 prompt。pstack 不写 spec，意图压在这里。源码：`docs/guide/02-poteto-mode.md#What goes in a prompt`。
 
-**todo 与 `skip`**：
-todo 的最前面是匹配到的 playbook 步骤，逐字复制；不做的步骤留在列表里，写 `skip: <reason>`。源码：`skills/poteto-mode/SKILL.md#Playbooks`。
+**todo 与 `n/a`**：
+todo 的最前面是匹配到的 playbook 步骤，原样复制。当前源码没有“不做的步骤写 `skip: <reason>`”这条规则；唯一保留条目的是 `feature` 第 3 步的 throughput checkpoint，某个维度确实不适用时写 `n/a: <reason>`。源码：`skills/poteto-mode/SKILL.md#Playbooks`、`skills/poteto-mode/playbooks/feature.md`。
 
 **kickoff**：
 派给 subagent 的最小输入：第一行 `Read <path>/worker.md before anything else.`，然后写这一次任务的目标、范围、验收与验证。所有任务共享的规则（不加门、不提问、PR 形状）在 `worker.md`，不在每条 kickoff 里重抄。源码：`skills/poteto-mode/worker.md`。
@@ -31,7 +31,7 @@ PR 栈的合并前沿：最低的未合并 PR 是唯一要处理的，直到它�
 ## 委派与模型
 
 **subagent**：
-由主 agent 派出的执行单元。playbook 步骤里的委派用 `poteto-agent`；`how`、`why`、`interrogate`、`reflect`、`swarm` 自带 `subagent_type`，不被覆盖。源码：`skills/poteto-mode/SKILL.md#Subagents`。
+由主 agent 派出的执行单元。playbook 步骤里的委派用 `poteto-agent`；`interrogate`、`swarm` 等 skill 规定自己的 `subagent_type`，不被覆盖。源码：`skills/poteto-mode/SKILL.md#Subagents`。
 
 **fresh subagent**：
 默认给新任务开新 subagent，带 consolidated scope（原始 kickoff、后续指令、上一个 agent 的报告和分支）。只有新工作依赖旧 agent 的本地 checkout、未提交改动或仍在跑的进程时才 resume。源码：`skills/poteto-mode/SKILL.md#Subagents`。
@@ -40,7 +40,7 @@ PR 栈的合并前沿：最低的未合并 PR 是唯一要处理的，直到它�
 设置文件里“角色 → 模型”的一行，例如 `judgment and prose`、`swarm workers`。role 缺失时退回 skill 内默认值。源码：`skills/setup-pstack/SKILL.md`。
 
 **model panel**：
-`arena runners`、`architect runners`、`interrogate reviewers` 等角色行；列表长度决定 fan-out。源码：`skills/setup-pstack/SKILL.md`。
+`arena runners`、`arena cross-judge pool`、`interrogate reviewers`、`swarm workers` 等角色行；列表长度决定 fan-out。源码：`skills/setup-pstack/SKILL.md`。
 
 ## 验证、评审与落地
 
@@ -71,7 +71,7 @@ PR 栈的合并前沿：最低的未合并 PR 是唯一要处理的，直到它�
 把 operator 反复纠正的同一类错误变成仓库里最强的可行约束：架构 → 类型 / lint → 测试 → 文档；每条新检查要证明它在真实历史错误上会失败。源码：`skills/correct/SKILL.md`。
 
 **`reflect`**：
-三个 reviewer（judgment、tooling、divergent）并行读 transcript，synthesizer 归一成 Accepted / Rejected / Backlog；Accepted 等明确批准后才改 skill，Backlog 直接进 tracker。源码：`skills/reflect/SKILL.md`。
+读整段 transcript，找五类东西：用户纠正、发现的命令与怪癖、本可自取的上下文、被跳过或没在真实产物上跑的检查、应该触发却没触发的 skill。产出 Accepted / Rejected / Backlog；Accepted 等明确批准后才改 skill，不替用户开 PR，也不 push。源码：`skills/reflect/SKILL.md`。
 
 **`encode-lessons-in-structure`**：
 第二次写同一条指令时，把它编码成 lint、元数据、运行时检查或脚本；判断类教训无法编码时，才写一段带失败例子的文字。源码：`skills/principle-encode-lessons-in-structure/SKILL.md`。
@@ -85,10 +85,10 @@ PR 栈的合并前沿：最低的未合并 PR 是唯一要处理的，直到它�
 独立验证每个 PR，只落地从最低未合并 PR 开始连续通过的那一段，自底向上一次一个。pstack 到落地为止。源码：`skills/poteto-mode/playbooks/shipping.md`。
 
 **`babysit`**：
-把 PR 或栈推到 merge-ready：声明 `drive` / `background` / `threads-only` / `check`，只处理最低未合并的 frontier，不负责合并。源码：`skills/poteto-mode/playbooks/babysit.md`。
+把 PR 或栈推到 merge-ready：声明 `drive` / `threads-only` / `check`，只处理最低未合并的 frontier，不负责合并。源码：`skills/poteto-mode/playbooks/babysit.md`。
 
 **`session pickup`**：
-接管别人未完成的工作：读原轨迹，重建操作状态，路由到对应 playbook。`recall` 不接这个场景。源码：`skills/recall/SKILL.md`、`skills/poteto-mode/playbooks/session-pickup.md`。
+接管别人未完成的工作：读原轨迹，重建操作状态，路由到对应 playbook。`recall` 不接这个场景。源码：`skills/poteto-mode/playbooks/session-pickup.md`。
 
 **`pause safely`**：
 在原子步骤边界干净暂停：取消 nested subagent，不启动新工作，不推送（除非已经推过），未提交改动做成 `wip:` 提交，在上下文之外写恢复说明。源码：`skills/poteto-mode/playbooks/pause-safely.md`。

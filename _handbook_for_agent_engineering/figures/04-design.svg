@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="两个候选形状，按三条标准选">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 12px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
+      .note { font-size: 13px; fill: #1e3a8a; }
+    </style>
+  </defs>
+  <rect width="960" height="480" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" class="t h">两个形状，按三条标准选</text>
+  <text x="480" y="64" text-anchor="middle" class="t s">跨函数边界之前，先画出来再写</text>
+
+  <rect x="40" y="96" width="420" height="190" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="60" y="128" class="t bt">形状 A：对话框拥有状态</text>
+  <text x="60" y="162" class="t mono">ArchiveDialog</text>
+  <text x="60" y="186" class="t mono">  owns selected, submitting, error</text>
+  <text x="60" y="210" class="t mono">  calls archive(ids)</text>
+  <text x="60" y="234" class="t mono">  parent refreshes the list</text>
+  <text x="60" y="264" class="t bs">状态散在对话框和父组件两处。</text>
+
+  <rect x="500" y="96" width="420" height="190" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="520" y="128" class="t bt">形状 B：hook 拥有状态</text>
+  <text x="520" y="162" class="t mono">useArchive(selection)</text>
+  <text x="520" y="186" class="t mono">  owns status, result</text>
+  <text x="520" y="210" class="t mono">ArchiveBar displays, calls archive()</text>
+  <text x="520" y="234" class="t mono">  parent passes onDone</text>
+  <text x="520" y="264" class="t bs">归档状态有单一 owner。</text>
+
+  <rect x="40" y="320" width="280" height="80" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="60" y="350" class="t bt">每份状态一个 owner</text>
+  <text x="60" y="376" class="t bs">谁写、谁读，写清楚</text>
+
+  <rect x="340" y="320" width="280" height="80" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="360" y="350" class="t bt">每件事一条路</text>
+  <text x="360" y="376" class="t bs">归档只有一个入口</text>
+
+  <rect x="640" y="320" width="280" height="80" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="660" y="350" class="t bt">调用者知道最少</text>
+  <text x="660" y="376" class="t bs">父组件只知道 onDone</text>
+
+  <rect x="96" y="426" width="768" height="36" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="480" y="449" text-anchor="middle" class="t note">能跑一次定下来的，先做原型；贵到不敢改的，用 arena。</text>
+</svg>

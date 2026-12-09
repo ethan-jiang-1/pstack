@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="检查器把文档和源码对齐">
+  <defs>
+    <marker id="cf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #64748b; }
+      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 12px; fill: #475569; }
+      .note { font-size: 13px; fill: #1e3a8a; }
+    </style>
+  </defs>
+  <rect width="960" height="360" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" class="t h">检查器怎么拦</text>
+  <text x="480" y="64" text-anchor="middle" class="t s">文档、源码、图放在一起对</text>
+
+  <rect x="40" y="110" width="240" height="130" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="60" y="142" class="t bt">输入</text>
+  <text x="60" y="172" class="t bs">文档里的断言</text>
+  <text x="60" y="196" class="t bs">源码里的计数与字段</text>
+  <text x="60" y="220" class="t bs">图与链接</text>
+
+  <rect x="360" y="110" width="240" height="130" rx="12" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="380" y="142" class="t bt">check_docs.py</text>
+  <text x="380" y="172" class="t bs">十项检查：守卫、链接、锚点</text>
+  <text x="380" y="196" class="t bs">计数、图、事实、契约</text>
+  <text x="380" y="220" class="t bs">术语、交叉、覆盖</text>
+
+  <rect x="680" y="110" width="240" height="130" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="700" y="142" class="t bt">输出</text>
+  <text x="700" y="172" class="t bs">finding：哪一页、哪一行、为什么</text>
+  <text x="700" y="196" class="t bs">0 findings：可以提交</text>
+  <text x="700" y="220" class="t bs">--no-git：退出码 2</text>
+
+  <line x1="284" y1="175" x2="354" y2="175" stroke="#475569" stroke-width="1.6" marker-end="url(#cf)"/>
+  <line x1="604" y1="175" x2="674" y2="175" stroke="#475569" stroke-width="1.6" marker-end="url(#cf)"/>
+
+  <rect x="96" y="286" width="768" height="40" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="480" y="312" text-anchor="middle" class="t note">有 finding 就改；0 findings 才提交。</text>
+</svg>
