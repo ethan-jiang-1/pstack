@@ -1,6 +1,6 @@
 # Playbook
 
-22 份步骤协议（基线：pstack `0.15.25`，由 [`tools/check_docs.py`](../tools/check_docs.py) 对 `skills/poteto-mode/playbooks/` 现算）。这一页只做**跳转**，深度内容在本目录另外两页：
+22 份步骤协议（基线：pstack `0.15.51`，由 [`tools/check_docs.py`](../tools/check_docs.py) 对 `skills/poteto-mode/playbooks/` 现算）。这一页只做**跳转**，深度内容在本目录另外两页：
 
 | 想知道 | 读 |
 |---|---|
@@ -54,7 +54,7 @@
 
 ## 边界
 
-骨架的三个例外（`worktree-cleanup` 无 `You own`、`babysit` 无 `Reply`、`opening-a-pr` 是片段）与"哪些流程最后开 PR"，只在 [一份 playbook 的解剖](./anatomy.md) 维护。
+骨架的四个例外（`worktree-cleanup` 与 `autopilot-stack` 无 `You own`、`babysit` 无 `Reply`、`opening-a-pr` 是片段）与"哪些流程最后开 PR"，只在 [一份 playbook 的解剖](./anatomy.md) 维护。
 
 - **playbook 依赖 `poteto-mode` 的上下文。** 单独读能懂步骤，但"逐字复制进 todo"、"按角色选模型"、"回复按 unslop"写在 `poteto-mode` 里。
 

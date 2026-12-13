@@ -1,75 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="24 条 principle 的生命周期">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="1080" height="500" role="img" aria-label="24 条 principle 的五阶段生命周期时间线">
   <defs>
-    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    <marker id="pl-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 11.5px; fill: #475569; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
-      .n { font-size: 26px; font-weight: 700; }
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .code { font-size: 10.5px; fill: #334155; }
+      .num { font-size: 22px; font-weight: 700; }
+      .tag { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="520" fill="#ffffff"/>
-  <text x="480" y="38" text-anchor="middle" class="t h">五个分组是一条时间线</text>
-  <text x="480" y="62" text-anchor="middle" class="t s">不是主题分类：按"我现在处在哪一段"找，范围立刻缩小到 5–10 条</text>
 
-  <!-- timeline axis -->
-  <line x1="60" y1="150" x2="900" y2="150" stroke="#cbd5e1" stroke-width="3"/>
-  <line x1="896" y1="150" x2="910" y2="150" stroke="#475569" stroke-width="2" marker-end="url(#a3)"/>
+  <rect width="1080" height="500" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="468" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
 
-  <!-- Core -->
-  <rect x="60" y="176" width="250" height="96" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-  <circle cx="72" cy="150" r="7" fill="#1d4ed8"/>
-  <text x="76" y="204" class="t bt">Core</text>
-  <text x="298" y="204" text-anchor="end" class="t n" style="fill:#1d4ed8">10</text>
-  <text x="76" y="230" class="t bs">动手前：该建多少、何时重想</text>
-  <text x="76" y="252" class="t mono">laziness · subtract · redesign</text>
+  <text x="42" y="52" class="t h">24 条 Principle 的五个分组是一条改动生命周期（而非静态主题表）</text>
+  <text x="42" y="74" class="t sub">按“我现在做到哪一步”检索，范围立刻缩到 1–10 条；其中 21/24 条只管“单次改动质量”</text>
 
-  <!-- Architecture -->
-  <rect x="320" y="176" width="175" height="96" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <circle cx="332" cy="150" r="7" fill="#15803d"/>
-  <text x="336" y="204" class="t bt">Architecture</text>
-  <text x="483" y="204" text-anchor="end" class="t n" style="fill:#15803d">6</text>
-  <text x="336" y="230" class="t bs">动手时：状态放哪</text>
-  <text x="336" y="252" class="t mono">domain · boundary</text>
+  <!-- Timeline Spine -->
+  <line x1="60" y1="112" x2="1018" y2="112" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#pl-d)"/>
+  <circle cx="152" cy="112" r="8" fill="#1d4ed8"/>
+  <circle cx="378" cy="112" r="8" fill="#047857"/>
+  <circle cx="596" cy="112" r="8" fill="#b45309"/>
+  <circle cx="794" cy="112" r="8" fill="#6d28d9"/>
+  <circle cx="958" cy="112" r="8" fill="#0f172a"/>
 
-  <!-- Verification -->
-  <rect x="505" y="176" width="150" height="96" rx="10" fill="#fffbeb" stroke="#fde68a"/>
-  <circle cx="517" cy="150" r="7" fill="#b45309"/>
-  <text x="521" y="204" class="t bt">Verification</text>
-  <text x="643" y="204" text-anchor="end" class="t n" style="fill:#b45309">5</text>
-  <text x="521" y="230" class="t bs">收口：什么算证明</text>
-  <text x="521" y="252" class="t mono">prove · explain number</text>
+  <!-- 5 Stage Cards (generous widths so ZERO text ever clips) -->
+  <!-- Stage 1: Core (10) -->
+  <rect x="38" y="136" width="228" height="142" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="38" y="136" width="228" height="36" rx="10" fill="#eff6ff"/>
+  <rect x="38" y="160" width="228" height="12" fill="#eff6ff"/>
+  <text x="52" y="159" class="t bt" style="fill:#1d4ed8">1. Core · 动手前</text>
+  <text x="252" y="162" text-anchor="end" class="t num" style="fill:#1d4ed8">10</text>
+  <text x="52" y="192" class="t bs">决定建多少、何时重想与造杠杆</text>
+  <text x="52" y="214" class="mono code">laziness · subtract</text>
+  <text x="52" y="232" class="mono code">redesign · foundational</text>
+  <text x="52" y="250" class="mono code">attack-premise · lever</text>
 
-  <!-- Delegation -->
-  <rect x="665" y="176" width="130" height="96" rx="10" fill="#faf5ff" stroke="#e9d5ff"/>
-  <circle cx="677" cy="150" r="7" fill="#7e22ce"/>
-  <text x="681" y="204" class="t bt">Delegation</text>
-  <text x="783" y="204" text-anchor="end" class="t n" style="fill:#7e22ce">2</text>
-  <text x="681" y="230" class="t bs">分头做时</text>
-  <text x="681" y="252" class="t mono">context · block</text>
+  <!-- Stage 2: Architecture (6) -->
+  <rect x="278" y="136" width="202" height="142" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>
+  <rect x="278" y="136" width="202" height="36" rx="10" fill="#ecfdf5"/>
+  <rect x="278" y="160" width="202" height="12" fill="#ecfdf5"/>
+  <text x="292" y="159" class="t bt" style="fill:#065f46">2. Arch · 动手时</text>
+  <text x="466" y="162" text-anchor="end" class="t num" style="fill:#047857">6</text>
+  <text x="292" y="192" class="t bs">状态、边界与兼容放哪</text>
+  <text x="292" y="214" class="mono code">model-domain · boundary</text>
+  <text x="292" y="232" class="mono code">type-system · idempotent</text>
+  <text x="292" y="250" class="mono code">separate-shared-state</text>
 
-  <!-- Meta -->
-  <rect x="805" y="176" width="90" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-  <circle cx="817" cy="150" r="7" fill="#475569"/>
-  <text x="821" y="204" class="t bt">Meta</text>
-  <text x="883" y="204" text-anchor="end" class="t n" style="fill:#475569">1</text>
-  <text x="821" y="230" class="t bs">做完之后</text>
-  <text x="821" y="252" class="t mono">encode</text>
+  <!-- Stage 3: Verification (5) -->
+  <rect x="492" y="136" width="206" height="142" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+  <rect x="492" y="136" width="206" height="36" rx="10" fill="#fffbeb"/>
+  <rect x="492" y="160" width="206" height="12" fill="#fffbeb"/>
+  <text x="506" y="159" class="t bt" style="fill:#92400e">3. Verify · 收口时</text>
+  <text x="684" y="162" text-anchor="end" class="t num" style="fill:#b45309">5</text>
+  <text x="506" y="192" class="t bs">什么才算数与真根因</text>
+  <text x="506" y="214" class="mono code">prove-it · root-causes</text>
+  <text x="506" y="232" class="mono code">sequence-verifiable</text>
+  <text x="506" y="250" class="mono code">test-behavior · number</text>
 
-  <!-- distribution insight -->
-  <rect x="60" y="300" width="840" height="92" rx="12" fill="#fef2f2" stroke="#fecaca"/>
-  <text x="84" y="328" class="t bt">21 / 24 只关心"一个 agent 做一次改动"</text>
-  <text x="84" y="352" class="t bs">只有 2 条关于委派与自主、1 条关于元层面。并行与多 agent 编排在 playbook 和 skill 里（orchestrate、swarm、autopilot-*），不在 principles 里。</text>
-  <text x="84" y="376" class="t bs">所以别指望 principles 教你组织一场多天的 program——它管的是单次判断的质量。</text>
+  <!-- Stage 4: Delegation (2) -->
+  <rect x="710" y="136" width="168" height="142" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <rect x="710" y="136" width="168" height="36" rx="10" fill="#f5f3ff"/>
+  <rect x="710" y="160" width="168" height="12" fill="#f5f3ff"/>
+  <text x="724" y="159" class="t bt" style="fill:#6d28d9">4. Del · 分头做</text>
+  <text x="864" y="162" text-anchor="end" class="t num" style="fill:#6d28d9">2</text>
+  <text x="724" y="192" class="t bs">护上下文、不空等</text>
+  <text x="724" y="218" class="mono code">guard-context</text>
+  <text x="724" y="238" class="mono code">never-block-human</text>
 
-  <!-- bottom note -->
-  <rect x="60" y="412" width="840" height="80" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="84" y="440" class="t bt">阶段错配比不知道更危险</text>
-  <text x="84" y="464" class="t bs">拿 Meta 的 encode-lessons-in-structure 去指导动手前的设计，或拿 Core 的 laziness-protocol 去否决一次本该做的重构：</text>
-  <text x="84" y="484" class="t bs">名字对、阶段错，会显得很有依据。</text>
+  <!-- Stage 5: Meta (1) -->
+  <rect x="890" y="136" width="152" height="142" rx="10" fill="#0f172a"/>
+  <text x="904" y="159" class="t bt" style="fill:#6ee7b7">5. Meta · 事后</text>
+  <text x="1028" y="162" text-anchor="end" class="t num" style="fill:#10b981">1</text>
+  <text x="904" y="192" class="t bs" style="fill:#cbd5e1">把教训写回结构</text>
+  <text x="904" y="218" class="mono code" style="fill:#93c5fd">encode-lessons-</text>
+  <text x="904" y="236" class="mono code" style="fill:#93c5fd">in-structure</text>
+
+  <!-- Bracket covering Stages 1-3 (21/24) -->
+  <path d="M 44 286 L 44 296 L 692 296 L 692 286" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="368" y="314" text-anchor="middle" class="t tag" style="fill:#1d4ed8">21 / 24 条聚焦“单个 Agent 做一次改动的质量”</text>
+
+  <!-- Bottom two insight panels -->
+  <rect x="38" y="330" width="490" height="132" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="356" class="t bt">职责边界：不要指望 Principles 管多天并行编排</text>
+  <text x="56" y="380" class="t bs">• 只有 2 条管委派与自主、1 条管元层面环境固化</text>
+  <text x="56" y="400" class="t bs">• 多 PR / 多 Agent 编排明确放在 playbook 与 skill 里：</text>
+  <text x="56" y="420" class="mono code" style="fill:#1d4ed8">  figure-it-out · swarm · arena · autopilot-full / stack</text>
+  <text x="56" y="442" class="t bs">• 触发才读，不是引用越多越严谨（一次引 10 条 = 失去焦点）</text>
+
+  <rect x="552" y="330" width="490" height="132" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="570" y="356" class="t bt" style="fill:#991b1b">⚠ 最大陷阱：阶段错配（名字对、时机错）</text>
+  <text x="570" y="380" class="t bs" style="fill:#7f1d1d">• 拿 Meta 的 encode-lessons-in-structure 指导动手前的业务设计</text>
+  <text x="570" y="400" class="t bs" style="fill:#7f1d1d">• 拿 Core 的 laziness-protocol 否决一次本该做的根因重构</text>
+  <text x="570" y="422" class="t bs" style="fill:#7f1d1d">• 这类错配极有迷惑性：引用看起来“很有依据”，实际导向错路</text>
+  <text x="570" y="444" class="t tag" style="fill:#991b1b">解法：先确认当前阶段，再从对应分组里点名</text>
 </svg>

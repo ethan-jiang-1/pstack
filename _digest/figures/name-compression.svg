@@ -1,60 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="名字作为判断的压缩层">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="1080" height="500" role="img" aria-label="principle 名字作为判断的压缩层与两条反退化引用义务">
   <defs>
-    <marker id="a9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    <marker id="nc-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="nc-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#047857"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 11.5px; fill: #475569; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .tag { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="480" fill="#ffffff"/>
-  <text x="480" y="38" text-anchor="middle" class="t h">名字是判断的压缩层</text>
-  <text x="480" y="62" text-anchor="middle" class="t s">一个短语能指向一整套规则，是因为那个名字已经被赋过值</text>
 
-  <!-- three layers -->
-  <rect x="60" y="92" width="250" height="120" rx="10" fill="#faf5ff" stroke="#e9d5ff"/>
-  <text x="80" y="118" class="t bt">一句点名</text>
-  <text x="80" y="146" class="t mono">use subtract before</text>
-  <text x="80" y="166" class="t mono">you add</text>
-  <text x="80" y="192" class="t bs">用户说出口的那半句</text>
+  <rect width="1080" height="500" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="468" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
 
-  <line x1="314" y1="152" x2="352" y2="152" stroke="#475569" stroke-width="1.6" marker-end="url(#a9)"/>
+  <text x="42" y="52" class="t h">名字是判断的压缩层：24 条 principle 如何把隐性品味变成可审计轨迹</text>
+  <text x="42" y="74" class="t sub">规则拿走判断权，名字保留判断权；一条短语能精确转向，靠的是“按需读 leaf + 交代改变了哪个具体决定”</text>
 
-  <rect x="356" y="92" width="250" height="120" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="376" y="118" class="t bt">一条完整规则</text>
-  <text x="376" y="146" class="t bs">先删掉死重，再在更简单</text>
-  <text x="376" y="164" class="t bs">的基础上构建</text>
-  <text x="376" y="192" class="t bs">名字背后已经被读过的那条 leaf</text>
+  <!-- Top Row: 3-stage Compression Pipeline -->
+  <rect x="38" y="98" width="298" height="128" rx="11" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <rect x="38" y="98" width="298" height="32" rx="11" fill="#f5f3ff"/>
+  <rect x="38" y="118" width="298" height="12" fill="#f5f3ff"/>
+  <text x="54" y="119" class="t tag" style="fill:#6d28d9">1. 一句点名（便宜的共同语言）</text>
+  <text x="54" y="154" class="mono" style="font-size:11.5px;font-weight:700;fill:#5b21b6">"use subtract before you add"</text>
+  <text x="54" y="178" class="t bs">把每次从头争论背景与价值排序，</text>
+  <text x="54" y="196" class="t bs">压缩成一句共享指向（不喊空口号）。</text>
 
-  <line x1="610" y1="152" x2="648" y2="152" stroke="#475569" stroke-width="1.6" marker-end="url(#a9)"/>
+  <line x1="336" y1="162" x2="380" y2="162" stroke="#334155" stroke-width="1.8" marker-end="url(#nc-d)"/>
 
-  <rect x="652" y="92" width="248" height="120" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <text x="672" y="118" class="t bt">一个具体决定</text>
-  <text x="672" y="146" class="t bs">先删掉那三个废弃适配器，</text>
-  <text x="672" y="164" class="t bs">再设计第四个</text>
-  <text x="672" y="192" class="t bs">回复里必须说清的那件事</text>
+  <rect x="386" y="98" width="308" height="128" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="386" y="98" width="308" height="32" rx="11" fill="#eff6ff"/>
+  <rect x="386" y="118" width="308" height="12" fill="#eff6ff"/>
+  <text x="402" y="119" class="t tag" style="fill:#1d4ed8">2. 本轮完整读取 Leaf SKILL.md</text>
+  <text x="402" y="152" class="t bs">• 名字不是背景噪音：24/24 均禁用自动触发</text>
+  <text x="402" y="172" class="t bs">• 触发时读完整 leaf，不凭记忆猜规则</text>
+  <text x="402" y="192" class="t bs">• 规则间故意留张力（如最小改动 vs 重设计）</text>
+  <text x="402" y="212" class="mono" style="font-size:10.5px;fill:#1d4ed8">skills/principle-&lt;name&gt;/SKILL.md</text>
 
-  <!-- what the name does NOT do -->
-  <rect x="60" y="238" width="400" height="106" rx="10" fill="#fef2f2" stroke="#fecaca"/>
-  <text x="80" y="264" class="t bt">规则拿走的</text>
-  <text x="80" y="288" class="t bs">判断权。照做即可，也可能照做之后</text>
-  <text x="80" y="306" class="t bs">错得离谱，因为规则不知道当下上下文。</text>
-  <text x="80" y="330" class="t mono">"必须最小改动" 在整体重写时是错的</text>
+  <line x1="694" y1="162" x2="738" y2="162" stroke="#047857" stroke-width="1.8" marker-end="url(#nc-g)"/>
 
-  <rect x="500" y="238" width="400" height="106" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <text x="520" y="264" class="t bt">名字留住的</text>
-  <text x="520" y="288" class="t bs">判断权。只负责把该被考虑的关切摆到</text>
-  <text x="520" y="306" class="t bs">台面上，决定仍由做决定的一方做出。</text>
-  <text x="520" y="330" class="t mono">一个名字不替你决定，它拦住你让你决定</text>
+  <rect x="744" y="98" width="298" height="128" rx="11" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>
+  <rect x="744" y="98" width="298" height="32" rx="11" fill="#ecfdf5"/>
+  <rect x="744" y="118" width="298" height="12" fill="#ecfdf5"/>
+  <text x="760" y="119" class="t tag" style="fill:#065f46">3. 落到回复里的具体决策改变</text>
+  <text x="760" y="152" class="t bs">“按 subtract-before-you-add，先删了</text>
+  <text x="760" y="170" class="t bs">3 个废弃适配器，再重写第 4 个。”</text>
+  <text x="760" y="196" class="t tag" style="fill:#047857">→ 可复查、可反驳，而非事后贴标签</text>
 
-  <!-- anti degradation -->
-  <rect x="60" y="360" width="840" height="96" rx="12" fill="#fffbeb" stroke="#fde68a"/>
-  <text x="84" y="386" class="t bt">两条引用义务，各封死一种退化</text>
-  <text x="84" y="410" class="t bs">点名 + 说清改变了哪个决定　→　封死 name-dropping：只报名字不说改变，等于没有应用</text>
-  <text x="84" y="432" class="t bs">只引用本次 session 读过的 leaf　→　封死凭记忆引用：印象会漂移，规则不会</text>
+  <!-- Middle Row: Rule vs Principle Name -->
+  <rect x="38" y="246" width="490" height="114" rx="11" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="56" y="272" class="t bt" style="fill:#991b1b">✗ 死板规则拿走的东西：上下文判断权</text>
+  <text x="56" y="296" class="t bs" style="fill:#7f1d1d">• “永远做最小改动”在架构已腐烂需要彻底重写时会酿成大错</text>
+  <text x="56" y="316" class="t bs" style="fill:#7f1d1d">• 24 条同时常驻系统提示词 = 背景噪音，等于哪条都不生效</text>
+  <text x="56" y="336" class="t bs" style="fill:#7f1d1d">• 无张力的清单只需机械查表，不会逼出真正的工程思考</text>
+
+  <rect x="552" y="246" width="490" height="114" rx="11" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="570" y="272" class="t bt" style="fill:#065f46">✓ Principle 名字留住的东西：带张力的判断锚点</text>
+  <text x="570" y="296" class="t bs" style="fill:#064e3b">• 名字不替你拍板，它拦住你，把该权衡的关切摆上台面</text>
+  <text x="570" y="316" class="t bs" style="fill:#064e3b">• laziness-protocol vs redesign-from-first-principles 的冲突是设计出来的</text>
+  <text x="570" y="336" class="t bs" style="fill:#064e3b">• 逼迫执行者解释“为什么在这个上下文里选 A 不选 B”</text>
+
+  <!-- Bottom Row: 2 Anti-Degradation Obligations -->
+  <rect x="38" y="378" width="1004" height="86" rx="10" fill="#0f172a"/>
+  <text x="56" y="404" class="t tag" style="fill:#fcd34d">两条强制引用义务（各自封死一种退化；也是外部独立重建项目认定的“让词汇层保持真实的前提”）：</text>
+  <text x="56" y="428" class="t bs" style="fill:#f8fafc">1. 必须说清改变了哪个具体选择  →  封死 name-dropping（只报名字不落决策 = 喊口号破绽）</text>
+  <text x="56" y="448" class="t bs" style="fill:#cbd5e1">2. 只能引用本轮真正读过 leaf 的原则  →  封死凭模糊记忆乱引（印象会漂移，原文不会）</text>
 </svg>

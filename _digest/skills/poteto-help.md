@@ -10,7 +10,7 @@
 
 ## 它解决什么
 
-pstack 有 60 个 skill、22 个 playbook、24 条 principle（plugin 0.15.25 的计数），其中 53 个只能由人触发。入口收得很紧（一个 `/poteto-mode` 加少数单点工具），代价是名字得靠人记。`poteto-help` 补的就是这部分记忆负担，但它的定位很窄：回答怎么用，不替用户跑。
+pstack 有 60 个 skill、22 个 playbook、24 条 principle（plugin `0.15.51` 的计数），其中 59 个只能由人触发。入口收得很紧（一个 `/poteto-mode` 加少数单点工具），代价是名字得靠人记。`poteto-help` 补的就是这部分记忆负担，但它的定位很窄：回答怎么用，不替用户跑。
 
 这个区分有成本理由。一个 help 问题如果被当成任务执行，会拉起 playbook、subagent 和评审面板，而用户只是想知道该输入什么。所以整页的第一条行为约束就是"help 问题不要开工"。
 
@@ -20,10 +20,11 @@ pstack 有 60 个 skill、22 个 playbook、24 条 principle（plugin 0.15.25 �
 
 从消息和对话推断需求。明确的情境直接进对应小节，比如"哪个 skill 评审 PR"；仍不清楚时问一个多选题，五个选项：Get set up、Start a task、Pick a skill、Fix a run、Make pstack my own，然后只回答用户选中的那一节。不把整张地图倒给一个只想知道下一步的人。
 
-### 2. 先查两个会改变答案的状态
+### 2. 先查三个会改变答案的状态
 
-- 设置文件不存在（Cursor 的 `~/.cursor/rules/pstack-models.mdc`，其他 harness 的 `~/.agents/pstack-models.md`）→ `/setup-pstack` 没跑过，每个角色都用默认模型。
+- 设置文件不存在（Cursor 的 `~/.cursor/rules/pstack-models.mdc`、Claude Code 的 `~/.claude/rules/pstack-models.md`，其他 harness 的 `~/.agents/pstack-models.md`）→ `/setup-pstack` 没跑过，每个角色都用默认模型。
 - 项目里没有 `verify-*` 或现成的 app harness → agent 没有脚本化驱动应用的方式；问题涉及"证明改动有效"时提 `/create-verification-skill`。
+- 项目里没有形式验证 skill（或其记录的 sync commit 落后于相关代码改动）→ 问题涉及竞态、不变量或测试难以覆盖的路径时，提 `/create-formal-verification-skill` 或 `/maintain-formal-verification-skill`。
 
 只在状态真的改变答案时提。模型规则缺失且相关时，每个 chat 最多问一次是否现在配模型，给"现在/以后"两个选择；如果同时需要分类，两个问题一起问。
 
@@ -33,8 +34,8 @@ pstack 有 60 个 skill、22 个 playbook、24 条 principle（plugin 0.15.25 �
 
 ### 4. 六节地图
 
-- **Get set up**：安装（Cursor 里 `/add-plugin pstack`；其他 harness 用 `npx skills add backnotprop/pstack`）、跑 `/setup-pstack`，然后用 `/poteto-mode` 给它一个目标和可判定的 done check，开始第一个任务。成本段落说明 token 花在 subagent 和评审面板上，以及四个降本手段：重跑 setup 选更小预算或更便宜模型、用 `auto` / `inherit-parent` 跟随 chat 模型、缩短面板列表、把 mode 留给需要严谨度的工作。
-- **Start a task**：mode 匹配 playbook、复制步骤、`skip:` 保持可见；好 prompt 说目标与 done check，不列 skill（手写顺序会丢掉 playbook 保留的步骤）；Enter 只把 skill 附着到一条消息，Option/Alt+Enter 或 Use as Mode 才是 Custom Mode，才每轮都在。
+- **Get set up**：安装（Cursor 里 `/add-plugin pstack`；Claude Code 用 `/plugin marketplace add cursor/plugins` 与 `/plugin install pstack@cursor-plugins`，命令带 `pstack:` 前缀；其他 harness 用 `npx skills add backnotprop/pstack`）、跑 `/setup-pstack`（会依次询问是否生成验证与形式验证 skill），然后用 `/poteto-mode` 给它一个目标和可判定的 done check，开始第一个任务。成本段落说明 token 花在 subagent 和评审面板上，以及四个降本手段：重跑 setup 选更小预算或更便宜模型、用 `auto` / `inherit-parent` 跟随 chat 模型、缩短面板列表、把 mode 留给需要严谨度的工作。
+- **Start a task**：mode 匹配 playbook、把步骤逐字复制进 todo 并按步调用其他 skill；好 prompt 说目标与 done check，不列 skill（手写顺序会丢掉或打乱 playbook 保留的步骤）；Enter 只把 skill 附着到一条消息，Option/Alt+Enter 或 Use as Mode 才是 Custom Mode，才每轮都在。
 - **Pick a skill**：一张"我想要 → skill"表，加上 close calls 和"不在 pstack 里"名单。表漏掉某个目录时，读它的 frontmatter 按 description 路由。
 - **Playbooks and principles**：playbook 没有斜杠命令，靠描述任务或固定短语点名；pstack 没有 planning skill，跨阶段用 Multi-phase plan；principle 是单规则 skill，用户用名字操纵，也能用 `/principle-<name>` 按需加载。
 - **Fix a run that went wrong**：症状到修法的表，覆盖 mode 淡出、问题被当成上一步、设置不生效、成本超预期、skill 未自动加载、并行 agent 互相覆盖、overnight 跑空、绿构建就报成功。

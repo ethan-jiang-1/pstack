@@ -16,7 +16,7 @@ subagent 看不到 sibling，看不到你的 chat，也看不到你的意图。�
 
 ## `poteto-mode` 的 Subagents
 
-- playbook 步骤里派的 subagent 用 `subagent_type: "poteto-agent"`。`how`、`why`、`interrogate`、`reflect`、`swarm` 自带 `subagent_type`，按 skill 写的来，不覆盖成 `poteto-agent`。
+- playbook 步骤里派的 subagent 用 `subagent_type: "poteto-agent"`。`interrogate`、`swarm`、`how`（`generalPurpose`）与 `no-comments`（`comment-sicko`）自带 `subagent_type`，按 skill 写的来，不覆盖成 `poteto-agent`（0.15.51 的 `why` 与 `reflect` 已改为单遍无子代理）。
 - 每次 `Task` 调用的默认：`run_in_background: true`、`readonly: false`（`readonly` 会剥掉 MCP）、给文件指针而不是内联上下文、每个角色显式指定模型。
 - 角色行缺失时用 skill 默认值；`inherit-parent` 或 `auto` 时省略 `model`。难度决定档位：最难的工作升一档（上限 `xhigh`），例行的机械改动降档；验证固定在 `swarm workers` 的模型上。
 - 默认 fresh subagent：新任务带 consolidated scope，即原始 brief、之后每一条指令、上一个 agent 的报告和分支。只有新工作确实依赖它持有的状态（本地 checkout、未提交改动、还在跑的进程）时才 resume。interrupt 过的 resume 会静默丢指令。
@@ -43,15 +43,17 @@ subagent 看不到 sibling，看不到你的 chat，也看不到你的意图。�
 
 | | `swarm` | `arena` | `interrogate` |
 |---|---|---|---|
-| 派什么 | 一个 brief 派多个 worker，各管一片或各跑一个 race arm | 同一件事派多个 runner，各自从零写一份完整候选 | 一份 diff 派多个 reviewer，各自独立找问题 |
-| 回来的是 | 报告（`PASS` / `ISSUES` / `BLOCKED`）加证据 | 若干份可运行的完整实现 | 若干条批评意见 |
-| 合并规则 | 聚合成一份报告；缺 SHA 或方法的报告丢弃重派 | 选一个做 base，把落选方案的零件嫁接过来 | 不自动应用任何改动，综合成一份 verdict 交给人 |
-| 谁来拍板 | 父 agent 汇总 | 父 agent 读完全部候选，再与 cross-judge 比对 | 父 agent 读完全部意见，自己写结论 |
+| 派什么 | 一个 brief 派多个 worker，各管互斥分片或各跑一个 race arm | 同一 brief 派多模型 runner（隐藏 rubric），各自在独立目录从零实现 | diff + 复述意图派多模型对手，各自在独立 worktree 试图跑出失败 |
+| 回来的是 | `PASS` / `ISSUES` / `BLOCKED` 报告加精确 SHA 与证据 | 若干份可运行的完整候选实现与理由 | 带精确命令与失败输出的运行证明（未运行的一律禁报） |
+| 合并规则 | 缺 SHA/方法丢弃重派，缺口记 gap；汇总覆盖或按预设竞速规则选胜者 | 异厂商只读 judge 打分 → 父 agent 通读选 base → 手工 graft 亮点 | 跳过打分与择一：主流程逐条重跑验真**求并集**进 `Findings`，其余进 `Dropped` |
+| 谁来拍板 | 父 agent 汇总校验收据 | 父 agent 对照 cross-judge 结论选 base 并验证 | 父 agent 只报告 `Intent / Findings / Dropped`，不自动改代码 |
 
 两个容易搞错的点：
 
-1. **`arena` 的产品是代码，其余两个的产品是文字。** 所以 arena 的每个候选要有自己的输出位置（候选会写文件），swarm 与 interrogate 的 subagent 只读或只写自己的 patch 之外的东西。
-2. **`interrogate` 明确不自动改代码。** 它的对抗信号来自模型不同，不来自给同一个模型分配不同人格；它的交付物是一份综合 verdict，不是一堆可以直接 `git apply` 的补丁。
+1. **`arena` 产出合成代码，`swarm` 产出汇总报告，`interrogate` 产出实跑证伪清单。** `interrogate` 的对手同样在独立 worktree 中运行代码/复现脚本（含未提交改动拷贝），但只回传被运行证实的失败证据，绝不直接改主工作区。
+2. **`interrogate` 明确不自动改代码，且公开 `Dropped`。** 风格、命名、未运行推测统统丢弃，同时把各对手丢弃数与理由摆给用户，避免过滤黑盒。
+
+此外，长周期多 PR 并发还有第四种分布式拓扑——[`autopilot-full`](../../skills/poteto-mode/playbooks/autopilot-full.md)：Root 层只拥有 verdict 与 `/loop 1h` 副作用探活（加放宽门禁的 countersign 闸门），每个 PR 一名独立 Owner 直接 off trunk 并行交付，绝不互相 stack。
 
 源码：[`skills/swarm/SKILL.md`](../../skills/swarm/SKILL.md)、[`skills/arena/SKILL.md`](../../skills/arena/SKILL.md)、[`skills/interrogate/SKILL.md`](../../skills/interrogate/SKILL.md)。这张表的取舍与外部同类观察一致，见 [共鸣与分歧](../landscape/corroboration.md)。
 

@@ -2,7 +2,7 @@
 
 ## 一句话
 
-pstack 的 skill 几乎都只能由人触发。截至 plugin `0.15.25`（2026-10-19），60 个 skill 里有 59 个的 frontmatter 写了 `disable-model-invocation: true`，只有 `setup-pstack` 省略了它。模型不会自己发现并调用 skill；路由由人输入 `/poteto-mode` 或单点命令，或 mode 在 playbook 步骤里点名后读对应的 `SKILL.md`。
+pstack 的 skill 几乎都只能由人触发。截至 plugin `0.15.51`（2026-12-07），60 个 skill 里有 59 个的 frontmatter 写了 `disable-model-invocation: true`，只有 `setup-pstack` 省略了它。模型不会自己发现并调用 skill；路由由人输入 `/poteto-mode` 或单点命令，或 mode 在 playbook 步骤里点名后读对应的 `SKILL.md`。
 
 ## 两种身份
 

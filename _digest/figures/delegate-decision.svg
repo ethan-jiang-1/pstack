@@ -1,58 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-label="什么时候派 subagent">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 580" width="1080" height="580" role="img" aria-label="什么时候值得派 subagent、worker.md 与 kickoff 契约及跑偏排障">
   <defs>
-    <marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
-    </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 11.5px; fill: #475569; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .code { font-size: 10.5px; fill: #1e293b; }
+      .tag { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="620" fill="#ffffff"/>
-  <text x="480" y="36" text-anchor="middle" class="t h">什么时候值得派 subagent</text>
-  <text x="480" y="60" text-anchor="middle" class="t s">派的真实成本不是 spawn，是你要读回它的成果并为它负责</text>
 
-  <!-- left: worth it -->
-  <rect x="40" y="84" width="420" height="228" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <text x="60" y="112" class="t bt" style="fill:#15803d">值得派：四种情况</text>
-  <text x="60" y="142" class="t bs">真并行</text>
-  <text x="60" y="162" class="t mono">几份互不依赖的工作同时推进</text>
-  <text x="60" y="192" class="t bs">上下文会被撑爆</text>
-  <text x="60" y="212" class="t mono">大输出 / 长文件 / 重复读取</text>
-  <text x="60" y="242" class="t bs">要独立判断</text>
-  <text x="60" y="262" class="t mono">换家族复查、盲评，才有第二个信号</text>
-  <text x="60" y="292" class="t bs">粗活并行</text>
-  <text x="60" y="312" class="t mono">机械改动按片处理，便宜模型够用</text>
+  <rect width="1080" height="580" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="548" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
 
-  <!-- right: not worth it -->
-  <rect x="500" y="84" width="420" height="228" rx="12" fill="#fef2f2" stroke="#fecaca"/>
-  <text x="520" y="112" class="t bt" style="fill:#b91c1c">不值得派：三种情况</text>
-  <text x="520" y="142" class="t bs">只有一个下一步</text>
-  <text x="520" y="162" class="t mono">派出去只是多一次交接</text>
-  <text x="520" y="192" class="t bs">需要边做边判断</text>
-  <text x="520" y="212" class="t mono">派出去就失去了即时反馈</text>
-  <text x="520" y="242" class="t bs">你自己还没想清楚</text>
-  <text x="520" y="262" class="t mono">brief 写不出来，说明你还没定</text>
+  <text x="42" y="52" class="t h">Subagent 委派决策与双层契约：worker.md（共享底线）+ kickoff（本次范围）</text>
+  <text x="42" y="74" class="t sub">派发的真实成本不是 spawn，是父 agent 必须审 diff 并为结果负责；0.15.51 已取消旧九字段模板，改由双层契约承载</text>
 
-  <!-- brief -->
-  <rect x="40" y="332" width="880" height="128" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="64" y="360" class="t bt">派之前：brief 的九个字段</text>
-  <text x="64" y="384" class="t mono">GOAL  SCOPE  CONTEXT  ACCEPTANCE  VERIFY  TIMEBOX  FORBIDDEN  REPORT  STANDING</text>
-  <text x="64" y="410" class="t bs">填不满的字段意味着这个 unit 还没 scope 清楚。缺字段是拒绝 spawn 的条件，不是"先派出去看看"。</text>
-  <text x="64" y="434" class="t bs">ACCEPTANCE 与 VERIFY 分开：前者是"什么算对"，后者是"用什么命令证明"。只有后者，会得到一个能跑但不对的结果。</text>
-  <text x="64" y="454" class="t bs">默认 fresh，不 resume。interrupt 过的 resume 会静默丢指令。</text>
+  <!-- Top Left: When to Spawn -->
+  <rect x="38" y="96" width="490" height="190" rx="11" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>
+  <rect x="38" y="96" width="490" height="34" rx="11" fill="#ecfdf5"/>
+  <rect x="38" y="118" width="490" height="12" fill="#ecfdf5"/>
+  <text x="54" y="118" class="t bt" style="fill:#065f46">✓ 值得派出的四种情形</text>
 
-  <!-- own it -->
-  <rect x="40" y="476" width="880" height="52" rx="12" fill="#fffbeb" stroke="#fde68a"/>
-  <text x="64" y="500" class="t bt">收回来：你拥有它的成果</text>
-  <text x="64" y="519" class="t bs">读 diff，不看它的 summary；自己写总结，不 pass-through。"跑偏"的真正定义不是它做错了，而是你没有为它负责。</text>
+  <text x="54" y="152" class="t bs"><tspan font-weight="700" style="fill:#065f46">1. 真并行切片：</tspan>文件、服务或 worktree 互不重叠的独立工作流</text>
+  <text x="54" y="180" class="t bs"><tspan font-weight="700" style="fill:#065f46">2. 护住上下文：</tspan>大 trace、长日志、批量扫文件移出主线程（只回摘要）</text>
+  <text x="54" y="208" class="t bs"><tspan font-weight="700" style="fill:#065f46">3. 要独立信号：</tspan>非作者验证、异厂商跨模型盲评与实跑证伪评审</text>
+  <text x="54" y="236" class="t bs"><tspan font-weight="700" style="fill:#065f46">4. 机械批处理：</tspan>边界极清的重复改动交 swarm workers 便宜档位</text>
+  <text x="54" y="268" class="mono code" style="fill:#065f46">默认：poteto-agent · run_in_background: true · fresh（不 resume）</text>
 
-  <!-- fix table -->
-  <rect x="40" y="540" width="880" height="62" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="64" y="564" class="t bt">跑偏了：先查 brief，不要重派一次了事</text>
-  <text x="64" y="586" class="t bs">改 scope 外 → 缺 SCOPE　·　没法验证 → 缺 VERIFY　·　报告看不懂 → 缺 REPORT　·　反复丢指令 → 用了 resume　·　方向对质量差 → 模型档位不匹配</text>
+  <!-- Top Right: When NOT to Spawn -->
+  <rect x="552" y="96" width="490" height="190" rx="11" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+  <rect x="552" y="96" width="490" height="34" rx="11" fill="#fef2f2"/>
+  <rect x="552" y="118" width="490" height="12" fill="#fef2f2"/>
+  <text x="568" y="118" class="t bt" style="fill:#991b1b">✗ 不值得派的三种反模式</text>
+
+  <text x="568" y="152" class="t bs"><tspan font-weight="700" style="fill:#991b1b">1. 只有一个串行下一步：</tspan>派出去只是多一次交接与上下文重读</text>
+  <text x="568" y="184" class="t bs"><tspan font-weight="700" style="fill:#991b1b">2. 需要边做边交互判断：</tspan>worker 禁止向人提问，派出去会盲猜</text>
+  <text x="568" y="216" class="t bs"><tspan font-weight="700" style="fill:#991b1b">3. 自己还没写清目标与验收：</tspan>brief 写不出说明未 scoped，必跑偏</text>
+  <rect x="568" y="236" width="458" height="36" rx="7" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="580" y="259" class="t bs" style="fill:#7f1d1d">⚠ 严禁派 poteto-agent 去跑 playbook 本身（当前 chat 拥有 playbook）</text>
+
+  <!-- Middle: Split Contract (worker.md + kickoff) -->
+  <rect x="38" y="302" width="490" height="152" rx="11" fill="#0f172a"/>
+  <text x="56" y="328" class="t bt" style="fill:#93c5fd">半壁 A · worker.md（所有 worker 共享的固定底线）</text>
+  <text x="56" y="352" class="t bs" style="fill:#cbd5e1">• 为 operator 工作，而非写 kickoff 的那个 agent</text>
+  <text x="56" y="372" class="t bs" style="fill:#6ee7b7">• kickoff 里的 bar 就是全部 bar：严禁私加门禁、审查轮或签字</text>
+  <text x="56" y="392" class="t bs" style="fill:#cbd5e1">• 绝不弹提问工具；可逆直接做，仅不可逆写入停</text>
+  <text x="56" y="412" class="t bs" style="fill:#cbd5e1">• 只为当前 head 失败或用户 bug 阻塞；base 旧问题一行带过</text>
+  <text x="56" y="432" class="t bs" style="fill:#cbd5e1">• PR 打开即 ready、标题规范、正文 ≤ 40 行固定六节</text>
+
+  <rect x="552" y="302" width="490" height="152" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="570" y="328" class="t bt" style="fill:#1d4ed8">半壁 B · kickoff（本次任务的最小封闭输入）</text>
+  <text x="570" y="352" class="mono code" style="fill:#1d4ed8">首行必写：Read &lt;path&gt;/worker.md before anything else.</text>
+  <text x="570" y="374" class="t bs">• 一句话目标与范围（陌生人无聊天记录也能执行）</text>
+  <text x="570" y="394" class="t bs">• 验收标准与精确验证命令（给指针路径，不内联大文件）</text>
+  <text x="570" y="414" class="t bs">• 独占可写目录/分支（先消除共享写入，避免互相覆盖）</text>
+  <text x="570" y="434" class="t bs" style="fill:#92400e">• 修一轮/重试一律开 fresh 带整合范围，仅复用昂贵 checkout 时 resume</text>
+
+  <!-- Bottom: Ownership & Troubleshooting -->
+  <rect x="38" y="470" width="1004" height="76" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+  <text x="56" y="494" class="t bt" style="fill:#92400e">收回来你拥有全部责任（看真实 diff，不原样转发摘要）· 跑偏先查原因再重派：</text>
+  <text x="56" y="516" class="t bs">改出范围 → kickoff 缺边界  ·  交不出实跑证明 → 缺验证命令  ·  漏掉中途指令 → 误用了被中断的 resume（应换 fresh）</text>
+  <text x="56" y="534" class="t bs">层层加码变慢 → 没在首行加载 worker.md  ·  判断粗糙 → 角色行缺失或降错模型家族</text>
 </svg>

@@ -21,7 +21,7 @@ pstack 的自主写在 `poteto-mode` 的两处：**Autonomy** 规定可逆工作
 | 类别 | 行为 | 出处 |
 |---|---|---|
 | **跑一下就能观察的事实** | 不是人的问题，不问。行为、时序、布局、输出、性能、eval 是否分得开，都去跑。归 `Prototype` playbook，或用只读 `Investigation` 直接回答（交付带引用的答案，不做探针）。 | `#Non-negotiables`、`playbooks/prototype.md` |
-| **product / preference calls** | 真正的产品、偏好或方向选择，实验无法定论。没有 grant 时问人，给选项，人用自己的话回答；grant 覆盖时自己决定并报告。 | `#Non-negotiables` |
+| **product / preference calls** | 真正的产品、偏好或方向选择，实验无法定论。即使在 `Autonomous run` 自主模式下，仍需交回 operator 用自己的话拍板（`autonomous-run.md` step 4 明确要求上浮此类分叉）。 | `#Non-negotiables`、`playbooks/autonomous-run.md` |
 | **operator-only calls** | 只有 operator 能做的选择。没有 grant 时仍要等 operator；在 grant 下用一个默认值推进，完整报告，并说明 operator 可以让你改成什么。 | `#Non-negotiables` |
 | **named gates** | operator 明确点名的 gate，即使有 grant 也要等。例：`multi-phase-plan` 的 review gate；`Autopilot-full` 里 operator 声明属于自己的 item。 | `playbooks/multi-phase-plan.md`、`playbooks/autopilot-full.md` |
 | **Always pause** | 不可逆写入：force-push 到共享分支、部署、删除数据、给客户发消息。 | `SKILL.md#Autonomy` |
@@ -51,7 +51,7 @@ grant 不覆盖的 call 按 product/preference call、operator-only call、named
 | Bug fix step 2 | 存活的机制有运行时证据 | 继续二分，不猜 |
 | Shipping step 1 | 每个 PR 有一个没写这份代码的 verifier 的 `PASS` 或 `PASS+NOTES` | 没有 verdict 或只有 `FAIL` 的 PR 不进入落地序列 |
 | Shipping step 2 | 从最低未合并 PR 向上连续的 verified run | 遇到第一个没有 `PASS` 或 `PASS+NOTES` 的就停；独立 PR 需新 verdict 才能单独落地 |
-| Babysit step 1 | 已声明 `drive` / `background` / `threads-only` / `check` | 未声明默认 `drive`；小 PR 或 docs-only 默认 `check` |
+| Babysit step 1 | 首行已声明 `drive` / `threads-only` / `check` | 冲突或过期 base 报告分支并停；绝不自动合并 |
 | Feature step 3 | 四项 throughput checkpoint 都有值或 `n/a: <reason>` | 缺项不能进 fan-out |
 | Benchmark | 正式报告有 `benchmark-checklist` 七问的证据；ballpark 至少第 4、7 问 | 只有一次运行就说只有一次；选项比较不算 ballpark |
 | 长任务 | `show-me-your-work` 的轨迹与 transcript 对得上 | 补一行 supersede，不删历史 |

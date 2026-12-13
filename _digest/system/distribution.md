@@ -55,14 +55,14 @@ pstack 不以库的形式发布，没有依赖解析、没有版本约束、没�
 | Codex | `.agents/skills/` | `~/.codex/skills/` |
 | OpenCode / 其他 | `.agents/skills/` | `~/.agents/skills/` |
 
-模型设置文件是另一条路径：Cursor 读写 `~/.cursor/rules/pstack-models.mdc`，其余 harness 读写 `~/.agents/pstack-models.md`。它不属于 skill 安装，但缺了它，所有角色都会退回默认模型。
+模型设置文件是另一条路径：Cursor 读写 `~/.cursor/rules/pstack-models.mdc`，Claude Code 读写 `~/.claude/rules/pstack-models.md`，其余 harness 读写 `~/.agents/pstack-models.md`。它不属于 skill 安装，但缺了它，所有角色都会退回默认模型。
 
 ## 部分安装会在哪里断
 
 1. **物理路径引用。** 很多正文用 `../how/SKILL.md` 这样的相对路径。目录被拆开移动，链接就断。
 2. **`poteto-agent` 未注册。** 非 Cursor harness 需要按 `poteto-mode` 的 Harness 映射，用通用 subagent 加"先读这份 SKILL.md"的前缀替代。
 3. **模型角色缺失。** 设置文件没写某一行，就走该 skill 的默认值；默认值里的 slug 在当前 harness 不存在时，还会再降级一次。
-4. **playbook 指向的 skill 不在场。** mode 能把步骤复制进 todo，却无法执行那一步。此时正确行为是报告缺失并走 `skip` 出口，而不是自己发明一套。
+4. **playbook 指向的 skill 不在场。** mode 能把步骤复制进 todo，却无法执行那一步。此时正确行为是显式报告缺失并按 Harness 一节降级替代或阻塞，而不是自己发明一套。
 
 `poteto-mode` 是依赖最重的入口。只想试一两个能力时，直接用对应的单点 skill（`unslop`、`bro`、`how`、`tdd`）比装一个残缺的 mode 更稳。
 
@@ -76,7 +76,7 @@ pstack 不以库的形式发布，没有依赖解析、没有版本约束、没�
 
 - **装齐不等于能用。** 模型设置文件是第二个安装面；缺了它，subagent 跑在 skill 内默认值上。
 - **依赖靠物理路径。** 目录被拆开移动，`../<name>/SKILL.md` 引用就失效。
-- **没有版本锁定。** skill 目录不带版本，安装多个来源时无法声明"我要 0.15.25 的 `how` 配 0.14 的 `unslop`"。跨版本混装靠自觉。
+- **没有版本锁定。** skill 目录不带版本，安装多个来源时无法声明"我要 0.15.51 的 `how` 配旧版的 `unslop`"。跨版本混装靠自觉。
 - **依赖表与 `poteto-mode` 的实际要求可能不同步。** 以正文中的路径引用为准，表只作入口。
 - **镜像仓库的 `README.md` 顶部在 `mirror:start` 与 `mirror:end` 之间，是本地编辑。** 同步上游时这段必须保留，冲突时保留上游新语义再重放本地措辞。[`MIRROR.md`](../../MIRROR.md) 的 `upstream` 分支步骤是它设计时的拓扑，仓库现在没有这条分支，规则仍然适用、命令不适用。
 

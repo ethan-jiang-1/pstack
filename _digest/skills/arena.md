@@ -28,7 +28,7 @@ rubric 只给 Phase D 的 picker 和 Phase C 的裁判看，候选只看任务�
 
 ### 3. Cross-judge 是裁判，不是决策者
 
-从 `arena cross-judge pool` 里选一个模型，优先与父模型不同家族，派一个 readonly 的裁判。它看到 rubric 和按路径标签给出的候选，逐条打分，推荐 base 并附理由。它与父 agent 在 Phase D 的阅读并行，但不能在候选还在写的时候派出。
+从 `arena cross-judge pool` 里按顺序选第一个**不属于父会话厂商**的模型（Fable 归属 Claude 厂商），派一个 readonly 的裁判。它看到 rubric 和按路径标签给出的候选，逐条打分，推荐 base 并附理由。它与父 agent 在 Phase D 的阅读并行，但不能在候选还在写的时候派出。
 
 ### 4. Pick 由父 agent 自己做
 
@@ -58,8 +58,8 @@ Outputs 要求一份 synthesis note：base 及理由、裁判结论、每处 gra
 
 ## 依赖关系
 
-- **上游**：`architect` 的 Phase B 直接调用 arena，传入设计草图任务和 Phase A 的 grounding，使用 `arena runners`。`interrogate` 复用 arena 的 Phase A 步骤 3、4 与 Phase B，只把 `arena runners` 换成 `interrogate reviewers`。`figure-it-out` 在 one-way-door 设计决定上跑 `architect`，因此间接走这条路。
-- **下游**：`architect` 拿 arena 的 synthesis decision 填自己 rationale 的 "Synthesis decision" 一节，再在 Phase D 按草图实现。
+- **上游**：`architect` 在面对大或有争议的设计时直接转交 `arena` 而不是独自草绘；`interrogate` 复用 arena 的 Phase A 步骤 3–4、Phase B（隔离扇出）与 Phase F（重跑验真），把 `arena runners` 换成 `interrogate reviewers` 并跳过打分与择一；`feature` 第 4 步在实现存在多种合理形状时也通过 `arena` 委派；`figure-it-out` 在 one-way-door 设计决定上跑 `architect`，间接走这条路。
+- **下游**：调用方接手合成后的 base 产物与 synthesis note，按 `prove-it-works` 进入后续实现或交付阶段。
 - **共享**：设置文件的 `arena runners`、`arena cross-judge pool` 两行；`poteto-mode` 的 **Subagents** 规则（档位、后台、fresh）；principle 词汇 `separate-before-serializing-shared-state`、`redesign-from-first-principles`、`prove-it-works`、`laziness-protocol`。
 - **对照**：`swarm` 也是并行 fan-out，但它要覆盖或竞速，收敛规则是事先声明的 `first pass` / `rank all` / `best-of`，没有 base 选择与 graft。`interrogate` 评审已存在的改动，不产生候选。
 

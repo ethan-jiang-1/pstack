@@ -6,7 +6,7 @@
 
 > 这些计数由 [`tools/check_docs.py`](../tools/check_docs.py) 对 `skills/` 与 `playbooks/` 现算，不靠人工维护。数字变化时先修页面，不是改脚本。
 
-> 基线：本目录的计数与默认模型 slug 以 pstack `0.15.25`（2026-10-19）为准；这些值会随版本变化，页面里的具体 slug 是快照。
+> 基线：本目录的计数与默认模型 slug 以 pstack `0.15.51`（2026-12-07）为准；这些值会随版本变化，页面里的具体 slug 是快照。
 
 ## 我现在该从哪里开始
 
@@ -36,9 +36,9 @@
 
 | 情境 | 入口 | 产出 |
 |---|---|---|
-| 要定类型、签名、模块边界 | [`architect`](./architect.md) **U** | 带 `not implemented` 的设计草图与理由 |
+| 要定类型、签名、模块边界 | [`architect`](./architect.md) **U** | 两个不同形状对比 + 按三条不变量择一 |
 | 一个非平凡产物需要多个候选 | [`arena`](./arena.md) **U** | 多候选 + 跨模型裁判 + 手工 graft |
-| 一个改动需要多模型对抗评审 | [`interrogate`](./interrogate.md) **U** | 分桶后的综合 verdict，不自动改代码 |
+| 一个改动需要多模型对抗评审 | [`interrogate`](./interrogate.md) **U** | 独立 worktree 实跑证伪（Intent / Findings / Dropped），不自动改代码 |
 | 多个切片、竞速或覆盖矩阵要并行 | [`swarm`](./swarm.md) **U** | 一份收敛后的结果报告 |
 
 ## 构建与清理

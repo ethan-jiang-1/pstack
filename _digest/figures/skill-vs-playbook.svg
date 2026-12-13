@@ -1,58 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="skill 与 playbook 的分工">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520" role="img" aria-label="60 个 skill 与 22 份 playbook 的职责分工">
   <defs>
-    <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    <marker id="sp-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 11.5px; fill: #475569; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
-      .num { font-size: 30px; font-weight: 700; }
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .code { font-size: 11px; fill: #1e293b; }
+      .num { font-size: 28px; font-weight: 700; }
+      .tag { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="540" fill="#ffffff"/>
-  <text x="480" y="40" text-anchor="middle" class="t h">两类东西的分工</text>
-  <text x="480" y="64" text-anchor="middle" class="t s">能力多、流程少：一条流程能调用任意多种能力，一种能力长不出流程</text>
 
-  <!-- skills -->
-  <rect x="40" y="92" width="380" height="250" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="60" y="122" class="t bt">skill</text>
-  <text x="60" y="142" class="t bs">回答：这件事怎么做好</text>
-  <text x="392" y="126" text-anchor="end" class="t num" style="fill:#1d4ed8">54</text>
-  <text x="60" y="176" class="t mono">how      读代码的运行机制</text>
-  <text x="60" y="198" class="t mono">why      追一条决策的动机</text>
-  <text x="60" y="220" class="t mono">architect  画 public surface</text>
-  <text x="60" y="242" class="t mono">tdd      先看见红</text>
-  <text x="60" y="264" class="t mono">interrogate  对抗评审</text>
-  <text x="60" y="286" class="t mono">unslop   把文字写干净</text>
-  <text x="60" y="316" class="t bs">单位是一种能力，被步骤点名后加载</text>
+  <rect width="1080" height="520" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="488" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
 
-  <!-- playbooks -->
-  <rect x="540" y="92" width="380" height="250" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <text x="560" y="122" class="t bt">playbook</text>
-  <text x="560" y="142" class="t bs">回答：先做什么、什么算做完</text>
-  <text x="892" y="126" text-anchor="end" class="t num" style="fill:#15803d">23</text>
-  <text x="560" y="176" class="t mono">bug-fix    先复现，再规划修复</text>
-  <text x="560" y="198" class="t mono">feature    先定数据形状</text>
-  <text x="560" y="220" class="t mono">shipping   非作者 verdict 才落地</text>
-  <text x="560" y="242" class="t mono">hillclimb  一次一个假设</text>
-  <text x="560" y="264" class="t mono">babysit    推到可合并就停</text>
-  <text x="560" y="286" class="t mono">orchestrate  一个项目多个 agent</text>
-  <text x="560" y="316" class="t bs">单位是一条带门的路径，整份复制进 todo</text>
+  <text x="42" y="52" class="t h">为什么把“能力”和“流程”拆成两类：60 个 skill vs 22 份 playbook</text>
+  <text x="42" y="74" class="t sub">能力多、流程少不是巧合：一条流程可按步骤编排任意多种能力，而一种能力永远长不出顺序与停止条件</text>
 
-  <!-- arrows: playbook calls skill -->
-  <line x1="536" y1="180" x2="424" y2="180" stroke="#475569" stroke-width="1.6" marker-end="url(#a1)"/>
-  <line x1="536" y1="220" x2="424" y2="220" stroke="#475569" stroke-width="1.6" marker-end="url(#a1)"/>
-  <line x1="536" y1="260" x2="424" y2="260" stroke="#475569" stroke-width="1.6" marker-end="url(#a1)"/>
-  <text x="480" y="352" text-anchor="middle" class="t bs">步骤里写"用 how 做 X"，不把 how 的内容抄进来</text>
+  <!-- Left: Skills (60) -->
+  <rect x="38" y="98" width="430" height="278" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="38" y="98" width="430" height="50" rx="12" fill="#eff6ff"/>
+  <rect x="38" y="136" width="430" height="12" fill="#eff6ff"/>
+  <text x="58" y="122" class="t bt" style="fill:#1d4ed8">skill（36 项能力 + 24 条判断词汇）</text>
+  <text x="58" y="140" class="t bs">回答：这件事怎么做好？</text>
+  <text x="448" y="134" text-anchor="end" class="t num" style="fill:#1d4ed8">60</text>
 
-  <!-- conclusion band -->
-  <rect x="40" y="378" width="880" height="120" rx="12" fill="#fffbeb" stroke="#fde68a"/>
-  <text x="64" y="406" class="t bt">为什么不是一类东西</text>
-  <text x="64" y="430" class="t bs">skill 提供方法，playbook 固定顺序与停止条件。两者混在一起，就既没有可读的顺序，也没有可维护的方法。</text>
-  <text x="64" y="456" class="t bs">54 比 23 不是巧合：流程可以调用任意多能力，而能力无法自己长出一条流程，所以流程的复用面更宽。</text>
-  <text x="64" y="482" class="t bs">反过来说，一条流程被复制 23 次也不会变成 23 种能力；它仍然是同一条路径的 23 个题型。</text>
+  <text x="58" y="176" class="mono code">how / why        读运行机制与历史决策</text>
+  <text x="58" y="198" class="mono code">architect        跨边界画两个形状择一</text>
+  <text x="58" y="220" class="mono code">arena / swarm    竞标移植 / 并发分片</text>
+  <text x="58" y="242" class="mono code">interrogate      独立 worktree 实跑证伪</text>
+  <text x="58" y="264" class="mono code">tdd / verify-*   红绿测试与真实表面驱动</text>
+  <text x="58" y="286" class="mono code">correct/no-prose 约束升维与盲测消融删文</text>
+  <text x="58" y="308" class="mono code">principle-* (24) 可点名、带引用义务的品味</text>
+
+  <rect x="56" y="324" width="394" height="36" rx="7" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="68" y="346" class="t bs" style="fill:#1e3a8a">复用单位：一种方法或词汇，由人或 playbook 步骤按需点名加载</text>
+
+  <!-- Center Arrows (Playbook calls Skills) -->
+  <line x1="608" y1="186" x2="474" y2="186" stroke="#334155" stroke-width="1.8" marker-end="url(#sp-d)"/>
+  <line x1="608" y1="236" x2="474" y2="236" stroke="#334155" stroke-width="1.8" marker-end="url(#sp-d)"/>
+  <line x1="608" y1="286" x2="474" y2="286" stroke="#334155" stroke-width="1.8" marker-end="url(#sp-d)"/>
+  <rect x="484" y="212" width="112" height="48" rx="8" fill="#0f172a"/>
+  <text x="540" y="233" text-anchor="middle" class="t tag" style="fill:#ffffff">按名引用</text>
+  <text x="540" y="250" text-anchor="middle" class="t bs" style="fill:#cbd5e1">绝不抄入正文</text>
+
+  <!-- Right: Playbooks (22) -->
+  <rect x="612" y="98" width="430" height="278" rx="12" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>
+  <rect x="612" y="98" width="430" height="50" rx="12" fill="#ecfdf5"/>
+  <rect x="612" y="136" width="430" height="12" fill="#ecfdf5"/>
+  <text x="632" y="122" class="t bt" style="fill:#065f46">playbook（按“结案证据”切分的题型缓存）</text>
+  <text x="632" y="140" class="t bs">回答：先做什么、什么算过、何时停止？</text>
+  <text x="1022" y="134" text-anchor="end" class="t num" style="fill:#047857">22</text>
+
+  <text x="632" y="176" class="mono code">bug-fix          先亲自复现，再二分与修复</text>
+  <text x="632" y="198" class="mono code">feature          先定形状与 4 checkpoint</text>
+  <text x="632" y="220" class="mono code">hillclimb        冻结 harness 单变量爬坡</text>
+  <text x="632" y="242" class="mono code">shipping         非作者 verdict + patch-id</text>
+  <text x="632" y="264" class="mono code">babysit          推到 merge-ready 即停</text>
+  <text x="632" y="286" class="mono code">autopilot-full   独立 Owner + Root 副签</text>
+  <text x="632" y="308" class="mono code">eval             反污染盲评与消融实验</text>
+
+  <rect x="630" y="324" width="394" height="36" rx="7" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="642" y="346" class="t bs" style="fill:#064e3b">复用单位：一条带门路径，整份逐字进 todo（缺题型走 figure-it-out）</text>
+
+  <!-- Bottom Insight -->
+  <rect x="38" y="396" width="1004" height="88" rx="10" fill="#0f172a"/>
+  <text x="58" y="422" class="t bt" style="fill:#fcd34d">为什么绝不能混为一类</text>
+  <text x="58" y="444" class="t bs" style="fill:#cbd5e1">• 知识（skill）靠文档就能传，纪律（playbook 的顺序与停止条件）必须靠带门协议锁死。两者混写，就既无可读顺序、又无单一维护源。</text>
+  <text x="58" y="466" class="t bs" style="fill:#6ee7b7">• 60 比 22 反映复用方向：新增第 61 个能力几乎不用加 playbook；遇到 22 份外的复杂任务也不必盲增流程，直接走 figure-it-out 现场生成。</text>
 </svg>

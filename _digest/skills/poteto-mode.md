@@ -6,7 +6,7 @@
 
 ## 一句话
 
-`poteto-mode` 是一整套工作风格的入口，不是一个流程：它把"严谨、少写、验证过"拆成 24 条 principle 和 22 个 playbook（plugin 0.15.25 的计数）、一套 subagent 默认值、一份回复文体，再用一张触发表接到具体请求上。
+`poteto-mode` 是一整套工作风格的入口，不是一个流程：它把"严谨、少写、验证过"拆成 24 条 principle 和 22 个 playbook（plugin `0.15.51` 的计数）、一套 subagent 默认值、一份回复文体，再用一张触发表接到具体请求上。
 
 ## 它解决什么
 
@@ -35,7 +35,7 @@
 
 ### 3. **Playbooks** 逐字进 todo
 
-22 个 playbook 各是一份步骤表。匹配到之后，先把步骤原样复制进 todo list，再写任务特有的 todo；不做的步骤留着，标 `skip: <reason>`。没有合适的 playbook 时走 `figure-it-out` 设计一份一次性的；项目级、多天的持续工作也走 `figure-it-out`。原样复制和三层兜底的细节见 [mode 与 playbook](../system/mode-and-playbooks.md)。
+22 个 playbook 各是一份步骤表。匹配到之后，先把步骤原样复制进 todo list，再写任务特有的 todo，禁止概括偷步（当前源码已移除旧版通用跳过口；仅 `feature` 第 3 步不适用维度留 `n/a: <reason>`，第 4 步明文 `no skip-with-reason escape`）。没有合适的 playbook 时走 `figure-it-out` 设计一份一次性的；项目级、多天的持续工作也走 `figure-it-out`。原样复制和兜底的细节见 [mode 与 playbook](../system/mode-and-playbooks.md)。
 
 ### 4. **Autonomy** 默认放行，只为不可逆动作停
 
@@ -45,7 +45,7 @@
 
 ### 5. **Subagents** 是契约，不是建议
 
-这一节给每条派发定默认值：后台运行、agent 模式（只读会剥掉 MCP）、给文件指针而不内联内容、按角色指定模型。模型从角色行或默认值起步，再按任务调：最难或最微妙的升一档，判断类降一档，例行工作降两档以上；只有 CI 或主干红了、有人正被堵住时才用 fast；验证是例外，固定用 `swarm workers` 的模型与速度。父 agent 拥有每个 subagent 的产出，自己看 diff、自己写摘要，不转述。
+这一节给每条派发定默认值：后台运行、agent 模式（只读会剥掉 MCP）、给文件指针而不内联内容、按角色指定模型。模型从角色行或默认值起步，再按任务调：最难或最微妙的升一档（封顶 `xhigh`，无 `max`），判断类降一档，例行工作降两档以上；Opus 5.5 始终使用 `-fast` slug，Fable 5.2 与 Gemini 4 Neon 没有 fast slug；Fable 5.2 在面板外仅用户点名或连续两次 Opus 5.5 xhigh 失败后才允许使用；验证固定用 `swarm workers` 模型。父 agent 拥有每个 subagent 的产出，自己看 diff、自己写摘要，不转述。
 
 有两处边界值得单记。带 `subagent_type` 的 skill 不被 `poteto-agent` 覆盖。默认派新 subagent 并给它合并后的范围，只有新工作确实依赖旧 agent 里的状态（本地 checkout、未提交改动、还在跑的进程）时才续用。kickoff 的形状见 [Subagent 与 kickoff](../patterns/subagent-topology.md)。
 
@@ -71,7 +71,7 @@
 
 - **上游**：人输入 `/poteto-mode` 或把它设成 Custom Mode；`poteto-help` 把它作为多数问题的默认答案。
 - **下游**：22 个 playbook；24 个 principle skill；被点名的 `how`、`why`、`architect`、`arena`、`swarm`、`interrogate`、`reflect`、`unslop`、`technical-writing`、`no-comments`、`benchmark-checklist`、`show-me-your-work`、`figure-it-out`；需要开 PR 的 playbook 最后都走 `opening-a-pr`。
-- **共享**：`setup-pstack` 写出的角色模型文件；`poteto-agent` 的 subagent 定义；`scripts/` 下的 `watch-pr`、`orch`、`check-plan.mjs`、`worktree-audit.sh`；`references/bugbot-triage.md`。
+- **共享**：`setup-pstack` 写出的角色模型文件；`poteto-agent` 的 subagent 定义；`worker.md`；`scripts/` 下的 `watch-pr`、`worktree-audit.sh`、`bootstrap.ts`；`references/bugbot-triage.md`。
 - **外部**：`cursor-team-kit` 的 `deslop`、`control-cli`、`control-ui`；Cursor 内置的 `/loop` 与 `create-skill`。
 - **对照**：单点 skill 只负责一件事，mode 负责顺序、验收与收尾。
 
@@ -85,7 +85,7 @@
 
 ## 值得注意
 
-- **常驻成本高。** 整份 `SKILL.md`（0.15.25 时 161 行），加被选中的 playbook，再加被点名的 skill，是每次运行的固定开销；设成 Custom Mode 后每轮都付。
+- **常驻成本高。** 整份 `SKILL.md`（0.15.51 为 122 行），加被选中的 playbook，再加被点名的 skill，是每次运行的固定开销；设成 Custom Mode 后每轮都付。
 - **引用原则有事后贴标签的诱惑。** "读过本 session 的叶文件"是自我约束，无法被外部验证；写得越顺，越难分辨真的按原则决策还是补一句引用。
 - **两套并行的命名体系。** 24 条原则和 22 个 playbook 各自命名，靠人记。`poteto-help` 的表格在补这部分，但表格本身也要维护。
 - **默认 slug 是快照。** `claude-opus-5-5-xhigh-fast`、`claude-fable-5-2-high`、`gemini-4-neon-xhigh` 会随模型发布过时；源码没有版本映射。

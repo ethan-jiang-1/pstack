@@ -18,7 +18,7 @@
 skills/<name>/
 ├── SKILL.md
 ├── references/     # 按需加载的 prompt、模板、评分表
-├── playbooks/      # 只有 poteto-mode 有：23 个流程分支
+├── playbooks/      # 只有 poteto-mode 有：22 个流程分支
 └── scripts/        # 可执行工具
 ```
 
@@ -51,22 +51,23 @@ color: yellow
 正文没有固定模板，常见的有：
 
 - **编号步骤。** playbook 和大多数 skill 用编号步骤推进状态，步骤带完成条件与失败出口。例：`bug-fix` step 1 在 matching surface 上复现；`shipping` step 1 要独立 verdict；`babysit` step 1 先声明 mode。
-- **Phase 名。** `arena` 用 Phase A–F，`swarm` 用 Phase A–D，`reflect` 用编号 1–6；阶段名本身就是进度状态。
+- **Phase 名。** `arena` 用 Phase A–F，`swarm` 用 Phase A–D，`interrogate` 用 Frame / Fan out / Verify / Output；阶段名本身就是进度状态。
 - **规则表。** `unslop`、`typescript-best-practices`、`benchmark-checklist` 是规则表，不推进状态，只约束判断。`unslop` 的编号是稳定 id，删一条要留空号，别处会引用 "unslop rule 14"。
 - **`Reply:` 行。** 规定交付文本必须包含什么。`bug-fix` 要求 what was broken、root cause、fix、how you verified，并逐字粘贴失败到通过的输出。
 
 ## references
 
-| Skill | 按需材料 | 何时读 |
+| Skill | 按需材料（0.15.51 真实目录） | 何时读 |
 |---|---|---|
-| `architect` | `runner-prompt.md`、`rationale-template.md`、`design-red-flags.md` | 派设计候选、写理由、查红旗 |
-| `how` | `explainer-prompt.md`、`explorer-prompt.md` | 派探索者、解释者 |
-| `why` | `epistemics.md`、`investigator-prompt.md`、`source-playbook.md`、`sources/*.md`、`synthesizer-prompt.md` | 派 investigator、按源取证据、写置信度与综合 |
-| `interrogate` | `reviewer-prompt.md`、`rubric.md`、`code-quality-review.md`、`lead-judgment.md` | 派评审、综合结论 |
-| `reflect` | `judgment-reviewer.md`、`tooling-reviewer.md`、`divergent-reviewer.md`、`synthesizer.md` | 会话复盘 |
-| `no-comments` | `comment-sicko.md` | 派 Comment Sicko |
-| `create-verification-skill` | `feature-map-example/` | 生成 feature map |
-| `show-me-your-work` | `decision-log-template.tsv` | 建 decision trail |
+| `poteto-mode` | `bugbot-triage.md` | 审查与分诊 Bugbot 评论 |
+| `poteto-help` | `prompting.md`、`recipes.md` | 教用户写 prompt 或给常见任务配方 |
+| `no-comments` | `comment-sicko.md` | 派 Comment Sicko 审查注释 |
+| `create-verification-skill` | `feature-map-example/` | 生成项目本地 feature map |
+| `show-me-your-work` | `decision-log-template.tsv` | 初始化 decision trail 表头 |
+| `statechart` | `render.md` | 把 TLA+/Lean4 中间表示渲染为 Mermaid 与反例路径 |
+| `typescript-best-practices` | `patterns.md` | 深入 TypeScript 类型与边界模式 |
+
+（旧版 `architect`、`how`、`why`、`interrogate`、`reflect` 拆出的 `references/*.md` 在 0.15.51 已全部收拢或删除，协议直接收进各自精简后的 `SKILL.md`。）
 
 pointer 通常写成"读 `references/x.md`，把它逐字作为 prompt"，并说明触发条件。这比"详见"更强，因为模型知道何时该读、读了要做什么。
 
@@ -75,7 +76,8 @@ pointer 通常写成"读 `references/x.md`，把它逐字作为 prompt"，并说
 pstack 把一部分协议做成脚本，而不是散文：
 
 - `show-me-your-work/scripts/log.sh`：追加一行 TSV，处理表头、转义和公式注入。
-- `poteto-mode/scripts/watch-pr/`：GitHub PR 状态轮询。
+- `poteto-mode/scripts/watch-pr/`、`worktree-audit.sh`、`bootstrap.ts`：GitHub PR 队列监听、worktree 盘点审计与初始化。
+- `statechart/scripts/`：完整的 TypeScript 管道（`frontends` → `ir.ts` → `passes` → `backends`），直接解析 TLA+ 与 Lean 4 产出状态图与最短反例。
 
 脚本是可重跑的证据，对应 `build-the-lever` 原则：能让脚本每次同样执行的事，不要靠手。
 

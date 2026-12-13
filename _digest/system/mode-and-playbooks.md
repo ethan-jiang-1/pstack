@@ -2,7 +2,7 @@
 
 ## 一句话
 
-为什么 pstack 需要"流程"这个独立类别、`skip` 与 `figure-it-out` 各解决什么，见 [为什么会有 playbook 这个类别](../playbooks/why-playbooks.md)。
+为什么 pstack 需要"流程"这个独立类别、反概括步骤锁与 `figure-it-out` 各解决什么，见 [为什么会有 playbook 这个类别](../playbooks/why-playbooks.md)。
 
 `poteto-mode` 同时是路由器和执行者：它读请求，匹配 22 个 playbook 之一，把步骤逐字复制进 todo，再按步骤调用其他 skill 和 subagent。流程由 playbook 决定，不由模型的临场发挥决定。
 
@@ -11,7 +11,7 @@
 ![一次 mode 运行](../figures/mode-routing.svg)
 
 1. **读请求。** 识别任务类型、要交付的产物、以及用户已经说出的验收方式（"repro first"、"land the stack"、"pixel exact"）。
-2. **匹配 playbook。** 从 23 个里选一个。匹配依据是请求里的信号，不是关键词表。
+2. **匹配 playbook。** 从 22 个里选一个。匹配依据是请求里的信号，不是关键词表。
 3. **复制步骤。** 打开 `playbooks/<title>.md`，把步骤逐字放进 todo list 的最前面，然后才写任务特有的 todo。
 4. **执行。** 每个步骤可能调用解释类 skill、设计类 skill、验证类 skill，或派 subagent。
 5. **收口。** 需要开 PR 的 playbook 以 `Opening a PR` 结束；回复按 mode 的 **Writing the reply** 与 `unslop` 写。
@@ -19,7 +19,7 @@
 ### 为什么步骤要逐字复制
 
 - **防转述漂移。** 模型概括步骤时会丢条件。"reproduce it yourself" 被概括成 "reproduce it"，责任主体就没了。
-- **让跳过可见。** 不做的步骤不能删，要留 `skip: <reason>`。同理，不适用的维度写 `n/a: <reason>`。这让"没做"和"忘了"可区分。
+- **防概括偷步与留痕收紧。** 当前源码（0.15.51）已取消旧版通用的跳过口，`feature` 第 4 步甚至明文要求 "no skip-with-reason escape"；仅在 `feature` 第 3 步四个 throughput checkpoint 中，对确实不适用的维度保留该项并写 `n/a: <reason>`。
 - **让进度可审计。** todo list 是最便宜的状态记录；用户扫一眼就知道现在在第几步。
 
 ## 22 个 playbook
@@ -40,7 +40,7 @@ playbook 的约束不是结尾一句"请谨慎"，而是步骤内的可检查条
 - **Bug fix step 2**：存活的机制有运行时证据；继续二分，不猜。
 - **Shipping step 1**：每个 PR 由没写这份代码的 verifier 独立验证，`PASS` 或 `PASS+NOTES` 才算数；绿 CI 和 bot approval 都不是 verdict。
 - **Shipping step 2**：默认只落地从最低未合并 PR 向上的 contiguous verified run；遇到第一个没有 `PASS` 或 `PASS+NOTES` 的就停。独立 PR 不包含也不依赖下面那段代码时，先拿新 verdict 再单独落地。
-- **Babysit step 1**：先声明 `drive`、`background`、`threads-only` 或 `check`，再轮询；未声明默认 `drive`，但小 PR 或 docs-only 默认 `check`。
+- **Babysit step 1**：先声明 `drive`、`threads-only` 或 `check`，再轮询；绝不 rebase、retarget、force-push 或自动合并。
 - **Feature step 3**：写 throughput checkpoint（阻塞步骤、可并行工作流、共享可变状态、最小安全拆解），不适用也要留 `n/a`。
 - **Benchmark**：正式报告走 `benchmark-checklist` 的七问；用户只要 ballpark 时至少答第 4、7 问，并说明只有一次运行。
 

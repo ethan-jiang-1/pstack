@@ -1,70 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="请求如何经过 mode 进入 playbook">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="一次 poteto-mode 运行：显式匹配 22 份 playbook、步骤逐字进 todo 与门禁收口">
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    <marker id="mr-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="mr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#6d28d9"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 12px; fill: #475569; }
-      .side { font-size: 12px; fill: #7c3aed; }
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .tag { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="600" fill="#ffffff"/>
-  <text x="480" y="40" text-anchor="middle" class="t h">一次 mode 运行</text>
-  <text x="480" y="64" text-anchor="middle" class="t s">选择与执行不换手：选完 playbook，步骤立刻变成 todo</text>
 
-  <rect x="330" y="86" width="300" height="46" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <text x="480" y="114" text-anchor="middle" class="t bt">一句请求</text>
+  <rect width="1080" height="560" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
 
-  <rect x="330" y="152" width="300" height="52" rx="10" fill="#dbeafe" stroke="#bfdbfe"/>
-  <text x="480" y="174" text-anchor="middle" class="t bt">poteto-mode</text>
-  <text x="480" y="194" text-anchor="middle" class="t bs">读请求，匹配 23 个 playbook 之一</text>
+  <text x="42" y="52" class="t h">一次 poteto-mode 运行：选路与执行不换手，步骤逐字落盘为状态机</text>
+  <text x="42" y="74" class="t sub">路由器同时是执行者；每个阶段由步骤内的硬 gate 守门，没有合适题型时走 figure-it-out 现场设计</text>
 
-  <rect x="330" y="224" width="300" height="52" rx="10" fill="#dcfce7" stroke="#bbf7d0"/>
-  <text x="480" y="246" text-anchor="middle" class="t bt">playbook 文件</text>
-  <text x="480" y="266" text-anchor="middle" class="t bs">步骤 · 门 · 失败出口 · Reply</text>
+  <!-- Central Spine (x=320..730) -->
+  <!-- 1. Request -->
+  <rect x="330" y="96" width="380" height="48" rx="9" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="520" y="117" text-anchor="middle" class="t bt">1. 用户请求 + /poteto-mode</text>
+  <text x="520" y="134" text-anchor="middle" class="t bs">首轮先复述目标与最小改动，再匹配流程</text>
 
-  <rect x="330" y="296" width="300" height="52" rx="10" fill="#fef3c7" stroke="#fde68a"/>
-  <text x="480" y="318" text-anchor="middle" class="t bt">todo list</text>
-  <text x="480" y="338" text-anchor="middle" class="t bs">步骤逐字复制 · 跳过留 skip: 原因</text>
+  <line x1="520" y1="144" x2="520" y2="164" stroke="#334155" stroke-width="1.6" marker-end="url(#mr-d)"/>
 
-  <rect x="330" y="368" width="300" height="52" rx="10" fill="#ede9fe" stroke="#ddd6fe"/>
-  <text x="480" y="390" text-anchor="middle" class="t bt">执行</text>
-  <text x="480" y="410" text-anchor="middle" class="t bs">按步骤调用 skill / 派 subagent</text>
+  <!-- 2. Match Playbook -->
+  <rect x="330" y="168" width="380" height="52" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="520" y="190" text-anchor="middle" class="t bt" style="fill:#1d4ed8">2. 匹配 22 份 playbook 之一</text>
+  <text x="520" y="209" text-anchor="middle" class="t bs">按“拿到什么证据算完”匹配，不是按前后端领域</text>
 
-  <rect x="330" y="440" width="300" height="52" rx="10" fill="#fee2e2" stroke="#fecaca"/>
-  <text x="480" y="462" text-anchor="middle" class="t bt">证据</text>
-  <text x="480" y="482" text-anchor="middle" class="t bs">真实表面 · 独立 verdict · 测量方法</text>
+  <line x1="520" y1="220" x2="520" y2="240" stroke="#334155" stroke-width="1.6" marker-end="url(#mr-d)"/>
 
-  <rect x="330" y="512" width="300" height="52" rx="10" fill="#e2e8f0" stroke="#cbd5e1"/>
-  <text x="480" y="534" text-anchor="middle" class="t bt">回复 / PR / 轨迹</text>
-  <text x="480" y="554" text-anchor="middle" class="t bs">unslop · technical-writing · show-me-your-work</text>
+  <!-- 3. Verbatim Todo Lock -->
+  <rect x="330" y="244" width="380" height="54" rx="9" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="520" y="266" text-anchor="middle" class="t bt" style="fill:#92400e">3. 步骤逐字复制进 Todo List（禁止概括）</text>
+  <text x="520" y="285" text-anchor="middle" class="t bs">开工前暴露路线；feature 维度不适用留 n/a，无通用 skip</text>
 
-  <line x1="480" y1="132" x2="480" y2="152" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="480" y1="204" x2="480" y2="224" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="480" y1="276" x2="480" y2="296" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="480" y1="348" x2="480" y2="368" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="480" y1="420" x2="480" y2="440" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="480" y1="492" x2="480" y2="512" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="520" y1="298" x2="520" y2="318" stroke="#334155" stroke-width="1.6" marker-end="url(#mr-d)"/>
 
-  <!-- side annotations -->
-  <rect x="680" y="152" width="220" height="70" rx="10" fill="#faf5ff" stroke="#e9d5ff"/>
-  <text x="696" y="176" class="t side">没有窄 playbook 能覆盖？</text>
-  <text x="696" y="196" class="t bs">→ figure-it-out</text>
-  <text x="696" y="212" class="t bs">→ Orchestrate（持续 program）</text>
+  <!-- 4. Execute Steps -->
+  <rect x="330" y="322" width="380" height="54" rx="9" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="520" y="344" text-anchor="middle" class="t bt" style="fill:#6d28d9">4. 按步骤调用叶子 skill 与派 subagent</text>
+  <text x="520" y="363" text-anchor="middle" class="t bs">默认 poteto-agent + fresh；每步带完成条件与失败出口</text>
 
-  <rect x="60" y="296" width="220" height="70" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="76" y="320" class="t bs">todo 是最便宜的状态机</text>
-  <text x="76" y="340" class="t bs">跳过与遗忘因此可区分</text>
+  <line x1="520" y1="376" x2="520" y2="396" stroke="#334155" stroke-width="1.6" marker-end="url(#mr-d)"/>
 
-  <rect x="60" y="368" width="220" height="70" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="76" y="392" class="t bs">每个 spawn 按角色选模型</text>
-  <text x="76" y="412" class="t bs">验证者不是实现者</text>
+  <!-- 5. Evidence Gate -->
+  <rect x="330" y="400" width="380" height="54" rx="9" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="520" y="422" text-anchor="middle" class="t bt" style="fill:#991b1b">5. 证据门禁（真实表面 · 非作者 verdict · 七问）</text>
+  <text x="520" y="441" text-anchor="middle" class="t bs">不达标走失败出口或重跑，绝不靠“测试绿了”过关</text>
 
-  <rect x="680" y="440" width="220" height="70" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="696" y="464" class="t bs">"测试绿了" 不是完成</text>
-  <text x="696" y="484" class="t bs">见验证与 verdict</text>
+  <line x1="520" y1="454" x2="520" y2="474" stroke="#334155" stroke-width="1.6" marker-end="url(#mr-d)"/>
+
+  <!-- 6. Delivery -->
+  <rect x="330" y="478" width="380" height="48" rx="9" fill="#0f172a"/>
+  <text x="520" y="499" text-anchor="middle" class="t bt" style="font-size:12.5px;fill:#ffffff">6. 交付收口：Opening a PR（7 份）或 Reply / 循环停机条件</text>
+  <text x="520" y="516" text-anchor="middle" class="t bs" style="fill:#cbd5e1">unslop · technical-writing · 长任务附 show-me-your-work</text>
+
+  <!-- Left Annotations -->
+  <rect x="38" y="168" width="262" height="128" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="54" y="192" class="t tag" style="fill:#1d4ed8">为什么不拆成独立 Router Agent？</text>
+  <text x="54" y="213" class="t bs">• 选完流程直接由同一对话执行，</text>
+  <text x="54" y="230" class="t bs">  避免“路由完交给别人就忘掉约束”。</text>
+  <text x="54" y="252" class="t bs">• 22 份 playbook 是缓存，不是笼子；</text>
+  <text x="54" y="269" class="t bs">  todo 是最便宜的可审计状态机。</text>
+
+  <rect x="38" y="322" width="262" height="132" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="54" y="346" class="t tag" style="fill:#92400e">每步里的硬控制点</text>
+  <text x="54" y="367" class="t bs">• 按 9 行 role line 选模型与档位</text>
+  <text x="54" y="385" class="t bs">• 引用 principle 必须先读过 leaf，</text>
+  <text x="54" y="401" class="t bs">  并在回复里写清改变了哪个决定</text>
+  <text x="54" y="421" class="t bs">• Always pause 不可逆写入永停</text>
+  <text x="54" y="439" class="t bs">• 缺工具按 Harness 一节降级替换</text>
+
+  <!-- Right Escape Hatch -->
+  <line x1="710" y1="194" x2="742" y2="194" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#mr-p)"/>
+  <rect x="748" y="150" width="294" height="150" rx="11" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="764" y="174" class="t bt" style="fill:#5b21b6">逃生口：figure-it-out</text>
+  <text x="764" y="196" class="t bs">触发条件（即使 Feature 勉强能套）：</text>
+  <text x="764" y="215" class="t bs">• 跨切面大迁移 / 多部分宏大改动</text>
+  <text x="764" y="233" class="t bs">• 用户离开后需审计的长期 standing program</text>
+  <text x="764" y="251" class="t bs">• 22 份均未覆盖的一次性复杂工作</text>
+  <text x="764" y="274" class="t tag" style="fill:#6d28d9">→ 现场设计一份一次性 rigor playbook，</text>
+  <text x="764" y="290" class="t tag" style="fill:#6d28d9">   用完即丢，不沉淀垃圾 skill</text>
+
+  <!-- Right Bottom Cost Callout -->
+  <rect x="748" y="330" width="294" height="196" rx="11" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
+  <text x="764" y="354" class="t tag" style="fill:#991b1b">⚠ 这条主线的真实代价</text>
+  <text x="764" y="378" class="t bs" style="fill:#7f1d1d">1. 静默失效：忘了敲 /poteto-mode</text>
+  <text x="764" y="395" class="t bs" style="fill:#7f1d1d">   没有任何报错，门禁全不生效。</text>
+  <text x="764" y="418" class="t bs" style="fill:#7f1d1d">2. 选错放大：mode 不做交互澄清，</text>
+  <text x="764" y="435" class="t bs" style="fill:#7f1d1d">   长流程中段才发现选错 playbook 很贵。</text>
+  <text x="764" y="458" class="t bs" style="fill:#7f1d1d">3. 无编译器校验：逐字复制靠纪律，</text>
+  <text x="764" y="475" class="t bs" style="fill:#7f1d1d">   没有脚本核对 todo 与源码正文一致。</text>
+  <text x="764" y="502" class="t tag" style="fill:#047857">✓ 小而可逆单文件改动请直接绕开 mode</text>
 </svg>

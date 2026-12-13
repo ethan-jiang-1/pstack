@@ -1,79 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="四种证据各堵一个洞">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 540" width="1080" height="540" role="img" aria-label="五种外部验证装置各堵一个失真漏洞">
   <defs>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 11.5px; fill: #475569; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #334155; }
-      .lb { font-size: 11px; font-weight: 700; }
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .bt { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .tag { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="560" fill="#ffffff"/>
-  <text x="480" y="38" text-anchor="middle" class="t h">四种证据各堵一个洞</text>
-  <text x="480" y="62" text-anchor="middle" class="t s">它们不能互相替代，因为各自防的是不同的失真</text>
 
-  <!-- four columns -->
-  <g>
-    <rect x="40" y="84" width="205" height="290" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-    <text x="56" y="112" class="t bt">tdd</text>
-    <text x="56" y="132" class="t mono">red-green</text>
-    <line x1="56" y1="144" x2="229" y2="144" stroke="#bfdbfe"/>
-    <text x="56" y="168" class="t lb" style="fill:#15803d">证明</text>
-    <text x="56" y="190" class="t bs">这条行为有检查</text>
-    <text x="56" y="208" class="t bs">且检查真的会失败</text>
-    <text x="56" y="240" class="t lb" style="fill:#b91c1c">不证明</text>
-    <text x="56" y="262" class="t bs">检查写的是用户</text>
-    <text x="56" y="280" class="t bs">会感知的行为</text>
-    <text x="56" y="312" class="t bs" style="fill:#64748b">漏洞：测内部实现</text>
-  </g>
+  <rect width="1080" height="540" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="508" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
 
-  <g>
-    <rect x="261" y="84" width="205" height="290" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
-    <text x="277" y="112" class="t bt">prove-it-works</text>
-    <text x="277" y="132" class="t mono">真实产物</text>
-    <line x1="277" y1="144" x2="450" y2="144" stroke="#bbf7d0"/>
-    <text x="277" y="168" class="t lb" style="fill:#15803d">证明</text>
-    <text x="277" y="190" class="t bs">这条路径在真实</text>
-    <text x="277" y="208" class="t bs">表面上跑通了</text>
-    <text x="277" y="240" class="t lb" style="fill:#b91c1c">不证明</text>
-    <text x="277" y="262" class="t bs">其他路径没坏</text>
-    <text x="277" y="312" class="t bs" style="fill:#64748b">漏洞：相邻路径</text>
-  </g>
+  <text x="42" y="52" class="t h">五种外部验证装置：把判断权从“无摩擦自述”挪到外部锚点</text>
+  <text x="42" y="74" class="t sub">Agent 的叙述可以在结果不成立时依然通顺——前四种验产物，第五种审过程，各自堵死一类无法互相替代的失真</text>
 
-  <g>
-    <rect x="482" y="84" width="205" height="290" rx="10" fill="#fffbeb" stroke="#fde68a"/>
-    <text x="498" y="112" class="t bt">benchmark-checklist</text>
-    <text x="498" y="132" class="t mono">七问</text>
-    <line x1="498" y1="144" x2="671" y2="144" stroke="#fde68a"/>
-    <text x="498" y="168" class="t lb" style="fill:#15803d">证明</text>
-    <text x="498" y="190" class="t bs">这个数字可信</text>
-    <text x="498" y="208" class="t bs">且说明它测的是什么</text>
-    <text x="498" y="240" class="t lb" style="fill:#b91c1c">不证明</text>
-    <text x="498" y="262" class="t bs">这个数字值得优化</text>
-    <text x="498" y="312" class="t bs" style="fill:#64748b">漏洞：优化错指标</text>
-  </g>
+  <!-- 4 Artifact Devices -->
+  <rect x="38" y="96" width="238" height="260" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+  <rect x="38" y="96" width="238" height="44" rx="11" fill="#eff6ff"/>
+  <rect x="38" y="128" width="238" height="12" fill="#eff6ff"/>
+  <text x="54" y="116" class="t bt" style="fill:#1d4ed8">1. tdd（先红后绿）</text>
+  <text x="54" y="132" class="t bs">拿走“我觉得它能跑”</text>
+  <text x="54" y="162" class="t tag" style="fill:#047857">✓ 证明</text>
+  <text x="54" y="180" class="t bs">存在可执行检查，且修改前</text>
+  <text x="54" y="196" class="t bs">真的因预期原因失败过</text>
+  <text x="54" y="226" class="t tag" style="fill:#b91c1c">✗ 不证明</text>
+  <text x="54" y="244" class="t bs">测的是用户可观察行为，</text>
+  <text x="54" y="260" class="t bs">而非脆弱 mock / 内部实现</text>
+  <rect x="52" y="286" width="210" height="56" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="64" y="306" class="t tag" style="fill:#334155">堵住的洞</text>
+  <text x="64" y="324" class="t bs">永真断言、未复现就乱改</text>
 
-  <g>
-    <rect x="703" y="84" width="217" height="290" rx="10" fill="#faf5ff" stroke="#e9d5ff"/>
-    <text x="719" y="112" class="t bt">shipping verdict</text>
-    <text x="719" y="132" class="t mono">非作者 + patch-id</text>
-    <line x1="719" y1="144" x2="904" y2="144" stroke="#e9d5ff"/>
-    <text x="719" y="168" class="t lb" style="fill:#15803d">证明</text>
-    <text x="719" y="190" class="t bs">一个没写这代码</text>
-    <text x="719" y="208" class="t bs">的人独立跑过</text>
-    <text x="719" y="240" class="t lb" style="fill:#b91c1c">不证明</text>
-    <text x="719" y="262" class="t bs">部署后不会出问题</text>
-    <text x="719" y="312" class="t bs" style="fill:#64748b">漏洞：作者自证偏差</text>
-  </g>
+  <rect x="292" y="96" width="238" height="260" rx="11" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+  <rect x="292" y="96" width="238" height="44" rx="11" fill="#ecfdf5"/>
+  <rect x="292" y="128" width="238" height="12" fill="#ecfdf5"/>
+  <text x="308" y="116" class="t bt" style="fill:#065f46">2. prove-it-works</text>
+  <text x="308" y="132" class="t bs">拿走“测过类似路径”</text>
+  <text x="308" y="162" class="t tag" style="fill:#047857">✓ 证明</text>
+  <text x="308" y="180" class="t bs">改动在真实表面（UI/CLI/</text>
+  <text x="308" y="196" class="t bs">DB）跑通并留下可查产物</text>
+  <text x="308" y="226" class="t tag" style="fill:#b91c1c">✗ 不证明</text>
+  <text x="308" y="244" class="t bs">相邻路径没坏、或作者</text>
+  <text x="308" y="260" class="t bs">没有只挑顺手入口测试</text>
+  <rect x="306" y="286" width="210" height="56" rx="7" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="318" y="306" class="t tag" style="fill:#065f46">堵住的洞</text>
+  <text x="318" y="324" class="t bs">“能编译 / mock 绿但页面挂”</text>
 
-  <!-- why not replaceable -->
-  <rect x="40" y="396" width="880" height="76" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="64" y="424" class="t bt">为什么不能只留一种</text>
-  <text x="64" y="448" class="t bs">只有 red-green，会写出测内部实现的假测试；只有真实产物，会漏掉相邻路径；只有性能数字，会优化一个根本不重要的指标。</text>
+  <rect x="546" y="96" width="240" height="260" rx="11" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4"/>
+  <rect x="546" y="96" width="240" height="44" rx="11" fill="#fffbeb"/>
+  <rect x="546" y="128" width="240" height="12" fill="#fffbeb"/>
+  <text x="562" y="116" class="t bt" style="fill:#92400e">3. benchmark-checklist</text>
+  <text x="562" y="132" class="t bs">拿走“大概快了 30%”</text>
+  <text x="562" y="162" class="t tag" style="fill:#047857">✓ 证明</text>
+  <text x="562" y="180" class="t bs">定位了限制因素、生产调优、</text>
+  <text x="562" y="196" class="t bs">未破物理上限且交替复现</text>
+  <text x="562" y="226" class="t tag" style="fill:#b91c1c">✗ 不证明</text>
+  <text x="562" y="244" class="t bs">这个指标值得优先优化</text>
+  <text x="562" y="260" class="t bs">（答不出限在哪=inconclusive）</text>
+  <rect x="560" y="286" width="212" height="56" rx="7" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="572" y="306" class="t tag" style="fill:#92400e">堵住的洞</text>
+  <text x="572" y="324" class="t bs">伪加速、死代码计时、比配置</text>
 
-  <rect x="40" y="486" width="880" height="56" rx="12" fill="#fef2f2" stroke="#fecaca"/>
-  <text x="64" y="510" class="t bt">绿 CI 与 bot approve 都不是 verdict</text>
-  <text x="64" y="530" class="t bs">它们没有像用户那样把功能跑一遍。源码：每个 PR 的 PASS / PASS+NOTES 必须来自没写这份代码的 agent。</text>
+  <rect x="802" y="96" width="240" height="260" rx="11" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <rect x="802" y="96" width="240" height="44" rx="11" fill="#f5f3ff"/>
+  <rect x="802" y="128" width="240" height="12" fill="#f5f3ff"/>
+  <text x="818" y="116" class="t bt" style="fill:#6d28d9">4. shipping verdict</text>
+  <text x="818" y="132" class="t bs">拿走“我自己验过了”</text>
+  <text x="818" y="162" class="t tag" style="fill:#047857">✓ 证明</text>
+  <text x="818" y="180" class="t bs">没写代码的 verifier 实跑给</text>
+  <text x="818" y="196" class="t bs">PASS + patch-id 覆盖现 head</text>
+  <text x="818" y="226" class="t tag" style="fill:#b91c1c">✗ 不证明</text>
+  <text x="818" y="244" class="t bs">部署后线上无漂移；且单模型</text>
+  <text x="818" y="260" class="t bs">时不保证消除同家族盲点</text>
+  <rect x="816" y="286" width="212" height="56" rx="7" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="828" y="306" class="t tag" style="fill:#6d28d9">堵住的洞</text>
+  <text x="828" y="324" class="t bs">作者盲区、夹带未验底座 PR</text>
+
+  <!-- 5th Device: Process Audit (Horizontal span underneath) -->
+  <rect x="38" y="374" width="1004" height="66" rx="10" fill="#0f172a"/>
+  <rect x="54" y="388" width="110" height="20" rx="5" fill="#10b981"/>
+  <text x="109" y="402" text-anchor="middle" class="t tag" style="fill:#0f172a">5. 过程审计层</text>
+  <text x="176" y="403" class="t bt" style="fill:#ffffff">show-me-your-work（只追加 decisions.tsv + transcript 核对 + 异厂商模型 Attention 复查）</text>
+  <text x="54" y="426" class="t bs" style="fill:#cbd5e1">堵住“长任务中途偷偷跳步、放宽谓词或伪造证据”——新 run 写 phase=start 标界，错行只追加 supersede，绝不篡改历史。</text>
+
+  <!-- Bottom Hard Rule -->
+  <rect x="38" y="456" width="1004" height="52" rx="9" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="56" y="478" class="t bt" style="fill:#991b1b">硬底线：绿 CI 与 bot approval 都不是 verdict（两者均未像真实用户那样驱动功能）。</text>
+  <text x="56" y="497" class="t bs" style="fill:#7f1d1d">配套边界：测试摸不到的竞态/重试不变量交给形式验证（TLA+/Lean4 + statechart）；部署与线上监控在 pstack 范围之外。</text>
 </svg>

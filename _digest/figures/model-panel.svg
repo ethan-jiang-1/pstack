@@ -1,78 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="role line、角色与预算">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 580" width="1080" height="580" role="img" aria-label="pstack 0.15.51 角色行、默认模型面板与预算规则">
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    <marker id="mp-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 11.5px; fill: #475569; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .code { font-size: 10.5px; fill: #1e293b; }
+      .tag { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="560" fill="#ffffff"/>
-  <text x="480" y="40" text-anchor="middle" class="t h">role line 与模型设置</text>
-  <text x="480" y="64" text-anchor="middle" class="t s">角色比模型名稳定；预算是一根全局旋钮；降级必须同家族并自报</text>
 
-  <!-- settings file -->
-  <rect x="40" y="84" width="880" height="86" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="60" y="110" class="t bt">设置文件</text>
-  <text x="60" y="132" class="t mono">Cursor: ~/.cursor/rules/pstack-models.mdc</text>
-  <text x="60" y="152" class="t mono">其他: ~/.agents/pstack-models.md</text>
-  <text x="470" y="110" class="t bt"># budget: large (xhigh)</text>
-  <text x="470" y="132" class="t mono">judgment and prose: claude-opus-5-5-xhigh</text>
-  <text x="470" y="152" class="t mono">feature, refactoring: grok-4.7-xhigh-fast</text>
+  <rect width="1080" height="580" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="548" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
 
-  <!-- roles -->
-  <rect x="40" y="200" width="270" height="126" rx="10" fill="#dbeafe" stroke="#bfdbfe"/>
-  <text x="58" y="226" class="t bt">代码角色</text>
-  <text x="58" y="248" class="t bs">feature · refactoring · bug-fix</text>
-  <text x="58" y="268" class="t bs">perf-issue · hillclimb · swarm workers</text>
-  <text x="58" y="296" class="t mono">默认 grok-4.7-xhigh-fast</text>
-  <text x="58" y="314" class="t bs">快、便宜、适合边界清晰的实现</text>
+  <text x="42" y="52" class="t h">role line 与模型面板（0.15.51 · # defaults: 3）：Opus-first 打底，多样性留给面板</text>
+  <text x="42" y="74" class="t sub">角色比模型 slug 稳定；预算只动推理档位不动家族；降级严禁跨家族以保住面板独立性</text>
 
-  <rect x="330" y="200" width="270" height="126" rx="10" fill="#dcfce7" stroke="#bbf7d0"/>
-  <text x="348" y="226" class="t bt">判断与文字角色</text>
-  <text x="348" y="248" class="t bs">judgment and prose · hardest tasks</text>
-  <text x="348" y="268" class="t bs">why synthesizer · how explainer</text>
-  <text x="348" y="296" class="t mono">默认 claude-opus-5-5-xhigh</text>
-  <text x="348" y="314" class="t bs">跨切面设计、并发、微妙算法、解释</text>
+  <!-- Config File Header -->
+  <rect x="38" y="94" width="1004" height="68" rx="10" fill="#0f172a"/>
+  <text x="56" y="118" class="t tag" style="fill:#93c5fd">全局设置文件（按 Harness 落盘，# defaults: 3 标记自动迁移旧版 grok / unlimited / 退役角色）</text>
+  <text x="56" y="139" class="mono" style="font-size:11px;fill:#f8fafc">Cursor: ~/.cursor/rules/pstack-models.mdc   ·   Claude Code: ~/.claude/rules/pstack-models.md   ·   其他: ~/.agents/pstack-models.md</text>
+  <text x="56" y="155" class="t bs" style="fill:#cbd5e1">支持别名 auto / inherit-parent（跟随父模型并省略 model，spawn 切为 generalPurpose）；删行即回退 skill 默认</text>
 
-  <rect x="620" y="200" width="300" height="126" rx="10" fill="#ede9fe" stroke="#ddd6fe"/>
-  <text x="638" y="226" class="t bt">面板角色（列表）</text>
-  <text x="638" y="248" class="t bs">arena runners · architect runners</text>
-  <text x="638" y="268" class="t bs">interrogate reviewers · cross-judge pool</text>
-  <text x="638" y="296" class="t mono">默认 opus + grok</text>
-  <text x="638" y="314" class="t bs">列表长度 = fan-out 数量；多样性是收益来源</text>
+  <!-- 3 Role Groups (total 9 roles) -->
+  <!-- Group 1: 5 Core Opus-first Roles -->
+  <rect x="38" y="178" width="324" height="172" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+  <rect x="38" y="178" width="324" height="34" rx="11" fill="#eff6ff"/>
+  <rect x="38" y="200" width="324" height="12" fill="#eff6ff"/>
+  <text x="54" y="200" class="t bt" style="fill:#1d4ed8">代码 / 判断 / 文字（5 个单值角色）</text>
+  <text x="54" y="232" class="mono code">• feature, refactoring</text>
+  <text x="54" y="250" class="mono code">• bug-fix   ·   perf-issue</text>
+  <text x="54" y="268" class="mono code">• hillclimb ·   judgment and prose</text>
+  <rect x="54" y="282" width="292" height="54" rx="7" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="66" y="302" class="mono" style="font-size:11px;font-weight:700;fill:#1d4ed8">默认: claude-opus-5-5-xhigh-fast</text>
+  <text x="66" y="322" class="t bs">Opus 5.5 始终用 -fast；Fable 仅在用户点名或</text>
+  <text x="66" y="334" class="t bs">连续两次 Opus xhigh 失败后才允许在面板外运行</text>
 
-  <!-- spawn -->
-  <rect x="250" y="362" width="460" height="54" rx="10" fill="#fef3c7" stroke="#fde68a"/>
-  <text x="480" y="386" text-anchor="middle" class="t bt">每个 spawn 前二次调整</text>
-  <text x="480" y="404" text-anchor="middle" class="t bs">最难升一档 · 判断降一档 · 例行降两档 · 仅紧急用 fast</text>
+  <!-- Group 2: 1 Worker / Verification Role -->
+  <rect x="378" y="178" width="280" height="172" rx="11" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+  <rect x="378" y="178" width="280" height="34" rx="11" fill="#ecfdf5"/>
+  <rect x="378" y="200" width="280" height="12" fill="#ecfdf5"/>
+  <text x="394" y="200" class="t bt" style="fill:#065f46">并行与验证（1 个单值角色）</text>
+  <text x="394" y="234" class="mono code" font-weight="700">• swarm workers</text>
+  <text x="394" y="256" class="t bs">• 机械例行编辑的默认 worker</text>
+  <text x="394" y="274" class="t bs">• 验证（Verification）固定落在此角色</text>
+  <rect x="394" y="288" width="248" height="48" rx="7" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="406" y="308" class="mono" style="font-size:11px;font-weight:700;fill:#065f46">默认: claude-opus-5-5-high-fast</text>
+  <text x="406" y="326" class="t bs">比主力开发低一档，控成本且稳定</text>
 
-  <line x1="175" y1="326" x2="380" y2="362" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="465" y1="326" x2="465" y2="362" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="770" y1="326" x2="580" y2="362" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- Group 3: 3 Multi-Vendor Panel Roles -->
+  <rect x="674" y="178" width="368" height="172" rx="11" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <rect x="674" y="178" width="368" height="34" rx="11" fill="#f5f3ff"/>
+  <rect x="674" y="200" width="368" height="12" fill="#f5f3ff"/>
+  <text x="690" y="200" class="t bt" style="fill:#6d28d9">跨厂商多样性面板（3 个列表角色）</text>
+  <text x="690" y="232" class="mono code">• arena runners (长度 = fan-out 数量)</text>
+  <text x="690" y="250" class="mono code">• interrogate reviewers (同上)</text>
+  <text x="690" y="268" class="mono code">• arena cross-judge pool (只跑 1 个异厂商)</text>
+  <rect x="690" y="282" width="336" height="54" rx="7" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="702" y="301" class="mono" style="font-size:9.3px;font-weight:700;fill:#5b21b6">Fable 5.2 high · Opus 5.5 high-fast · Gemini 4 Neon xhigh</text>
+  <text x="702" y="320" class="t bs">judge 池默认 Opus + Gemini（Fable 算 Claude 厂商）；</text>
+  <text x="702" y="333" class="t bs">Fable 与 Gemini 均无 fast slug；面板席位保持所列档位</text>
 
-  <!-- budget ladder -->
-  <text x="40" y="456" class="t bt">预算阶梯</text>
-  <rect x="40" y="470" width="200" height="46" rx="8" fill="#fee2e2" stroke="#fecaca"/>
-  <text x="140" y="490" text-anchor="middle" class="t bs">unlimited → max</text>
-  <text x="140" y="507" text-anchor="middle" class="t s">Grok 最高仍到 xhigh</text>
+  <!-- Convergence to Per-Spawn Adjustment -->
+  <line x1="200" y1="350" x2="430" y2="378" stroke="#334155" stroke-width="1.5" marker-end="url(#mp-d)"/>
+  <line x1="518" y1="350" x2="518" y2="378" stroke="#334155" stroke-width="1.5" marker-end="url(#mp-d)"/>
+  <line x1="858" y1="350" x2="620" y2="378" stroke="#334155" stroke-width="1.5" marker-end="url(#mp-d)"/>
 
-  <rect x="256" y="470" width="200" height="46" rx="8" fill="#fef3c7" stroke="#fde68a"/>
-  <text x="356" y="490" text-anchor="middle" class="t bs">large → xhigh</text>
-  <text x="356" y="507" text-anchor="middle" class="t s">技能默认</text>
+  <rect x="140" y="382" width="800" height="54" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="540" y="405" text-anchor="middle" class="t bt" style="fill:#92400e">每次 Spawn 前二次微调与同家族降级链</text>
+  <text x="540" y="425" text-anchor="middle" class="t bs">最难升一档（封顶 xhigh，无 max）· 判断降一档 · 例行降两档 · 拒接 slug 永不复传，按「角色默认 → 技能回退 → 同家族最近档 → 省 model」自报降级</text>
 
-  <rect x="472" y="470" width="200" height="46" rx="8" fill="#dcfce7" stroke="#bbf7d0"/>
-  <text x="572" y="490" text-anchor="middle" class="t bs">medium → high</text>
-  <text x="572" y="507" text-anchor="middle" class="t s">判断类常用</text>
+  <!-- Budget Ladder (3 tiers only! No unlimited/max!) -->
+  <text x="42" y="464" class="t tag" style="fill:#334155">全局预算旋钮（仅三档，旧版 unlimited 已迁移至 large；阶梯 xhigh &gt; high &gt; medium &gt; low）</text>
 
-  <rect x="688" y="470" width="232" height="46" rx="8" fill="#dbeafe" stroke="#bfdbfe"/>
-  <text x="804" y="490" text-anchor="middle" class="t bs">small → medium</text>
-  <text x="804" y="507" text-anchor="middle" class="t s">例行任务</text>
+  <rect x="38" y="476" width="320" height="52" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="56" y="498" class="t bt" style="fill:#065f46">large（默认 · 保持原档位）</text>
+  <text x="56" y="516" class="mono code">xhigh 留 xhigh · high 留 high</text>
 
-  <text x="480" y="544" text-anchor="middle" class="t s">风险：默认 slug 是快照；角色是自由文本无校验；面板角色会把成本叠加</text>
+  <rect x="380" y="476" width="320" height="52" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="398" y="498" class="t bt" style="fill:#1d4ed8">medium（全局降 1 档）</text>
+  <text x="398" y="516" class="mono code">xhigh → high · high → medium</text>
+
+  <rect x="722" y="476" width="320" height="52" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="740" y="498" class="t bt" style="fill:#991b1b">small（全局降 2 档，触底留 low）</text>
+  <text x="740" y="516" class="mono code">xhigh → medium · high → low</text>
+
+  <text x="540" y="551" text-anchor="middle" class="t bs" style="fill:#64748b">⚠ 风险：角色名是自由文本无 schema 校验，拼错不会报错而静默退回默认；把面板全配成同一模型会静默失去独立信号。</text>
 </svg>

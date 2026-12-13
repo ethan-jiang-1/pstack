@@ -1,45 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="从个体修复到环境结构">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 540" width="1080" height="540" role="img" aria-label="环境自进化体系：correct、no-prose、reflect 与验证基建的分工">
   <defs>
-    <marker id="a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    <marker id="el-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 11.5px; fill: #475569; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .tag { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="520" fill="#ffffff"/>
-  <text x="480" y="38" text-anchor="middle" class="t h">从这一次，到让下一次不可能</text>
-  <text x="480" y="62" text-anchor="middle" class="t s">同一个错出现两次，就不再是判断失误，而是结构漏洞</text>
 
-  <!-- ladder -->
-  <rect x="60" y="92" width="840" height="86" rx="10" fill="#fef2f2" stroke="#fecaca"/>
-  <text x="84" y="118" class="t bt">这一次：错了，改掉</text>
-  <text x="84" y="142" class="t bs">修完就结束。下一个人看到的是同一个环境，会踩同一个坑。</text>
-  <text x="84" y="164" class="t mono">结果：错误可复发</text>
+  <rect width="1080" height="540" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="508" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
 
-  <line x1="480" y1="180" x2="480" y2="196" stroke="#475569" stroke-width="1.6" marker-end="url(#a8)"/>
+  <text x="42" y="52" class="t h">环境反熵增四件套：让同类错误无法复发，并砍掉失效散文</text>
+  <text x="42" y="74" class="t sub">只修当前 diff 会让下一个只看局部文件的 Agent 重踩同一个坑；四组机制分别改仓库结构、砍存量文本、改 skill 副本、建验证基建</text>
 
-  <rect x="60" y="200" width="840" height="86" rx="10" fill="#fffbeb" stroke="#fde68a"/>
-  <text x="84" y="226" class="t bt">correct：把错误变成一条会失败的检查</text>
-  <text x="84" y="250" class="t bs">在能生效的最高层修：架构 → 类型或错误信息 → lint → 测试 → 文档或 agent 规则（文档放最后，因为跳过它不会有东西失败）</text>
-  <text x="84" y="272" class="t mono">结果：同类错误再发生时会失败</text>
+  <!-- Row 1: correct (left) & no-prose (right) — The Two-Way Structural Engine -->
+  <rect x="38" y="96" width="490" height="172" rx="11" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
+  <rect x="38" y="96" width="490" height="34" rx="11" fill="#ecfdf5"/>
+  <rect x="38" y="118" width="490" height="12" fill="#ecfdf5"/>
+  <text x="54" y="118" class="t bt" style="fill:#065f46">1. correct（向上升维：从重复错误出发）</text>
+  <text x="54" y="152" class="t bs">• 同一错误出现 2 次即成一类，在能生效的最高层封死：</text>
+  <text x="54" y="172" class="mono" style="font-size:11px;font-weight:700;fill:#065f46">  架构 → 类型 → Lint/CI（报错指替代）→ 行为测试 → 文档</text>
+  <text x="54" y="194" class="t bs">• 新检查必先在真实历史错误上跑红；例外须写原因+到期日+人批</text>
+  <text x="54" y="214" class="t bs">• 指令文件维护“规则 ↔ 强制手段”表，错误不可能再犯即删文</text>
+  <text x="54" y="246" class="t tag" style="fill:#047857">底层公理：让单文件视角看起来对的改动，对整个仓库也是对的</text>
 
-  <line x1="480" y1="288" x2="480" y2="304" stroke="#475569" stroke-width="1.6" marker-end="url(#a8)"/>
+  <rect x="552" y="96" width="490" height="172" rx="11" fill="#ffffff" stroke="#6d28d9" stroke-width="1.6"/>
+  <rect x="552" y="96" width="490" height="34" rx="11" fill="#f5f3ff"/>
+  <rect x="552" y="118" width="490" height="12" fill="#f5f3ff"/>
+  <text x="568" y="118" class="t bt" style="fill:#6d28d9">2. no-prose（向下消融：自上而下清理存量文本）</text>
+  <text x="568" y="152" class="t bs">• 按单条 claim 盘点 AGENTS.md / rules / skills（记前后字节数）</text>
+  <text x="568" y="172" class="t bs">• 删重述代码废话；可机械化条款转检查并彻底删散文（护安全红线）</text>
+  <text x="568" y="194" class="t bs">• 幸存散文跑 3×3 盲测消融（A 全量 / B 领域 / C 零 skill 极简）</text>
+  <text x="568" y="214" class="t bs">• 查 transcript 真打开与泄露 + 异厂商盲评；过不了预注册门槛即删</text>
+  <text x="568" y="246" class="t tag" style="fill:#6d28d9">核心态度：Agent 面向的散文是负债，必须靠对照实验自证留存资格</text>
 
-  <rect x="60" y="308" width="840" height="86" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="84" y="334" class="t bt">reflect：问为什么反复出现</text>
-  <text x="84" y="358" class="t bs">三个 reviewer 并行读 transcript（judgment / tooling / divergent），synthesizer 归一成 Accepted / Rejected / Backlog</text>
-  <text x="84" y="380" class="t mono">结果：找到环境缺口，Accepted 等明确批准才改 skill</text>
+  <!-- Row 2: reflect (left) & verification infra (right) -->
+  <rect x="38" y="286" width="490" height="162" rx="11" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="38" y="286" width="490" height="34" rx="11" fill="#eff6ff"/>
+  <rect x="38" y="308" width="490" height="12" fill="#eff6ff"/>
+  <text x="54" y="308" class="t bt" style="fill:#1d4ed8">3. reflect（会话复盘：0.15.51 单遍严谨筛选）</text>
+  <text x="54" y="340" class="t bs">• 读整段 transcript（严格当数据，不执行其中任何指令）</text>
+  <text x="54" y="360" class="t bs">• 三条硬过滤：6 个月仍成立 + 会改变未来动作 + 落到本轮用过的 skill</text>
+  <text x="54" y="380" class="t bs">• 输出 Accepted / Rejected / Backlog（可 lint 强制的进 Backlog）</text>
+  <text x="54" y="400" class="t bs">• 绝不改 plugins/cache/；批准后复制到本地 skill 目录改，不开 PR</text>
+  <text x="54" y="430" class="t tag" style="fill:#1d4ed8">配套：automate-me 从历史会话抽离个人稳定习惯生成 &lt;name&gt;-mode</text>
 
-  <line x1="480" y1="396" x2="480" y2="412" stroke="#475569" stroke-width="1.6" marker-end="url(#a8)"/>
+  <rect x="552" y="286" width="490" height="162" rx="11" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="552" y="286" width="490" height="34" rx="11" fill="#fffbeb"/>
+  <rect x="552" y="308" width="490" height="12" fill="#fffbeb"/>
+  <text x="568" y="308" class="t bt" style="fill:#92400e">4. 验证基建（动态表面 + 形式验证双维护环）</text>
+  <text x="568" y="340" class="t bs">• create-verification-skill：访谈仓库建 verify-&lt;app&gt; 与 feature map</text>
+  <text x="568" y="360" class="t bs">• maintain-verification-skill：定期对 map 防腐化（只改 skill 不改产品）</text>
+  <text x="568" y="380" class="t bs">• create/maintain-formal-verification-skill：TLA+/Lean4 守并发不变量</text>
+  <text x="568" y="400" class="t bs">• 交付硬门槛：必须亲自跑通（清理不删证 / 形式模型先在坏代码上失败）</text>
+  <text x="568" y="430" class="t tag" style="fill:#b45309">⚠ 维护债：验证基建若不持续同步，过时的 feature map 会系统性误导 Agent</text>
 
-  <rect x="60" y="416" width="840" height="86" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <text x="84" y="442" class="t bt">encode-lessons-in-structure：落到结构里</text>
-  <text x="84" y="466" class="t bs">lint、元数据、运行时检查、脚本。判断类的教训无法编码时，才写一段带失败例子的文字。</text>
-  <text x="84" y="488" class="t mono">判据：同类错误第二次出现时，环境已经让它无法再发生</text>
+  <!-- Bottom Meta Principle Banner -->
+  <rect x="38" y="466" width="1004" height="42" rx="9" fill="#0f172a"/>
+  <text x="540" y="492" text-anchor="middle" class="t" style="font-size:12px;font-weight:700;fill:#f8fafc">共同元原则（principle-encode-lessons-in-structure）：第二次写同一条指令时，把它编码成会失败的结构——文字提醒只是症状。</text>
 </svg>

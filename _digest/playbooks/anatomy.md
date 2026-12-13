@@ -30,19 +30,20 @@ N. Run **Opening a PR**.   ← 只读或不再交付改动的流程以 Reply 结
 
 源码：[`playbooks/feature.md`](../../skills/poteto-mode/playbooks/feature.md)（`You own` + 步骤 + `Reply` 的典型形态）。
 
-## 三个例外
+## 四个例外
 
-骨架不是普适的，读之前要先认出这三种：
+骨架不是普适的，读之前要先认出这四种（22 份中其余 18 份同时具备 `You own` + `Reply`）：
 
 | Playbook | 缺什么 | 为什么 |
 |---|---|---|
 | `worktree-cleanup` | 无 `You own` | 只给审计与清理步骤，责任写在它的门里而不是开头 |
+| `autopilot-stack` | 无 `You own` | 作为 `autopilot-full` 的不自动合并变体，沿用其主体职责声明 |
 | `babysit` | 无 `Reply` 段 | 它是循环，交付面写在循环的停止条件里；它**有** `You own` |
 | `opening-a-pr` | 两者都没有 | 它不是一个流程，是别的 playbook 步骤里调用的**共享收尾片段** |
 
 `opening-a-pr` 这一条最容易误判：它在 `playbooks/` 里、有自己的文件，但**不由请求直接选择**。凡是"要开 PR 的工作"的最后一步都指向它。
 
-源码：[`playbooks/worktree-cleanup.md`](../../skills/poteto-mode/playbooks/worktree-cleanup.md)、[`playbooks/babysit.md`](../../skills/poteto-mode/playbooks/babysit.md)、[`playbooks/opening-a-pr.md`](../../skills/poteto-mode/playbooks/opening-a-pr.md)。
+源码：[`playbooks/worktree-cleanup.md`](../../skills/poteto-mode/playbooks/worktree-cleanup.md)、[`playbooks/autopilot-stack.md`](../../skills/poteto-mode/playbooks/autopilot-stack.md)、[`playbooks/babysit.md`](../../skills/poteto-mode/playbooks/babysit.md)、[`playbooks/opening-a-pr.md`](../../skills/poteto-mode/playbooks/opening-a-pr.md)。
 
 ## 步骤的语法
 
@@ -115,4 +116,4 @@ N. Run **Opening a PR**.   ← 只读或不再交付改动的流程以 Reply 结
 1. **`You own` 是责任声明，不是摘要。** 它存在的理由是 agent 默认会让责任在步骤之间扩散。
 2. **一步有四个位置，缺一个就退化成建议。** 尤其缺"失败出口"时，执行者会在第一个障碍前停下来问人。
 3. **gate 写在步骤里。** 从第一步读到最后一步会误判成操作手册，它其实是带检查点的承诺。
-4. **三个例外要先认出来。** 尤其 `opening-a-pr` 是片段，不是流程。
+4. **四个例外要先认出来。** 尤其 `opening-a-pr` 是片段，不是流程；`autopilot-stack` 继承自 `autopilot-full`。

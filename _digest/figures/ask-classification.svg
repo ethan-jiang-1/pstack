@@ -1,78 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-label="岔口的五类分类">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="岔口五类分类与授权边界决策树">
   <defs>
-    <marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    <marker id="ac-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="ac-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="ac-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#b91c1c"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
       .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 11.5px; fill: #475569; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
-      .q { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .tag { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="580" fill="#ffffff"/>
-  <text x="480" y="36" text-anchor="middle" class="t h">先分类，再决定要不要问</text>
-  <text x="480" y="60" text-anchor="middle" class="t s">不要问"要不要问人"，先问"这是哪一类岔口"</text>
 
-  <!-- start -->
-  <rect x="380" y="80" width="200" height="40" rx="20" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="480" y="105" text-anchor="middle" class="t q">碰到一个岔口</text>
+  <rect width="1080" height="560" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
 
-  <!-- Q1 -->
-  <line x1="480" y1="120" x2="480" y2="140" stroke="#475569" stroke-width="1.4" marker-end="url(#a5)"/>
-  <rect x="330" y="144" width="300" height="42" rx="8" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="480" y="170" text-anchor="middle" class="t q">跑一下就能观察吗？</text>
+  <text x="42" y="52" class="t h">岔口分类决策树：先判“问题性质”，再判“授权范围”</text>
+  <text x="42" y="74" class="t sub">核心原则：能靠跑一次回答的技术分叉绝不问人；不可逆写入与产品取舍即使在自主模式下也守住红线</text>
 
-  <!-- yes -> no ask -->
-  <line x1="330" y1="165" x2="248" y2="165" stroke="#475569" stroke-width="1.4" marker-end="url(#a5)"/>
-  <text x="289" y="157" text-anchor="middle" class="t bs" style="fill:#15803d">是</text>
-  <rect x="40" y="140" width="200" height="52" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <text x="56" y="162" class="t bt">不问，去跑</text>
-  <text x="56" y="182" class="t bs">Prototype / Investigation</text>
+  <!-- Start Pill -->
+  <rect x="440" y="94" width="200" height="36" rx="18" fill="#0f172a"/>
+  <text x="540" y="117" text-anchor="middle" class="t tag" style="fill:#ffffff">执行中遇到一个不确定岔口</text>
+  <line x1="540" y1="130" x2="540" y2="148" stroke="#334155" stroke-width="1.6" marker-end="url(#ac-d)"/>
 
-  <!-- no -> Q2 -->
-  <line x1="480" y1="186" x2="480" y2="206" stroke="#475569" stroke-width="1.4" marker-end="url(#a5)"/>
-  <text x="492" y="202" class="t bs" style="fill:#b91c1c">否</text>
-  <rect x="330" y="210" width="300" height="42" rx="8" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="480" y="236" text-anchor="middle" class="t q">是不可逆写入？</text>
+  <!-- Gate 1: Runnable? -->
+  <rect x="370" y="152" width="340" height="44" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="540" y="179" text-anchor="middle" class="t bt">① 跑一下就能观察出事实吗？</text>
 
-  <!-- yes -> always pause -->
-  <line x1="630" y1="231" x2="712" y2="231" stroke="#475569" stroke-width="1.4" marker-end="url(#a5)"/>
-  <text x="671" y="223" text-anchor="middle" class="t bs" style="fill:#b91c1c">是</text>
-  <rect x="716" y="206" width="204" height="52" rx="8" fill="#fef2f2" stroke="#fecaca"/>
-  <text x="732" y="228" class="t bt">Always pause</text>
-  <text x="732" y="248" class="t bs">部署、删数据、force-push</text>
+  <!-- Gate 1 YES -> Left -->
+  <line x1="370" y1="174" x2="314" y2="174" stroke="#047857" stroke-width="1.8" marker-end="url(#ac-g)"/>
+  <text x="342" y="166" text-anchor="middle" class="t tag" style="fill:#047857">是</text>
+  <rect x="38" y="142" width="270" height="72" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="54" y="165" class="t bt" style="fill:#065f46">不问人，直接去跑</text>
+  <text x="54" y="185" class="t bs">走 Prototype（临时对比）或 Investigation</text>
+  <text x="54" y="202" class="t bs">人凭感觉给的答案，质量低于跑一次的结果</text>
 
-  <!-- no -> Q3 -->
-  <line x1="480" y1="252" x2="480" y2="272" stroke="#475569" stroke-width="1.4" marker-end="url(#a5)"/>
-  <text x="492" y="268" class="t bs" style="fill:#15803d">否</text>
-  <rect x="330" y="276" width="300" height="42" rx="8" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="480" y="302" text-anchor="middle" class="t q">是产品 / 偏好取舍吗？</text>
+  <!-- Gate 1 NO -> Gate 2 -->
+  <line x1="540" y1="196" x2="540" y2="226" stroke="#334155" stroke-width="1.6" marker-end="url(#ac-d)"/>
+  <text x="554" y="216" class="t tag" style="fill:#475569">否</text>
 
-  <!-- yes -> ask or decide -->
-  <line x1="330" y1="297" x2="248" y2="297" stroke="#475569" stroke-width="1.4" marker-end="url(#a5)"/>
-  <text x="289" y="289" text-anchor="middle" class="t bs" style="fill:#15803d">是</text>
-  <rect x="40" y="262" width="200" height="72" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="56" y="284" class="t bt">看有没有 grant</text>
-  <text x="56" y="304" class="t bs">无：问人 + 给选项</text>
-  <text x="56" y="322" class="t bs">有：自己定 + 报告</text>
+  <!-- Gate 2: Irreversible? -->
+  <rect x="370" y="230" width="340" height="44" rx="9" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="540" y="257" text-anchor="middle" class="t bt" style="fill:#991b1b">② 是不可逆写入（Always pause）吗？</text>
 
-  <!-- no -> operator only / gate -->
-  <line x1="480" y1="318" x2="480" y2="338" stroke="#475569" stroke-width="1.4" marker-end="url(#a5)"/>
-  <rect x="300" y="342" width="360" height="72" rx="8" fill="#fffbeb" stroke="#fde68a"/>
-  <text x="316" y="366" class="t bt">其余：operator-only 或点名的 gate</text>
-  <text x="316" y="386" class="t bs">operator-only：无授权等；有授权用默认值推进并说明</text>
-  <text x="316" y="404" class="t bs">点名的 gate：有 full grant 也要等</text>
+  <!-- Gate 2 YES -> Right -->
+  <line x1="710" y1="252" x2="766" y2="252" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#ac-r)"/>
+  <text x="738" y="244" text-anchor="middle" class="t tag" style="fill:#b91c1c">是</text>
+  <rect x="772" y="214" width="270" height="80" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
+  <text x="788" y="237" class="t bt" style="fill:#991b1b">⛔ 永远停下等人</text>
+  <text x="788" y="256" class="t bs" style="fill:#7f1d1d">部署 · 删数据 · force-push 共享分支 ·</text>
+  <text x="788" y="272" class="t bs" style="fill:#7f1d1d">给外部客户发消息（full grant 也不豁免）</text>
 
-  <!-- bottom rule -->
-  <rect x="40" y="440" width="880" height="56" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="64" y="464" class="t bt">一句话</text>
-  <text x="64" y="484" class="t bs">能靠做出来回答的，不属于人。问人的代价不只是打扰：人凭偏好给的答案，质量低于跑一次得到的结果。</text>
+  <!-- Gate 2 NO -> Gate 3 -->
+  <line x1="540" y1="274" x2="540" y2="304" stroke="#334155" stroke-width="1.6" marker-end="url(#ac-d)"/>
+  <text x="554" y="294" class="t tag" style="fill:#475569">否</text>
 
-  <rect x="40" y="508" width="880" height="52" rx="12" fill="#fef2f2" stroke="#fecaca"/>
-  <text x="64" y="532" class="t bt">两个常见误判</text>
-  <text x="64" y="551" class="t bs">把所有不确定丢给人（人被问废）；把产品取舍当成可观察事实（自己拍板做了产品决定）。</text>
+  <!-- Gate 3: Product / Preference / Named Gate? -->
+  <rect x="370" y="308" width="340" height="44" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+  <text x="540" y="335" text-anchor="middle" class="t bt" style="fill:#92400e">③ 是产品/偏好取舍，或 operator 点名 gate？</text>
+
+  <!-- Gate 3 YES -> Left -->
+  <line x1="370" y1="330" x2="314" y2="330" stroke="#d97706" stroke-width="1.8" marker-end="url(#ac-d)"/>
+  <text x="342" y="322" text-anchor="middle" class="t tag" style="fill:#b45309">是</text>
+  <rect x="38" y="290" width="270" height="92" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="54" y="313" class="t bt" style="fill:#92400e">交回给 Operator 拍板</text>
+  <text x="54" y="333" class="t bs">• 点名 gate（如 plan 审批/队列外）：必等</text>
+  <text x="54" y="350" class="t bs">• 真正产品/偏好分叉：给选项让人用原话定</text>
+  <text x="54" y="368" class="t bs" style="fill:#92400e">（Autonomous run 亦明确上浮此类分叉）</text>
+
+  <!-- Gate 3 NO -> Bottom: Reversible work -->
+  <line x1="540" y1="352" x2="540" y2="388" stroke="#047857" stroke-width="1.8" marker-end="url(#ac-g)"/>
+  <text x="554" y="374" class="t tag" style="fill:#047857">否（可逆工程/常规外部动作）</text>
+
+  <rect x="270" y="392" width="540" height="60" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="540" y="416" text-anchor="middle" class="t bt" style="fill:#1d4ed8">④ 直接做，做完汇报（principle-never-block-on-the-human）</text>
+  <text x="540" y="437" text-anchor="middle" class="t bs">可逆代码改动、跑 eval、更新 ticket 等先推进再给人纠偏；拒绝不合理需求（No is an acceptable answer）</text>
+
+  <!-- Bottom takeaway -->
+  <rect x="38" y="472" width="1004" height="54" rx="9" fill="#0f172a"/>
+  <text x="56" y="494" class="t tag" style="fill:#fcd34d">核心不变量：授权（full grant / “going to bed”）只改变“要不要停下来问人”，绝不降低“什么算完成”的验证门禁。</text>
+  <text x="56" y="514" class="t bs" style="fill:#cbd5e1">合并默认不在授权内：仅当用户明确要求 merge/land/ship 或开启 Autopilot-full 时允许自动合；Autopilot-stack 停在 merge-ready 交给人合。</text>
 </svg>

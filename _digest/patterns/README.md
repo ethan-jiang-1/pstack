@@ -12,7 +12,7 @@ playbook 与 principle 这两个机制各自有足够的内容，单独放在 [`
 | `poteto-agent` 与 `worker.md` 的 kickoff 契约 | [Subagent 与 kickoff](./subagent-topology.md) | [`worker.md`](../../skills/poteto-mode/worker.md) |
 | verdict、patch-id 与 decision trail | [验证与 verdict](./evidence-first.md) | [`shipping.md`](../../skills/poteto-mode/playbooks/shipping.md) |
 | `unslop`、`technical-writing` 与回复的写法 | [unslop 与 technical-writing](./prose-discipline.md) | [`unslop`](../../skills/unslop/SKILL.md) |
-| `correct`、`reflect` 与项目本地的 verification skill | [correct、reflect 与验证 skill](./correct-reflect-verification.md) | [`correct`](../../skills/correct/SKILL.md) |
+| `correct`、`reflect`、反散文消融与验证基建 | [correct、no-prose、reflect 与验证基建](./correct-reflect-verification.md) | [`correct`](../../skills/correct/SKILL.md) · [`no-prose`](../../skills/no-prose/SKILL.md) |
 | Harness 一节的跨 harness 映射（对照表只在此维护） | [poteto-mode 的 Harness](./harness-mapping.md) | [`SKILL.md#harness`](../../skills/poteto-mode/SKILL.md#harness) |
 
 ## 按问题找
@@ -25,7 +25,7 @@ playbook 与 principle 这两个机制各自有足够的内容，单独放在 [`
 | 什么时候派 subagent，怎样写 brief？ | [Subagent 与 brief](./subagent-topology.md) | [调用模型](../system/invocation-model.md) |
 | 怎样防止"测试绿了"被当成完成？ | [验证与 verdict](./evidence-first.md) | [自主与门](../system/autonomy-and-gates.md) |
 | 回复和 PR 正文为什么也算交付？ | [unslop 与 technical-writing](./prose-discipline.md) | [`unslop` 单页](../skills/unslop.md) |
-| 怎样让下一次运行起步更好？ | [correct、reflect 与验证 skill](./correct-reflect-verification.md) | [`reflect` 单页](../skills/reflect.md) |
+| 怎样让下一次运行起步更好、同时删掉膨胀规则？ | [correct、no-prose、reflect 与验证基建](./correct-reflect-verification.md) | [`no-prose` 单页](../skills/no-prose.md) |
 | 换 harness 时哪些东西会坏？ | [poteto-mode 的 Harness](./harness-mapping.md) | [分发与安装](../system/distribution.md) |
 
 ## 读这些页时的约定
@@ -33,7 +33,7 @@ playbook 与 principle 这两个机制各自有足够的内容，单独放在 [`
 - **`system/` 与 `patterns/` 的分工**：`system/` 回答"系统由哪些部分组成、每部分的范围和代价是什么"，`patterns/` 回答"这个机制为什么这样设计、具体怎么运作"。同一张表、同一份清单只在一个地方维护，另一处只留索引和判断。
 - 每个机制段落末尾给源码位置。事实以源码为准，页面只解释为什么这样拆。
 - 页面里的名字只有 skill、playbook、字段、role 和状态，没有为方便叙述另起的名字。
-- 计数会变，所以**权威值不写在页面里，由脚本现算**：任何页面写出的 skill / principle / playbook / 骨架计数，都由 [`tools/check_docs.py`](../tools/check_docs.py) 对源码重新数一遍，不一致即失败。索引页写带基线的数字（当前 `0.15.25`）；机制页只有在数字本身是论点时才写（例如"能力多、流程少"的 54 比 23），否则写"多个"或指向索引页。
+- 计数会变，所以**权威值不写在页面里，由脚本现算**：任何页面写出的 skill / principle / playbook / 骨架计数，都由 [`tools/check_docs.py`](../tools/check_docs.py) 对源码重新数一遍，不一致即失败。索引页写带基线的数字（当前 `0.15.51`）；机制页只有在数字本身是论点时才写（例如"能力多、流程少"的 60 比 22），否则写"多个"或指向索引页。
 
 ## 相关入口
 

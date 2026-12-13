@@ -1,51 +1,55 @@
 # 模型角色
 
-pstack 不把模型写死在 skill 里。每个 skill 声明自己需要哪些角色，`setup-pstack` 把角色到模型的对应写进设置文件，一行一个角色。角色行缺失时退回 skill 内的默认值。
+pstack 不把模型写死在每个 skill 的正文里。每个 skill 声明自己需要的角色，[`setup-pstack`](../../skills/setup-pstack/SKILL.md) 把角色到模型的映射写进全局设置文件（`# defaults: 3`，共 9 个角色）；角色行缺失时退回 skill 内默认值。
 
-![role line 与模型设置：角色、默认模型与预算](../figures/model-panel.svg)
+![role line 与模型设置：0.15.51 角色、面板与预算](../figures/model-panel.svg)
 
 ## 为什么必须换家族
 
-换模型的目的是让错误不相关。
+换模型的目的不是“多试几次”，是**让错误不相关**。
 
-同一个模型家族的错误是相关的：相同的训练分布、相同的先验、相同的盲区。给它同一份 diff 看两遍，第二遍几乎必然同意第一遍，成本翻倍而信息量不增加。所以源码里真正要求换家族的场合，都是"需要第二个独立信号"的场合：`show-me-your-work` 交回前的轨迹复查、`eval` 的盲评 judge、`arena` 的 cross-judge、以及 `shipping` 里非作者 verifier 的独立判定。
+同一个模型家族共享训练分布、先验和盲区；把同一份 diff 交给同一家族看两遍，第二遍大概率附和第一遍，成本翻倍而独立信息量接近零。因此源码在需要真正第二个独立信号的位置**硬性要求跨厂商**（`arena` 的 cross-judge、`eval` 的盲评 judge、`show-me-your-work` 交回前的轨迹复查；其中 Fable 归属 Claude 厂商，父会话是 Claude 时自动切 Gemini）。
 
-反过来说，**同模型跑多次仍然是有用的**——但用途不同：它买的是覆盖率和稳定性，不是独立意见。`arena` 的候选、`swarm` 的 worker 属于这一类。
+反过来说，**同家族多跑也有价值，但买的是吞吐与覆盖率**，不是独立意见（如 `swarm` 分片验证、生成密集型 `arena`）。
 
-这条区分解释了 `arena` 的 cross-judge 为什么只是 prefer：裁判的价值来自 rubric 与候选的分离，家族只是加分项；而轨迹复查没有 rubric 可依，只能靠"换一个没参与过的人"。
+## 角色行与面板开关
 
-## 角色行
+**列表型角色的长度本身就是 fan-out 开关**：`arena runners` 与 `interrogate reviewers` 填几个条目就派几个 subagent（包括 `auto` / `inherit-parent` 别名项）；`arena cross-judge pool` 虽也是列表，但只按顺序取第一个**不属于父会话厂商**的条目跑 1 个 judge。9 个角色的精确默认值只在 [role line 与模型设置](../system/model-panel.md#默认-role-line) 维护，本页不重复。
 
-这里的判断是：**列表值本身就是 fan-out 开关**。一个角色填几个 slug，`arena`、`architect`、`interrogate` 就各跑几个 subagent，不需要另外声明并行数量。字段语义与默认值只在 [role line](../system/model-panel.md#设置文件) 维护，本节不重复。
+## 三个多模型 / 并发 skill 怎样读角色行（0.15.51）
 
-源码：[`skills/setup-pstack/SKILL.md`](../../skills/setup-pstack/SKILL.md)、[role line](../system/model-panel.md)。
+- **`arena`：** `arena runners` 每项派一个候选到独立 worktree/目录；`arena cross-judge pool` 强制选异厂商只读 judge 按 Phase A rubric 匿名打分；父 agent 通读全量后与 judge 对照选 base 并手工 graft。源码：[`skills/arena/SKILL.md`](../../skills/arena/SKILL.md)。
+- **`interrogate`：** 借用 `arena` 的隔离扇出，读 `interrogate reviewers` 派多厂商对手进独立 worktree；每条发现必须靠**真实运行失败**证明，主流程逐条重跑验真求并集，未运行意见全进 `Dropped`。源码：[`skills/interrogate/SKILL.md`](../../skills/interrogate/SKILL.md)。
+- **`swarm`：** 常规分片默认用 `swarm workers`（默认 `claude-opus-5-5-high-fast`）；做模型竞速（model race）时，每条 arm 的模型在 Phase A 提前点名。源码：[`skills/swarm/SKILL.md`](../../skills/swarm/SKILL.md)。
 
-## 四个 skill 怎样读这些行
-
-- `arena`：每个候选拿同一个 prompt，`arena runners` 每个条目跑一个候选，候选各自有输出位置。裁判从 `arena cross-judge pool` 里选，优先不同家族，按 Phase A 写好的 rubric 逐项打分。父 agent 自己读完所有候选，再与裁判结论对照：一致就确认，不一致读双方理由。源码：[`skills/arena/SKILL.md`](../../skills/arena/SKILL.md)。
-- `interrogate`：`interrogate reviewers` 每个条目一个 reviewer，各拿同一份 diff 和 rubric。对抗信号来自不同模型，不来自分配人设。综合时两个以上模型独立提出的问题信号最高；单独一个模型的发现要读，但权重降低；互相矛盾的发现记下来。源码：[`skills/interrogate/SKILL.md`](../../skills/interrogate/SKILL.md)。
-- `swarm`：worker 默认 `swarm workers`；做模型 race 时，每条 arm 的模型在 fan-out 前点名。源码：[`skills/swarm/SKILL.md`](../../skills/swarm/SKILL.md)。
-- `reflect`：三个 reviewer 与 synthesizer 都读 role 行。judgment 与 divergent 读 `reflect judgment, divergent, synthesizer`，tooling 读 `reflect tooling`。源码：[`skills/reflect/SKILL.md`](../../skills/reflect/SKILL.md)。
+（注：0.15.51 已移除旧版 `reflect` 与 `architect` 的退役角色行；`reflect` 改为单遍读取当前会话，`architect` 升级时直接复用 `arena`。）
 
 ## 为什么把模型放进设置文件
 
-- 角色比 slug 稳定。模型会改名、下架、换家族；角色名不变。
-- 预算是全局设置。设置文件的 `# budget` 一行把每个真实 slug 的 effort token 上调或下调，`inherit-parent` 与 `auto` 不动。
-- 面板退化看得见。所有角色都配同一个模型时，fan-out 仍会发生，但独立意见没有了。
+- **角色比 slug 稳定。** 模型名会换代、下架（例如从旧版 Grok 迁移到 0.15.51 的 Opus-first + Fable/Opus/Gemini 三席面板），而角色语义不变。
+- **预算是单一全局旋钮。** `large` / `medium` / `small`（已取消旧版 `unlimited`/`max`）机械移动各角色默认档位，只动 effort token，不动家族。
+- **面板退化一眼可见。** 如果把面板全配成同一个 slug，fan-out 仍会发生，但独立信号已经消失。
 
-## spawn 前的调整
+## 每次 spawn 前的二次调整（0.15.51）
 
-`poteto-mode` 的 Subagents 要求每次 spawn 前从角色行或默认值出发，按工作难度调推理档位。起点由 `setup-pstack` 的 budget 定，默认 `xhigh`；最难或最微妙的工作升一档，判断类降一档，例行工作降两档或更多。只有 CI 或 trunk 红了、有人正在等结果时才用 `-fast`，否则用同一 slug 的 standard 速度。验证是例外，停在 `swarm workers` 的模型与速度。只改 effort 与 fast，不改家族。
+`poteto-mode` 的 Subagents 规则从角色行或默认值出发：
+
+- 最难或最微妙的工作升一档（封顶 `xhigh`，无角色高于 `xhigh`）；判断类降一档；例行工作降两档或更多；面板席位保持其所列档位。
+- **Opus 5.5 始终使用 `-fast` slug**；Fable 5.2 与 Gemini 4 Neon 没有 fast slug，绝不加 `-fast`。
+- **Fable 5.2 面板外例外规则：** 仅在用户明确点名，或同一 brief 连续两次 Opus 5.5 xhigh 均未过检查时启用（单纯“难”不够格）。
+- **验证固定走 `swarm workers` 模型**；降级必须**同家族**且自报，拒接 slug 永不重复传递。
+
+源码：[`skills/poteto-mode/SKILL.md#subagents`](../../skills/poteto-mode/SKILL.md#subagents)、[`skills/setup-pstack/SKILL.md`](../../skills/setup-pstack/SKILL.md)。
 
 ## 代价
 
-- 成本随 fan-out 叠加。`arena` 的 N 个候选加一个裁判，`swarm` 的 N 个 worker，都是 N 份生成。
-- 默认 slug 是快照。换 harness 或模型下架时要降级。
-- 面板可能退化。所有角色配成同一个模型，流程照跑，收益消失。
-- 综合仍是单点。最终判断由父 agent 或 lead reviewer 做，模型数量不能替代判断质量。
+- **成本随面板长度叠加。** 三席面板跑一次 `arena` 或 `interrogate` 是 3 份生成加额外验证/评判。
+- **`shipping` 未强制跨厂商。** 落地 verifier 只要求没写这份代码，单模型主力配置下独立性仍是流程级而非厂商级（见 [共鸣与分歧](../landscape/corroboration.md#赌注-4作者不能给自己发通行证)）。
+- **默认 slug 是快照，且角色名无 schema 校验。** 拼错角色行静默回退默认，面板全配成同模型也不会报错。
+- **综合与最终责任仍在单点。** 模型数量不能替代父 agent 亲自通读 diff 与证据。
 
 ## 关键洞察
 
-1. 要的是独立判断，不是更多候选。`arena` 给候选，`interrogate` 给反对意见，`swarm` 给覆盖。
-2. 一致与分歧都要解释。一致确认结论，分歧暴露 rubric 的歧义或上下文的缺失。
-3. 角色行是配置，不是保证。没有人检查 `interrogate reviewers` 的两项是不是真的两个模型。
+1. **要的是不相关的错误，不是更多 token。** `arena` 买设计多样性，`interrogate` 买跨家族实跑证伪，`swarm` 买覆盖率。
+2. **0.15.51 的 Opus-first 转向体现了收敛：** 主力日常统一在一个强模型家族降复杂度，把跨厂商成本集中花在真正需要独立信号的面板和盲评上。
+3. **跨家族降级比降档更危险：** 降档只是变弱，跨家族会把多样性面板悄悄退化成单模型复读机。

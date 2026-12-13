@@ -11,7 +11,7 @@
 ```text
 请求
   → poteto-mode：读任务，匹配一个 playbook
-  → 把 playbook 的步骤逐字复制进 todo list（跳过的步骤要留一行原因）
+  → 把 playbook 的步骤逐字复制进 todo list（禁止概括；feature 维度不适用留 `n/a: <reason>`）
   → 步骤内调用 skill（how / why / architect / tdd …）或派 subagent
   → 在真实表面验证（control skill、repro、benchmark checklist）
   → 按 unslop 规则写回复；开 PR 前跑 technical-writing
@@ -68,7 +68,7 @@
 
 再看机制：
 
-- [为什么会有 playbook 这个类别](./playbooks/why-playbooks.md)：为什么瓶颈是顺序而不是能力，`skip` 与 `figure-it-out` 各解决什么。
+- [为什么会有 playbook 这个类别](./playbooks/why-playbooks.md)：为什么瓶颈是顺序而不是能力，反概括步骤锁与 `figure-it-out` 各解决什么。
 - [验证与 verdict](./patterns/evidence-first.md)：为什么测试绿了不等于完成。
 - [Subagent 与 brief](./patterns/subagent-topology.md)：为什么派发要有固定字段。
 - [模型角色](./patterns/model-diversity.md)：多模型在哪里提供独立信号。
