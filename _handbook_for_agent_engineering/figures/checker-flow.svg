@@ -34,8 +34,8 @@
   <text x="54" y="212" class="mono" style="font-size:10.5px;fill:#334155">playbooks/*.md</text>
   <line x1="54" y1="228" x2="230" y2="228" stroke="#e2e8f0"/>
   <text x="54" y="250" class="t bt">三个消化层目录</text>
-  <text x="54" y="270" class="mono" style="font-size:10.5px;fill:#334155">_digest/</text>
-  <text x="54" y="288" class="mono" style="font-size:10.5px;fill:#334155">_faq_on_digest/</text>
+  <text x="54" y="270" class="mono" style="font-size:10.5px;fill:#334155">_digested/</text>
+  <text x="54" y="288" class="mono" style="font-size:10.5px;fill:#334155">_faq_on_digested/</text>
   <text x="54" y="306" class="mono" style="font-size:10.5px;fill:#334155">_handbook_for_agent…</text>
   <text x="54" y="328" class="t bs">含全部 .md 与 figures/*.svg</text>
 

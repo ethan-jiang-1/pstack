@@ -43,7 +43,7 @@ pstack 给出了全仓库最锋利的一条仓库设计公理（[`skills/correct
    - 剥离分支名、SHA 和笔记后，先跑确定性探针，再由**异厂商盲评 judge**评分；两两比较必须**互换 A/B 顺序跑两遍**（顺序翻转即算平局）消位置偏置，并核查胜者是不是仅仅因为写得更长（啰嗦偏置）。
 4. **按预设门槛铁面删文：** 未达线的文档、规则或 skill 直接删除，绝不用“感觉还有用”合理化保留；跨重复出现的失误继续转回测试/类型/lint。
 
-外部作者 Desty 读完 90 个上游 commit 也印证了同一趋势：随新模型变强，pstack 不断删除“怎么做”的可推导步骤，只一字不动地保留“谁裁判、对哪份代码生效”的不可推导约束（见 [共鸣与分歧](../../_digest/landscape/corroboration.md#赌注-5能删的删掉能变成检查的变成检查)）。
+外部作者 Desty 读完 90 个上游 commit 也印证了同一趋势：随新模型变强，pstack 不断删除“怎么做”的可推导步骤，只一字不动地保留“谁裁判、对哪份代码生效”的不可推导约束（见 [共鸣与分歧](../../_digested/landscape/corroboration.md#赌注-5能删的删掉能变成检查的变成检查)）。
 
 源码：[`skills/no-prose/SKILL.md`](../../skills/no-prose/SKILL.md)；[`skills/poteto-mode/playbooks/eval.md`](../../skills/poteto-mode/playbooks/eval.md)。
 
@@ -89,4 +89,4 @@ pstack 给出了全仓库最锋利的一条仓库设计公理（[`skills/correct
 - [`skills/reflect/SKILL.md`](../../skills/reflect/SKILL.md)、[`skills/automate-me/SKILL.md`](../../skills/automate-me/SKILL.md)
 - [`skills/principle-encode-lessons-in-structure/SKILL.md`](../../skills/principle-encode-lessons-in-structure/SKILL.md)
 - [`skills/poteto-mode/worker.md`](../../skills/poteto-mode/worker.md)
-- 延伸对照：[共鸣与分歧](../../_digest/landscape/corroboration.md#赌注-5能删的删掉能变成检查的变成检查)
+- 延伸对照：[共鸣与分歧](../../_digested/landscape/corroboration.md#赌注-5能删的删掉能变成检查的变成检查)

@@ -2,11 +2,11 @@
 
 这个目录**只记录上游同步**：每次把上游 [`cursor/plugins` 的 `pstack/`](https://github.com/cursor/plugins/tree/main/pstack) 拉到本仓库，就在这里记下变了什么、为什么需要改解读。上游没有变化，就没有记录，也不占编号。
 
-> 本地对 `_digest/`、`_faq_on_digest/`、`_handbook_for_agent_engineering/` 的修订**不属于这里**。2026-10-19 至 10-23 期间按当时一条自相矛盾的规则写下的 11 条本地批次记录，已原样移入 [`local/`](./local/README.md) 存档；它们不代表上游变过。此后本地修订只留在 git 提交里。
+> 本地对 `_digested/`、`_faq_on_digested/`、`_handbook_for_agent_engineering/` 的修订**不属于这里**。2026-10-19 至 10-23 期间按当时一条自相矛盾的规则写下的 11 条本地批次记录，已原样移入 [`local/`](./local/README.md) 存档；它们不代表上游变过。此后本地修订只留在 git 提交里。
 
 ## 与当前解读的边界
 
-`_change_log/` 回答"上游从什么变成什么、为什么需要改解读"；[`_digest/system/`](../system/README.md)、[`_digest/patterns/`](../patterns/README.md)、[`_digest/skills/`](../skills/README.md) 只描述当前行为与当前结构。
+`_change_log/` 回答"上游从什么变成什么、为什么需要改解读"；[`_digested/system/`](../system/README.md)、[`_digested/patterns/`](../patterns/README.md)、[`_digested/skills/`](../skills/README.md) 只描述当前行为与当前结构。
 
 版本对比、旧行为、同步批次等时间性解释写在这里。同步完成后，当前解读页要改写成不依赖历史背景也能成立的说明。
 
@@ -21,15 +21,15 @@
 
 ## 为什么需要这个
 
-pstack 以上游 PR 与版本号的形式持续演进：新增 skill、重写 playbook、改模型默认值、调整 harness 映射。这些变更会让 `_digest` 的解释过时，也会让 FAQ 的结论失效。没有一份同步记录，就不知道哪些页面需要复查。
+pstack 以上游 PR 与版本号的形式持续演进：新增 skill、重写 playbook、改模型默认值、调整 harness 映射。这些变更会让 `_digested` 的解释过时，也会让 FAQ 的结论失效。没有一份同步记录，就不知道哪些页面需要复查。
 
 ## 每条记录包含
 
 - 同步窗口（日期 + 上游版本号 + commit 跨度）
 - 核心主题
 - 按文件域拆解（skills / playbooks / agents / docs / 配置）
-- 对 `_digest` 的影响评估（🟢🟡🔴）
-- 对 `_faq_on_digest` 的影响评估
+- 对 `_digested` 的影响评估（🟢🟡🔴）
+- 对 `_faq_on_digested` 的影响评估
 - 对 `_handbook_for_agent_engineering/` 的影响评估
 - 优先级建议
 
@@ -92,12 +92,12 @@ _change_log/
 
 4. 读上游 diff，按 [`_TEMPLATE.md`](./_TEMPLATE.md) 写新一条记录，编号取下一个同步序号。
 
-5. 按影响矩阵更新 `_digest/`、`_faq_on_digest/`、`_handbook_for_agent_engineering/`。先改索引与路由页，再改单页。
+5. 按影响矩阵更新 `_digested/`、`_faq_on_digested/`、`_handbook_for_agent_engineering/`。先改索引与路由页，再改单页。
 
 6. 一致性检查，跑一次脚本而不是逐页目测：
 
    ```bash
-   python3 _digest/tools/check_docs.py
+   python3 _digested/tools/check_docs.py
    ```
 
    它检查九类：下划线守卫、链接（含引用式）、锚点、计数、事实（模型 slug、role line 取值、brief 字段、playbook 骨架计数）、页面契约（含 `landscape/` 页）、手册禁止词、跨树连线（孤儿页、图引用、FAQ 编号）、覆盖（非 principle skill 与单页，playbook / principle 与索引行）。退出码 0 才能提交。

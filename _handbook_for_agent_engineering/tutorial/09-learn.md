@@ -12,7 +12,7 @@ Agent 又一次改了 `dist/` 里的生成文件。你已经纠正过两次。
 
 **第一次提醒，第二次改环境。让错误写不出来，比记住一条规则可靠。**
 
-![在能生效的最高层修](../../_faq_on_digest/05_when-should-i-stop/figures/correct-ladder.svg)
+![在能生效的最高层修](../../_faq_on_digested/05_when-should-i-stop/figures/correct-ladder.svg)
 
 ## 从高到低修
 

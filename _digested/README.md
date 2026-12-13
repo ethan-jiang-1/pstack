@@ -79,21 +79,21 @@
 |---|---|---|
 | 这套系统整体怎样运转？ | [系统总览](./system/README.md) | [mode 与 playbook](./system/mode-and-playbooks.md) |
 | 我现在该用哪个 skill 或 playbook？ | [技能索引](./skills/README.md) | [playbook 索引](./playbooks/README.md) |
-| 为什么几乎每个 skill 都要手动触发？ | [调用模型](./system/invocation-model.md) | [FAQ：方法与执行](../_faq_on_digest/03_how-should-i-run-it/answer.md) |
+| 为什么几乎每个 skill 都要手动触发？ | [调用模型](./system/invocation-model.md) | [FAQ：方法与执行](../_faq_on_digested/03_how-should-i-run-it/answer.md) |
 | 24 条 principle 到底怎么用？ | [principles 索引](./principles/README.md) | [为什么会有 principle 这个类别](./principles/why-principles.md) |
 | 多模型是不是必需的？ | [role line](./system/model-panel.md) | [模型角色](./patterns/model-diversity.md) |
 | 怎样防止 agent 跳过复现或过早宣布完成？ | [验证与 verdict](./patterns/evidence-first.md) | [自主与门](./system/autonomy-and-gates.md) |
 | 什么时候值得派 subagent？ | [Subagent 与 brief](./patterns/subagent-topology.md) | [子代理调用模型](./system/invocation-model.md) |
-| 换到 Claude Code / Codex / Pi 还能用吗？ | [harness 可移植性](./system/harness-portability.md) | [FAQ：方法与执行](../_faq_on_digest/03_how-should-i-run-it/answer.md) |
+| 换到 Claude Code / Codex / Pi 还能用吗？ | [harness 可移植性](./system/harness-portability.md) | [FAQ：方法与执行](../_faq_on_digested/03_how-should-i-run-it/answer.md) |
 | 这套设计有没有外部依据、别人怎么看？ | [共鸣与分歧](./landscape/corroboration.md) | [外部图景](./landscape/README.md) |
-| 同类框架这么多，差别在哪？ | [同类做法](./landscape/alternatives.md) | [FAQ：复利与边界](../_faq_on_digest/05_when-should-i-stop/answer.md) |
-| 它是不是太重了？ | [反面的声音](./landscape/critiques.md) | [FAQ：复利与边界](../_faq_on_digest/05_when-should-i-stop/answer.md) |
+| 同类框架这么多，差别在哪？ | [同类做法](./landscape/alternatives.md) | [FAQ：复利与边界](../_faq_on_digested/05_when-should-i-stop/answer.md) |
+| 它是不是太重了？ | [反面的声音](./landscape/critiques.md) | [FAQ：复利与边界](../_faq_on_digested/05_when-should-i-stop/answer.md) |
 | 上游更新后，这些解读怎么跟上？ | [Change Log](./_change_log/README.md) | [维护约定](./MAINTAINING.md) |
 
 ## 目录边界
 
 ```text
-_digest/
+_digested/
 ├── system/          系统级机制：分发、路由、调用、模型、结构、可移植性、自主
 ├── principles/      索引 + 为什么会有 principle + 怎么用
 ├── playbooks/       索引 + 为什么会有 playbook + 一份的解剖
@@ -105,7 +105,7 @@ _digest/
 └── _change_log/     上游同步记录与影响矩阵
 ```
 
-`_digest` 是解释层，不是行为的单一事实来源。当前行为以仓库中的 `skills/**/SKILL.md` 与 `skills/poteto-mode/playbooks/` 为准；解读与源码冲突时，应修正解读。历史变化只记录在 [`_change_log`](./_change_log/README.md)，当前页尽量保持无时间依赖。
+`_digested` 是解释层，不是行为的单一事实来源。当前行为以仓库中的 `skills/**/SKILL.md` 与 `skills/poteto-mode/playbooks/` 为准；解读与源码冲突时，应修正解读。历史变化只记录在 [`_change_log`](./_change_log/README.md)，当前页尽量保持无时间依赖。
 
 ## 与 `docs/guide/` 的分工
 
@@ -115,7 +115,7 @@ pstack 自带的 `docs/guide/` 是**操作教程**：英文，面向"今天要�
 
 姊妹目录：
 
-- [`_faq_on_digest/`](../_faq_on_digest/README.md)：操作者的判断与动作，从承诺到证据。
+- [`_faq_on_digested/`](../_faq_on_digested/README.md)：操作者的判断与动作，从承诺到证据。
 - [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)：以 pstack 为样本的 Agent Engineering 手册（核心思想与正反取舍 + 教程 10 页 + 手册 7 章 + 硬核 2 页）。
 
 历史变化只在本目录的 [`_change_log/`](./_change_log/README.md) 里，不另设目录。

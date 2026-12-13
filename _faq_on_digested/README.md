@@ -83,7 +83,7 @@ pstack 的重心不在工程技巧。它更像一个产品经理会设计出来�
 
 **想带团队。** 读 [方法与执行](./03_how-should-i-run-it/answer.md) 的授权与数据边界，再读 [复利与边界](./05_when-should-i-stop/answer.md) 的团队一节。
 
-**想知道它为什么这样设计、外面怎么看。** 先读 [06 精髓](./06_what-is-the-essence/answer.md) 和 [07 外部回声](./07_what-do-outsiders-see/answer.md)，再看 [`_digest/landscape/pstack-reception.md`](../_digest/landscape/pstack-reception.md) 的来源与强度。这份文档讲"怎么想、怎么做"，机制与源码位置在 [`_digest/`](../_digest/README.md)，概念与用法在 [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)。
+**想知道它为什么这样设计、外面怎么看。** 先读 [06 精髓](./06_what-is-the-essence/answer.md) 和 [07 外部回声](./07_what-do-outsiders-see/answer.md)，再看 [`_digested/landscape/pstack-reception.md`](../_digested/landscape/pstack-reception.md) 的来源与强度。这份文档讲"怎么想、怎么做"，机制与源码位置在 [`_digested/`](../_digested/README.md)，概念与用法在 [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)。
 
 ## pstack 是什么
 
@@ -91,15 +91,15 @@ pstack 的重心不在工程技巧。它更像一个产品经理会设计出来�
 
 本仓库的基线是 pstack 0.15.51：60 个 skill、22 个 playbook、24 条 principle。数字会随上游变化，页内涉及版本的地方以仓库当前状态为准。
 
-安装、模型与预算不在本文展开。安装见 [`docs/guide/01-setup.md`](../docs/guide/01-setup.md)，分发与部分安装的代价见 [`_digest/system/distribution.md`](../_digest/system/distribution.md)，模型角色见 [`_digest/system/model-panel.md`](../_digest/system/model-panel.md)。
+安装、模型与预算不在本文展开。安装见 [`docs/guide/01-setup.md`](../docs/guide/01-setup.md)，分发与部分安装的代价见 [`_digested/system/distribution.md`](../_digested/system/distribution.md)，模型角色见 [`_digested/system/model-panel.md`](../_digested/system/model-panel.md)。
 
 ## 这份文档不做什么
 
-它不逐条解释每个 skill。那在 [`_digest/skills/`](../_digest/skills/README.md)。
+它不逐条解释每个 skill。那在 [`_digested/skills/`](../_digested/skills/README.md)。
 
 它不教你 pstack 的字段和状态机。那在 [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)。
 
-它不收集外部来源；外部回声的判断在 [07](./07_what-do-outsiders-see/answer.md)，来源与强度在 [`_digest/landscape/pstack-reception.md`](../_digest/landscape/pstack-reception.md)。
+它不收集外部来源；外部回声的判断在 [07](./07_what-do-outsiders-see/answer.md)，来源与强度在 [`_digested/landscape/pstack-reception.md`](../_digested/landscape/pstack-reception.md)。
 
 它也不解决"该不该做这个功能"。那是你的工作，pstack 从你说得清"什么算对"开始。
 
@@ -107,10 +107,10 @@ pstack 的重心不在工程技巧。它更像一个产品经理会设计出来�
 
 五个问题是主线的五层，两个回声是延伸；都不再往下切。新问题先看它是不是现有某一问的一部分：是，就补进那一问的 `answer.md`，不建新目录。只有整层判断缺失，或者两个问题可以被一个更好的问题替代时，才调整这五个。
 
-每一问的 `question.md` 写边界，`answer.md` 先给 `## 直接回答`，最后 `## 继续阅读`。改完跑 `python3 _digest/tools/check_docs.py`。
+每一问的 `question.md` 写边界，`answer.md` 先给 `## 直接回答`，最后 `## 继续阅读`。改完跑 `python3 _digested/tools/check_docs.py`。
 
 ## 继续阅读
 
-- [系统总览](../_digest/system/README.md)：pstack 由哪些部分组成
+- [系统总览](../_digested/system/README.md)：pstack 由哪些部分组成
 - [概念手册](../_handbook_for_agent_engineering/README.md)：pstack 的术语与用法
-- [维护约定](../_digest/MAINTAINING.md)：这三层文档怎样与上游同步
+- [维护约定](../_digested/MAINTAINING.md)：这三层文档怎样与上游同步

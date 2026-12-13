@@ -1,6 +1,6 @@
 # 维护约定
 
-这份约定管的是本仓库的**消化层**：`_digest/`、`_faq_on_digest/`、`_handbook_for_agent_engineering/`。它不描述 pstack 本身的行为，只描述这些解释材料怎样与上游同步、怎样保持不自相矛盾。
+这份约定管的是本仓库的**消化层**：`_digested/`、`_faq_on_digested/`、`_handbook_for_agent_engineering/`。它不描述 pstack 本身的行为，只描述这些解释材料怎样与上游同步、怎样保持不自相矛盾。
 
 ## 一句话
 
@@ -10,19 +10,19 @@
 
 **非 `_` 内容必须与 `origin/main` 一致。** `README.md`、`MIRROR.md`、`skills/`、`agents/`、`docs/`、`plugin.json` 等都属于上游内容，不改。本仓库只拥有三个下划线目录：
 
-- `_digest/`
-- `_faq_on_digest/`
+- `_digested/`
+- `_faq_on_digested/`
 - `_handbook_for_agent_engineering/`
 
-需要入口说明时，写进 `_digest/` 或 handbook，不要改根 `README.md`。改动一律由 `tools/check_docs.py` 的守卫检查：任何下划线目录以外的路径与 `origin/main` 不一致就报错。
+需要入口说明时，写进 `_digested/` 或 handbook，不要改根 `README.md`。改动一律由 `tools/check_docs.py` 的守卫检查：任何下划线目录以外的路径与 `origin/main` 不一致就报错。
 
 ## 五层边界
 
 | 位置 | 回答什么 | 事实来源 | 允许写时间性内容 |
 |---|---|---|---|
 | `skills/**/SKILL.md`、`skills/poteto-mode/playbooks/`、`agents/`、`docs/guide/` | 今天实际会怎样 | 它们自己 | 只在自身的 CHANGELOG/历史里 |
-| [`_digest/`](./README.md) | 系统怎样组织、为什么这样拆 | 以上源码 | 否，只写当前态 |
-| [`_faq_on_digest/`](../_faq_on_digest/README.md) | 操作者该怎么想、怎么做 | 判断对齐源码 | 否，只写当前态 |
+| [`_digested/`](./README.md) | 系统怎样组织、为什么这样拆 | 以上源码 | 否，只写当前态 |
+| [`_faq_on_digested/`](../_faq_on_digested/README.md) | 操作者该怎么想、怎么做 | 判断对齐源码 | 否，只写当前态 |
 | [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md) | pstack 的概念、用法与源码级细节 | pstack 源码，逐页映射 | 否，只写当前态 |
 | [`_change_log/`](./_change_log/README.md) | 上游从什么变成什么、为什么 | 上游 diff 与 PR | 是，历史只在这里；只记上游变化，本地修订不占号 |
 
@@ -71,14 +71,14 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
    git merge main
    ```
 
-4. 写一条变更记录。只有上游确实变了才有这一步：编号 = 第几次同步，本地修订不占号、不写进 change log（规则变化写进本文件或对应目录的说明）。复制 [`_change_log/_TEMPLATE.md`](./_change_log/_TEMPLATE.md)，填三张影响矩阵：`_digest`、`_faq_on_digest`、`_handbook_*`。
+4. 写一条变更记录。只有上游确实变了才有这一步：编号 = 第几次同步，本地修订不占号、不写进 change log（规则变化写进本文件或对应目录的说明）。复制 [`_change_log/_TEMPLATE.md`](./_change_log/_TEMPLATE.md)，填三张影响矩阵：`_digested`、`_faq_on_digested`、`_handbook_*`。
 
 5. 按影响矩阵改页面。先改索引（`skills/README.md`、`playbooks/README.md`、`principles/README.md`）和路由相关页（`system/mode-and-playbooks.md`），再改单页。
 
 6. 做一致性检查，跑脚本而不是逐页目测：
 
    ```bash
-   python3 _digest/tools/check_docs.py
+   python3 _digested/tools/check_docs.py
    ```
 
    退出码 0 才能提交。脚本检查十项：下划线守卫、链接（含引用式）、锚点、计数、图、事实（模型 slug 与 role line 取值）、页面必备小节、手册禁止词、手册到另两层的连线、覆盖（非 principle skill ↔ 单页，playbook / principle ↔ 索引行）。`--no-git` 会跳过守卫并以退出码 2 结束，避免"跳过了守卫"被误当成通过。详见 [`_change_log/local/0002-0.15.25-validation.md`](./_change_log/local/0002-0.15.25-validation.md#新增的检查脚本)。
@@ -133,7 +133,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
 
 ### 单 skill 页
 
-单 skill 页都放在 `_digest/skills/` 下，到仓库根的相对深度是 `../../`。页面标题行之下先给源码、调用身份和索引三行（方括号里写 `<skill-name>`，建页时替换成真实目录名）：
+单 skill 页都放在 `_digested/skills/` 下，到仓库根的相对深度是 `../../`。页面标题行之下先给源码、调用身份和索引三行（方括号里写 `<skill-name>`，建页时替换成真实目录名）：
 
 ```markdown
 # `skill-name`
@@ -155,7 +155,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
 
 ### FAQ 页
 
-`_faq_on_digest/` 是五个问题，一个子目录一个：`question.md` 写边界，`answer.md` 给结论与展开。五个问题覆盖视角、承诺、方法与执行、质量、复利与边界；`README.md` 给整张图和这五个问题的索引。
+`_faq_on_digested/` 是五个问题，一个子目录一个：`question.md` 写边界，`answer.md` 给结论与展开。五个问题覆盖视角、承诺、方法与执行、质量、复利与边界；`README.md` 给整张图和这五个问题的索引。
 
 每问固定有 `## 直接回答` 与 `## 继续阅读`；`question.md` 固定有 `## 问题要解决什么`。`answer.md` 末尾的 `## 继续阅读` 要链回相邻问题与源码。图放在 `NN_slug/figures/`，每张至少被本条目引用一次；路径由 `tools/check_docs.py` 验。
 
@@ -173,7 +173,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
 - 不把会变的东西写成永恒事实：skill 数、模型 slug、默认预算、上游版本都要带日期或版本号。**计数的权威值由脚本现算**：索引页写带基线的数字；机制页只有在数字本身是论点时才写（例如"60 个 skill 对 22 个 playbook"），否则写"多个"或指向索引页。任何写出的数字都会被 `tools/check_docs.py` 对源码重数，不一致即失败。
 - **三层各自自说明。** 每个下划线目录必须能独立回答自己的问题；同一目录内部可以自由连接。跨目录链接只能作为延伸阅读，不能成为理解本页的前提。手册讲概念、用法与取舍，硬核附录给源码级细节；读者要知道"为什么会这样"或"我现在该怎么办"时可以有路可走，但不能只有那条路。
 - 引用来源优先用相对链接指向源码文件；行号会漂移，页码内用小节名定位。
-- 外部来源只进 `_digest/landscape/` 与 `_change_log/`。FAQ 与手册提到外部结论时写一句判断并链过去，不写 URL、不复制来源清单；`system/` 与 `patterns/` 同理，最多一句。
+- 外部来源只进 `_digested/landscape/` 与 `_change_log/`。FAQ 与手册提到外部结论时写一句判断并链过去，不写 URL、不复制来源清单；`system/` 与 `patterns/` 同理，最多一句。
 
 ## 不变量
 
@@ -181,9 +181,9 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
 2. 历史只写在 `_change_log`；当前页改写后要能脱离历史独立成立。
 3. FAQ 与 digest 不互相抄结论：FAQ 负责判断与动作，digest 负责机制。
 4. handbook 只讲 pstack 自身的概念，不引入外部方法。
-5. 新增或删除非 principle 的 pstack skill 时，三处必须同时改：`_digest/skills/README.md`、对应单页、`_change_log` 的最新记录；`principle-*` 没有单页，改 `_digest/principles/README.md` 和 change-log 计数。
+5. 新增或删除非 principle 的 pstack skill 时，三处必须同时改：`_digested/skills/README.md`、对应单页、`_change_log` 的最新记录；`principle-*` 没有单页，改 `_digested/principles/README.md` 和 change-log 计数。
 6. 所有相对链接与锚点在提交前由 `tools/check_docs.py` 验过，不靠人工点开。系统页要有"一句话 / 边界 / 关键洞察 / 源码"，机制页要有"代价（或边界）/ 关键洞察"，脚本会拦。
-7. 手册的入口页（`README.md`、`tutorial/README.md`、`manual/README.md`）至少各有一条指向 `_digest` 或 `_faq_on_digest` 的**延伸阅读**链接；它不是理解入口页的前提。
+7. 手册的入口页（`README.md`、`tutorial/README.md`、`manual/README.md`）至少各有一条指向 `_digested` 或 `_faq_on_digested` 的**延伸阅读**链接；它不是理解入口页的前提。
 8. 页面只描述当前状态，不写"某日已完成""评审已修正"这类写作过程记录；过程放 `_change_log`。
 9. `system/` 与 `patterns/` 的每句断言都要能落回 `skills/**/SKILL.md`；外部评价、同类对比、反面意见一律放 `landscape/`，不混进机制页。
 10. `landscape/` 每页每条结论都要标明来源强度并写出它在哪里不成立；外部 URL 只在 `_change_log` 的登记表里出现一次。

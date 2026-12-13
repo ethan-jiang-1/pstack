@@ -2,7 +2,7 @@
 
 > 一本以 pstack 为解剖样本的 Agent Engineering 手册。先用总纲提炼核心思想与正反取舍（正面继承、反面躲避），再用教程跑通一次端到端主线，手册按机制深挖规则与代价，硬核附录给源码级细节与门禁。
 >
-> 每条行为断言必须能落回上游源码；外部实证与社区争议统一溯源至 `_digest/landscape/`。写作约束见 [`STYLE.md`](./STYLE.md)，术语见 [`CONTEXT.md`](./CONTEXT.md)，逐页源码映射见 [`PROVENANCE.md`](./PROVENANCE.md)。
+> 每条行为断言必须能落回上游源码；外部实证与社区争议统一溯源至 `_digested/landscape/`。写作约束见 [`STYLE.md`](./STYLE.md)，术语见 [`CONTEXT.md`](./CONTEXT.md)，逐页源码映射见 [`PROVENANCE.md`](./PROVENANCE.md)。
 
 ## 四层结构
 
@@ -42,7 +42,7 @@
 | 4 | 验证、证据与落地：四道防线、`verify-*`、`benchmark-checklist`、verdict、patch-id、`show-me-your-work` | `tdd`、`create-verification-skill`、`benchmark-checklist`、`shipping`、`show-me-your-work` |
 | 5 | 对抗与形式验证：`interrogate`、`blast-radius`、`no-comments`、TLA+/Lean4 + `statechart`、`babysit` | `interrogate`、`blast-radius`、`no-comments`、`create-formal-verification-skill`、`statechart`、`babysit` |
 | 6 | 环境、反散文与复利：`correct` 短视 Agent 公理、`no-prose` 盲测消融、`eval` 盲评纪律、`reflect`、团队 | `correct`、`no-prose`、`eval`、`reflect`、`automate-me` |
-| 7 | 定位、争议与边界：三条路线、七条外部批评、ROI 四象限与三道自检题 | `README.md`、`shipping`、`_digest/landscape/*` |
+| 7 | 定位、争议与边界：三条路线、七条外部批评、ROI 四象限与三道自检题 | `README.md`、`shipping`、`_digested/landscape/*` |
 
 ## 硬核附录：2 页
 
@@ -57,8 +57,8 @@ pstack 不写 spec，不做需求发现，不做发布 / 灰度 / 回滚 / 发�
 
 ## 结构约束
 
-1. **术语锚定源码。** 禁用旧版自造框架黑话（见 [`STYLE.md`](./STYLE.md)），不给 pstack 之外的虚构步骤起名；允许做清晰的第一性原理抽象，但每条抽象必须能落回真实源码或 `_digest/landscape/`。
+1. **术语锚定源码。** 禁用旧版自造框架黑话（见 [`STYLE.md`](./STYLE.md)），不给 pstack 之外的虚构步骤起名；允许做清晰的第一性原理抽象，但每条抽象必须能落回真实源码或 `_digested/landscape/`。
 2. **SVG 必须有空间隐喻。** 图放在 [`figures/`](./figures/)；拒绝纯文字色块拼盘，每张图表达明确的系统边界、状态机、防线漏斗、拓扑或决策象限，改图后用 `rsvg-convert` 渲染复核零溢出。
 3. **每页开头一句话。** 先给核心判断，再展开；手册章固定含 `## 背后的判断`、`## 代价与边界`、`### 它不解决什么`、`## 源码`。
-4. **门禁 0 findings。** 提交前必须跑 [`_digest/tools/check_docs.py`](../_digest/tools/check_docs.py) 并以退出码 0 通过。
-5. **不写历史。** 页面只描述当前行为；上游演进留给 `_digest/_change_log/`。
+4. **门禁 0 findings。** 提交前必须跑 [`_digested/tools/check_docs.py`](../_digested/tools/check_docs.py) 并以退出码 0 通过。
+5. **不写历史。** 页面只描述当前行为；上游演进留给 `_digested/_change_log/`。

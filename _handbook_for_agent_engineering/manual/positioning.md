@@ -6,9 +6,9 @@
 
 ## 背后的判断
 
-把市面上所有 Agent 工程框架摆在同一张排行榜上打分是错的。它们解决的是**不同层面的不确定性**（完整对照见 [同类做法](../../_digest/landscape/alternatives.md)）：
+把市面上所有 Agent 工程框架摆在同一张排行榜上打分是错的。它们解决的是**不同层面的不确定性**（完整对照见 [同类做法](../../_digested/landscape/alternatives.md)）：
 
-![三条路线：意图放在哪，完成由谁收口](../../_faq_on_digest/05_when-should-i-stop/figures/three-families.svg)
+![三条路线：意图放在哪，完成由谁收口](../../_faq_on_digested/05_when-should-i-stop/figures/three-families.svg)
 
 - **spec-first（SpecKit / OpenSpec / Kiro / Tessl）：** 先把意图冻结成可评审文档，再生成/实现；痛点是审 Markdown 累、spec 与代码分叉漂移。
 - **追问 / 可组合（`grill-me` / Superpowers）：** 先通过设计树访谈对齐需求，再用轻量化可组合 skills 推进；痛点是无持久工件、缺乏 PR 栈级的独立落地门。
@@ -28,7 +28,7 @@
 
 ## 7.2 听懂外部最锋利的七条批评（哪些成立，哪些是误读）
 
-外部批评比赞美更有营养，因为它们几乎全部精准命中了真实定价（来源分级与细节见 [反面的声音](../../_digest/landscape/critiques.md) 与 [外部回声](../../_digest/landscape/pstack-reception.md)）：
+外部批评比赞美更有营养，因为它们几乎全部精准命中了真实定价（来源分级与细节见 [反面的声音](../../_digested/landscape/critiques.md) 与 [外部回声](../../_digested/landscape/pstack-reception.md)）：
 
 1. **“太重了，是过度设计” → 成立，这是定价不是反驳。** Rob Shocks 实测同一任务不用它约 30 分钟、用它约 1 小时，但多抓出 3 条 Agent 编造的假声明。深度调查和复杂改动赚翻了；改一行文案或小 UI 样式纯属亏本。Flavio Copes 的做法最务实：**深活留 pstack，小活走轻量短循环。**
 2. **“三笔隐性成本被严重低估” → 成立。** 成本不止 token 钱包，还包括**前置验证基建时间**（写并维护 `verify-*`、lint、快速失败路径）和**心智注意力**（理解 22 份 playbook 与 24 条原则）。Poteto 本人在访谈里直言：“我在一个 token 不用算钱的实验室里工作，所以不能说这套东西适合所有人照搬。”
@@ -67,4 +67,4 @@
 - [`skills/poteto-mode/playbooks/shipping.md`](../../skills/poteto-mode/playbooks/shipping.md)
 - [`skills/figure-it-out/SKILL.md`](../../skills/figure-it-out/SKILL.md)
 - [`skills/principle-explain-the-number/SKILL.md`](../../skills/principle-explain-the-number/SKILL.md)
-- 延伸对照：[同类做法](../../_digest/landscape/alternatives.md)、[反面的声音](../../_digest/landscape/critiques.md)、[外部回声](../../_digest/landscape/pstack-reception.md)、[共鸣与分歧](../../_digest/landscape/corroboration.md)
+- 延伸对照：[同类做法](../../_digested/landscape/alternatives.md)、[反面的声音](../../_digested/landscape/critiques.md)、[外部回声](../../_digested/landscape/pstack-reception.md)、[共鸣与分歧](../../_digested/landscape/corroboration.md)

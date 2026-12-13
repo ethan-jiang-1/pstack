@@ -2,7 +2,7 @@
 
 > **一句话：** 把子 Agent 当作随时会挂、上下文会腐化的无状态执行节点——默认 fresh 不 resume，`kickoff` 里的 bar 就是全部 bar，长跑任务靠副作用探活与 Root 副签守住门禁。
 
-![一份 brief 的五件事](../../_faq_on_digest/03_how-should-i-run-it/figures/delegation-brief.svg)
+![一份 brief 的五件事](../../_faq_on_digested/03_how-should-i-run-it/figures/delegation-brief.svg)
 
 ## 背后的判断
 

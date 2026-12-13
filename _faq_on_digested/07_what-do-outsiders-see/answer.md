@@ -86,7 +86,7 @@
 ## 继续阅读
 
 - [pstack 的思考精髓是什么](../06_what-is-the-essence/answer.md)
-- [外部回声：来源、强度与误读](../../_digest/landscape/pstack-reception.md)
-- [反面的声音](../../_digest/landscape/critiques.md)
-- [同类做法](../../_digest/landscape/alternatives.md)
+- [外部回声：来源、强度与误读](../../_digested/landscape/pstack-reception.md)
+- [反面的声音](../../_digested/landscape/critiques.md)
+- [同类做法](../../_digested/landscape/alternatives.md)
 - 源码：[`README.md`](../../README.md)、[`skills/create-verification-skill/SKILL.md`](../../skills/create-verification-skill/SKILL.md)

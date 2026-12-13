@@ -7,7 +7,7 @@
 ## B.1 怎么跑
 
 ```bash
-python3 _digest/tools/check_docs.py
+python3 _digested/tools/check_docs.py
 ```
 
 退出码 0 才算通过。`--no-git` 会跳过 `guard` 检查，并以退出码 2 结束，避免"跳过了守卫"被当成通过。
@@ -27,7 +27,7 @@ python3 _digest/tools/check_docs.py
 | cross | FAQ 编号断档 / 未进首页、playbook 选择表出现两份、`landscape/` 与 `_change_log/` 之外出现裸 URL |
 | coverage | 非 principle skill 没有单页，playbook / principle 没进索引 |
 
-源码：`_digest/tools/check_docs.py:1-12`（脚本自述）与各检查函数。
+源码：`_digested/tools/check_docs.py:1-12`（脚本自述）与各检查函数。
 
 ## B.3 页面契约
 
@@ -44,22 +44,22 @@ python3 _digest/tools/check_docs.py
 
 ### FAQ
 
-- `_faq_on_digest/NN_slug/answer.md` 必须有 `## 直接回答` 与 `## 继续阅读`。
-- `_faq_on_digest/NN_slug/question.md` 必须有 `## 问题要解决什么`。
-- 编号从 01 开始连续，每个目录都要出现在 `_faq_on_digest/README.md`。
+- `_faq_on_digested/NN_slug/answer.md` 必须有 `## 直接回答` 与 `## 继续阅读`。
+- `_faq_on_digested/NN_slug/question.md` 必须有 `## 问题要解决什么`。
+- 编号从 01 开始连续，每个目录都要出现在 `_faq_on_digested/README.md`。
 
 ### 系统页 / 机制页 / skill 页
 
-- `_digest/system/*.md`：`## 一句话`、`## 边界`、`## 关键洞察`、`## 源码`。
-- `_digest/patterns/*.md`、`_digest/playbooks/*.md`、`_digest/principles/*.md`：`## 代价`（或 `## 边界`）、`## 关键洞察`。
-- `_digest/skills/*.md`：`## 一句话`、`## 它解决什么`、`## 核心机制`、`## 设计意图`、`## 依赖关系`、`## 使用边界`、`## 关键洞察`。
+- `_digested/system/*.md`：`## 一句话`、`## 边界`、`## 关键洞察`、`## 源码`。
+- `_digested/patterns/*.md`、`_digested/playbooks/*.md`、`_digested/principles/*.md`：`## 代价`（或 `## 边界`）、`## 关键洞察`。
+- `_digested/skills/*.md`：`## 一句话`、`## 它解决什么`、`## 核心机制`、`## 设计意图`、`## 依赖关系`、`## 使用边界`、`## 关键洞察`。
 
 ## B.4 图
 
 允许三个位置：
 
-- `_digest/figures/*.svg`：共享机制图。
-- `_faq_on_digest/NN_slug/figures/*.svg`：每条 FAQ 自己的图。
+- `_digested/figures/*.svg`：共享机制图。
+- `_faq_on_digested/NN_slug/figures/*.svg`：每条 FAQ 自己的图。
 - `_handbook_for_agent_engineering/figures/*.svg`：手册的教学图。
 
 规则：
@@ -81,13 +81,13 @@ python3 _digest/tools/check_docs.py
 
 ## B.6 新页清单
 
-1. **放对位置。** 教程放 `tutorial/`，机制与取舍放 `manual/`，源码级细节放 `hardcore/`，系统解释放 `_digest/`，决策放 `_faq_on_digest/`。
+1. **放对位置。** 教程放 `tutorial/`，机制与取舍放 `manual/`，源码级细节放 `hardcore/`，系统解释放 `_digested/`，决策放 `_faq_on_digested/`。
 2. **写必备小节。** 手册章按 B.3；FAQ 按 B.3；系统页按 B.3。
-3. **进索引。** 教程进 `tutorial/README.md`；手册章进 `manual/README.md`；硬核页进 `README.md`；FAQ 进 `_faq_on_digest/README.md`。
+3. **进索引。** 教程进 `tutorial/README.md`；手册章进 `manual/README.md`；硬核页进 `README.md`；FAQ 进 `_faq_on_digested/README.md`。
 4. **给源码。** 每一节末尾或页面末尾给相对路径；没有出处的断言删掉。
 5. **配图。** 图放允许目录，页面里引用；一个关系一张图。
-6. **跑检查。** `python3 _digest/tools/check_docs.py`，修到 0 findings。
-7. **不写历史。** 上游变化改当前页；过程记录放 `_digest/_change_log/`。
+6. **跑检查。** `python3 _digested/tools/check_docs.py`，修到 0 findings。
+7. **不写历史。** 上游变化改当前页；过程记录放 `_digested/_change_log/`。
 
 ## B.7 常见坑
 
@@ -100,7 +100,7 @@ python3 _digest/tools/check_docs.py
 
 ## 源码
 
-- [`_digest/tools/check_docs.py`](../../_digest/tools/check_docs.py)
-- [`_digest/MAINTAINING.md`](../../_digest/MAINTAINING.md)
+- [`_digested/tools/check_docs.py`](../../_digested/tools/check_docs.py)
+- [`_digested/MAINTAINING.md`](../../_digested/MAINTAINING.md)
 - [`_handbook_for_agent_engineering/PLAN.md`](../PLAN.md)
 - [`_handbook_for_agent_engineering/STYLE.md`](../STYLE.md)

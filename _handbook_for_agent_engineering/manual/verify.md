@@ -101,4 +101,4 @@ pstack 把验证视为软件开发的**限制步骤（limiting step）**——�
 - [`skills/benchmark-checklist/SKILL.md`](../../skills/benchmark-checklist/SKILL.md)、[`skills/principle-explain-the-number/SKILL.md`](../../skills/principle-explain-the-number/SKILL.md)
 - [`skills/poteto-mode/playbooks/shipping.md`](../../skills/poteto-mode/playbooks/shipping.md)
 - [`skills/show-me-your-work/SKILL.md`](../../skills/show-me-your-work/SKILL.md)
-- 延伸对照：[反面的声音](../../_digest/landscape/critiques.md)、[共鸣与分歧](../../_digest/landscape/corroboration.md#赌注-4作者不能给自己发通行证)
+- 延伸对照：[反面的声音](../../_digested/landscape/critiques.md)、[共鸣与分歧](../../_digested/landscape/corroboration.md#赌注-4作者不能给自己发通行证)

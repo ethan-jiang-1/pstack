@@ -8,7 +8,7 @@
 
 大多数 Agent 工程框架都在试图解决同一个痛点：“用户随口说一句话，怎么让模型自动选对工具和流程？”pstack 的判断非常锋利且反主流——**在顺序敏感的工程任务里，语义自动路由是不可靠的**。
 
-外部可复现对照实验已经给这条判断提供了实证（见 [共鸣与分歧](../../_digest/landscape/corroboration.md#赌注-1让一个人来选路别让模型猜)）：两个 description 高度重叠的 skill，在三个模型上各跑十次，只要允许模型自动触发——**哪怕把两者的 description 互换**——模型依然每次都选错；改用单一手动 router 写死触发条件后，每次都选对。说明 description 根本不是决定因素。
+外部可复现对照实验已经给这条判断提供了实证（见 [共鸣与分歧](../../_digested/landscape/corroboration.md#赌注-1让一个人来选路别让模型猜)）：两个 description 高度重叠的 skill，在三个模型上各跑十次，只要允许模型自动触发——**哪怕把两者的 description 互换**——模型依然每次都选错；改用单一手动 router 写死触发条件后，每次都选对。说明 description 根本不是决定因素。
 
 因此 pstack 押了两个强耦合的赌注：
 
@@ -81,7 +81,7 @@ Agent 最隐蔽的偷工减料不是拒绝执行，而是把 5 步硬门禁**概
 
 - **正面继承 ✓：** 对顺序敏感的工程任务，放弃“靠润色描述让模型自动选对流程”的幻想；收拢成 1 个显式入口 + 外化不可概括的步骤清单 + 先复述再动手的校准门。
 - **反面躲避 ⚠：**
-  1. **静默失效：** 忘了输入 `/poteto-mode` 时没有任何报错，整套纪律悄无声息地失效（见 [调用模型](../../_digest/system/invocation-model.md)）。
+  1. **静默失效：** 忘了输入 `/poteto-mode` 时没有任何报错，整套纪律悄无声息地失效（见 [调用模型](../../_digested/system/invocation-model.md)）。
   2. **固定上下文税：** router 在开工前就先吃掉一截上下文，小而可逆的单文件改动背它得不偿失。
   3. **需求前段真空：** “the best spec is code” 省掉了 spec 同步债，但完全不治“需求本身没想清”。
 
@@ -101,4 +101,4 @@ Agent 最隐蔽的偷工减料不是拒绝执行，而是把 5 步硬门禁**概
 - [`skills/poteto-mode/playbooks/feature.md`](../../skills/poteto-mode/playbooks/feature.md)
 - [`skills/sharpen/SKILL.md`](../../skills/sharpen/SKILL.md)、[`skills/reframe/SKILL.md`](../../skills/reframe/SKILL.md)、[`skills/in-your-own-words/SKILL.md`](../../skills/in-your-own-words/SKILL.md)
 - [`README.md`](../../README.md#why-are-there-no-planning-skills)
-- 延伸对照：[共鸣与分歧](../../_digest/landscape/corroboration.md#赌注-1让一个人来选路别让模型猜)
+- 延伸对照：[共鸣与分歧](../../_digested/landscape/corroboration.md#赌注-1让一个人来选路别让模型猜)

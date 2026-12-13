@@ -103,4 +103,4 @@ pstack 对抗这种熵增的手段不是“先写 20 页 RFC”，而是把设�
 - [`skills/arena/SKILL.md`](../../skills/arena/SKILL.md)、[`skills/swarm/SKILL.md`](../../skills/swarm/SKILL.md)
 - [`skills/poteto-mode/playbooks/prototype.md`](../../skills/poteto-mode/playbooks/prototype.md)、[`skills/poteto-mode/playbooks/hillclimb.md`](../../skills/poteto-mode/playbooks/hillclimb.md)
 - [`skills/poteto-mode/playbooks/feature.md`](../../skills/poteto-mode/playbooks/feature.md)、[`skills/poteto-mode/playbooks/multi-phase-plan.md`](../../skills/poteto-mode/playbooks/multi-phase-plan.md)
-- 延伸对照：[Subagent 与并发拓扑](../../_digest/patterns/subagent-topology.md)
+- 延伸对照：[Subagent 与并发拓扑](../../_digested/patterns/subagent-topology.md)

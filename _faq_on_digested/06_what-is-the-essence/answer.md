@@ -80,7 +80,7 @@ Poteto 引过一句话："every chef has their own set of knives, you should too
 ## 继续阅读
 
 - [外面的人怎么看 pstack，哪些洞察是它自己没说的](../07_what-do-outsiders-see/answer.md)
-- [外部回声：来源、强度与误读](../../_digest/landscape/pstack-reception.md)
+- [外部回声：来源、强度与误读](../../_digested/landscape/pstack-reception.md)
 - [教程 00：先把"什么算对"说清楚](../../_handbook_for_agent_engineering/tutorial/00-start-here.md)
 - 源码：[`README.md`](../../README.md)、[`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md)
 - 源码：[`skills/create-verification-skill/SKILL.md`](../../skills/create-verification-skill/SKILL.md)、[`skills/correct/SKILL.md`](../../skills/correct/SKILL.md)

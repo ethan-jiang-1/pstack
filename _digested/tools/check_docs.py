@@ -7,12 +7,12 @@ Checks, in order:
   3. anchors     every '#fragment' exists in its target (markdown + html id)
   4. counts      skill / principle / playbook / invocation counts quoted in docs
   5. facts       model slugs and role names quoted in docs exist in the source
-  6. contract    page section contracts from _digest/MAINTAINING.md
+  6. contract    page section contracts from _digested/MAINTAINING.md
   7. terms       handbook banned terms from _handbook_for_agent_engineering/STYLE.md
-  8. cross       handbook links into _digest and _faq_on_digest
+  8. cross       handbook links into _digested and _faq_on_digested
   9. coverage    every non-principle skill / playbook / principle has a page or index row
 
-Usage: python3 _digest/tools/check_docs.py [--no-git]
+Usage: python3 _digested/tools/check_docs.py [--no-git]
 Exit code 0 means every check passed. Each finding prints as
 '<check> <path>:<line> <message>'.
 """
@@ -28,7 +28,7 @@ import sys
 from urllib.parse import unquote
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-DOC_ROOTS = ["_digest", "_faq_on_digest", "_handbook_for_agent_engineering"]
+DOC_ROOTS = ["_digested", "_faq_on_digested", "_handbook_for_agent_engineering"]
 
 findings: list[str] = []
 
@@ -244,10 +244,10 @@ def check_counts() -> None:
 def check_figures() -> None:
     """Every SVG lives in an allowed home and is referenced from a page."""
     # Each tree owns its figures. A FAQ answer owns its visuals in
-    # _faq_on_digest/NN_slug/figures/; the handbook keeps its teaching
+    # _faq_on_digested/NN_slug/figures/; the handbook keeps its teaching
     # figures in _handbook_for_agent_engineering/figures/.
-    figures = set(glob.glob(os.path.join(ROOT, "_digest", "figures", "*.svg")))
-    faq_figures = set(glob.glob(os.path.join(ROOT, "_faq_on_digest", "*", "figures", "*.svg")))
+    figures = set(glob.glob(os.path.join(ROOT, "_digested", "figures", "*.svg")))
+    faq_figures = set(glob.glob(os.path.join(ROOT, "_faq_on_digested", "*", "figures", "*.svg")))
     handbook_figures = set(glob.glob(os.path.join(ROOT, "_handbook_for_agent_engineering", "figures", "*.svg")))
     figures |= faq_figures
     figures |= handbook_figures
@@ -265,8 +265,8 @@ def check_figures() -> None:
         add("cross", rel(p), "-", "figure is not referenced by any page")
     for p in sorted(faq_figures):
         r = rel(p)
-        if not re.fullmatch(r"_faq_on_digest/\d\d_[^/]+/figures/[^/]+\.svg", r):
-            add("cross", r, "-", "FAQ figure must live at _faq_on_digest/NN_slug/figures/")
+        if not re.fullmatch(r"_faq_on_digested/\d\d_[^/]+/figures/[^/]+\.svg", r):
+            add("cross", r, "-", "FAQ figure must live at _faq_on_digested/NN_slug/figures/")
 
 
 # ---------------------------------------------------------------- 5. facts
@@ -355,7 +355,7 @@ def check_facts() -> None:
     why_pages = {os.path.normpath(p) for p in doc_files() if why_re.search(read(p))}
     for p in doc_files():
         r = rel(p)
-        if not (r.startswith("_digest/system/") or r.startswith("_digest/patterns/")):
+        if not (r.startswith("_digested/system/") or r.startswith("_digested/patterns/")):
             continue
         if os.path.basename(p) == "README.md":
             continue
@@ -389,9 +389,9 @@ def check_facts() -> None:
 
     # landscape/ is the only tree allowed to describe pstack's design in the
     # abstract without a source anchor. It still has to answer four things.
-    landscape = sorted(glob.glob(os.path.join(ROOT, "_digest", "landscape", "*.md")))
+    landscape = sorted(glob.glob(os.path.join(ROOT, "_digested", "landscape", "*.md")))
     if not landscape:
-        add("contract", "_digest/landscape", "-", "landscape layer is empty")
+        add("contract", "_digested/landscape", "-", "landscape layer is empty")
     for p in landscape:
         body = read(p)
         if os.path.basename(p) != "README.md":
@@ -407,7 +407,7 @@ def check_facts() -> None:
     # spreading across the trees.
     for p in doc_files():
         r = rel(p)
-        if r.startswith("_digest/landscape/") or "/_change_log/" in r:
+        if r.startswith("_digested/landscape/") or "/_change_log/" in r:
             continue
         fenced = False
         for i, line in enumerate(read(p).splitlines(), 1):
@@ -420,7 +420,7 @@ def check_facts() -> None:
             # to a named upstream surface (repo, schema site) is not a source.
             stripped = re.sub(r"`[^`]*`", "", LINK.sub("", line))
             if re.search(r"https?://", stripped):
-                add("cross", r, i, "external URL outside _digest/landscape/ and _change_log/")
+                add("cross", r, i, "external URL outside _digested/landscape/ and _change_log/")
 
     # Only one page may hold the playbook selection table. Two copies drift.
     titles = ["Investigation","Bug fix","Perf issue","Hillclimb","Runtime forensics",
@@ -523,21 +523,21 @@ def check_contract() -> None:
     for p in doc_files():
         r = rel(p)
         hs = headings(p)
-        if r.startswith("_digest/skills/") and not r.endswith("README.md"):
+        if r.startswith("_digested/skills/") and not r.endswith("README.md"):
             missing = [h for h in SKILL_PAGE_REQUIRED if h not in hs]
             if missing:
                 add("contract", r, "-", f"skill page missing sections {missing}")
-        if r.startswith("_digest/system/") and os.path.basename(p) not in INDEX_PAGES:
+        if r.startswith("_digested/system/") and os.path.basename(p) not in INDEX_PAGES:
             missing = [h for h in SYSTEM_PAGE_REQUIRED if h not in hs]
             if missing:
                 add("contract", r, "-", f"system page missing sections {missing}")
-        if r.startswith(("_digest/playbooks/", "_digest/principles/")) and os.path.basename(p) not in INDEX_PAGES:
+        if r.startswith(("_digested/playbooks/", "_digested/principles/")) and os.path.basename(p) not in INDEX_PAGES:
             missing = [h for h in PATTERN_PAGE_REQUIRED if h not in hs]
             if not COST_HEADINGS & set(hs):
                 missing.append("代价/边界")
             if missing:
                 add("contract", r, "-", f"deep page missing sections {missing}")
-        if r.startswith("_digest/patterns/") and os.path.basename(p) not in INDEX_PAGES:
+        if r.startswith("_digested/patterns/") and os.path.basename(p) not in INDEX_PAGES:
             missing = [h for h in PATTERN_PAGE_REQUIRED if h not in hs]
             if not COST_HEADINGS & set(hs):
                 missing.append("代价/边界")
@@ -545,11 +545,11 @@ def check_contract() -> None:
                 add("contract", r, "-", f"pattern page missing sections {missing}")
         if "_change_log/" in r and os.path.basename(p) == "0001-baseline.md":
             continue
-        if r.startswith("_faq_on_digest/") and r.endswith("answer.md"):
+        if r.startswith("_faq_on_digested/") and r.endswith("answer.md"):
             missing = [h for h in FAQ_ANSWERS_REQUIRED if h not in hs]
             if missing:
                 add("contract", r, "-", f"FAQ answer missing sections {missing}")
-        if r.startswith("_faq_on_digest/") and r.endswith("question.md"):
+        if r.startswith("_faq_on_digested/") and r.endswith("question.md"):
             missing = [h for h in FAQ_QUESTIONS_REQUIRED if h not in hs]
             if missing:
                 add("contract", r, "-", f"FAQ question missing sections {missing}")
@@ -608,7 +608,7 @@ def check_orphans() -> None:
                 linked.add(os.path.normpath(os.path.join(os.path.dirname(p), t)))
     for p in doc_files():
         r = rel(p)
-        if not r.startswith("_digest/") or os.path.basename(p) == "README.md":
+        if not r.startswith("_digested/") or os.path.basename(p) == "README.md":
             continue
         if os.path.normpath(p) not in linked:
             add("cross", r, "-", "digest page is not linked from anywhere")
@@ -618,25 +618,25 @@ def check_cross() -> None:
     for p in doc_files():
         r = rel(p)
         if r in ENTRY_PAGES and not relinks(read(p)):
-            add("cross", r, "-", "entry page has no link into _digest or _faq_on_digest")
+            add("cross", r, "-", "entry page has no link into _digested or _faq_on_digested")
 
     # Every numbered FAQ directory must appear in the FAQ index, with no gaps.
     faq_dirs = sorted(
-        d for d in glob.glob(os.path.join(ROOT, "_faq_on_digest", "[0-9][0-9]_*"))
+        d for d in glob.glob(os.path.join(ROOT, "_faq_on_digested", "[0-9][0-9]_*"))
         if os.path.isdir(d)
     )
-    faq_index = read(os.path.join(ROOT, "_faq_on_digest", "README.md"))
+    faq_index = read(os.path.join(ROOT, "_faq_on_digested", "README.md"))
     nums = [int(os.path.basename(d)[:2]) for d in faq_dirs]
     if nums and nums != list(range(1, len(nums) + 1)):
-        add("cross", "_faq_on_digest/README.md", "-", f"FAQ numbering has gaps or duplicates: {nums}")
+        add("cross", "_faq_on_digested/README.md", "-", f"FAQ numbering has gaps or duplicates: {nums}")
     for d in faq_dirs:
         name = os.path.basename(d)
         if name not in faq_index:
-            add("cross", f"_faq_on_digest/{name}", "-", "FAQ entry is not listed in _faq_on_digest/README.md")
+            add("cross", f"_faq_on_digested/{name}", "-", "FAQ entry is not listed in _faq_on_digested/README.md")
 
 
 def relinks(text: str) -> bool:
-    return bool(re.search(r"\]\([^)]*_digest/", text) or re.search(r"\]\([^)]*_faq_on_digest/", text))
+    return bool(re.search(r"\]\([^)]*_digested/", text) or re.search(r"\]\([^)]*_faq_on_digested/", text))
 
 
 # ---------------------------------------------------------------- 9. coverage
@@ -653,13 +653,13 @@ def check_coverage() -> None:
     }
     skill_pages = {
         os.path.splitext(os.path.basename(p))[0]
-        for p in glob.glob(os.path.join(ROOT, "_digest", "skills", "*.md"))
+        for p in glob.glob(os.path.join(ROOT, "_digested", "skills", "*.md"))
         if os.path.basename(p) != "README.md"
     }
     for name in sorted(skill_dirs - skill_pages):
-        add("coverage", f"_digest/skills/{name}.md", "-", "upstream non-principle skill has no page")
+        add("coverage", f"_digested/skills/{name}.md", "-", "upstream non-principle skill has no page")
     for name in sorted(skill_pages - skill_dirs):
-        add("coverage", f"_digest/skills/{name}.md", "-", "page has no upstream non-principle skill")
+        add("coverage", f"_digested/skills/{name}.md", "-", "page has no upstream non-principle skill")
 
     playbooks = {
         os.path.basename(p)
@@ -667,13 +667,13 @@ def check_coverage() -> None:
     }
     indexed_playbooks = {
         f"{name}.md"
-        for name in index_links("_digest/playbooks/README.md", r"playbooks/([a-z0-9-]+)\.md")
+        for name in index_links("_digested/playbooks/README.md", r"playbooks/([a-z0-9-]+)\.md")
     }
     for name in sorted(playbooks - indexed_playbooks):
-        add("coverage", "_digest/playbooks/README.md", "-", f"playbook '{name}' missing from index")
+        add("coverage", "_digested/playbooks/README.md", "-", f"playbook '{name}' missing from index")
     for name in sorted(indexed_playbooks - playbooks):
         add(
-            "coverage", "_digest/playbooks/README.md", "-",
+            "coverage", "_digested/playbooks/README.md", "-",
             f"index names '{name}', not in skills/poteto-mode/playbooks/",
         )
 
@@ -681,11 +681,11 @@ def check_coverage() -> None:
         os.path.basename(p.rstrip(os.sep))
         for p in glob.glob(os.path.join(ROOT, "skills", "principle-*", ""))
     }
-    indexed_principles = index_links("_digest/principles/README.md", r"skills/(principle-[a-z0-9-]+)")
+    indexed_principles = index_links("_digested/principles/README.md", r"skills/(principle-[a-z0-9-]+)")
     for name in sorted(principles - indexed_principles):
-        add("coverage", "_digest/principles/README.md", "-", f"principle '{name}' missing from index")
+        add("coverage", "_digested/principles/README.md", "-", f"principle '{name}' missing from index")
     for name in sorted(indexed_principles - principles):
-        add("coverage", "_digest/principles/README.md", "-", f"index names '{name}', not in skills/")
+        add("coverage", "_digested/principles/README.md", "-", f"index names '{name}', not in skills/")
 
 
 def main() -> int:

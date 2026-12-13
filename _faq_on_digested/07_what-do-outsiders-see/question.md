@@ -6,4 +6,4 @@
 
 你已经知道 pstack 是什么，想知道外部评价：哪些 KOL、社区和媒体在推荐，哪些在保留，哪些是 pstack 自己没强调但外人先看出来的。
 
-这一问只给判断和来源强度，不贴原始链接；来源清单、URL 和逐条局限在 [`_digest/landscape/pstack-reception.md`](../../_digest/landscape/pstack-reception.md)。
+这一问只给判断和来源强度，不贴原始链接；来源清单、URL 和逐条局限在 [`_digested/landscape/pstack-reception.md`](../../_digested/landscape/pstack-reception.md)。

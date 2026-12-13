@@ -10,7 +10,7 @@
 
 ## 谁在推荐
 
-人物是谁、这条评价该打几折，见 [FAQ 07](../../_faq_on_digest/07_what-do-outsiders-see/answer.md) 的"他们是谁"；本页只记来源强度。
+人物是谁、这条评价该打几折，见 [FAQ 07](../../_faq_on_digested/07_what-do-outsiders-see/answer.md) 的"他们是谁"；本页只记来源强度。
 
 | 声音 | 来源强度 | 看到了什么 | 局限 |
 |---|---|---|---|
@@ -62,8 +62,8 @@ Poteto 自己在不同时间给过三个数字：
 
 ## 继续阅读
 
-- [FAQ 06：pstack 的思考精髓是什么](../../_faq_on_digest/06_what-is-the-essence/answer.md)
-- [FAQ 07：外面的人怎么看 pstack](../../_faq_on_digest/07_what-do-outsiders-see/answer.md)
+- [FAQ 06：pstack 的思考精髓是什么](../../_faq_on_digested/06_what-is-the-essence/answer.md)
+- [FAQ 07：外面的人怎么看 pstack](../../_faq_on_digested/07_what-do-outsiders-see/answer.md)
 - [共鸣与分歧](./corroboration.md)
 - [反面的声音](./critiques.md)
 - [同类做法](./alternatives.md)

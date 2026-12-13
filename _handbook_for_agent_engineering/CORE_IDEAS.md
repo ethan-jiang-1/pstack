@@ -34,13 +34,13 @@ Poteto 在长文里借 Andy Grove 的早餐工厂指出：验证才是软件开�
 
 业界主流都在教大家“把 skill description 写清楚，让模型自己挑”。pstack 反其道而行：**60 个 skill 里 59 个写死 `disable-model-invocation: true`**，唯一允许模型从自然语言加载的只有装配置用的 `setup-pstack`。全部多步路由收拢进唯一手动入口 `/poteto-mode`，匹配到 22 份 playbook 之一后，把步骤**逐字复制**进 todo。
 
-- **为什么反常识却有效：** 外部可复现实验（ThinhDA 跨 3 个模型 × 10 次对照，见 [共鸣与分歧](../_digest/landscape/corroboration.md#赌注-1让一个人来选路别让模型猜)）直接证伪了自动发现——哪怕把两个 skill 的 description 互换，模型依然每次都选错；改用显式 router 后每次都选对。而“原样进 todo”堵的是另一个洞：模型最常见的偷工减料是把 5 步门禁概括成“修一下并验证”，顺手蒸发掉复现和同表面核查。
+- **为什么反常识却有效：** 外部可复现实验（ThinhDA 跨 3 个模型 × 10 次对照，见 [共鸣与分歧](../_digested/landscape/corroboration.md#赌注-1让一个人来选路别让模型猜)）直接证伪了自动发现——哪怕把两个 skill 的 description 互换，模型依然每次都选错；改用显式 router 后每次都选对。而“原样进 todo”堵的是另一个洞：模型最常见的偷工减料是把 5 步门禁概括成“修一下并验证”，顺手蒸发掉复现和同表面核查。
 - **源码落点：** [`skills/poteto-mode/SKILL.md`](../skills/poteto-mode/SKILL.md) 的 Playbooks、`feature.md` 第 3–4 步（不适用项保留写 `n/a: <reason>`，且明文 `no skip-with-reason escape`）。
 - **可迁移法则：** 对顺序敏感、跳过一步就会出事故的工作流，别把路由权交给概率匹配；压成单一显式入口 + 外化步骤清单，同时保留单点退出通道。
 
 ### 3. 生产权与裁判权物理隔离：作者永远不能给自己发通行证
 
-作者检查的是“我想建的东西”，不是“实际建出来的东西”。同家族模型也会共享盲点（学术侧 EMNLP 2025 已量化 LLM 自评偏好；生产侧 Cognition 也独立收敛到“单写者 + 干净上下文审查者”，见 [共鸣与分歧](../_digest/landscape/corroboration.md#赌注-4作者不能给自己发通行证)）。
+作者检查的是“我想建的东西”，不是“实际建出来的东西”。同家族模型也会共享盲点（学术侧 EMNLP 2025 已量化 LLM 自评偏好；生产侧 Cognition 也独立收敛到“单写者 + 干净上下文审查者”，见 [共鸣与分歧](../_digested/landscape/corroboration.md#赌注-4作者不能给自己发通行证)）。
 
 - **源码落点：**
   - [`shipping.md`](../skills/poteto-mode/playbooks/shipping.md)：每个 PR 必须由**没写这份代码**的 verifier 驱动真实表面给出 `PASS` / `PASS+NOTES` / `FAIL`；作者自证、绿 CI、bot approval 全部不算；
@@ -138,5 +138,5 @@ pstack 在开源社区引发了剧烈分化——赞它的人（Theo、Flavio Co
 
 - **想把一次真实任务从头跑通：** 进 [实战教程 00](./tutorial/00-start-here.md)
 - **想深挖每个机制的完整规则与边界：** 进 [手册目录](./manual/README.md)（重点推荐 [第 3 章 委派与容错](./manual/delegate.md)、[第 4 章 验证与落地](./manual/verify.md)、[第 6 章 反熵增与消融](./manual/environment.md)、[第 7 章 定位与边界](./manual/positioning.md)）
-- **想核对外部实证、实验数据与正反评价的来源强度：** 读 [共鸣与分歧](../_digest/landscape/corroboration.md)、[反面的声音](../_digest/landscape/critiques.md)、[外部回声](../_digest/landscape/pstack-reception.md)、[同类做法](../_digest/landscape/alternatives.md)
+- **想核对外部实证、实验数据与正反评价的来源强度：** 读 [共鸣与分歧](../_digested/landscape/corroboration.md)、[反面的声音](../_digested/landscape/critiques.md)、[外部回声](../_digested/landscape/pstack-reception.md)、[同类做法](../_digested/landscape/alternatives.md)
 - **上游源码依据：** [`README.md`](../README.md)、[`skills/poteto-mode/SKILL.md`](../skills/poteto-mode/SKILL.md)、[`skills/poteto-mode/worker.md`](../skills/poteto-mode/worker.md)、[`skills/poteto-mode/playbooks/shipping.md`](../skills/poteto-mode/playbooks/shipping.md)、[`skills/poteto-mode/playbooks/autopilot-full.md`](../skills/poteto-mode/playbooks/autopilot-full.md)、[`skills/correct/SKILL.md`](../skills/correct/SKILL.md)、[`skills/no-prose/SKILL.md`](../skills/no-prose/SKILL.md)、[`skills/interrogate/SKILL.md`](../skills/interrogate/SKILL.md)、[`skills/create-verification-skill/SKILL.md`](../skills/create-verification-skill/SKILL.md)

@@ -1,12 +1,12 @@
 # pstack 手册：源码映射
 
-这本手册的每一页都必须能落到 pstack 的上游源码（外部实证与正反评价统一链回 `_digest/landscape/`）。写不出源码出处的行为断言一律删除；pstack 不覆盖的能力明确标出边界。
+这本手册的每一页都必须能落到 pstack 的上游源码（外部实证与正反评价统一链回 `_digested/landscape/`）。写不出源码出处的行为断言一律删除；pstack 不覆盖的能力明确标出边界。
 
 ## 核心总纲
 
 | 页面 | 提炼的思想与机制 | 源码与外部对照 |
 |---|---|---|
-| `CORE_IDEAS.md` | 7 条核心第一性原理 + 正面继承 / 反面躲避全账本 | `README.md`、`poteto-mode/SKILL.md`、`worker.md`、`shipping.md`、`autopilot-full.md`、`correct`、`no-prose`、`interrogate`、`create-verification-skill`、`_digest/landscape/*` |
+| `CORE_IDEAS.md` | 7 条核心第一性原理 + 正面继承 / 反面躲避全账本 | `README.md`、`poteto-mode/SKILL.md`、`worker.md`、`shipping.md`、`autopilot-full.md`、`correct`、`no-prose`、`interrogate`、`create-verification-skill`、`_digested/landscape/*` |
 
 ## 教程
 
@@ -33,14 +33,14 @@
 | 4.1–4.6 | `tdd`、四道防线、`create-verification-skill` 与 feature map、`benchmark-checklist` 七问、`shipping` 连续段与 patch-id、`show-me-your-work` | `tdd`、`create-verification-skill`、`maintain-verification-skill`、`benchmark-checklist`、`shipping.md`、`show-me-your-work` |
 | 5.1–5.6 | `interrogate` 实跑证伪与 Dropped、`blast-radius`、`no-comments` 与 Comment Sicko、形式验证与 `statechart`、`babysit` 边界墙 | `interrogate`、`blast-radius`、`no-comments`、`agents/comment-sicko.md`、`create-formal-verification-skill`、`maintain-formal-verification-skill`、`statechart`、`babysit.md` |
 | 6.1–6.5 | `correct` 短视 Agent 公理与五层升维、`no-prose` 盲测消融与 `eval` 反污染纪律、`reflect`、`automate-me`、团队落地 | `correct`、`no-prose`、`playbooks/eval.md`、`reflect`、`automate-me`、`principle-encode-lessons-in-structure` |
-| 7.1–7.3 | 四个定义性取舍、七条外部批评与两条误读拆解、三条路线对照与三道自检题 | `README.md`、`poteto-mode/SKILL.md`、`shipping.md`、`principle-explain-the-number`、`_digest/landscape/*` |
+| 7.1–7.3 | 四个定义性取舍、七条外部批评与两条误读拆解、三条路线对照与三道自检题 | `README.md`、`poteto-mode/SKILL.md`、`shipping.md`、`principle-explain-the-number`、`_digested/landscape/*` |
 
 ## 硬核附录
 
 | 页面 | 讲的 pstack 机制 | 源码 |
 |---|---|---|
 | `hardcore/source.md` | 计数、调用模型、playbook 骨架、brief、九行角色、跨 Harness 映射、常见失真 | `check_docs.py`、`poteto-mode/SKILL.md`、`worker.md`、`setup-pstack`、`agents/poteto-agent.md` |
-| `hardcore/checker.md` | 十项检查、页面契约、SVG 空间隐喻与渲染核查、计数、新增页面 | `_digest/tools/check_docs.py`、`_digest/MAINTAINING.md`、`PLAN.md`、`STYLE.md` |
+| `hardcore/checker.md` | 十项检查、页面契约、SVG 空间隐喻与渲染核查、计数、新增页面 | `_digested/tools/check_docs.py`、`_digested/MAINTAINING.md`、`PLAN.md`、`STYLE.md` |
 
 ## 明确不覆盖
 

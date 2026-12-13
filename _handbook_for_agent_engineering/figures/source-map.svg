@@ -103,7 +103,7 @@
   <line x1="524" y1="437" x2="550" y2="437" stroke="#475569" stroke-width="1.5" marker-end="url(#sm2-d)"/>
   <rect x="554" y="414" width="488" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
   <text x="568" y="435" class="mono code">skills/correct/ · skills/no-prose/ · playbooks/eval.md</text>
-  <text x="568" y="452" class="mono code" style="fill:#64748b">skills/reflect/ · automate-me/ · _digest/tools/check_docs.py</text>
+  <text x="568" y="452" class="mono code" style="fill:#64748b">skills/reflect/ · automate-me/ · _digested/tools/check_docs.py</text>
 
-  <text x="42" y="490" class="t bs" style="fill:#1e3a8a">注：外部实验与社区正反评价统一沉淀在 _digest/landscape/ 与 _digest/_change_log/local/0003-external-corroboration.md，不与上游源码事实混写。</text>
+  <text x="42" y="490" class="t bs" style="fill:#1e3a8a">注：外部实验与社区正反评价统一沉淀在 _digested/landscape/ 与 _digested/_change_log/local/0003-external-corroboration.md，不与上游源码事实混写。</text>
 </svg>

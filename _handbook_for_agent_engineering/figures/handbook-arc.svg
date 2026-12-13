@@ -73,5 +73,5 @@
   <rect x="38" y="338" width="1004" height="48" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
   <text x="58" y="359" class="t tag" style="fill:#1d4ed8">快速通道：</text>
   <text x="128" y="359" class="t bs" style="fill:#1e293b">只想吸收方法论 → 读 0 + 手册 2/3/4/6/7 章  ｜  要立刻干活 → 读 教程 00→02  ｜  要自己写一套 Agent 体系 → 读 0 + 硬核附录 A/B</text>
-  <text x="58" y="376" class="t bs" style="fill:#475569">全书事实锚定上游源码（skills/），外部实证与社区争议统一溯源至 _digest/landscape/。</text>
+  <text x="58" y="376" class="t bs" style="fill:#475569">全书事实锚定上游源码（skills/），外部实证与社区争议统一溯源至 _digested/landscape/。</text>
 </svg>

@@ -33,12 +33,12 @@
 ## 这本书怎么保证扎实且不自嗨
 
 1. **事实锚定真实源码。** 每条行为断言都能落回 `skills/`、`agents/` 或 `docs/guide/`；写不出源码出处的删掉。
-2. **正反双视角，不写软文。** 每一项核心设计都同时给出“正面继承什么”和“反面躲避什么”，外部实验与社区批评统一溯源到 [`_digest/landscape/`](../_digest/landscape/README.md)。
+2. **正反双视角，不写软文。** 每一项核心设计都同时给出“正面继承什么”和“反面躲避什么”，外部实验与社区批评统一溯源到 [`_digested/landscape/`](../_digested/landscape/README.md)。
 3. **图文有空间隐喻。** 全部 SVG 均按统一视觉语义绘制（信任边界、防线漏斗、状态机、升维金字塔、拓扑对照、ROI 象限），拒绝纯文字色块拼盘。
-4. **脚本门禁兜底。** [`_digest/tools/check_docs.py`](../_digest/tools/check_docs.py) 自动校验下划线守卫、链接、锚点、计数、图、事实、页面契约、术语、交叉引用和覆盖；提交前必须 0 findings。
+4. **脚本门禁兜底。** [`_digested/tools/check_docs.py`](../_digested/tools/check_docs.py) 自动校验下划线守卫、链接、锚点、计数、图、事实、页面契约、术语、交叉引用和覆盖；提交前必须 0 findings。
 
 ## 和仓库内另外两层文档的分工
 
-- [`_digest/`](../_digest/README.md)：系统架构拆解、36 个非 principle skill 单页解读，以及唯一登记外部来源与强度的 [`landscape/`](../_digest/landscape/README.md)。
-- [`_faq_on_digest/`](../_faq_on_digest/README.md)：面向操作者的 7 个高频决策问答（从“看不懂代码怎么验”到“精髓与外部回声”）。
+- [`_digested/`](../_digested/README.md)：系统架构拆解、36 个非 principle skill 单页解读，以及唯一登记外部来源与强度的 [`landscape/`](../_digested/landscape/README.md)。
+- [`_faq_on_digested/`](../_faq_on_digested/README.md)：面向操作者的 7 个高频决策问答（从“看不懂代码怎么验”到“精髓与外部回声”）。
 - **本手册（`_handbook_for_agent_engineering/`）**：把 pstack 抽丝剥茧为可迁移的 Agent Engineering 核心思想、正反取舍、实战路径与源码级参考。

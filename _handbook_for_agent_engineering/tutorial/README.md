@@ -49,4 +49,4 @@
 
 教程给一条连续的路；[手册](../manual/README.md) 按机制给完整字段、例外和源码位置。教程里出现但不展开的词，手册里有定义；手册里出现但教程没讲的例外，硬核附录里有精确规则。
 
-想先看系统全貌，去 [系统总览](../../_digest/system/README.md)；想按操作者的判断与动作来想，去 [pstack 思路](../../_faq_on_digest/README.md)。
+想先看系统全貌，去 [系统总览](../../_digested/system/README.md)；想按操作者的判断与动作来想，去 [pstack 思路](../../_faq_on_digested/README.md)。

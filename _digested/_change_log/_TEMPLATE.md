@@ -36,7 +36,7 @@
 | `docs/guide/` | {新增或改写的页面} | {操作教程是否仍与 digest 一致} |
 | `plugin.json` / `.cursor-plugin/plugin.json` | {版本号、description} | {发布信号} |
 
-## 对 `_digest/` 的影响
+## 对 `_digested/` 的影响
 
 | 子目录 / 文件 | 影响程度 | 说明 |
 |---|---|---|
@@ -47,7 +47,7 @@
 | `skills/{name}.md` | 🟢 / 🟡 / 🔴 | {具体影响} |
 | `skills/README.md` | 🟢 / 🟡 / 🔴 | {索引是否要改} |
 
-## 对 `_faq_on_digest/` 的影响
+## 对 `_faq_on_digested/` 的影响
 
 | FAQ 条目 | 影响程度 | 说明 |
 |---|---|---|
@@ -70,5 +70,5 @@
 - [ ] 相对链接全部可解析
 - [ ] skill / playbook / principle 计数与源码一致
 - [ ] `plugin.json` 版本号已记录
-- [ ] `README.md` 依赖表与 `_digest/system/distribution.md` 不矛盾
+- [ ] `README.md` 依赖表与 `_digested/system/distribution.md` 不矛盾
 - [ ] 新增或删除的 skill 已在索引、单页、本记录三处同步

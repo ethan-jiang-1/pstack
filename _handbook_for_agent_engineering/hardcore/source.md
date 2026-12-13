@@ -6,7 +6,7 @@
 
 ## A.1 计数
 
-当前仓库（pstack 0.15.51）的计数由 [`check_docs.py`](../../_digest/tools/check_docs.py) 现算：
+当前仓库（pstack 0.15.51）的计数由 [`check_docs.py`](../../_digested/tools/check_docs.py) 现算：
 
 | 项 | 数 | 怎么算 |
 |---|---|---|
@@ -19,7 +19,7 @@
 
 不要手写这些数字的"权威值"。脚本会现算；文档里的数字对不上就会被 `counts` 检查拦下。
 
-源码：`_digest/tools/check_docs.py:176-185`。
+源码：`_digested/tools/check_docs.py:176-185`。
 
 ## A.2 调用模型
 
@@ -62,7 +62,7 @@
 
 当前源码没有"不做的步骤写 `skip: <reason>`"这条规则。`feature` 第 4 步反而明确写 "no skip-with-reason escape"，说的是委派不能跳过。
 
-源码：[`skills/poteto-mode/playbooks/`](../../skills/poteto-mode/playbooks/)；`_digest/tools/check_docs.py:443-461`。
+源码：[`skills/poteto-mode/playbooks/`](../../skills/poteto-mode/playbooks/)；`_digested/tools/check_docs.py:443-461`。
 
 ## A.4 subagent 与 brief
 
@@ -136,7 +136,7 @@ OpenCode：subagent 工具是 `task`（`subagent_type: general`），问题工�
 
 ## 源码
 
-- [`_digest/tools/check_docs.py`](../../_digest/tools/check_docs.py)
+- [`_digested/tools/check_docs.py`](../../_digested/tools/check_docs.py)
 - [`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md)
 - [`skills/poteto-mode/worker.md`](../../skills/poteto-mode/worker.md)
 - [`skills/setup-pstack/SKILL.md`](../../skills/setup-pstack/SKILL.md)

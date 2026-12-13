@@ -89,7 +89,7 @@ pstack 对这个批评的回应不是辩解，是给了两个 skill：`automate-
 - [同类做法](./alternatives.md)：这些代价换来的是什么，以及什么时候该选别的。
 - [共鸣与分歧](./corroboration.md)：每条批评对应哪个赌注的裂缝。
 - [自主与门](../system/autonomy-and-gates.md)：风险缩放具体怎么缩放。
-- [FAQ：授权与边界](../../_faq_on_digest/03_how-should-i-run-it/answer.md#授权可逆就做不可逆就停)：授权到哪一步。
+- [FAQ：授权与边界](../../_faq_on_digested/03_how-should-i-run-it/answer.md#授权可逆就做不可逆就停)：授权到哪一步。
 
 ## 来源
 

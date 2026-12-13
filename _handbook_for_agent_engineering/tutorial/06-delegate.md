@@ -12,7 +12,7 @@
 
 **独立切片、批量阅读、并行设计、对抗评审，才值得派 subagent。一份够用的 brief 写五件事：第一行读 `worker.md`、目标与范围、验收、指针、权限。这不是固定 schema；bar 就是全部 bar。默认 fresh，不 resume。**
 
-![一份 brief 的五件事](../../_faq_on_digest/03_how-should-i-run-it/figures/delegation-brief.svg)
+![一份 brief 的五件事](../../_faq_on_digested/03_how-should-i-run-it/figures/delegation-brief.svg)
 
 ## 四种值得派的情况
 

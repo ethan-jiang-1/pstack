@@ -12,7 +12,7 @@
 
 **只落地从最低未合并 PR 开始、连续通过验证的那一段。每个 PR 一个没写这份代码的 verifier；rebase 后用 patch-id 复核；`babysit` 推到 merge-ready，但不替你合。**
 
-![只落地从底部开始连续通过验证的那一段](../../_faq_on_digest/04_how-do-i-know-it-works/figures/contiguous-run.svg)
+![只落地从底部开始连续通过验证的那一段](../../_faq_on_digested/04_how-do-i-know-it-works/figures/contiguous-run.svg)
 
 ## 连续段
 
