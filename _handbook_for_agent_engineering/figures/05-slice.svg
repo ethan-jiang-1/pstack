@@ -1,51 +1,107 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="四个 checkpoint，把大工作切成可验证的单元">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="1080" height="500" role="img" aria-label="feature 四道切片检查点与并发安全泳道">
   <defs>
-    <marker id="sl5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    <marker id="sl-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="sl-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#047857"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 12px; fill: #475569; }
-      .note { font-size: 13px; fill: #1e3a8a; }
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .tag { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="480" fill="#ffffff"/>
-  <text x="480" y="40" text-anchor="middle" class="t h">四个 checkpoint，把大工作切小</text>
-  <text x="480" y="64" text-anchor="middle" class="t s">每个单元结束时，都要能被证明</text>
 
-  <rect x="40" y="100" width="220" height="240" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
-  <text x="60" y="132" class="t bt">一个 feature</text>
-  <text x="60" y="164" class="t bs">选择、权限</text>
-  <text x="60" y="188" class="t bs">归档接口</text>
-  <text x="60" y="212" class="t bs">失败清单</text>
-  <text x="60" y="236" class="t bs">默认列表移除</text>
-  <text x="60" y="260" class="t bs">已归档筛选</text>
-  <text x="60" y="284" class="t bs">刷新后保持</text>
+  <rect width="1080" height="500" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="468" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
 
-  <line x1="264" y1="220" x2="306" y2="220" stroke="#475569" stroke-width="1.6" marker-end="url(#sl5)"/>
+  <text x="42" y="52" class="t h">切片与并发安全闸门：先过 4 个 Checkpoint，再决定是并行还是单 Worker</text>
+  <text x="42" y="74" class="t sub">来源：feature.md 第 3 步 + separate-before-serializing-shared-state —— 消除共享写入优先于加锁，不适用项留 n/a</text>
 
-  <rect x="320" y="100" width="280" height="100" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="340" y="130" class="t bt">1 阻塞先行</text>
-  <text x="340" y="158" class="t bs">fan-out 之前必须先跑完什么门</text>
+  <!-- Left: Unstructured Feature -->
+  <rect x="38" y="102" width="206" height="304" rx="11" fill="#ffffff" stroke="#94a3b8"/>
+  <rect x="38" y="102" width="206" height="32" rx="11" fill="#f1f5f9"/>
+  <rect x="38" y="122" width="206" height="12" fill="#f1f5f9"/>
+  <text x="54" y="123" class="t tag" style="fill:#334155">原始 Feature（例：批量归档）</text>
+  <text x="54" y="156" class="t bs">• Selection 类型与权限</text>
+  <text x="54" y="178" class="t bs">• 后端 batch archive 接口</text>
+  <text x="54" y="200" class="t bs">• skipped 失败清单</text>
+  <text x="54" y="222" class="t bs">• 前端默认列表移除</text>
+  <text x="54" y="244" class="t bs">• 已归档筛选视图</text>
+  <text x="54" y="266" class="t bs">• 刷新后持久保持</text>
+  <rect x="52" y="294" width="178" height="96" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="64" y="315" class="t tag" style="fill:#991b1b">✗ 禁止直接扔给多 Agent</text>
+  <text x="64" y="334" class="t bs" style="fill:#7f1d1d">多个 worker 改同一份</text>
+  <text x="64" y="350" class="t bs" style="fill:#7f1d1d">schema / store / 路由表，</text>
+  <text x="64" y="366" class="t bs" style="fill:#7f1d1d">必然互相覆盖与冲突。</text>
 
-  <rect x="320" y="214" width="280" height="100" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <text x="340" y="244" class="t bt">2 独立工作流</text>
-  <text x="340" y="272" class="t bs">哪些文件、服务、层互不重叠</text>
+  <line x1="244" y1="254" x2="274" y2="254" stroke="#334155" stroke-width="1.8" marker-end="url(#sl-d)"/>
 
-  <rect x="620" y="100" width="300" height="100" rx="10" fill="#fffbeb" stroke="#fde68a"/>
-  <text x="640" y="130" class="t bt">3 共享可变状态</text>
-  <text x="640" y="158" class="t bs">哪些状态会被多个 worker 写</text>
+  <!-- Middle: 4 Mandatory Checkpoint Gates -->
+  <rect x="278" y="102" width="356" height="304" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+  <rect x="278" y="102" width="356" height="32" rx="11" fill="#eff6ff"/>
+  <rect x="278" y="122" width="356" height="12" fill="#eff6ff"/>
+  <text x="294" y="123" class="t tag" style="fill:#1d4ed8">4 个强制 Checkpoint（不可删除，不适用写 n/a: &lt;reason&gt;）</text>
 
-  <rect x="620" y="214" width="300" height="100" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
-  <text x="640" y="244" class="t bt">4 最小安全分解</text>
-  <text x="640" y="272" class="t bs">一个 worker 最好时，说明为什么</text>
+  <rect x="294" y="146" width="324" height="54" rx="7" fill="#f8fafc" stroke="#bfdbfe"/>
+  <text x="308" y="167" class="t bt" style="fill:#1d4ed8">1. 阻塞先行（Blocking First）</text>
+  <text x="308" y="186" class="t bs">fan-out 前必须先定并落地的门（例：共享类型 / API 契约）</text>
 
-  <rect x="320" y="344" width="600" height="52" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="620" y="375" text-anchor="middle" class="t bs">不适用的一项不删，写 n/a: &lt;reason&gt;</text>
+  <rect x="294" y="208" width="324" height="54" rx="7" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="308" y="229" class="t bt" style="fill:#065f46">2. 独立工作流（Independent Streams）</text>
+  <text x="308" y="248" class="t bs">找出文件、服务、层互不重叠的切片，才允许并行</text>
 
-  <rect x="96" y="420" width="768" height="40" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="480" y="446" text-anchor="middle" class="t note">跨多个 PR 时，一个 PR 一个 change，每个 PR 带自己的证据。</text>
+  <rect x="294" y="270" width="324" height="54" rx="7" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="308" y="291" class="t bt" style="fill:#92400e">3. 共享可变状态（Shared Mutable State）</text>
+  <text x="308" y="310" class="t bs">默认先拆写目标；仅当单一写者是真不变量时才串行</text>
+
+  <rect x="294" y="332" width="324" height="54" rx="7" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="308" y="353" class="t bt" style="fill:#6d28d9">4. 最小安全分解（Minimum Safe Split）</text>
+  <text x="308" y="372" class="t bs">若 1 个 worker 最好，明说为什么——不为了并行而并行</text>
+
+  <line x1="634" y1="254" x2="664" y2="254" stroke="#047857" stroke-width="1.8" marker-end="url(#sl-g)"/>
+
+  <!-- Right: Execution Swimlanes -->
+  <rect x="668" y="102" width="374" height="304" rx="11" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+  <rect x="668" y="102" width="374" height="32" rx="11" fill="#ecfdf5"/>
+  <rect x="668" y="122" width="374" height="12" fill="#ecfdf5"/>
+  <text x="684" y="123" class="t tag" style="fill:#065f46">切分结果：可逐段证明的执行泳道</text>
+
+  <!-- Gate PR1 -->
+  <rect x="686" y="148" width="338" height="44" rx="7" fill="#0f172a"/>
+  <text x="700" y="168" class="t tag" style="fill:#93c5fd">PR 1（前置门 · 串行）</text>
+  <text x="700" y="183" class="t bs" style="fill:#cbd5e1">定 Selection / ArchiveResult 类型契约 + 单测变绿</text>
+
+  <!-- Parallel Lanes -->
+  <line x1="770" y1="192" x2="770" y2="214" stroke="#047857" stroke-width="1.6" marker-end="url(#sl-g)"/>
+  <line x1="940" y1="192" x2="940" y2="214" stroke="#047857" stroke-width="1.6" marker-end="url(#sl-g)"/>
+
+  <rect x="686" y="218" width="162" height="84" rx="7" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="698" y="238" class="t bt" style="fill:#065f46">泳道 A · PR 2</text>
+  <text x="698" y="256" class="t bs">后端归档接口与权限</text>
+  <text x="698" y="272" class="t bs">独占 server/ 文件</text>
+  <text x="698" y="292" class="mono" style="font-size:10px;fill:#047857">自带 unit+API 证据</text>
+
+  <rect x="862" y="218" width="162" height="84" rx="7" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="874" y="238" class="t bt" style="fill:#065f46">泳道 B · PR 3</text>
+  <text x="874" y="256" class="t bs">前端 useArchive+UI</text>
+  <text x="874" y="272" class="t bs">独占 web/ 文件</text>
+  <text x="874" y="292" class="mono" style="font-size:10px;fill:#047857">自带录屏/截图证据</text>
+
+  <line x1="770" y1="302" x2="830" y2="328" stroke="#334155" stroke-width="1.5" marker-end="url(#sl-d)"/>
+  <line x1="940" y1="302" x2="880" y2="328" stroke="#334155" stroke-width="1.5" marker-end="url(#sl-d)"/>
+
+  <!-- Convergence PR4 -->
+  <rect x="686" y="332" width="338" height="58" rx="7" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="700" y="352" class="t bt" style="fill:#92400e">收口 · 端到端集成验证（Unit + Live + Perf）</text>
+  <text x="700" y="370" class="t bs">改交互的 PR 等 operator review；multi-phase plan 执行前等显式批准</text>
+
+  <!-- Bottom note -->
+  <rect x="38" y="426" width="1004" height="38" rx="8" fill="#0f172a"/>
+  <text x="540" y="450" text-anchor="middle" class="t" style="font-size:12px;fill:#f8fafc">sequence-verifiable-units：每个单元结束都必须落在“可被独立证明”的状态，而不是写到一半无法运行的中间态。</text>
 </svg>

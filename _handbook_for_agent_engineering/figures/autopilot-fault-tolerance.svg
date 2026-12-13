@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="Autopilot-full 分布式容错执行架构：Root 监控环、独立 Owner 与 Swarm 一次验证">
+  <defs>
+    <marker id="ap-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="ap-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="ap-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .tag { font-size: 10.5px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="560" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <text x="42" y="52" class="t h">Autopilot-full 分布式容错模型：把长周期 Agent 当作随时会挂的执行节点</text>
+  <text x="42" y="74" class="t sub">源码核心原则：Root 只拥有 Verdict，绝不写 PR；Owner 扛端到端交付，但假定 VM 随时崩溃，靠副作用探测活性</text>
+
+  <!-- TOP: Root Layer -->
+  <rect x="38" y="96" width="1004" height="122" rx="12" fill="#0f172a"/>
+  <rect x="56" y="110" width="96" height="20" rx="5" fill="#6d28d9"/>
+  <text x="104" y="124" text-anchor="middle" class="t tag" style="fill:#ffffff">ROOT 监督层</text>
+  <text x="164" y="125" class="t bt" style="fill:#ffffff">拥有 Verdict 与审计循环，绝不拥有 PR 代码</text>
+
+  <rect x="56" y="140" width="302" height="64" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="70" y="160" class="t tag" style="fill:#93c5fd">/loop 1h 定时审计（每次重读 trunk 协议）</text>
+  <text x="70" y="178" class="t bs" style="fill:#cbd5e1">• 按副作用（push / trail 写入）探测假死</text>
+  <text x="70" y="194" class="t bs" style="fill:#cbd5e1">• 不信自述状态；超时假死立刻替换新节点</text>
+
+  <rect x="378" y="140" width="320" height="64" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="392" y="160" class="t tag" style="fill:#fcd34d">Countersign 放宽门禁闸门</text>
+  <text x="392" y="178" class="t bs" style="fill:#cbd5e1">• 调高预算/加白名单 → 必经 verifier 证明 + Root 副签</text>
+  <text x="392" y="194" class="t bs" style="fill:#fca5a5">• 禁用或软失败检查一律清除；永不绕过 forge 审批</text>
+
+  <rect x="718" y="140" width="306" height="64" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="732" y="160" class="t tag" style="fill:#6ee7b7">Operator 优先级与急停广播</text>
+  <text x="732" y="178" class="t bs" style="fill:#cbd5e1">• 队列外 / operator 点名 gate 停在 merge-ready</text>
+  <text x="732" y="194" class="t bs" style="fill:#cbd5e1">• 收到停令立即向所有 Owner 发 zero-writes 急停</text>
+
+  <!-- MIDDLE: Parallel Off-Trunk Owners (left) + Swarm Verifier (right) -->
+  <!-- Left: 3 parallel owners -->
+  <rect x="38" y="246" width="600" height="218" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="58" y="272" class="t bt" style="fill:#1d4ed8">并行 PR Owner（一律从 trunk 拉分支，绝不互相 stack）</text>
+
+  <rect x="56" y="286" width="178" height="122" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="70" y="306" class="t bt">Owner A · PR #1</text>
+  <text x="70" y="325" class="t bs">1. 早开 PR 跑 CI</text>
+  <text x="70" y="342" class="t bs">2. deslop + no-comments</text>
+  <text x="70" y="359" class="t bs">3. rebase 报 code-ready</text>
+  <text x="70" y="376" class="t bs">4. 每步 push + 记 trail</text>
+  <text x="70" y="395" class="mono" style="font-size:10px;fill:#1d4ed8">--force-with-lease=SHA</text>
+
+  <rect x="248" y="286" width="178" height="122" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="262" y="306" class="t bt">Owner B · PR #2</text>
+  <text x="262" y="325" class="t bs">• 独立分支独立落地</text>
+  <text x="262" y="342" class="t bs">• 假定 VM 会死：</text>
+  <text x="262" y="359" class="t bs">  状态留在远端与</text>
+  <text x="262" y="376" class="t bs">  Root store 中</text>
+  <text x="262" y="395" class="mono" style="font-size:10px;fill:#b91c1c">发现未知 push → 立刻停</text>
+
+  <rect x="440" y="286" width="180" height="122" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="454" y="306" class="t bt" style="fill:#92400e">合前防抖与熔断</text>
+  <text x="454" y="325" class="t bs">• 仅当 trunk 撞文件/调用</text>
+  <text x="454" y="341" class="t bs">  方/检查规则时才 rebase</text>
+  <text x="454" y="358" class="t bs">• lockfile 双改可用</text>
+  <text x="454" y="374" class="t bs">  frozen install 验过免重来</text>
+  <text x="454" y="395" class="mono" style="font-size:10px;fill:#b91c1c">第 3 次被迫 rebase → 熔断</text>
+
+  <rect x="56" y="420" width="564" height="32" rx="6" fill="#f1f5f9"/>
+  <text x="70" y="440" class="t bs"><tspan font-weight="700" fill="#0f172a">只追加审计流：</tspan>decisions.tsv 交接时写 phase=start 标明前序区间；永不删改历史行，哪怕是错行也只追加覆盖</text>
+
+  <!-- Right: Swarm Verification Box -->
+  <rect x="668" y="246" width="374" height="218" rx="12" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="688" y="272" class="t bt" style="fill:#065f46">独立 Swarm 验证层（只对定稿跑一次全量）</text>
+
+  <rect x="686" y="288" width="338" height="74" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="700" y="308" class="t bt" style="fill:#065f46">按改动级别缩放验证成本</text>
+  <text x="700" y="327" class="t bs">• code-ready / 重大重写 → 全量 swarm（含真实表面 live lane）</text>
+  <text x="700" y="344" class="t bs">• rebase / 冲突解决 / 小修 → 单 verifier 复核新 head</text>
+  <text x="700" y="358" class="t bs">• 纯措辞修改 → 0 重验（配 patch-id 延续旧 lane）</text>
+
+  <rect x="686" y="374" width="338" height="76" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="700" y="394" class="t bt" style="fill:#6d28d9">克制阻塞原则（防止评审吹毛求疵卡死队列）</text>
+  <text x="700" y="413" class="t bs">• 仅针对“新 head 上能跑出的用户 bug / 失败门 / 错文档”阻塞</text>
+  <text x="700" y="430" class="t bs">• base 既有问题不阻塞（除非新引入/复制），其余入 follow-up</text>
+  <text x="700" y="444" class="t bs">• 必查 Owner 合并报告的真实收据，不信口头总结</text>
+
+  <!-- Connectors -->
+  <line x1="206" y1="218" x2="206" y2="242" stroke="#334155" stroke-width="1.6" marker-end="url(#ap-d)"/>
+  <line x1="855" y1="218" x2="855" y2="242" stroke="#047857" stroke-width="1.6" marker-end="url(#ap-g)"/>
+  <line x1="638" y1="350" x2="664" y2="350" stroke="#047857" stroke-width="1.8" marker-end="url(#ap-g)"/>
+  <line x1="668" y1="378" x2="642" y2="378" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#ap-d)"/>
+
+  <!-- Bottom note -->
+  <rect x="38" y="480" width="1004" height="46" rx="9" fill="#0f172a"/>
+  <text x="58" y="500" class="t" style="font-size:12px;font-weight:700;fill:#f8fafc">为什么这是最被低估的工程模块：</text>
+  <text x="260" y="500" class="t" style="font-size:11.5px;fill:#cbd5e1">把“长跑自主 Agent”当分布式系统设计——有活性探针、有幂等交接、有防活锁熔断、有利益冲突隔离（Countersign）。</text>
+  <text x="58" y="517" class="t" style="font-size:11px;fill:#fca5a5">⚠ 门槛极高：仅在你已跑通手动作业、具备成熟 verify skill、且能承受多 agent 并发成本时启用；否则改用 Autopilot-stack（不自动合）。</text>
+</svg>

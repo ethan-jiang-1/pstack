@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="三种多 Agent Fan-out 拓扑对照：swarm、arena 与 interrogate">
+  <defs>
+    <marker id="ft-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .tag { font-size: 10.5px; font-weight: 700; }
+      .box { font-size: 11px; font-weight: 700; fill: #1e293b; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="560" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <text x="42" y="52" class="t h">同一种 Fan-out 原语，三种截然不同的并发拓扑（差异全在隔离与合并规则）</text>
+  <text x="42" y="74" class="t sub">不要把“多开几个 Agent”混为一谈：分片覆盖（swarm）、设计竞标（arena）与证伪对抗（interrogate）各自有硬契约</text>
+
+  <!-- Column 1: SWARM -->
+  <rect x="38" y="96" width="320" height="368" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+  <rect x="38" y="96" width="320" height="44" rx="12" fill="#eff6ff"/>
+  <rect x="38" y="128" width="320" height="12" fill="#eff6ff"/>
+  <text x="56" y="117" class="t bt" style="fill:#1d4ed8">1. swarm · 分片覆盖 / 竞速</text>
+  <text x="56" y="133" class="t bs">目标：广度扫描、多包验证、N 路竞速</text>
+
+  <rect x="128" y="156" width="140" height="32" rx="7" fill="#1d4ed8"/>
+  <text x="198" y="176" text-anchor="middle" class="t tag" style="fill:#ffffff">Frame（切片或竞速规则）</text>
+
+  <line x1="164" y1="188" x2="96" y2="216" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
+  <line x1="198" y1="188" x2="198" y2="216" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
+  <line x1="232" y1="188" x2="300" y2="216" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
+
+  <rect x="54" y="220" width="84" height="50" rx="6" fill="#f8fafc" stroke="#93c5fd"/>
+  <text x="96" y="241" text-anchor="middle" class="t box">Slice 1</text>
+  <text x="96" y="258" text-anchor="middle" class="t bs">独立写目录</text>
+
+  <rect x="156" y="220" width="84" height="50" rx="6" fill="#f8fafc" stroke="#93c5fd"/>
+  <text x="198" y="241" text-anchor="middle" class="t box">Slice 2</text>
+  <text x="198" y="258" text-anchor="middle" class="t bs">记精确 SHA</text>
+
+  <rect x="258" y="220" width="84" height="50" rx="6" fill="#f8fafc" stroke="#93c5fd"/>
+  <text x="300" y="241" text-anchor="middle" class="t box">Slice 3</text>
+  <text x="300" y="258" text-anchor="middle" class="t bs">PASS/ISSUES</text>
+
+  <line x1="96" y1="270" x2="164" y2="302" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
+  <line x1="198" y1="270" x2="198" y2="302" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
+  <line x1="300" y1="270" x2="232" y2="302" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
+
+  <rect x="56" y="306" width="284" height="62" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="70" y="326" class="t box">合并规则：校验收据 → 汇总 / 预设胜出法</text>
+  <text x="70" y="344" class="t bs">• 未回报 SHA/方法直接丢弃并重派一次</text>
+  <text x="70" y="360" class="t bs">• 缺口记为 gap，绝不当作 PASS</text>
+
+  <rect x="56" y="382" width="284" height="68" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="70" y="402" class="t tag" style="fill:#1d4ed8">模型与产出</text>
+  <text x="70" y="420" class="t bs">模型：swarm workers（默认 Opus high-fast）</text>
+  <text x="70" y="437" class="t bs">产出：一张汇总表 + 问题单行 + 缺口清单</text>
+
+  <!-- Column 2: ARENA -->
+  <rect x="380" y="96" width="320" height="368" rx="12" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.4"/>
+  <rect x="380" y="96" width="320" height="44" rx="12" fill="#f5f3ff"/>
+  <rect x="380" y="128" width="320" height="12" fill="#f5f3ff"/>
+  <text x="398" y="117" class="t bt" style="fill:#6d28d9">2. arena · 同题竞标 + 择优移植</text>
+  <text x="398" y="133" class="t bs">目标：防止一次尝试锁死错误架构/API 形状</text>
+
+  <rect x="454" y="156" width="172" height="32" rx="7" fill="#6d28d9"/>
+  <text x="540" y="176" text-anchor="middle" class="t tag" style="fill:#ffffff">同一 Brief（隐藏评分 Rubric）</text>
+
+  <line x1="506" y1="188" x2="438" y2="216" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
+  <line x1="540" y1="188" x2="540" y2="216" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
+  <line x1="574" y1="188" x2="642" y2="216" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
+
+  <rect x="396" y="220" width="84" height="50" rx="6" fill="#faf5ff" stroke="#c4b5fd"/>
+  <text x="438" y="241" text-anchor="middle" class="t box">Fable 5.2</text>
+  <text x="438" y="258" text-anchor="middle" class="t bs">候选 1</text>
+
+  <rect x="498" y="220" width="84" height="50" rx="6" fill="#faf5ff" stroke="#c4b5fd"/>
+  <text x="540" y="241" text-anchor="middle" class="t box">Opus 5.5</text>
+  <text x="540" y="258" text-anchor="middle" class="t bs">候选 2</text>
+
+  <rect x="600" y="220" width="84" height="50" rx="6" fill="#faf5ff" stroke="#c4b5fd"/>
+  <text x="642" y="241" text-anchor="middle" class="t box">Gemini 4</text>
+  <text x="642" y="258" text-anchor="middle" class="t bs">候选 3</text>
+
+  <line x1="438" y1="270" x2="506" y2="302" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
+  <line x1="540" y1="270" x2="540" y2="302" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
+  <line x1="642" y1="270" x2="574" y2="302" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
+
+  <rect x="398" y="306" width="284" height="62" rx="8" fill="#ede9fe" stroke="#a78bfa"/>
+  <text x="412" y="326" class="t box" style="fill:#5b21b6">合并规则：异厂商盲评 → 选底座 → 手工 Graft</text>
+  <text x="412" y="344" class="t bs">• 协调者通读全量，选最易维护的一份做底座</text>
+  <text x="412" y="360" class="t bs">• 手工吸纳落选者 1–2 个亮点（禁机械拼接）</text>
+
+  <rect x="398" y="382" width="284" height="68" rx="8" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="412" y="402" class="t tag" style="fill:#6d28d9">收敛信号与代价</text>
+  <text x="412" y="420" class="t bs">• 全员收敛 → 强共识；严重发散 → Brief 没写清</text>
+  <text x="412" y="437" class="t bs">• 贵：只留给公共 API / 数据结构等难改决策</text>
+
+  <!-- Column 3: INTERROGATE -->
+  <rect x="722" y="96" width="320" height="368" rx="12" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
+  <rect x="722" y="96" width="320" height="44" rx="12" fill="#fef2f2"/>
+  <rect x="722" y="128" width="320" height="12" fill="#fef2f2"/>
+  <text x="740" y="117" class="t bt" style="fill:#991b1b">3. interrogate · 证伪式对抗评审</text>
+  <text x="740" y="133" class="t bs">目标：用真实运行打破 diff，消灭嘴炮评审</text>
+
+  <rect x="752" y="156" width="260" height="32" rx="7" fill="#b91c1c"/>
+  <text x="882" y="176" text-anchor="middle" class="t tag" style="fill:#ffffff">Diff + 复述意图（in-your-own-words）</text>
+
+  <line x1="848" y1="188" x2="780" y2="216" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
+  <line x1="882" y1="188" x2="882" y2="216" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
+  <line x1="916" y1="188" x2="984" y2="216" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
+
+  <rect x="738" y="220" width="84" height="50" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="780" y="241" text-anchor="middle" class="t box">对手 1</text>
+  <text x="780" y="258" text-anchor="middle" class="t bs">独立 worktree</text>
+
+  <rect x="840" y="220" width="84" height="50" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="882" y="241" text-anchor="middle" class="t box">对手 2</text>
+  <text x="882" y="258" text-anchor="middle" class="t bs">跑复现脚本</text>
+
+  <rect x="942" y="220" width="84" height="50" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="984" y="241" text-anchor="middle" class="t box">对手 3</text>
+  <text x="984" y="258" text-anchor="middle" class="t bs">异模型家族</text>
+
+  <line x1="780" y1="270" x2="848" y2="302" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
+  <line x1="882" y1="270" x2="882" y2="302" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
+  <line x1="984" y1="270" x2="916" y2="302" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
+
+  <rect x="740" y="306" width="284" height="62" rx="8" fill="#fee2e2" stroke="#f87171"/>
+  <text x="754" y="326" class="t box" style="fill:#991b1b">合并规则：重跑验真 → 求并集（不投票淘汰）</text>
+  <text x="754" y="344" class="t bs">• 跳过评判与择一：保留所有被运行证实的缺陷</text>
+  <text x="754" y="360" class="t bs">• 风格/命名/未运行推测全部丢进 Dropped</text>
+
+  <rect x="740" y="382" width="284" height="68" rx="8" fill="#fff1f2" stroke="#fecdd3"/>
+  <text x="754" y="402" class="t tag" style="fill:#991b1b">硬边界（只报告，不改代码）</text>
+  <text x="754" y="420" class="t bs">• 强制输出 Intent / Findings / Dropped 三节</text>
+  <text x="754" y="437" class="t bs">• 暴露 Dropped 计数与理由，人可推翻裁决</text>
+
+  <!-- Bottom note -->
+  <rect x="38" y="480" width="1004" height="46" rx="9" fill="#0f172a"/>
+  <text x="58" y="500" class="t" style="font-size:12px;font-weight:700;fill:#f8fafc">多 Agent 编排的第一性原理：</text>
+  <text x="234" y="500" class="t" style="font-size:11.5px;fill:#cbd5e1">并发写同一份状态一定出灾难。pstack 用独立 worktree / 独立目录消除共享写入，再按任务目标决定是“汇总”、“移植”还是“并集证伪”。</text>
+  <text x="58" y="517" class="t" style="font-size:11px;fill:#6ee7b7">✓ 任何多 Agent 框架都可直接复用这三种合并语义，避免沦为“多个模型一起瞎聊投票”。</text>
+</svg>

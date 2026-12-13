@@ -1,42 +1,109 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="机制到源码的映射">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520" role="img" aria-label="机制到上游源码的双向追溯映射矩阵">
   <defs>
+    <marker id="sm2-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 11.5px; fill: #475569; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
-      .note { font-size: 13px; fill: #1e3a8a; }
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .code { font-size: 11px; fill: #1e293b; }
+      .tag { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="480" fill="#ffffff"/>
-  <text x="480" y="40" text-anchor="middle" class="t h">机制 → 源码</text>
-  <text x="480" y="64" text-anchor="middle" class="t s">每一页的判断，都能落回一个文件</text>
 
-  <rect x="40" y="96" width="250" height="48" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="60" y="126" class="t bt">意图</text>
-  <text x="470" y="126" class="t mono">docs/guide/02 · multi-phase-plan.md · worker.md</text>
+  <rect width="1080" height="520" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="488" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
 
-  <rect x="40" y="156" width="250" height="48" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <text x="60" y="186" class="t bt">顺序</text>
-  <text x="470" y="186" class="t mono">skills/poteto-mode/SKILL.md · playbooks/*.md</text>
+  <text x="42" y="52" class="t h">源码事实锚点：本手册每一条工程判断的精确出处</text>
+  <text x="42" y="74" class="t sub">硬约束：源码说行为，手册说思想与取舍，landscape 说外部印证——写不出源码出处的断言一律删除</text>
 
-  <rect x="40" y="216" width="250" height="48" rx="8" fill="#fffbeb" stroke="#fde68a"/>
-  <text x="60" y="246" class="t bt">完成</text>
-  <text x="470" y="246" class="t mono">shipping.md · show-me-your-work/SKILL.md</text>
+  <!-- Column headers -->
+  <text x="44" y="104" class="t tag" style="fill:#64748b">工程抽象层</text>
+  <text x="278" y="104" class="t tag" style="fill:#64748b">核心机制</text>
+  <text x="556" y="104" class="t tag" style="fill:#64748b">上游真实源码（skills/ · agents/ · docs/）</text>
+  <line x1="38" y1="112" x2="1042" y2="112" stroke="#cbd5e1"/>
 
-  <rect x="40" y="276" width="250" height="48" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
-  <text x="60" y="306" class="t bt">委派</text>
-  <text x="470" y="306" class="t mono">worker.md · agents/poteto-agent.md · setup-pstack</text>
+  <!-- Row 1: Intent & Routing -->
+  <rect x="38" y="124" width="212" height="46" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="54" y="145" class="t bt" style="fill:#1d4ed8">意图与显式路由</text>
+  <text x="54" y="162" class="t bs">59/60 手动触发 · 步骤锁</text>
+  <line x1="250" y1="147" x2="274" y2="147" stroke="#475569" stroke-width="1.5" marker-end="url(#sm2-d)"/>
+  <rect x="278" y="124" width="246" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="292" y="145" class="t bs" style="fill:#0f172a">五格 prompt · 22 playbooks</text>
+  <text x="292" y="162" class="t bs">sharpen / reframe / figure-it-out</text>
+  <line x1="524" y1="147" x2="550" y2="147" stroke="#475569" stroke-width="1.5" marker-end="url(#sm2-d)"/>
+  <rect x="554" y="124" width="488" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="568" y="145" class="mono code">skills/poteto-mode/SKILL.md · playbooks/*.md</text>
+  <text x="568" y="162" class="mono code" style="fill:#64748b">docs/guide/02-poteto-mode.md · README.md</text>
 
-  <rect x="40" y="336" width="250" height="48" rx="8" fill="#fef2f2" stroke="#fecaca"/>
-  <text x="60" y="366" class="t bt">环境</text>
-  <text x="470" y="366" class="t mono">correct/SKILL.md · reflect/SKILL.md</text>
+  <!-- Row 2: Design & Topologies -->
+  <rect x="38" y="182" width="212" height="46" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="54" y="203" class="t bt" style="fill:#6d28d9">形状与并发拓扑</text>
+  <text x="54" y="220" class="t bs">双形状 · 三类 fan-out</text>
+  <line x1="250" y1="205" x2="274" y2="205" stroke="#475569" stroke-width="1.5" marker-end="url(#sm2-d)"/>
+  <rect x="278" y="182" width="246" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="292" y="203" class="t bs" style="fill:#0f172a">architect · prototype · arena</text>
+  <text x="292" y="220" class="t bs">swarm · 4 checkpoints · hillclimb</text>
+  <line x1="524" y1="205" x2="550" y2="205" stroke="#475569" stroke-width="1.5" marker-end="url(#sm2-d)"/>
+  <rect x="554" y="182" width="488" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="568" y="203" class="mono code">skills/architect/ · skills/arena/ · skills/swarm/</text>
+  <text x="568" y="220" class="mono code" style="fill:#64748b">playbooks/feature.md · prototype.md · hillclimb.md</text>
 
-  <rect x="40" y="396" width="250" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="60" y="426" class="t bt">对齐</text>
-  <text x="470" y="426" class="t mono">_digest/tools/check_docs.py</text>
+  <!-- Row 3: Delegation & Fault Tolerance -->
+  <rect x="38" y="240" width="212" height="46" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="54" y="261" class="t bt" style="fill:#92400e">委派与容错自主</text>
+  <text x="54" y="278" class="t bs">fresh · 副作用探针 · 副签</text>
+  <line x1="250" y1="263" x2="274" y2="263" stroke="#475569" stroke-width="1.5" marker-end="url(#sm2-d)"/>
+  <rect x="278" y="240" width="246" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="292" y="261" class="t bs" style="fill:#0f172a">worker.md · 9 role lines</text>
+  <text x="292" y="278" class="t bs">autopilot-full · pause / pickup</text>
+  <line x1="524" y1="263" x2="550" y2="263" stroke="#475569" stroke-width="1.5" marker-end="url(#sm2-d)"/>
+  <rect x="554" y="240" width="488" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="568" y="261" class="mono code">skills/poteto-mode/worker.md · agents/poteto-agent.md</text>
+  <text x="568" y="278" class="mono code" style="fill:#64748b">skills/setup-pstack/ · playbooks/autopilot-full.md</text>
 
-  <text x="60" y="460" class="t note">写不出源码位置的那句话，删掉。</text>
+  <!-- Row 4: Verification & Landing -->
+  <rect x="38" y="298" width="212" height="46" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="54" y="319" class="t bt" style="fill:#065f46">证据与落地状态机</text>
+  <text x="54" y="336" class="t bs">四道防线 · patch-id</text>
+  <line x1="250" y1="321" x2="274" y2="321" stroke="#475569" stroke-width="1.5" marker-end="url(#sm2-d)"/>
+  <rect x="278" y="298" width="246" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="292" y="319" class="t bs" style="fill:#0f172a">verify-* · benchmark-checklist</text>
+  <text x="292" y="336" class="t bs">verdict · contiguous run · TSV</text>
+  <line x1="524" y1="321" x2="550" y2="321" stroke="#475569" stroke-width="1.5" marker-end="url(#sm2-d)"/>
+  <rect x="554" y="298" width="488" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="568" y="319" class="mono code">playbooks/shipping.md · skills/show-me-your-work/</text>
+  <text x="568" y="336" class="mono code" style="fill:#64748b">skills/create-verification-skill/ · benchmark-checklist/</text>
+
+  <!-- Row 5: Adversarial & Formal -->
+  <rect x="38" y="356" width="212" height="46" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="54" y="377" class="t bt" style="fill:#991b1b">对抗评审与形式验证</text>
+  <text x="54" y="394" class="t bs">实跑证伪 · TLA+/Lean4</text>
+  <line x1="250" y1="379" x2="274" y2="379" stroke="#475569" stroke-width="1.5" marker-end="url(#sm2-d)"/>
+  <rect x="278" y="356" width="246" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="292" y="377" class="t bs" style="fill:#0f172a">interrogate · blast-radius</text>
+  <text x="292" y="394" class="t bs">no-comments · statechart</text>
+  <line x1="524" y1="379" x2="550" y2="379" stroke="#475569" stroke-width="1.5" marker-end="url(#sm2-d)"/>
+  <rect x="554" y="356" width="488" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="568" y="377" class="mono code">skills/interrogate/ · blast-radius/ · agents/comment-sicko.md</text>
+  <text x="568" y="394" class="mono code" style="fill:#64748b">skills/create-formal-verification-skill/ · statechart/</text>
+
+  <!-- Row 6: Environment & Anti-Prose -->
+  <rect x="38" y="414" width="212" height="46" rx="8" fill="#0f172a"/>
+  <text x="54" y="435" class="t bt" style="fill:#6ee7b7">反熵增与盲测消融</text>
+  <text x="54" y="452" class="t bs" style="fill:#cbd5e1">结构升维 · 删文档 · 门禁</text>
+  <line x1="250" y1="437" x2="274" y2="437" stroke="#475569" stroke-width="1.5" marker-end="url(#sm2-d)"/>
+  <rect x="278" y="414" width="246" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="292" y="435" class="t bs" style="fill:#0f172a">correct · no-prose · eval</text>
+  <text x="292" y="452" class="t bs">reflect · automate-me · check</text>
+  <line x1="524" y1="437" x2="550" y2="437" stroke="#475569" stroke-width="1.5" marker-end="url(#sm2-d)"/>
+  <rect x="554" y="414" width="488" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="568" y="435" class="mono code">skills/correct/ · skills/no-prose/ · playbooks/eval.md</text>
+  <text x="568" y="452" class="mono code" style="fill:#64748b">skills/reflect/ · automate-me/ · _digest/tools/check_docs.py</text>
+
+  <text x="42" y="490" class="t bs" style="fill:#1e3a8a">注：外部实验与社区正反评价统一沉淀在 _digest/landscape/ 与 _digest/_change_log/local/0003-external-corroboration.md，不与上游源码事实混写。</text>
 </svg>

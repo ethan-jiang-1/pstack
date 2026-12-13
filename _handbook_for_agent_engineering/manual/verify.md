@@ -1,136 +1,104 @@
-# 4 验证与落地：tdd、真实产物、verdict、patch-id
+# 4 验证、证据与落地：瑞士奶酪防线、Patch-ID 状态机与数据纪律
 
-> **一句话：** 完成不是"绿"，是三层证据：红绿、真实产物、非作者 verdict。落地只走从底部开始、连续通过验证的那一段。
+> **一句话：** 绿 CI 只证明既有断言没坏，绝不证明用户路径成立。pstack 把“完成”拆成四道不能互替的防线，用 `git patch-id` 与底部连续验证段锁死合并闸门，并用七问性能核查和 transcript 反向审计拦住一切假声明。
 
-![三层证据：红绿、真实产物、非作者 verdict](../figures/07-evidence.svg)
+![四道证据防线瑞士奶酪模型](../figures/07-evidence.svg)
 
 ## 背后的判断
 
-测试和 CI 证明的是**既有断言仍然成立**，不是**这件事在真实使用里成立**。两者之间有真实的距离：没人写过的路径、被 mock 掉的外部调用、只在测试环境成立的时序，都不会因为绿而消失。
+软件工程里最昂贵的幻觉是“CI 绿了 = 可以放心合”。测试和 CI 只验证**曾经有人写下过的断言**，对三类高发故障天然存在空洞：
 
-pstack 把"完成"拆成几层，每层堵一个不同的洞。越往下越贵，按风险选层，不是一律拉满。
+1. 断言写的是 mock 或内部实现，真实 UI / CLI / 存储路径早已断链；
+2. 作者自己写测试、自己验收，测的永远是“我想建的东西”而非真实用户的坑；
+3. Stacked PR 链里中间夹带了一个没经过独立验证的底座，或 rebase 后代码悄悄变了却沿用旧绿灯。
 
-## 4.1 tdd：先看见红
+pstack 把验证视为软件开发的**限制步骤（limiting step）**——先补齐这四道防线的基础设施，吞吐才不是 slop。
 
-有一条便宜、清楚的测试路径时，先写最小的回归测试，在修复前跑一遍，确认它因为预期原因失败；再做最小的生产修复，重跑。
+## 4.1 第 1 层：TDD 先红后绿（先证明检查会失败）
 
-**什么时候跳过新测试：** harness 起不来、mock 太脆、E2E 太慢、状态只在生产有、复现太模糊、fixture 抖动。跳过新测试时，用最接近的可执行检查，不要用"我看过了"。
+只要存在便宜、清晰的本地测试路径，先写最小回归测试，**修复前先跑红并确认因预期原因失败**，再做最小生产修复并复跑变绿。
 
-源码：[`skills/tdd/SKILL.md`](../../skills/tdd/SKILL.md)；[`skills/poteto-mode/playbooks/bug-fix.md`](../../skills/poteto-mode/playbooks/bug-fix.md)。
+- **诚实的退出条件：** harness 起不来、mock 太脆、E2E 太慢、状态只在生产存在、复现模糊或 fixture 抖动时，明确跳过新测试并改用最接近的可执行检查——**绝不用“我看过代码了”冒充验证**。
+- **配套原则 `principle-test-behavior-not-implementation`：** 断言用户可观察的行为，确保行为坏了必红、仅重构内部不红。
 
-## 4.2 真实产物与验证 skill
+源码：[`skills/tdd/SKILL.md`](../../skills/tdd/SKILL.md)；[`skills/principle-test-behavior-not-implementation/SKILL.md`](../../skills/principle-test-behavior-not-implementation/SKILL.md)。
 
-"真实产物"是你自己能打开看的东西：
+## 4.2 第 2 层：真实产物与验证 skill 基础设施
 
-- CLI：真实命令在样例项目上的输出。
-- UI：改动过的流程在运行的应用里的录屏或截图。
-- 解析器 / 迁移：回放保存的输入，前后对比。
-- 性能：同一 fixture 的 before/after profile。
-- 存储：写进去再读回来的值。
+真实产物是你（甚至不懂代码的产品经理）能直接打开复查的东西：真实 CLI 样例输出、真实应用操作录屏与状态回读、回放输入前后对比、同一 fixture 的 before/after profile。
 
-如果项目没有能驱动应用的脚本，先建一个。`create-verification-skill` 访谈的是仓库，不是你：
+如果仓库还没有脚本化的真实表面驱动能力，用 [`create-verification-skill`](../../skills/create-verification-skill/SKILL.md) 建一套项目本地基础设施：
 
-- 它写出项目内的 `verify-<app>/SKILL.md`，含 `Launch`、`Doctor`、`Drive`、`Evidence`、`Cleanup`、`Helpers`。
-- 它写 `features/README.md` 和每个 feature 一个文件，四个 H2 是 `Sub-features`、`How to get to it (user POV)`、`Driving it with <harness>`、`Gotchas`。
-- 交付前它自己跑一遍：启动、检查、驱动一个功能、留下证据、清理，再确认证据在清理后还在。失败就不要用它的输出。
-
-这份 skill 是基础设施。提交它，团队里每个人和每个 agent 都用同一种方式驱动应用。应用变了，用 `maintain-verification-skill` 对一遍 feature map，产出 `clean`、`changed` 或 `blocked`；它只改验证 skill，不改产品代码。
-
-形式验证和 `statechart` 处理测试到不了的路径，见第 5 章。
+- **访谈仓库，不访谈人：** 从代码库自主查清 Surface、Run、Drive、Observe、Isolate（能否双实例隔离，不能就直接拒双驱以防污染用户会话）。
+- **六节固定结构：** `Launch`（从空数据目录完整迁移+seed 到真正可用，而非进程刚起就报绿）、`Doctor`（只读健康预检）、`Drive`（用 ARIA/data 属性等稳定句柄，不用坐标）、`Evidence`（驱动真实用户路径并检查副作用；哪怕 dry-run 也要实测它真没碰网络或文件）、`Cleanup`（只杀自己起的进程，**且清理绝不能吞掉证据产物**）、`Helpers`。
+- **Feature Map（物化记忆）：** 生成 `features/README.md` + 每个核心用户功能一页（`Sub-features`、`How to get to it (user POV)`、`Driving it with <harness>`、`Gotchas`）。种子数据缺前置条件时报告失败并记入 `Gotchas`，**绝不削弱用户路径去凑绿灯**。
+- **交付前自证：** 必须端到端真跑一遍（启→检→驱一个功能→留证→清→确认证据仍在），没跑过的生成 skill 只是草稿，不是交付物。应用演化后用 [`maintain-verification-skill`](../../skills/maintain-verification-skill/SKILL.md) 维护（只改验证 skill，不改产品代码）。
 
 源码：[`skills/create-verification-skill/SKILL.md`](../../skills/create-verification-skill/SKILL.md)；[`skills/maintain-verification-skill/SKILL.md`](../../skills/maintain-verification-skill/SKILL.md)。
 
-## 4.3 benchmark-checklist
+## 4.3 `benchmark-checklist` 与 `explain-the-number`：拦截伪数据
 
-一个 before/after 数字是最容易骗人的证据。`benchmark-checklist` 问七个问题：
+性能 before/after 是最容易骗人的“证据”。[`benchmark-checklist`](../../skills/benchmark-checklist/SKILL.md) 要求跑前先写下拟发布的精确宣称、读懂测速脚本、检查机器负载，然后用实跑回答七个问题：
 
-1. 什么限制了这个数字，为什么不是两倍？
-2. 两边都按生产的方式调过吗？
-3. 结果有没有突破物理限制？
-4. 有没有报错或输出错误？
-5. 交替重复跑了吗？至少 5 次，中位数和区间是多少？
-6. 端到端有意义吗，在用户等待的那条路径上吗？
-7. 工作真的发生在计时区间里吗？
+1. **Why not double?（限制因素）：** 另开非报告轮做 profile（因为 profiler 本身拖慢执行），把热点落回源码；小心测到压测机自身饱和。
+2. **Was it tuned?（生产级调优）：** 双方都用 release 构建、生产配置与一致冷热缓存；拿调优版打默认版只是在比配置。
+3. **Did it break limits?（物理与 Amdahl 上限）：** 算清带宽与占比——去掉只占总耗时 10% 的模块，整体最多快约 11%；超过上限一定量到了缓存、空操作或 bug。
+4. **Did it error?（错误计数）：** 报错拒绝往往极快，不计错误率会把失败当加速。
+5. **Does it reproduce?（交替重复）：** 每边至少 5 次 A/B/A/B 交替跑，报中位数与区间；差异小于波动即 `no measurable difference`。
+6. **Does it matter?（端到端占比）：** 微基准旁必须给出用户真实等待链路的占比。
+7. **Did it even happen?（防死代码/未执行）：** 确认工作真的发生在计时区间内（提防没人遍历的生成器、没 await 的 promise、被 JIT 消掉的死结果）。
 
-结论是四种之一：`faster`、`slower`、`no measurable difference`、`inconclusive`。
-
-**必须 `inconclusive` 的情况：** 说不出限制因素；有一边没调好；第 4 或第 7 问没检查。这不是保守，是拒绝把噪声当成果。
+**必须判 `inconclusive` 的红线：** 宣称有差异却说不出限制因素、任一边未调优、或未核查第 4/7 问。值得一提的是，这套规则反过来审 pstack 自己广为流传的“月合 2,500 PR”叙事同样成立（见 [第 7 章](./positioning.md)）。
 
 源码：[`skills/benchmark-checklist/SKILL.md`](../../skills/benchmark-checklist/SKILL.md)；[`skills/principle-explain-the-number/SKILL.md`](../../skills/principle-explain-the-number/SKILL.md)。
 
-## 4.4 verdict、patch-id 与连续段
+## 4.4 第 3 层与落地闸门：非作者 Verdict、连续段与 Patch-ID 状态机
 
-### verdict
+![Shipping 落地状态机](../figures/shipping-state-machine.svg)
 
-`shipping` 要求每个 PR 一个没写这份代码的 verifier。默认是一个 Cursor cloud agent，用匹配的 control skill 驱动真实表面，parent 对 head 跑，然后在这条 PR 上贴 `PASS`、`PASS+NOTES` 或 `FAIL`。
+[`shipping.md`](../../skills/poteto-mode/playbooks/shipping.md) 把 stacked PR 的安全落地做成了一个严密状态机：
 
-作者自证不是 verdict，因为作者检查的是"我想建的东西"。绿 CI 和 bot approval 也不是，因为它们没有像用户那样把功能跑一遍。
-
-`PASS+NOTES` 是"通过，但有注意事项"。注意事项往往就是下一次事故的伏笔，要读。
-
-### 连续段
-
-从最低未合并的 PR 往上走，遇到第一个没有 `PASS` 或 `PASS+NOTES` 的就停。它下面的 PR 是这一段，上面的是天花板。
-
-一个没验证的 PR 上面的 PR 再绿也要等，因为它不能绕过下面那段代码单独落地。
-
-一个例外：如果上面的 PR 既不依赖也不包含下面那段代码，它可以单独落到 trunk。但它需要一个新 verdict，因为旧的 verdict 是在那段代码还在下面时跑的。
-
-### patch-id
-
-verdict 记的是 patch，不是 commit。rebase 之后 SHA 变了，但 patch-id 可能不变。
-
-用 `git patch-id` 对比 verdict 时的 patch 和当前 head：补丁变了才重新验证，补丁没变则旧 verdict 仍然覆盖。
-
-一个窄例外：差异只在测试、文档或 lint 配置，而且验证通道在两边构建等价。即便如此，改动本身仍要重新检查和评审，因为旧 verdict 没见过它。
-
-验证通道没有构建输出时（例如 dev server），无法这样比较，直接重跑。
-
-### 落地
-
-落地默认用 `gh`；如果 `command -v origin` 成功且 Origin 能解析仓库，用 `origin pr`。不要要求 Graphite。
-
-从最低未合并的 PR 开始，一次合一个。合完读回状态，因为命令可能只排队、没有真合。合完把下一个 PR 的 base 改到 trunk，把 patch 移到 merge 结果上，用 `--force-with-lease` 推；verdict 覆盖的是 patch，patch-id 决定它是否还成立。
-
-延长这段 run 需要新 verdict，等于重新走一遍第 1 步。
+1. **独立非作者 Verdict：** 每个 PR 派一个没写代码的 verifier（默认 Cursor cloud agent）驱动真实表面，parent 对 head 跑，贴 `PASS`、`PASS+NOTES` 或 `FAIL`。作者自证、绿 CI、bot approval 全部不算。**`PASS+NOTES` 里的 notes 必读**——往往藏着下一次事故的伏笔。
+2. **底部连续验证段（Contiguous Verified Run）：** 从最低未合并 PR 往上扫，遇到第一个无 `PASS`/`PASS+NOTES` 的 PR 即硬截断为天花板（ceiling）。上方再绿也不能越级合并；唯一例外是上方 PR 既不包含也不依赖下方代码时，可独立改挂 trunk 落地，但**必须重跑新 verdict**（因为旧 verdict 是在下方代码存在时跑的）。
+3. **Rebase 后的 `git patch-id` 存活判定：** verdict 绑定补丁内容而非 SHA。下方 PR 合并后，下一个 PR retarget 到 trunk、rebase 并 `--force-with-lease` 推送，对比 `git patch-id`：
+   - **patch-id 一致：** 补丁语义未变，旧 verdict 存活，免去重复全量验证税；
+   - **patch-id 变化但满足窄豁免：** 差异仅在 tests/docs/lint 配置 + 通道有构建输出 + 两端构建产物除可复现噪音（如内嵌 SHA）外完全等价 → 旧 lane 可留，但需报告噪音文件且新改动本身必重审；
+   - **其他变化（含无构建输出的 dev server）：** 旧 verdict 立即作废，重新验证。
+4. **自底向上逐个合 + Read-back 确认 + Hands off the stack：** 默认 `gh`（存在可用 `origin` 时切 `origin pr`，绝不强求 Graphite）。每次只合最低未合并 PR，合完必须 **read-back 读回 PR 状态**（防 merge queue 只入队未真合，或错误合进父分支而非 trunk）；`--auto` 只允许挂在 verdict 覆盖当前 head 的 PR 上；落地期间严禁乱动栈结构。
 
 源码：[`skills/poteto-mode/playbooks/shipping.md`](../../skills/poteto-mode/playbooks/shipping.md)。
 
-## 4.5 长任务的审计
+## 4.5 长任务的反向审计：`show-me-your-work`
 
-`show-me-your-work` 要求一行一个决定，文件默认是 `decisions.tsv`；多个任务同时跑时用 `.audit/<task-slug>.tsv`。列是：
+长跑任务不能只看最终总结，[`show-me-your-work`](../../skills/show-me-your-work/SKILL.md) 规定了一套防篡改决策日志协议：
 
-```text
-ts  phase  decision  why  evidence  result
-```
-
-只追加，错误用新行覆盖，不编辑或删除历史。证据是指针，不是段落。
-
-交付前三件事：
-
-1. 用原始 transcript 对一遍：每行是否对应真实的决定或动作，证据是否能解析。
-2. 派一个不同厂商的模型的 subagent 读轨迹和 transcript，列出你该注意什么。
-3. 回复末尾给 `Attention` 段，第一行写 `reviewed by <model>`，再列具体行和风险。"No flags" 是合法值，模型名不是。
-
-你早上回来读的是"它跳过了什么"，不是"它做了什么"。
+- **只追加 TSV：** 默认 `decisions.tsv`（多任务并发放 `.audit/<task-slug>.tsv`），六列 `ts / phase / decision / why / evidence / result`，证据必须是可解析指针（SHA、PR 号、`file:line`、产物路径），不写段落。
+- **交接与纠错铁律：** 新会话或替换节点追加时首行必须写 `phase=start` 标明前序不属于本轮的时间区间；**发现错误或伪造行绝不删改历史，只追加新行覆盖**。
+- **交付前双审计：** ① 对照本工作区原始 transcript 逐行核对决定是否真实发生、证据能否解析、有没有漏记关键转折；② 派**不同厂商模型**的 subagent 通读日志与 transcript，在回复末尾输出 `Attention` 段（首行必须是 `reviewed by <model>`，`"No flags"` 合法但仅写模型名不合法）。
 
 源码：[`skills/show-me-your-work/SKILL.md`](../../skills/show-me-your-work/SKILL.md)。
+
+## 4.6 正面继承与反面躲避
+
+- **正面继承 ✓：** 用瑞士奶酪防线按风险分级验证；把 `verify-<app>` 建成仓库共享基建；把“底部连续验证段 + `git patch-id` 存活校验”直接写成团队合并门禁；对性能数字强制七问；对长任务强制只追加 TSV + transcript 核查。
+- **反面躲避 ⚠：**
+  1. **Feature Map 腐化债（Matt Pocock 的警告）：** 验证 skill 和 feature map 一旦跟应用脱节，就会把后续 Agent 系统性带偏——建它之前先确认谁负责持续跑 `maintain-verification-skill`。
+  2. **单模型伪独立性（Hashnode 的追问）：** `shipping` 只要求非作者，不强制异厂商；高危变更需叠加跨厂商 `interrogate` 或人工复核。
+  3. **环境起不来的隐性前置成本：** 很多团队不是不认同这套验证哲学，而是本地/云端无法从空数据目录一键拉起真实应用——前期基建时间必须提前算账。
 
 ## 代价与边界
 
 ### 它不解决什么
 
-- **verdict 不证明部署后没问题。** 它证明这次 patch 在真实表面上跑过。
-- **验证需要能跑起来的环境。** 环境起不来时，verifier 给不出 `PASS` 或 `PASS+NOTES`；那不叫通过。
-- **独立 verifier 慢且贵。** 每个 PR 一个 verifier，栈越长成本越高。
-- **`PASS+NOTES` 需要读。** 只看 `PASS` 会漏掉注意事项。
-- **decision trail 是自述。** 所以还要 transcript 审计和跨模型复查。
-- **pstack 停在 verified landing。** 部署、灰度、回滚、发布后监控不在范围内。
+- **穿透全部四层的两类故障：** 需求本身错了，以及只在生产流量/数据/灰度下暴露的线上漂移。
+- **独立 verifier 的时间与金钱成本。** 每个 PR 一名 verifier，栈越长、环境越重，开销越高。
+- **pstack 止步于 verified landing。** 发布、灰度、回滚和发布后监控均不在覆盖范围内。
 
 ## 源码
 
-- [`skills/tdd/SKILL.md`](../../skills/tdd/SKILL.md)
+- [`skills/tdd/SKILL.md`](../../skills/tdd/SKILL.md)、[`skills/principle-prove-it-works/SKILL.md`](../../skills/principle-prove-it-works/SKILL.md)
 - [`skills/create-verification-skill/SKILL.md`](../../skills/create-verification-skill/SKILL.md)、[`skills/maintain-verification-skill/SKILL.md`](../../skills/maintain-verification-skill/SKILL.md)
-- [`skills/benchmark-checklist/SKILL.md`](../../skills/benchmark-checklist/SKILL.md)
+- [`skills/benchmark-checklist/SKILL.md`](../../skills/benchmark-checklist/SKILL.md)、[`skills/principle-explain-the-number/SKILL.md`](../../skills/principle-explain-the-number/SKILL.md)
 - [`skills/poteto-mode/playbooks/shipping.md`](../../skills/poteto-mode/playbooks/shipping.md)
 - [`skills/show-me-your-work/SKILL.md`](../../skills/show-me-your-work/SKILL.md)
+- 延伸对照：[反面的声音](../../_digest/landscape/critiques.md)、[共鸣与分歧](../../_digest/landscape/corroboration.md#赌注-4作者不能给自己发通行证)

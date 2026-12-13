@@ -1,115 +1,106 @@
-# 2 设计与计划：data shape、architect、prototype、arena
+# 2 设计、并发拓扑与切片：形状先于代码，隔离先于并行
 
-> **一句话：** 形状先于代码。能靠跑一次定的，做原型；跨函数边界的，画两个形状；工作太大，先切单元或写 plan。
+> **一句话：** 大多数返工根源不在代码细节，在数据形状和并发边界定错了。写代码前先锁死数据结构；跨边界画双形状择一；并发 fan-out 按任务目标严格区分 `swarm`、`arena` 与 `interrogate` 三种合并语义。
 
-![输入、数据形状、输出与失败出口](../figures/03-shape.svg)
+![形状先于代码](../figures/03-shape.svg)
 
 ## 背后的判断
 
-大部分返工不是代码写错了，是形状错了。形状错了，后面每个分支都在替它打补丁；形状对了，下游代码会变得显而易见。
+Agent 写代码时有一个极强的默认惯性：拿到需求立刻打开最近的一个文件，顺手加几个 `if` 和兼容分支让编译先过。短期最快，但每多一轮迭代就会长出散落多处的防御性补丁。
 
-pstack 把设计放在实现之前，但不要求先写一份设计文档。它要求的是更小的东西：一个命名的数据形状、两个候选形状、一个能跑的原型，或者一份按 PR 切开的 plan。
+pstack 对抗这种熵增的手段不是“先写 20 页 RFC”，而是把设计压缩成四个**贴近代码、可立刻验证的最小工件**：
 
-这个选择买的是：错误在便宜的时候暴露；调用者不需要知道内部规则；并行工作有明确的边界。它不买的是：需求本身对不对，以及产品取舍。
+1. **命名数据形状（Data Shape）：** 先定输入联合、核心结果结构与穷举失败出口。
+2. **双形状对比（`architect`）：** 跨函数边界只画两个真有差异的接口形状，用三条硬属性裁决。
+3. **跑出来看（`prototype` / `hillclimb`）：** 能靠跑一次回答的分叉绝不空谈；持续优化靠冻结 harness 单变量爬坡。
+4. **并发隔离与安全切片（`feature` 四 checkpoint / 三类 fan-out）：** 先消除共享写入，再决定是串行、分片并行、竞标移植还是证伪对抗。
 
-## 2.1 先给数据一个形状
+## 2.1 先定数据形状：消灭散落的 `if` 补丁
 
-在写代码之前，先回答三个问题：
+写业务逻辑前先锁死三个问题：输入有哪几种合法形态？输出有哪些结构化结果？失败有哪几个明确出口？
 
-1. **输入有哪几种形状？**
-2. **输出有哪几种结果？**
-3. **失败有哪几个出口？**
+以批量归档为例，如果接口只返回 `{ ok: boolean }`，下游 UI 和调用方就会被迫在五个文件里各自猜“是空选择、已归档还是没权限”。把领域写成结构（`Selection` 联合类型 + 带 `reason` 清单的 `ArchiveResult`），下游代码几乎自动收敛。
 
-以批量归档为例：
+三条核心原则在这里协同工作：
 
-```text
-Selection =
-  | { scope: "page" }
-  | { scope: "all" }
-  | { scope: "ids", ids: Id[] }
+- **`principle-model-the-domain`：** 把领域编码进结构（状态机、类型模型、注册表、reducer），而非散落的条件分支。
+- **`principle-foundational-thinking`：** 先定核心数据结构、scaffold 与 feature 的顺序，以及并发参与者到底共享什么状态。
+- **`principle-boundary-discipline` + `principle-type-system-discipline`：** 在系统边界集中做校验解析，让非法状态无法在内部类型中被表示，内部业务逻辑保持纯粹。
 
-ArchiveResult = {
-  archived: Id[],
-  skipped: { id: Id, reason: "already-archived" | "permission" }[]
-}
-```
+源码：[`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md) 的 Non-negotiables；[`skills/principle-model-the-domain/SKILL.md`](../../skills/principle-model-the-domain/SKILL.md)；[`skills/principle-foundational-thinking/SKILL.md`](../../skills/principle-foundational-thinking/SKILL.md)；[`skills/principle-boundary-discipline/SKILL.md`](../../skills/principle-boundary-discipline/SKILL.md)。
 
-失败出口：空选择、全部已归档、没权限。三个都不回答，代码里就会出现散落的 `if`：这里判断空、那里判断权限、另一个地方假设全部成功。
+## 2.2 `architect` 与 `prototype`：按代价升级设计手段
 
-`principle-model-the-domain` 的要求是：把领域写进结构，而不是写进条件分支。状态机、类型模型、表或注册表、reducer、边界，都是结构；选哪个取决于领域，不要硬套。
+![跨边界设计选型漏斗](../figures/04-design.svg)
 
-`principle-foundational-thinking` 补一条：先定核心类型和数据结构，再决定 scaffold 与 feature 的顺序，并问清并发参与者共享什么。
+### `architect`：跨边界改动，画两个形状择一
 
-源码：[`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md) 的 Non-negotiables；[`skills/principle-model-the-domain/SKILL.md`](../../skills/principle-model-the-domain/SKILL.md)；[`skills/principle-foundational-thinking/SKILL.md`](../../skills/principle-foundational-thinking/SKILL.md)。
+`architect` 是短协议（当前源码没有旧版 Phase A–E 仪式），只做三步：追一遍触及的系统 → 画出两个真正不同的接口/所有权形状 → 按三条可核查标准择一，**不写实现代码**：
 
-## 2.2 architect：两个形状，选一个
+1. **每份状态一个 owner**：谁写谁读唯一，杜绝手工同步双份状态。
+2. **每件事一条受支持的路**：删掉旧路和一层套一层的单调用者包装（`principle-minimize-reader-load`），防止后续 Agent 抄错路。
+3. **调用者知道最少**：隐藏内部细节，把复杂度锁在模块内部。
 
-`architect` 用在跨函数边界写代码之前。它做三件事：
+如果发现自己在同一处反复打 workaround，直接触发 `principle-redesign-from-first-principles` 重画底座；如果设计太大或有争议，直接升格跑 `arena`。
 
-1. 追一遍这次改动会碰到的系统。
-2. 画两个不同的形状：类型、签名、模块边界。
-3. 选一个：每份状态一个 owner、每件事一条受支持的路、调用者需要知道的最少。
+### `prototype` 与 `hillclimb`：能跑出结果的，不要靠猜
 
-它不写实现。它的产出是一个你看得懂的形状，以及为什么选它。
+- **`prototype`：** 凡是跑一下就能观察的分叉（布局、时序、算法、交互手感），直接在临时目录做一次性对比原型，放在切换器后面各自驱动并留截图/录屏/计时。**用完即删，绝不把原型债带进生产代码。**
+- **`hillclimb`：** 面向单一可量化指标的持续科学优化。核心纪律是**先证明 harness 灵敏度并冻结它**，随后每轮只测一个基于架构机理的假设——单变量改动、冻结命令复测、回归门全绿且超过噪声才保留（一赢一 commit），否则彻底回滚；绝不悄悄放宽停止谓词。
 
-当前 `architect` 没有 Phase A/B/C/D/E。它是一份短协议：先追系统，再画两个形状，再选；如果同一种 workaround 反复出现，重新设计，不要在实现里继续补。设计很大或有争议时，它直接让你跑 `arena`，不自己闷头画。
+源码：[`skills/architect/SKILL.md`](../../skills/architect/SKILL.md)；[`skills/poteto-mode/playbooks/prototype.md`](../../skills/poteto-mode/playbooks/prototype.md)；[`skills/poteto-mode/playbooks/hillclimb.md`](../../skills/poteto-mode/playbooks/hillclimb.md)。
 
-![两个候选形状，按三条标准选](../figures/04-design.svg)
+## 2.3 同一种 Fan-out 原语，三种截然不同的多 Agent 拓扑
 
-源码：[`skills/architect/SKILL.md`](../../skills/architect/SKILL.md)。
+很多团队做多 Agent 失败，是因为把“并发派 3 个 Agent”混为一谈，最后退化成“几个模型一起瞎聊投票”。pstack 的 `swarm`、`arena` 和 `interrogate` 复用同一套并行隔离原语（各自独立目录/worktree），**真正决定成败的是合并规则**：
 
-## 2.3 prototype 与 arena
+![三种多 Agent Fan-out 拓扑对照](../figures/fanout-topologies.svg)
 
-**`prototype` 回答"哪个更好"。** 当一个分叉能靠跑一次定下来，做原型，不要问人。原型是临时目录里的一次性代码，几个变体放在一个切换器后面，每个都驱动一遍，留下截图、录屏或计时。
+| 维度 | `swarm`（分片覆盖 / 竞速） | `arena`（设计竞标 + 择优移植） | `interrogate`（证伪式对抗评审） |
+|---|---|---|---|
+| **派什么** | 互斥分片，或同 brief 竞速 | N 个异模型跑同一 brief（隐藏 rubric） | N 个异模型在独立 worktree 攻破同一 diff |
+| **硬隔离** | 各自独立可写输出 + 强制记录 SHA/方法 | 独立 git worktree 或 `/tmp/arena-*` | 独立 worktree（含拷贝的未提交改动） |
+| **裁判机制** | 协调者校验收据（缺 SHA 丢弃重派，缺口记 gap） | 强制**异厂商只读 judge**按 rubric 打分 + 协调者通读全量 | 跳过投票与择一：主流程**逐条重跑命令验真** |
+| **合并规则** | 汇总覆盖表，或按预设规则（`first pass`/`rank all`/`best-of`）选胜者 | 选最易维护的一份做底座，**手工移植**落选者 1–2 个亮点（`Graft`） | **求并集**：保留所有被运行证实的缺陷，未运行意见全进 `Dropped` |
+| **反常信号** | 两次漏报 SHA → 记 gap，绝不算 PASS | 全员收敛 = 强共识；剧烈发散 = Phase A 没写清，重框不折中 | `no verified findings` 合法；`Dropped` 必须暴露给人推翻 |
 
-它不只用于 UI。布局、时序、算法、交互手感，只要能观察，都能原型。
+源码：[`skills/swarm/SKILL.md`](../../skills/swarm/SKILL.md)、[`skills/arena/SKILL.md`](../../skills/arena/SKILL.md)、[`skills/interrogate/SKILL.md`](../../skills/interrogate/SKILL.md)。
 
-**`arena` 回答"哪个形状该当底座"。** 它给同一个 brief 开 N 个并行候选，一个不同厂商的只读 judge 按 rubric 打分；协调者读完每个候选，选一个底座，把落选者的好想法移植进来，再验证。
+## 2.4 切片与计划：消除共享写入先于加锁
 
-`arena` 的流程是 Frame、Fan out、Cross-judge、Pick、Graft、Verify、Outputs。它适合很贵、改起来很痛的形状：公开 API、数据格式、跨服务协议。
+![切片与并发安全闸门](../figures/05-slice.svg)
 
-一行组件的布局不值得 arena。一个会被很多调用者依赖的接口值得。
+在 `feature` 委派之前，必须先过四个 throughput checkpoint，不适用项保留写 `n/a: <reason>`，绝不直接删掉：
 
-源码：[`skills/poteto-mode/playbooks/prototype.md`](../../skills/poteto-mode/playbooks/prototype.md)；[`skills/arena/SKILL.md`](../../skills/arena/SKILL.md)。
+1. **阻塞先行（Blocking first）：** fan-out 前必须先落地的契约门。
+2. **独立工作流（Independent streams）：** 文件、服务、层互不重叠才允许并行。
+3. **共享可变状态（Shared mutable state）：** 遵循 `principle-separate-before-serializing-shared-state`，默认先拆写入目标；只有单一写者是真不变量时才串行。
+4. **最小安全分解（Minimum safe split）：** 如果 1 个 worker 最好，明说为什么——**不为了并行而并行**。
 
-## 2.4 切片与 plan
+跨多个 PR 时转入 `multi-phase-plan`：计划文件本身是交付物（依赖图、PR 顺序、每个 PR 的改动文件与 unit/live/perf 三类验证谓词），**必须等 operator 明确批准才开工**，改交互的 PR 等人工 review 再合。
 
-一个 feature 在委派之前，先写四个 checkpoint：
+源码：[`skills/poteto-mode/playbooks/feature.md`](../../skills/poteto-mode/playbooks/feature.md) 第 3 步；[`skills/poteto-mode/playbooks/multi-phase-plan.md`](../../skills/poteto-mode/playbooks/multi-phase-plan.md)；[`skills/principle-separate-before-serializing-shared-state/SKILL.md`](../../skills/principle-separate-before-serializing-shared-state/SKILL.md)。
 
-| checkpoint | 回答什么 |
-|---|---|
-| 阻塞先行 | fan-out 之前必须先跑完什么门 |
-| 独立工作流 | 哪些文件、服务、层互不重叠，可以并行；共享写入要串行 |
-| 共享可变状态 | 哪些状态会被多个 worker 写；默认先拆目标，只有真正的不变量才串行 |
-| 最小安全分解 | 如果一个 worker 最好，说明为什么 |
+## 2.5 正面继承与反面躲避
 
-不适用的一项不删，写 `n/a: <reason>`。这不是形式：它让你在开工前就看见哪些事能并行、哪些必须先做。
-
-工作跨多个 PR 时，用 `multi-phase-plan`：
-
-- plan 开头写清：要改什么、PR id 的落地顺序、依赖图（哪些独立、哪些等哪些、每个 PR 可能碰哪些文件）。
-- 每个 PR 一节，带 checkbox：依赖什么、改哪些文件、建什么、你看到什么、怎么验证。
-- 一个 PR 是一个 change，带自己的证据。
-- 验证不是"测试通过"：unit、live、perf 三类都要跑。live 要驱动真实表面，写清场景和通过谓词；perf 要写清指标、探针、trunk 基线，以及哪个数字算失败。
-- 改交互的 PR 等 operator review 再合。
-- plan 是交付物。执行等 operator 明确说开始。
-
-源码：[`skills/poteto-mode/playbooks/feature.md`](../../skills/poteto-mode/playbooks/feature.md) 第 3 步；[`skills/poteto-mode/playbooks/multi-phase-plan.md`](../../skills/poteto-mode/playbooks/multi-phase-plan.md)。
+- **正面继承 ✓：** 写代码前先用 10 行类型定义锁死数据形状和失败出口；把多 Agent 并发严格拆成“分片汇总 / 盲评移植 / 实跑证伪”三种不同合并语义，绝不让多模型共享写入或靠嘴炮投票。
+- **反面躲避 ⚠：**
+  1. **`arena` 成本极高：** 多模型生成 + 跨厂商评判 + 手工移植，只值得用在公开 API、核心数据协议这类改起来极痛的底座，绝别拿它挑一个组件样式。
+  2. **原型债：** `prototype` 的一次性代码若偷懒直接转正，会把缺乏边界检查的草稿永久埋进主干。
+  3. **假并行：** 没过四个 checkpoint 就强行 fan-out，最后花在解冲突上的时间远超单 worker。
 
 ## 代价与边界
 
 ### 它不解决什么
 
-- **需求歧义。** 形状画得再对，也可能不是用户要的东西。pstack 没有需求访谈。
-- **产品取舍。** 原型能告诉你哪个更快，不能告诉你"我们更想要快还是多一个按钮"。
-- **原型债。** 原型是临时代码，不要直接当产品代码用。
-- **arena 的成本。** 多个候选、一个跨厂商 judge、一次移植，比单个方案贵得多。
-- **plan 不是 spec。** 它不维护生命周期，也不产出合规工件；它的作用是把执行切成可以逐个证明的段。
+- **需求本身的对错。** 形状画得再干净、arena 选得再好，也不能证明这个功能值得做。
+- **产品与审美取舍。** 原型可以测出哪个更快，不能替你决定“要速度还是要多一个按钮”。
+- **plan 不是持久 spec。** `multi-phase-plan` 只负责把执行切成可逐个证明的 PR，落地后不维护需求追溯文档。
 
 ## 源码
 
 - [`skills/architect/SKILL.md`](../../skills/architect/SKILL.md)
-- [`skills/poteto-mode/playbooks/prototype.md`](../../skills/poteto-mode/playbooks/prototype.md)
-- [`skills/arena/SKILL.md`](../../skills/arena/SKILL.md)
-- [`skills/poteto-mode/playbooks/feature.md`](../../skills/poteto-mode/playbooks/feature.md)
-- [`skills/poteto-mode/playbooks/multi-phase-plan.md`](../../skills/poteto-mode/playbooks/multi-phase-plan.md)
+- [`skills/arena/SKILL.md`](../../skills/arena/SKILL.md)、[`skills/swarm/SKILL.md`](../../skills/swarm/SKILL.md)
+- [`skills/poteto-mode/playbooks/prototype.md`](../../skills/poteto-mode/playbooks/prototype.md)、[`skills/poteto-mode/playbooks/hillclimb.md`](../../skills/poteto-mode/playbooks/hillclimb.md)
+- [`skills/poteto-mode/playbooks/feature.md`](../../skills/poteto-mode/playbooks/feature.md)、[`skills/poteto-mode/playbooks/multi-phase-plan.md`](../../skills/poteto-mode/playbooks/multi-phase-plan.md)
+- 延伸对照：[Subagent 与并发拓扑](../../_digest/patterns/subagent-topology.md)

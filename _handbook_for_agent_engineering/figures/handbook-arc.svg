@@ -1,42 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="手册的三段阅读路径">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" width="1080" height="420" role="img" aria-label="手册四层阅读架构：核心思想、实战教程、深度手册与硬核附录">
   <defs>
-    <marker id="arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    <marker id="ha-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 17px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 12px; fill: #475569; }
-      .note { font-size: 13px; fill: #1e3a8a; }
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11.5px; fill: #475569; }
+      .tag { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="360" fill="#ffffff"/>
-  <text x="480" y="40" text-anchor="middle" class="t h">三段：从通俗到硬核</text>
-  <text x="480" y="64" text-anchor="middle" class="t s">先用教程走一遍；卡住查手册；要改再进硬核</text>
 
-  <rect x="40" y="100" width="270" height="150" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="60" y="132" class="t bt">教程</text>
-  <text x="60" y="162" class="t bs">10 页 · 一条连续的路</text>
-  <text x="60" y="190" class="t bs">一次任务从 prompt 到落地</text>
-  <text x="60" y="218" class="t bs">第一次用，从这里开始</text>
+  <rect width="1080" height="420" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="388" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
 
-  <rect x="345" y="100" width="270" height="150" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <text x="365" y="132" class="t bt">手册</text>
-  <text x="365" y="162" class="t bs">7 章 · 机制与取舍</text>
-  <text x="365" y="190" class="t bs">每个机制怎么用、代价是什么</text>
-  <text x="365" y="218" class="t bs">用过之后，卡住时查</text>
+  <text x="42" y="52" class="t h">手册阅读路线：先抓核心思想与正反边界，再按需切入实战、机制或源码</text>
+  <text x="42" y="74" class="t sub">不是照搬说明书，而是以 pstack 为解剖样本，抽象出可迁移的 Agent Engineering 原则与必须躲开的坑</text>
 
-  <rect x="650" y="100" width="270" height="150" rx="12" fill="#f5f3ff" stroke="#c4b5fd"/>
-  <text x="670" y="132" class="t bt">硬核附录</text>
-  <text x="670" y="162" class="t bs">2 页 · 源码级规则</text>
-  <text x="670" y="190" class="t bs">字段、边界、异常、检查器</text>
-  <text x="670" y="218" class="t bs">要改 pstack 或审它时进</text>
+  <!-- Stage 0: Core Ideas -->
+  <rect x="38" y="102" width="234" height="214" rx="11" fill="#0f172a"/>
+  <rect x="54" y="118" width="74" height="20" rx="5" fill="#10b981"/>
+  <text x="91" y="132" text-anchor="middle" class="t tag" style="fill:#0f172a">第一读物</text>
+  <text x="54" y="164" class="t bt" style="fill:#ffffff">0. 核心思想与取舍</text>
+  <text x="54" y="188" class="t bs" style="fill:#cbd5e1">• 7 条跨框架第一性原理</text>
+  <text x="54" y="209" class="t bs" style="fill:#cbd5e1">• 正面继承 ✓ vs 反面躲避 ⚠</text>
+  <text x="54" y="230" class="t bs" style="fill:#cbd5e1">• ROI 四象限与外部争论</text>
+  <text x="54" y="264" class="t tag" style="fill:#6ee7b7">回答：为什么值、哪部分该学、</text>
+  <text x="54" y="280" class="t tag" style="fill:#6ee7b7">哪部分该躲？</text>
+  <text x="54" y="302" class="t bs" style="fill:#94a3b8">CORE_IDEAS.md</text>
 
-  <line x1="318" y1="175" x2="337" y2="175" stroke="#475569" stroke-width="1.6" marker-end="url(#arc)"/>
-  <line x1="623" y1="175" x2="642" y2="175" stroke="#475569" stroke-width="1.6" marker-end="url(#arc)"/>
+  <!-- Stage 1: Tutorial -->
+  <rect x="296" y="102" width="234" height="214" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+  <rect x="312" y="118" width="66" height="20" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="345" y="132" text-anchor="middle" class="t tag" style="fill:#1d4ed8">10 页主线</text>
+  <text x="312" y="164" class="t bt">1. 实战教程</text>
+  <text x="312" y="188" class="t bs">• 两条连贯真实任务线</text>
+  <text x="312" y="209" class="t bs">• 从写清 done check 到落地</text>
+  <text x="312" y="230" class="t bs">• 每页给一个立刻能用的动作</text>
+  <text x="312" y="264" class="t tag" style="fill:#1d4ed8">适合：第一次上手跑通闭环</text>
+  <text x="312" y="302" class="t bs">tutorial/00–09</text>
 
-  <rect x="96" y="286" width="768" height="44" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="480" y="314" text-anchor="middle" class="t note">先用教程把一次任务走完；卡住时查手册；要核对源码再进硬核附录。</text>
+  <!-- Stage 2: Manual -->
+  <rect x="554" y="102" width="234" height="214" rx="11" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+  <rect x="570" y="118" width="66" height="20" rx="5" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="603" y="132" text-anchor="middle" class="t tag" style="fill:#065f46">7 章深挖</text>
+  <text x="570" y="164" class="t bt">2. 机制与取舍手册</text>
+  <text x="570" y="188" class="t bs">• 路由、三拓扑、容错自主</text>
+  <text x="570" y="209" class="t bs">• 瑞士奶酪证据 + Patch-ID</text>
+  <text x="570" y="230" class="t bs">• 证伪评审 + no-prose 消融</text>
+  <text x="570" y="264" class="t tag" style="fill:#065f46">适合：卡点速查与架构借鉴</text>
+  <text x="570" y="302" class="t bs">manual/intent … positioning</text>
+
+  <!-- Stage 3: Hardcore -->
+  <rect x="812" y="102" width="230" height="214" rx="11" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.4"/>
+  <rect x="828" y="118" width="66" height="20" rx="5" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="861" y="132" text-anchor="middle" class="t tag" style="fill:#6d28d9">2 页核对</text>
+  <text x="828" y="164" class="t bt">3. 硬核附录</text>
+  <text x="828" y="188" class="t bs">• 精确计数、角色与模型表</text>
+  <text x="828" y="209" class="t bs">• 跨 Harness 映射与常见失真</text>
+  <text x="828" y="230" class="t bs">• check_docs.py 十项门禁</text>
+  <text x="828" y="264" class="t tag" style="fill:#6d28d9">适合：fork 改造与源码审计</text>
+  <text x="828" y="302" class="t bs">hardcore/source · checker</text>
+
+  <!-- Arrows -->
+  <line x1="272" y1="209" x2="292" y2="209" stroke="#475569" stroke-width="1.8" marker-end="url(#ha-d)"/>
+  <line x1="530" y1="209" x2="550" y2="209" stroke="#475569" stroke-width="1.8" marker-end="url(#ha-d)"/>
+  <line x1="788" y1="209" x2="808" y2="209" stroke="#475569" stroke-width="1.8" marker-end="url(#ha-d)"/>
+
+  <!-- Bottom role-based fast tracks -->
+  <rect x="38" y="338" width="1004" height="48" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="58" y="359" class="t tag" style="fill:#1d4ed8">快速通道：</text>
+  <text x="128" y="359" class="t bs" style="fill:#1e293b">只想吸收方法论 → 读 0 + 手册 2/3/4/6/7 章  ｜  要立刻干活 → 读 教程 00→02  ｜  要自己写一套 Agent 体系 → 读 0 + 硬核附录 A/B</text>
+  <text x="58" y="376" class="t bs" style="fill:#475569">全书事实锚定上游源码（skills/），外部实证与社区争议统一溯源至 _digest/landscape/。</text>
 </svg>

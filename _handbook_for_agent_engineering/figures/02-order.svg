@@ -1,48 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="请求匹配 playbook，步骤复制进 todo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 470" width="1080" height="470" role="img" aria-label="反概括步骤锁：原样复制进 todo 如何保住复现与验证门">
   <defs>
-    <marker id="o2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    <marker id="o2-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="o2-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="o2-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#047857"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 12px; fill: #475569; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: #334155; }
-      .note { font-size: 13px; fill: #1e3a8a; }
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .tag { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="420" fill="#ffffff"/>
-  <text x="480" y="40" text-anchor="middle" class="t h">请求 → playbook → todo</text>
-  <text x="480" y="64" text-anchor="middle" class="t s">先看见路线，再开工</text>
 
-  <rect x="30" y="110" width="180" height="110" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="50" y="142" class="t bt">请求</text>
-  <text x="50" y="170" class="t bs">一句目标 + 完成条件</text>
-  <text x="50" y="194" class="t bs">+ 证据 + 约束</text>
+  <rect width="1080" height="470" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="438" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
 
-  <rect x="250" y="110" width="190" height="110" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
-  <text x="270" y="142" class="t bt">匹配 playbook</text>
-  <text x="270" y="170" class="t bs">标题与描述就是匹配信号</text>
-  <text x="270" y="194" class="t bs">不自己发明顺序</text>
+  <text x="42" y="52" class="t h">步骤锁机制：为什么 playbook 必须“原样复制”进 todo，严禁概括</text>
+  <text x="42" y="74" class="t sub">Agent 最常见的偷工减料不是拒执行，而是把 5 步硬门禁“概括”成一句“修一下并验证”，顺手蒸发掉复现和同表面证据</text>
 
-  <rect x="480" y="100" width="250" height="150" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <text x="500" y="130" class="t bt">步骤进 todo</text>
-  <text x="500" y="158" class="t mono">1  在真实表面复现</text>
-  <text x="500" y="180" class="t mono">2  找根因</text>
-  <text x="500" y="202" class="t mono">3  写失败测试</text>
-  <text x="500" y="224" class="t mono">4  修，并在同一表面验证</text>
+  <!-- Left: Source Playbook -->
+  <rect x="38" y="102" width="268" height="278" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+  <rect x="38" y="102" width="268" height="34" rx="11" fill="#eff6ff"/>
+  <rect x="38" y="124" width="268" height="12" fill="#eff6ff"/>
+  <text x="54" y="124" class="t tag" style="fill:#1d4ed8">上游协议：playbooks/bug-fix.md</text>
+  <text x="54" y="156" class="mono" style="font-size:9.5px;fill:#0f172a;font-weight:700">You own this task. Plan, review, verify.</text>
+  <text x="54" y="182" class="mono" style="font-size:10.5px;fill:#334155">1. 在匹配表面亲自复现（control skill）</text>
+  <text x="54" y="206" class="mono" style="font-size:10.5px;fill:#334155">2. 二分排除法找根因（+ why 查历史）</text>
+  <text x="54" y="230" class="mono" style="font-size:10.5px;fill:#334155">3. 规划修复（跨边界 architect + 委派）</text>
+  <text x="54" y="254" class="mono" style="font-size:10.5px;fill:#334155">4. 同表面复验原 repro 通过</text>
+  <text x="54" y="278" class="mono" style="font-size:10.5px;fill:#334155">5. 失败测试在先 + 6. Opening a PR</text>
+  <rect x="54" y="302" width="236" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="66" y="322" class="t bs">骨架稳定（18/22 同构）：</text>
+  <text x="66" y="340" class="mono" style="font-size:10.5px;fill:#1d4ed8">You own → steps → **Reply:**</text>
 
-  <rect x="770" y="110" width="160" height="110" rx="10" fill="#fffbeb" stroke="#fde68a"/>
-  <text x="790" y="142" class="t bt">按步骤工作</text>
-  <text x="790" y="170" class="t bs">每步有产出</text>
-  <text x="790" y="194" class="t bs">走错可以现在打断</text>
+  <!-- Fork arrows -->
+  <path d="M 306 196 L 354 156" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#o2-r)"/>
+  <path d="M 306 276 L 354 306" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#o2-g)"/>
 
-  <line x1="212" y1="165" x2="244" y2="165" stroke="#475569" stroke-width="1.6" marker-end="url(#o2)"/>
-  <line x1="442" y1="165" x2="474" y2="165" stroke="#475569" stroke-width="1.6" marker-end="url(#o2)"/>
-  <line x1="732" y1="165" x2="764" y2="165" stroke="#475569" stroke-width="1.6" marker-end="url(#o2)"/>
+  <!-- Top Right: Bad Summarized Path -->
+  <rect x="360" y="102" width="682" height="114" rx="11" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="378" y="128" class="t bt" style="fill:#991b1b">✗ 反模式：让 Agent 自己概括步骤（门禁静默蒸发）</text>
+  <rect x="378" y="142" width="232" height="54" rx="7" fill="#ffffff" stroke="#fecaca"/>
+  <text x="392" y="164" class="mono" style="font-size:11px;fill:#7f1d1d">[ ] 排查导出 bug 并修复测试</text>
+  <text x="392" y="183" class="t bs" style="fill:#991b1b">一句概括吞掉了全部中间门</text>
 
-  <rect x="96" y="330" width="768" height="52" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="480" y="361" text-anchor="middle" class="t note">概括会丢步骤。复现、验证、收口这些门，原样复制才留得住。</text>
+  <line x1="610" y1="169" x2="646" y2="169" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#o2-r)"/>
+
+  <rect x="652" y="142" width="370" height="54" rx="7" fill="#fee2e2" stroke="#f87171"/>
+  <text x="666" y="163" class="t tag" style="fill:#991b1b">后果：直接改代码 → 跑过无关单测 → 宣称“已修复”</text>
+  <text x="666" y="182" class="t bs" style="fill:#7f1d1d">等你打开真实文件发现还是坏的，上下文和时间都已浪费</text>
+
+  <!-- Bottom Right: Good Verbatim Path -->
+  <rect x="360" y="234" width="682" height="146" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="378" y="260" class="t bt" style="fill:#065f46">✓ pstack 做法：逐字复制进 Todo（开工前暴露路线，可当场打断）</text>
+
+  <rect x="378" y="274" width="276" height="90" rx="7" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="392" y="294" class="mono" style="font-size:10.5px;fill:#065f46">[✓] 1. 在匹配表面复现（6w行丢末行）</text>
+  <text x="392" y="311" class="mono" style="font-size:10.5px;fill:#065f46">[→] 2. 二分排除找根因（定位边界）</text>
+  <text x="392" y="328" class="mono" style="font-size:10.5px;fill:#475569">[ ] 3. 委派修复 + 4. 同表面复验</text>
+  <text x="392" y="345" class="mono" style="font-size:10.5px;fill:#475569">[ ] 5. 红测试在先提交 + Opening a PR</text>
+
+  <line x1="654" y1="319" x2="686" y2="319" stroke="#047857" stroke-width="1.8" marker-end="url(#o2-g)"/>
+
+  <rect x="692" y="274" width="330" height="90" rx="7" fill="#d1fae5" stroke="#34d399"/>
+  <text x="706" y="296" class="t tag" style="fill:#065f46">为什么它有效 + 它的硬边界</text>
+  <text x="706" y="315" class="t bs" style="fill:#064e3b">• 选错 playbook 或顺序不对，开工第 1 轮就能打断</text>
+  <text x="706" y="333" class="t bs" style="fill:#064e3b">• feature 第 3 步不适用项必须留痕 n/a: &lt;reason&gt;</text>
+  <text x="706" y="351" class="t bs" style="fill:#92400e">⚠ 边界：todo 仍是自述，仍要靠证据与 transcript 复核</text>
+
+  <!-- Bottom bar -->
+  <rect x="38" y="400" width="1004" height="38" rx="8" fill="#0f172a"/>
+  <text x="540" y="424" text-anchor="middle" class="t" style="font-size:12px;fill:#f8fafc">当前源码已删除旧版通用 skip: &lt;reason&gt; 逃生口；feature 第 4 步甚至明文写明 “no skip-with-reason escape”。</text>
 </svg>

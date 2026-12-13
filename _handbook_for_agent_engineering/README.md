@@ -1,46 +1,44 @@
-# pstack 手册
+# Agent Engineering 手册（以 pstack 为解剖样本）
 
-这是一本讲 pstack 自身概念、用法与取舍的手册。它不发明 pstack 之外的方法名，也不把外部框架映射成 pstack 的机制。
+这是一本以 pstack 为真实工程样本、面向实践者的 Agent Engineering 手册。它不做 `SKILL.md` 的机械翻译，而是先**抽象出 pstack 最鲜明的七条核心思想与正反取舍（正面继承、反面躲避）**，再按“实战路线 → 深度机制 → 源码与门禁核对”逐层展开。
 
-全书分三段，从通俗到硬核：
+全书分四层，从思想到源码：
 
-| 段 | 给谁 | 回答什么 |
+| 层 | 给谁 | 回答什么 |
 |---|---|---|
-| [教程](./tutorial/README.md) | 第一次用 pstack | 一次任务怎样从 prompt 走到落地，10 页，一条连续的路 |
-| [手册](./manual/README.md) | 用过，要查机制 | 每个机制怎么用、代价是什么，7 章 |
-| [硬核附录 A](./hardcore/source.md) · [B](./hardcore/checker.md) | 要改 pstack 或审它 | 源码级规则、字段、边界，2 页 |
+| [**0. 核心思想与正反取舍**](./CORE_IDEAS.md) | 所有人（第一读物） | pstack 最鲜明的 7 条第一性原理，以及正面继承 vs 反面躲避全账本 |
+| [1. 实战教程](./tutorial/README.md) | 第一次上手 | 一次真实任务怎样从 prompt 走到落地，10 页一条连续主线 |
+| [2. 机制与取舍手册](./manual/README.md) | 深度使用与架构借鉴 | 路由、三拓扑、分布式容错、四道防线、Patch-ID、证伪评审、盲测消融，7 章 |
+| [3. 硬核附录 A](./hardcore/source.md) · [B](./hardcore/checker.md) | 要 fork、改造或审计 | 源码级精确计数、角色/模型表、跨 Harness 映射、十项自动门禁，2 页 |
 
-![三段阅读路径](./figures/handbook-arc.svg)
+![手册四层阅读路线](./figures/handbook-arc.svg)
 
-## 从哪开始
+## 按你的目标切入
 
-| 你现在的状态 | 从这里开始 | 你会得到什么 |
+| 你现在最关心什么 | 直接进这里 | 你会拿到什么 |
 |---|---|---|
-| 第一次用，想知道一次任务怎么走 | [教程 00](./tutorial/00-start-here.md) | 一条能进 mode 的 prompt |
-| 手里有任务，卡在某一步 | [手册目录](./manual/README.md) 的卡点表 | 对应的 skill、字段或判断 |
-| 想知道为什么这样设计、代价是什么 | [定位与边界](./manual/positioning.md) | 四个取舍与它们不买的东西 |
-| 想核对源码、改 pstack、审一套实现 | [硬核附录 A](./hardcore/source.md) | 规则、字段、异常与检查器 |
+| 想迅速抓住 pstack 真正厉害的地方，以及哪些坑必须躲开 | [**核心思想与正反取舍**](./CORE_IDEAS.md) | 7 条跨框架原则 + 正反继承/躲避总表 + 信任架构全景图 |
+| 第一次用，想按一条真实任务跑完闭环 | [教程 00](./tutorial/00-start-here.md) | 一条带 done check 与 proof 的可执行 prompt |
+| 正在做自己的 Agent 工程体系，想抄走最硬核的机制 | [委派与容错](./manual/delegate.md) · [验证与落地](./manual/verify.md) · [环境与消融](./manual/environment.md) | 分布式容错模型、瑞士奶酪防线、Patch-ID 状态机、`no-prose` 盲测消融 |
+| 拿不准什么时候该上重流程、什么时候纯属过度设计 | [定位与边界](./manual/positioning.md) | ROI 四象限、外部争议交锋与三条路线对照 |
+| 要核对源码、跨编辑器移植或改动本仓库文档 | [硬核附录 A](./hardcore/source.md) · [B](./hardcore/checker.md) | 精确字段、Harness 映射表与 `check_docs.py` 十项检查 |
 
-## 两个例子
+## 两条贯穿教程的例子
 
-教程用两个例子走完全程：
+教程 00–09 用两条连贯的真实任务线把机制串起来，避免碎片化技巧罗列：
 
-- 00–02 用"导出丢最后一行"讲入口和顺序。
-- 03–09 用"列表页批量归档"讲数据形状、设计、切片、委派、证据、落地和复利。
+- **00–02** 用“导出丢最后一行”讲意图压缩、显式入口与反概括步骤锁。
+- **03–09** 用“列表页批量归档”讲代数数据形状、跨边界选型、并发切片、委派、证据、落地和约束升维。
 
-例子只用来把机制串起来；真正要查字段时，回到手册和硬核附录。
+## 这本书怎么保证扎实且不自嗨
 
-## 这本书怎么保证对
+1. **事实锚定真实源码。** 每条行为断言都能落回 `skills/`、`agents/` 或 `docs/guide/`；写不出源码出处的删掉。
+2. **正反双视角，不写软文。** 每一项核心设计都同时给出“正面继承什么”和“反面躲避什么”，外部实验与社区批评统一溯源到 [`_digest/landscape/`](../_digest/landscape/README.md)。
+3. **图文有空间隐喻。** 全部 SVG 均按统一视觉语义绘制（信任边界、防线漏斗、状态机、升维金字塔、拓扑对照、ROI 象限），拒绝纯文字色块拼盘。
+4. **脚本门禁兜底。** [`_digest/tools/check_docs.py`](../_digest/tools/check_docs.py) 自动校验下划线守卫、链接、锚点、计数、图、事实、页面契约、术语、交叉引用和覆盖；提交前必须 0 findings。
 
-1. **每句断言都有源码位置。** 页面末尾的"源码"一节列出这一页依据的文件；写不出出处的话删掉。
-2. **只用 pstack 的词。** 术语表见 [`CONTEXT.md`](./CONTEXT.md)，写作约束见 [`STYLE.md`](./STYLE.md)。
-3. **检查器会拦。** [`_digest/tools/check_docs.py`](../_digest/tools/check_docs.py) 验证链接、锚点、计数、图、事实、术语、页面契约和覆盖；提交前必须 0 findings。
-4. **不写历史。** 页面只描述当前行为；上游变化时改页面，过程留在 change log。
+## 和仓库内另外两层文档的分工
 
-## 和另外两层文档的分工
-
-- [`_faq_on_digest/`](../_faq_on_digest/README.md)：操作者的判断与动作，从承诺到证据。
-- [`_digest/`](../_digest/README.md)：系统怎样组织、为什么这样拆、源码在哪。
-- 本手册：pstack 的概念、用法与取舍，从第一次任务到源码级细节。
-
-三层各自自说明；手册里的每一页都能独立回答自己的问题。
+- [`_digest/`](../_digest/README.md)：系统架构拆解、36 个非 principle skill 单页解读，以及唯一登记外部来源与强度的 [`landscape/`](../_digest/landscape/README.md)。
+- [`_faq_on_digest/`](../_faq_on_digest/README.md)：面向操作者的 7 个高频决策问答（从“看不懂代码怎么验”到“精髓与外部回声”）。
+- **本手册（`_handbook_for_agent_engineering/`）**：把 pstack 抽丝剥茧为可迁移的 Agent Engineering 核心思想、正反取舍、实战路径与源码级参考。

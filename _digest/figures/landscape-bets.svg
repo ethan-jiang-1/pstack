@@ -22,7 +22,7 @@
   <!-- row 1 -->
   <rect x="40" y="118" width="300" height="66" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
   <text x="58" y="142" class="t bt">① 由人选路，不让模型猜</text>
-  <text x="58" y="163" class="t bs">53/54 个 skill 只能人触发</text>
+  <text x="58" y="163" class="t bs">59/60 个 skill 只能人触发</text>
   <text x="58" y="178" class="t mono">disable-model-invocation: true</text>
   <line x1="340" y1="151" x2="372" y2="151" stroke="#94a3b8" stroke-width="1.4"/>
   <rect x="376" y="126" width="286" height="50" rx="9" fill="#ecfdf5" stroke="#a7f3d0"/>
@@ -35,17 +35,17 @@
 
   <!-- row 2 -->
   <rect x="40" y="196" width="300" height="66" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="58" y="220" class="t bt">② 顺序写死，省略留痕</text>
-  <text x="58" y="241" class="t bs">步骤逐字进 todo</text>
-  <text x="58" y="256" class="t mono">skip: &lt;reason&gt;</text>
+  <text x="58" y="220" class="t bt">② 顺序写死，步骤外化</text>
+  <text x="58" y="241" class="t bs">步骤逐字进 todo，不概括</text>
+  <text x="58" y="256" class="t mono">feature checkpoint 留 n/a: &lt;reason&gt;</text>
   <line x1="340" y1="229" x2="372" y2="229" stroke="#94a3b8" stroke-width="1.4"/>
   <rect x="376" y="204" width="286" height="50" rx="9" fill="#ecfdf5" stroke="#a7f3d0"/>
   <text x="392" y="225" class="t bt" style="fill:#065f46">独立重建</text>
-  <text x="392" y="244" class="t bs">只读源码的第三方："跳过会留下痕迹"</text>
+  <text x="392" y="244" class="t bs">只读源码的第三方："顺序外化 + 按任务缩放"</text>
   <line x1="662" y1="229" x2="694" y2="229" stroke="#94a3b8" stroke-width="1.4"/>
   <rect x="698" y="204" width="242" height="50" rx="9" fill="#fef2f2" stroke="#fecaca"/>
-  <text x="714" y="225" class="t bs">skip 是自述字段</text>
-  <text x="714" y="244" class="t bs">只能抓"没留痕"</text>
+  <text x="714" y="225" class="t bs">todo 仍是自述</text>
+  <text x="714" y="244" class="t bs">忘敲入口静默失效</text>
 
   <!-- row 3 -->
   <rect x="40" y="274" width="300" height="66" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>

@@ -1,107 +1,64 @@
-# 7 定位与边界：pstack 为什么长成这样
+# 7 定位、争议与边界：什么时候值，什么时候立刻躲开
 
-> **一句话：** pstack 把信任放在落地，不放在 spec。它买顺序、独立证据和可审计的轨迹；它不买需求发现、部署和多人协作协议。
+> **一句话：** pstack 把全部赌注押在“可信落地”而非“写 spec”。社区对它的称赞和批评同样锋利且真实——分歧不在它有没有用，在**你的返工到底发生在哪一层、以及你付不付得起三笔隐性成本**。
 
-![三条路线：意图放在哪，完成由谁收口](../../_faq_on_digest/05_when-should-i-stop/figures/three-families.svg)
+![ROI 适用边界四象限与正反面取舍账本](../figures/inherit-vs-avoid.svg)
 
 ## 背后的判断
 
-pstack 的起点不是"让 agent 更会写代码"，而是"能不能信任一次落地"。
+把市面上所有 Agent 工程框架摆在同一张排行榜上打分是错的。它们解决的是**不同层面的不确定性**（完整对照见 [同类做法](../../_digest/landscape/alternatives.md)）：
 
-这个起点决定了后面所有取舍：意图不冻结在一份 spec 里，而是压进 prompt、plan 和 kickoff；选择不交给模型的 description 匹配，而是收回到一个手动 router；完成不由作者自证，而是交给一个没写这份代码的 verifier；重复错误不靠再写一条规则，而是变成会失败的检查。
+![三条路线：意图放在哪，完成由谁收口](../../_faq_on_digest/05_when-should-i-stop/figures/three-families.svg)
 
-共同点只有一句：**把判断从执行者手里拿走一部分，交给一个不会替它说话的东西。**
+- **spec-first（SpecKit / OpenSpec / Kiro / Tessl）：** 先把意图冻结成可评审文档，再生成/实现；痛点是审 Markdown 累、spec 与代码分叉漂移。
+- **追问 / 可组合（`grill-me` / Superpowers）：** 先通过设计树访谈对齐需求，再用轻量化可组合 skills 推进；痛点是无持久工件、缺乏 PR 栈级的独立落地门。
+- **evidence-first（pstack）：** 放弃 spec，赌“代码是事实源”，把全部工程重器砸在**顺序锁、真实产物、非作者 verdict、patch-id 和反散文升维**上。
 
-## 7.1 不写 spec：code 是事实源
+**一句话分水岭：pstack 修的是“不敢合”，不是“做错需求”。**
 
-pstack 的 README 原话是 "the best spec is code"。它不要求先写一份 spec，意图被压进三个更靠近执行的位置：
+## 7.1 四个定义性取舍：买什么，放弃什么
 
-- **prompt 的五项。** 一次请求。
-- **multi-phase plan。** 跨多个 PR 时，把这次工作切成可检查的段。
-- **kickoff。** 一次委派的输入。
-
-三者都不是 spec：它们不需要在实现之后继续维护，也不会和代码形成两份事实源。
-
-**它买什么。** 没有第二份需要同步的意图工件；代码、测试、verdict 在同一层收口。
-
-**它不买什么。** 需求歧义、需求可追溯、合规工件。如果你的返工主要是"做完了不是用户要的"，pstack 没有一套需求访谈；它只能靠产品岔口的提问和开工后的返工暴露。
-
-源码：[`README.md`](../../README.md#why-are-there-no-planning-skills)；[`skills/poteto-mode/playbooks/multi-phase-plan.md`](../../skills/poteto-mode/playbooks/multi-phase-plan.md)；[`skills/poteto-mode/worker.md`](../../skills/poteto-mode/worker.md)。
-
-## 7.2 单一手动 router
-
-pstack 只有一个 router 决定一次多步任务走哪条 playbook：`poteto-mode`。它读请求，匹配一个 playbook，把步骤复制进 todo；其余 skill 默认由人触发，不由模型按 description 自动挑。
-
-**它买什么。** 顺序和可见性。步骤在开工前就进了 todo；选择发生在开工前，选错了可以打断或换 playbook，而不是等结果出来才发现。
-
-**它不买什么。** 固定上下文成本；忘了 `/poteto-mode`，整套机制不会启动；只装一部分时，playbook 会点到不存在的 skill。
-
-源码：[`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md) 的 Playbooks；[`docs/guide/02-poteto-mode.md`](../../docs/guide/02-poteto-mode.md)。
-
-## 7.3 非作者 verdict：为什么必须不是作者
-
-pstack 把"落地"当成一个需要独立证据的事件。`shipping` 的三条：
-
-1. 每个 PR 一个 verifier，由没写这份代码的 agent 跑；作者自证、绿 CI、bot approval 都不算。
-2. 从最低未合并 PR 往上，只落地连续有 `PASS` 或 `PASS+NOTES` 的一段；第一个没有的 PR 就是停止点。
-3. rebase 后用 `git patch-id` 复核旧 verdict 是否还覆盖当前 patch；补丁变了就重新验证。
-
-**它买什么。** 两个容易被漏掉的洞：作者检查的是"我想建的东西"；栈中间缺一个 verdict，上面再绿也不能先合。
-
-**它不买什么。** 每个 PR 一个 verifier 的成本；verifier 需要能跑起来的环境；默认 cloud verifier 的数据边界。
-
-源码：[`skills/poteto-mode/playbooks/shipping.md`](../../skills/poteto-mode/playbooks/shipping.md)。
-
-## 7.4 拥有流程，但保留单点
-
-pstack 拥有流程：mode 选 playbook，playbook 约束步骤。但它不要求每次都用完整 mode：单 skill 可以单独调，`figure-it-out` 为一次性工作现场设计流程。
-
-**它买什么。** 多步工作有顺序和收口；小任务有退出通道，不必为一次改动启动整套协议。
-
-**它不买什么。** 流程本身的成本。小、可逆、单文件的改动，任何重流程都像仪式；pstack 不判断"这件事值不值得走流程"，那是你的判断。
-
-源码：[`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md)；[`skills/figure-it-out/SKILL.md`](../../skills/figure-it-out/SKILL.md)。
-
-## 7.5 一张表：买什么，不买什么
-
-| 维度 | 买什么 | 不买什么 |
+| 维度 | pstack 押的赌注（买什么） | 硬代价与明确不买的东西 |
 |---|---|---|
-| 意图 | prompt 五项、plan、kickoff | spec 生命周期、需求访谈 |
-| 顺序 | playbook 步骤进 todo、可打断 | 按 description 自动选路 |
-| 完成 | 非作者 verdict、patch-id、连续段 | 作者自证、绿 CI、bot approval |
-| 并行 | 写者分离、独立切片 | 组织级多人协作协议 |
-| 落地 | verified landing | 部署、灰度、回滚、发布后监控 |
-| 移植 | Cursor 原生 + 跨 harness 映射 | 跨 harness 原生支持 |
+| **意图载体** | prompt 五格、plan、kickoff；无第二份需同步的 spec | 不做需求访谈，不产合规可追溯工件 |
+| **流程路由** | 59/60 手动触发 + 唯一 `/poteto-mode` + 原样进 todo | 固定上下文税；忘了敲入口静默失效；流程本身出 bug 难排障 |
+| **完成收口** | 非作者 verdict + `git patch-id` + 底部连续验证段 | 每个 PR 一名 verifier 慢且贵；`shipping` 不强制跨厂商模型 |
+| **生态移植** | Cursor 原生深度集成（cloud agent / `/loop` / `team-kit`） | 跨 harness 需走映射并承担能力折损；第三方移植常滞后旧版 |
+| **交付边界** | 严格止步于 Verified Landing | 不覆盖部署、灰度、回滚、发布后监控与组织级审批链 |
 
-右列是 pstack 明确不覆盖的。要不要因此选它，是下一个问题。
+## 7.2 听懂外部最锋利的七条批评（哪些成立，哪些是误读）
 
-## 7.6 和同类做法的差别
+外部批评比赞美更有营养，因为它们几乎全部精准命中了真实定价（来源分级与细节见 [反面的声音](../../_digest/landscape/critiques.md) 与 [外部回声](../../_digest/landscape/pstack-reception.md)）：
 
-外面有三条常见路线：
+1. **“太重了，是过度设计” → 成立，这是定价不是反驳。** Rob Shocks 实测同一任务不用它约 30 分钟、用它约 1 小时，但多抓出 3 条 Agent 编造的假声明。深度调查和复杂改动赚翻了；改一行文案或小 UI 样式纯属亏本。Flavio Copes 的做法最务实：**深活留 pstack，小活走轻量短循环。**
+2. **“三笔隐性成本被严重低估” → 成立。** 成本不止 token 钱包，还包括**前置验证基建时间**（写并维护 `verify-*`、lint、快速失败路径）和**心智注意力**（理解 22 份 playbook 与 24 条原则）。Poteto 本人在访谈里直言：“我在一个 token 不用算钱的实验室里工作，所以不能说这套东西适合所有人照搬。”
+3. **“月合 2,500 PR、不看代码没审计过” → 成立，必须用 pstack 自己的刀反审它。** 口径随时间变化（1,000 → 2,000 → 2,500），均系自报且大量是维护性改动；作者本人也澄清她**看**已合入 trunk 的代码，并非真的不看。拿它自己的 `principle-explain-the-number` 一照就清：**学它的机制，绝不把 2,500 当 KPI。**
+4. **“验证文档与 feature map 会过时反噬” → 成立（Matt Pocock）。** 这是持续维护债，不是一次性建设；没有 owner 跑 `maintain-verification-skill`，物化记忆就会变成误导源。
+5. **“单模型时 verifier 独立性缩水” → 成立（Hashnode 追问）。** `shipping` 只要求非作者、不强制换厂商；同模型家族共享盲区，高危变更需补跨厂商 `interrogate`。
+6. **“它要 Agent 懂 poteto，不是懂我；框架接管流程后难控” → 部分成立（HN / Matt Pocock / Theo）。** 盲目照单全收别人配置是反模式；正确用法是把 pstack 当参考架构，用 `automate-me` / `correct` / fork 削出你自己的最小刀。
+7. **“金融/医疗等不可回滚、强合规场景无答案” → 成立。** 事后看 trunk 替代不了事前审批链；这类领域不在 pstack 覆盖范围内。
 
-- **spec-first。** 先把意图写成文档，再实现。
-- **追问式。** 先通过访谈把需求问清。
-- **evidence-first。** 先把完成条件和证据定下来，再实现。
+**两条常见误读（不成立）：** ①“24 条 principle 太多背不下来”——它是反记忆的，按需加载 leaf，靠引用义务防空喊；②“它会让 Agent 更啰嗦”——恰恰相反，`unslop` + `no-prose` + `no-comments` 是一整套强硬的减法文字纪律。
 
-pstack 选第三条。它赌的是：意图不需要冻结在一份文档里，代码是事实源；完成必须由独立的证据收口。
+## 7.3 上场前先跑三道自检题
 
-这个赌注的代价是：它不解决需求歧义，也不产出可追溯的合规工件。它修的是"不敢合"，不是"做错东西"。
+别靠感觉决定要不要上 pstack，拿你最近两周的真实工程经历回答三题：
 
-判断你属于哪一种，看最近的返工：是漏了复现、跳了验证，还是做完了不是用户要的。前者是 pstack 修的，后者不是。
+1. **瓶颈检验：** 最近的返工主要是“做完了不是用户要的”（→ 选 `grill-me` / SpecKit / OpenSpec），还是“顺序乱、测试假绿、合完才发现坏了”（→ pstack 的主战场）？
+2. **独立性检验：** 你现有的交付流程里，有没有“没写代码的人/Agent 驱动真实表面给结论”这一环？如果全是作者自证，至少立刻把这一条独立继承走。
+3. **成本检验：** 挑一件小活走一遍全流程计时，再挑一件跨模块重构走一遍——自己划出团队的**风险分级红线**（什么级别才允许进 `/poteto-mode`）。
 
-三条路线不是互斥的。你完全可以用 spec-first 的方式想清楚要什么，再用 pstack 的方式证明做对了。pstack 只是不替你做前半段。
-
-源码：[`README.md`](../../README.md#why-are-there-no-planning-skills)；[`_digest/landscape/alternatives.md`](../../_digest/landscape/alternatives.md)。
+三条路线并不互斥：完全可以先用追问式或轻 spec 把需求想清，再把执行与落地交给 pstack 的证据闭环——代价只是自己管好两层之间的交接，不搞双份记账。
 
 ## 代价与边界
 
 ### 它不解决什么
 
-- **需求发现。** 它不访谈用户，不判断该不该做。
-- **spec 生命周期与合规工件。** 它不维护需求文档，也不产出可追溯的工件。
-- **部署、灰度、回滚、发布后监控。** 它停在 verified landing；部署只是 `Always pause` 里的一个不可逆动作。
-- **多人协作协议。** 它只有 PR 流程和写者分离，没有组织级的角色与审批。
-- **跨 harness 的原生支持。** 主路径是 Cursor；别的 harness 有映射，但要付成本。
+- **需求发现与产品判断。** 它不替你访谈用户，也不判断功能该不该做。
+- **spec 生命周期与合规工件。** 它不维护持久化需求文档与审计签名链。
+- **部署、灰度、回滚与发布后监控。** 它严格止步于 verified landing；部署只是 **Always pause** 里的不可逆停机点。
+- **非工程前提下的零门槛使用。** 它默认操作者理解回归测试、lint、rebase 与补丁差异；社区反馈已证明纯非技术背景会被挡在门外（除非已有成熟 `verify-*` 供其复核产物）。
+- **跨 harness 的无损原生体验。** 主路径始终是 Cursor；其他工具可行，但必须接受映射成本与功能裁剪。
 
 ## 源码
 
@@ -109,4 +66,5 @@ pstack 选第三条。它赌的是：意图不需要冻结在一份文档里，�
 - [`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md)
 - [`skills/poteto-mode/playbooks/shipping.md`](../../skills/poteto-mode/playbooks/shipping.md)
 - [`skills/figure-it-out/SKILL.md`](../../skills/figure-it-out/SKILL.md)
-- [`_digest/landscape/alternatives.md`](../../_digest/landscape/alternatives.md)
+- [`skills/principle-explain-the-number/SKILL.md`](../../skills/principle-explain-the-number/SKILL.md)
+- 延伸对照：[同类做法](../../_digest/landscape/alternatives.md)、[反面的声音](../../_digest/landscape/critiques.md)、[外部回声](../../_digest/landscape/pstack-reception.md)、[共鸣与分歧](../../_digest/landscape/corroboration.md)

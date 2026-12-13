@@ -1,53 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="先给数据一个形状：输入、输出、失败出口">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="1080" height="500" role="img" aria-label="先定数据形状：输入联合类型、结果结构与显式失败出口">
   <defs>
-    <marker id="s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    <marker id="s3-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="s3-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#047857"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 16px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 12px; fill: #475569; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
-      .note { font-size: 13px; fill: #4c1d95; }
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .code { font-size: 11px; fill: #1e293b; }
+      .tag { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="480" fill="#ffffff"/>
-  <text x="480" y="40" text-anchor="middle" class="t h">先给数据一个形状</text>
-  <text x="480" y="64" text-anchor="middle" class="t s">输入、输出、失败出口，写代码之前先写出来</text>
 
-  <rect x="40" y="100" width="250" height="180" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="60" y="132" class="t bt">输入</text>
-  <text x="60" y="164" class="t mono">Selection =</text>
-  <text x="60" y="188" class="t mono">  page</text>
-  <text x="60" y="212" class="t mono">  all</text>
-  <text x="60" y="236" class="t mono">  ids: Id[]</text>
-  <text x="60" y="264" class="t bs">空选择是哪个状态？</text>
+  <rect width="1080" height="500" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="468" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
 
-  <rect x="355" y="100" width="250" height="180" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
-  <text x="375" y="132" class="t bt">数据形状</text>
-  <text x="375" y="164" class="t mono">ArchiveResult = {</text>
-  <text x="375" y="188" class="t mono">  archived: Id[],</text>
-  <text x="375" y="212" class="t mono">  skipped: {</text>
-  <text x="375" y="236" class="t mono">    id, reason</text>
-  <text x="375" y="260" class="t mono">  }[]</text>
-  <text x="375" y="284" class="t mono">}</text>
+  <text x="42" y="52" class="t h">形状先于代码：用代数数据结构消灭散落的 if 补丁</text>
+  <text x="42" y="74" class="t sub">写业务代码前先锁死三件事：输入联合形状、核心结果类型、穷举失败出口（principle-model-the-domain）</text>
 
-  <rect x="670" y="100" width="250" height="180" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <text x="690" y="132" class="t bt">输出</text>
-  <text x="690" y="164" class="t mono">archived: Id[]</text>
-  <text x="690" y="188" class="t mono">skipped: {</text>
-  <text x="690" y="212" class="t mono">  id, reason</text>
-  <text x="690" y="236" class="t mono">}[]</text>
-  <text x="690" y="264" class="t bs">失败不是布尔值，是清单。</text>
+  <!-- Pipeline Row: Input -> Domain Operation -> Output + Exhaustive Exits -->
+  <!-- Box 1: Input Union -->
+  <rect x="38" y="98" width="276" height="218" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+  <rect x="38" y="98" width="276" height="32" rx="11" fill="#eff6ff"/>
+  <rect x="38" y="118" width="276" height="12" fill="#eff6ff"/>
+  <text x="54" y="119" class="t tag" style="fill:#1d4ed8">1. 输入联合形状（消除隐含假设）</text>
+  <text x="54" y="152" class="mono code" font-weight="700">type Selection =</text>
+  <text x="54" y="174" class="mono code">  | { scope: "page" }</text>
+  <text x="54" y="196" class="mono code">  | { scope: "all" }</text>
+  <text x="54" y="218" class="mono code">  | { scope: "ids", ids: Id[] }</text>
+  <rect x="54" y="242" width="244" height="56" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="66" y="262" class="t tag" style="fill:#1d4ed8">边界前移（boundary-discipline）</text>
+  <text x="66" y="280" class="t bs">在入口就把空选择 / 非法 ID 拦住，</text>
+  <text x="66" y="294" class="t bs">内部业务逻辑只信任干净类型。</text>
 
-  <line x1="292" y1="190" x2="349" y2="190" stroke="#475569" stroke-width="1.6" marker-end="url(#s3)"/>
-  <line x1="607" y1="190" x2="664" y2="190" stroke="#475569" stroke-width="1.6" marker-end="url(#s3)"/>
+  <line x1="314" y1="207" x2="350" y2="207" stroke="#334155" stroke-width="1.8" marker-end="url(#s3-d)"/>
 
-  <rect x="96" y="320" width="768" height="52" rx="10" fill="#fffbeb" stroke="#fde68a"/>
-  <text x="480" y="351" text-anchor="middle" class="t note">失败出口：空选择、全部已归档、没权限。三个都写出来，代码就不用猜。</text>
+  <!-- Box 2: Domain Result Shape -->
+  <rect x="356" y="98" width="328" height="218" rx="11" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <rect x="356" y="98" width="328" height="32" rx="11" fill="#f5f3ff"/>
+  <rect x="356" y="118" width="328" height="12" fill="#f5f3ff"/>
+  <text x="372" y="119" class="t tag" style="fill:#6d28d9">2. 核心结果结构（非法状态不可表示）</text>
+  <text x="372" y="152" class="mono code" font-weight="700">type ArchiveResult = {</text>
+  <text x="372" y="174" class="mono code">  archived: Id[],</text>
+  <text x="372" y="196" class="mono code">  skipped: Array&lt;{</text>
+  <text x="372" y="216" class="mono code">    id: Id,</text>
+  <text x="372" y="236" class="mono code">    reason: "already-archived" | "permission"</text>
+  <text x="372" y="256" class="mono code">  }&gt;</text>
+  <text x="372" y="276" class="mono code" font-weight="700">}</text>
+  <text x="372" y="302" class="t bs" style="fill:#6d28d9">部分成功不是 boolean，是带原因的结构化清单</text>
 
-  <rect x="96" y="396" width="768" height="40" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
-  <text x="480" y="422" text-anchor="middle" class="t note">形状对了，后面的代码会变简单；形状错了，每个分支都在补丁。</text>
+  <line x1="684" y1="207" x2="720" y2="207" stroke="#047857" stroke-width="1.8" marker-end="url(#s3-g)"/>
+
+  <!-- Box 3: Explicit Failure Exits -->
+  <rect x="726" y="98" width="316" height="218" rx="11" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+  <rect x="726" y="98" width="316" height="32" rx="11" fill="#ecfdf5"/>
+  <rect x="726" y="118" width="316" height="12" fill="#ecfdf5"/>
+  <text x="742" y="119" class="t tag" style="fill:#065f46">3. 穷举失败出口（下游无需猜测）</text>
+
+  <rect x="742" y="144" width="284" height="44" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="754" y="163" class="t bt" style="font-size:12px">出口 A · 空选择</text>
+  <text x="754" y="179" class="t bs">入口拒绝或直接返回空结果，不发请求</text>
+
+  <rect x="742" y="198" width="284" height="44" rx="7" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="754" y="217" class="t bt" style="font-size:12px">出口 B · 全部已归档</text>
+  <text x="754" y="233" class="t bs">archived=[], skipped 全标 already-archived</text>
+
+  <rect x="742" y="252" width="284" height="44" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="754" y="271" class="t bt" style="font-size:12px">出口 C · 无权限 / 部分失败</text>
+  <text x="754" y="287" class="t bs">精准标出每条 id 的 permission 原因，UI 直接渲染</text>
+
+  <!-- Bottom contrast: Anti-pattern vs Payoff -->
+  <rect x="38" y="336" width="488" height="122" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="56" y="360" class="t bt" style="fill:#991b1b">✗ 反模式：跳过形状直接写逻辑</text>
+  <text x="56" y="382" class="t bs" style="fill:#7f1d1d">• 接口只返回 { ok: boolean }，调用方被迫到处猜失败原因</text>
+  <text x="56" y="401" class="t bs" style="fill:#7f1d1d">• 判空、判权限、判重复的 if 散落 5 个文件，每次修 bug 都在打补丁</text>
+  <text x="56" y="420" class="t bs" style="fill:#7f1d1d">• Agent 只看局部文件时必然复制旧的防御性判断，代码迅速腐烂</text>
+  <text x="56" y="442" class="mono" style="font-size:10.5px;fill:#b91c1c">对应反例：scattered conditionals</text>
+
+  <rect x="554" y="336" width="488" height="122" rx="10" fill="#0f172a"/>
+  <text x="572" y="360" class="t bt" style="fill:#6ee7b7">✓ 第一性收益（foundational-thinking）</text>
+  <text x="572" y="382" class="t bs" style="fill:#cbd5e1">• 数据结构定对之后，下游函数、测试与 UI 渲染逻辑几乎自动收敛</text>
+  <text x="572" y="401" class="t bs" style="fill:#cbd5e1">• 配合 type-system-discipline：非法组合在编译期直接报错</text>
+  <text x="572" y="420" class="t bs" style="fill:#cbd5e1">• 并发场景先问清“多个参与者共享什么状态”，消除共享先于加锁</text>
+  <text x="572" y="442" class="mono" style="font-size:10.5px;fill:#93c5fd">先定结构，再写逻辑；错误在最便宜的时候暴露</text>
 </svg>

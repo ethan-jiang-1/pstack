@@ -1,41 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="mode 还是单 skill 的入口选择">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="1080" height="500" role="img" aria-label="路由哲学与入口选择：反自动发现与显式 /poteto-mode 路由树">
   <defs>
-    <marker id="e1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    <marker id="e1-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="e1-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#047857"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 16px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 12px; fill: #475569; }
-      .note { font-size: 13px; fill: #1e3a8a; }
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .tag { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="460" fill="#ffffff"/>
-  <text x="480" y="40" text-anchor="middle" class="t h">有顺序走 mode，没顺序直接调 skill</text>
-  <text x="480" y="64" text-anchor="middle" class="t s">入口决定你买多少流程</text>
 
-  <rect x="280" y="100" width="400" height="58" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
-  <text x="480" y="135" text-anchor="middle" class="t bt">有多步顺序、验证门或交付收口？</text>
+  <rect width="1080" height="500" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="468" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
 
-  <line x1="400" y1="158" x2="250" y2="210" stroke="#475569" stroke-width="1.6" marker-end="url(#e1)"/>
-  <text x="300" y="184" text-anchor="middle" class="t bs" style="fill:#15803d">有</text>
-  <line x1="560" y1="158" x2="710" y2="210" stroke="#475569" stroke-width="1.6" marker-end="url(#e1)"/>
-  <text x="660" y="184" text-anchor="middle" class="t bs" style="fill:#b91c1c">没有</text>
+  <text x="42" y="52" class="t h">入口路由决策：为什么 59/60 个 skill 禁用自动触发，只留一个手动前门</text>
+  <text x="42" y="74" class="t sub">外部对照实验已证伪“写好 description 让模型自动选”——pstack 把路由权收回给人，代价是忘了敲入口会静默失效</text>
 
-  <rect x="40" y="220" width="380" height="150" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <text x="60" y="252" class="t bt">/poteto-mode</text>
-  <text x="60" y="282" class="t bs">匹配一个 playbook</text>
-  <text x="60" y="306" class="t bs">步骤原样进 todo</text>
-  <text x="60" y="330" class="t bs">步骤里再调用 skill 或派 subagent</text>
+  <!-- LEFT: Why anti-auto-discovery (Empirical Box) -->
+  <rect x="38" y="96" width="330" height="314" rx="12" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
+  <rect x="38" y="96" width="330" height="34" rx="12" fill="#fef2f2"/>
+  <rect x="38" y="118" width="330" height="12" fill="#fef2f2"/>
+  <text x="54" y="118" class="t tag" style="fill:#991b1b">✗ 被抛弃的路径：让模型按 description 自动选</text>
 
-  <rect x="540" y="220" width="380" height="150" rx="12" fill="#fffbeb" stroke="#fde68a"/>
-  <text x="560" y="252" class="t bt">单 skill</text>
-  <text x="560" y="282" class="t bs">只做一个动作，结果形状已经清楚</text>
-  <text x="560" y="306" class="t bs">how / why / tdd / interrogate / unslop</text>
-  <text x="560" y="330" class="t bs">不套外层编排</text>
+  <text x="54" y="152" class="t bt">ThinhDA 对照实验（跨 3 模型 × 10 次）</text>
+  <rect x="54" y="164" width="298" height="42" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="66" y="182" class="t bs" style="fill:#7f1d1d">允许自动调用（哪怕互换 description）</text>
+  <text x="66" y="198" class="t tag" style="fill:#b91c1c">→ 每次都选错（description 不是决定因素）</text>
 
-  <rect x="96" y="400" width="768" height="40" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="480" y="426" text-anchor="middle" class="t note">拿不准就用 mode。说不清要哪个单 skill，也用 mode。</text>
+  <rect x="54" y="216" width="298" height="42" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="66" y="234" class="t bs" style="fill:#065f46">改用单一手动 router 写死触发条件</text>
+  <text x="66" y="250" class="t tag" style="fill:#047857">→ 每次都选对</text>
+
+  <rect x="54" y="274" width="298" height="118" rx="8" fill="#0f172a"/>
+  <text x="68" y="296" class="t tag" style="fill:#fcd34d">⚠ 手动路由的真实代价（反面警示）</text>
+  <text x="68" y="317" class="t bs" style="fill:#cbd5e1">1. 静默失效：忘了敲 /poteto-mode 零报错，</text>
+  <text x="68" y="333" class="t bs" style="fill:#cbd5e1">   整套顺序、验证与门禁直接不生效。</text>
+  <text x="68" y="355" class="t bs" style="fill:#cbd5e1">2. 固定上下文税：router 在开工前就先</text>
+  <text x="68" y="371" class="t bs" style="fill:#cbd5e1">   吃掉一大段 token（唯一自动加载只有 setup）。</text>
+
+  <!-- RIGHT: Decision Tree -->
+  <rect x="392" y="96" width="650" height="314" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="412" y="122" class="t bt">实际入口路由树（由人显式拍板）</text>
+
+  <!-- Root decision -->
+  <rect x="530" y="138" width="374" height="42" rx="21" fill="#0f172a"/>
+  <text x="717" y="164" text-anchor="middle" class="t tag" style="fill:#ffffff">这次任务需要多步顺序、验证门或交付收口吗？</text>
+
+  <!-- Left branch: YES -> /poteto-mode -->
+  <path d="M 610 180 L 530 218" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#e1-g)"/>
+  <text x="486" y="198" class="t tag" style="fill:#047857">需要 / 拿不准</text>
+
+  <!-- Right branch: NO -> single skill -->
+  <path d="M 824 180 L 900 218" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#e1-d)"/>
+  <text x="888" y="200" class="t tag" style="fill:#b45309">单动作且可逆</text>
+
+  <!-- Mode Box -->
+  <rect x="412" y="222" width="300" height="170" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="428" y="246" class="t bt" style="fill:#065f46">/poteto-mode（主前门）</text>
+  <text x="428" y="268" class="t bs">• 从 22 份 playbook 里匹配一条</text>
+  <text x="428" y="287" class="t bs">• 步骤逐字复制进 todo，开工前可见</text>
+  <text x="428" y="306" class="t bs">• 按步骤拉起 skill / subagent / 验证门</text>
+  <text x="428" y="325" class="t bs">• 没有现成 playbook → 走 figure-it-out</text>
+  <rect x="428" y="344" width="268" height="34" rx="6" fill="#d1fae5"/>
+  <text x="440" y="365" class="mono" style="font-size:10.5px;fill:#065f46">Cursor 中 Option+Enter 可粘性常驻</text>
+
+  <!-- Single Skill Box -->
+  <rect x="732" y="222" width="290" height="170" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+  <text x="748" y="246" class="t bt" style="fill:#92400e">直接调单点 skill（零外层仪式）</text>
+  <text x="748" y="268" class="t bs">• 只读查机制：/how  ·  查历史：/why</text>
+  <text x="748" y="287" class="t bs">• 拆一个 diff：/interrogate</text>
+  <text x="748" y="306" class="t bs">• 仅写红绿测试：/tdd</text>
+  <text x="748" y="325" class="t bs">• 洗 AI 腔 / 删废注释：/unslop · /no-comments</text>
+  <rect x="748" y="344" width="258" height="34" rx="6" fill="#fef3c7"/>
+  <text x="760" y="365" class="t bs" style="fill:#92400e">小而可逆单文件改动：甚至直接改，别上重流程</text>
+
+  <!-- Bottom note -->
+  <rect x="38" y="428" width="1004" height="38" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="540" y="452" text-anchor="middle" class="t" style="font-size:12px;font-weight:700;fill:#1e3a8a">✓ 可迁移法则：别寄望靠润色 prompt 描述让 Agent 自己稳定触发复杂流程；把路由压成 1 个显式入口 + 明确退出通道。</text>
 </svg>

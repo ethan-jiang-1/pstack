@@ -1,47 +1,101 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="两个候选形状，按三条标准选">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="1080" height="500" role="img" aria-label="architect 设计选型漏斗：双形状对比、三条裁决标准与升级通道">
   <defs>
+    <marker id="d4-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="d4-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#047857"/>
+    </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 12px; fill: #475569; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
-      .note { font-size: 13px; fill: #1e3a8a; }
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .code { font-size: 10.5px; fill: #1e293b; }
+      .tag { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="480" fill="#ffffff"/>
-  <text x="480" y="40" text-anchor="middle" class="t h">两个形状，按三条标准选</text>
-  <text x="480" y="64" text-anchor="middle" class="t s">跨函数边界之前，先画出来再写</text>
 
-  <rect x="40" y="96" width="420" height="190" rx="12" fill="#fef2f2" stroke="#fecaca"/>
-  <text x="60" y="128" class="t bt">形状 A：对话框拥有状态</text>
-  <text x="60" y="162" class="t mono">ArchiveDialog</text>
-  <text x="60" y="186" class="t mono">  owns selected, submitting, error</text>
-  <text x="60" y="210" class="t mono">  calls archive(ids)</text>
-  <text x="60" y="234" class="t mono">  parent refreshes the list</text>
-  <text x="60" y="264" class="t bs">状态散在对话框和父组件两处。</text>
+  <rect width="1080" height="500" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="468" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
 
-  <rect x="500" y="96" width="420" height="190" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <text x="520" y="128" class="t bt">形状 B：hook 拥有状态</text>
-  <text x="520" y="162" class="t mono">useArchive(selection)</text>
-  <text x="520" y="186" class="t mono">  owns status, result</text>
-  <text x="520" y="210" class="t mono">ArchiveBar displays, calls archive()</text>
-  <text x="520" y="234" class="t mono">  parent passes onDone</text>
-  <text x="520" y="264" class="t bs">归档状态有单一 owner。</text>
+  <text x="42" y="52" class="t h">跨边界设计选型：architect 双形状对比 + prototype / arena 升级通道</text>
+  <text x="42" y="74" class="t sub">写跨函数边界代码前不写长篇设计文档，只画两个真有差异的形状，用三条硬标准择一</text>
 
-  <rect x="40" y="320" width="280" height="80" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="60" y="350" class="t bt">每份状态一个 owner</text>
-  <text x="60" y="376" class="t bs">谁写、谁读，写清楚</text>
+  <!-- Step 1: Competing Shapes -->
+  <!-- Shape A (Rejected) -->
+  <rect x="38" y="98" width="388" height="196" rx="11" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
+  <rect x="38" y="98" width="388" height="32" rx="11" fill="#fef2f2"/>
+  <rect x="38" y="118" width="388" height="12" fill="#fef2f2"/>
+  <text x="54" y="119" class="t tag" style="fill:#991b1b">✗ 候选形状 A：对话框 + 父组件双头持有状态</text>
 
-  <rect x="340" y="320" width="280" height="80" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="360" y="350" class="t bt">每件事一条路</text>
-  <text x="360" y="376" class="t bs">归档只有一个入口</text>
+  <text x="54" y="152" class="mono code">ArchiveDialog</text>
+  <text x="54" y="170" class="mono code">  owns: selected, submitting, error</text>
+  <text x="54" y="188" class="mono code">  calls: archive(ids)</text>
+  <text x="54" y="206" class="mono code">ParentList</text>
+  <text x="54" y="224" class="mono code">  owns: items, filter · refreshes on close</text>
 
-  <rect x="640" y="320" width="280" height="80" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="660" y="350" class="t bt">调用者知道最少</text>
-  <text x="660" y="376" class="t bs">父组件只知道 onDone</text>
+  <rect x="54" y="242" width="356" height="38" rx="6" fill="#fee2e2"/>
+  <text x="66" y="265" class="t bs" style="fill:#991b1b">缺陷：状态拆在两处 owner；刷新时机与错误回滚耦合父组件</text>
 
-  <rect x="96" y="426" width="768" height="36" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
-  <text x="480" y="449" text-anchor="middle" class="t note">能跑一次定下来的，先做原型；贵到不敢改的，用 arena。</text>
+  <!-- Shape B (Selected) -->
+  <rect x="448" y="98" width="388" height="196" rx="11" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="448" y="98" width="388" height="32" rx="11" fill="#ecfdf5"/>
+  <rect x="448" y="118" width="388" height="12" fill="#ecfdf5"/>
+  <text x="464" y="119" class="t tag" style="fill:#065f46">✓ 候选形状 B：单一 Hook 拥有归档状态（胜出）</text>
+
+  <text x="464" y="152" class="mono code">useArchive(selection, { onDone })</text>
+  <text x="464" y="170" class="mono code">  owns: status, result (单一真相源)</text>
+  <text x="464" y="188" class="mono code">  exposes: archive(), reset()</text>
+  <text x="464" y="206" class="mono code">ArchiveBar (纯展示 + 调 archive)</text>
+  <text x="464" y="224" class="mono code">ParentList (只传 onDone，不碰内部状态)</text>
+
+  <rect x="464" y="242" width="356" height="38" rx="6" fill="#d1fae5"/>
+  <text x="476" y="265" class="t bs" style="fill:#065f46">胜出：状态单一 owner，调用者只需知道 onDone</text>
+
+  <!-- Right Column: Escalation Ladder -->
+  <rect x="858" y="98" width="184" height="360" rx="11" fill="#0f172a"/>
+  <text x="874" y="126" class="t tag" style="fill:#fcd34d">拿不准时的升级梯</text>
+
+  <rect x="872" y="144" width="156" height="90" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="884" y="165" class="t tag" style="fill:#93c5fd">1. architect</text>
+  <text x="884" y="184" class="t bs" style="fill:#cbd5e1">跨函数边界常规改动</text>
+  <text x="884" y="200" class="t bs" style="fill:#cbd5e1">只画接口，不写实现</text>
+  <text x="884" y="218" class="t bs" style="fill:#94a3b8">成本：低</text>
+
+  <rect x="872" y="248" width="156" height="90" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="884" y="269" class="t tag" style="fill:#6ee7b7">2. prototype</text>
+  <text x="884" y="288" class="t bs" style="fill:#cbd5e1">跑一下能看清的分叉</text>
+  <text x="884" y="304" class="t bs" style="fill:#cbd5e1">临时目录切换对比</text>
+  <text x="884" y="322" class="t bs" style="fill:#fca5a5">用完即丢，禁留债</text>
+
+  <rect x="872" y="352" width="156" height="90" rx="8" fill="#1e293b" stroke="#6d28d9"/>
+  <text x="884" y="373" class="t tag" style="fill:#c4b5fd">3. arena</text>
+  <text x="884" y="392" class="t bs" style="fill:#cbd5e1">公共 API / 协议等</text>
+  <text x="884" y="408" class="t bs" style="fill:#cbd5e1">贵到不敢改的底座</text>
+  <text x="884" y="426" class="t bs" style="fill:#fcd34d">多模型盲评 + Graft</text>
+
+  <!-- 3 Selection Criteria Gates -->
+  <line x1="232" y1="294" x2="232" y2="326" stroke="#334155" stroke-width="1.5" marker-end="url(#d4-d)"/>
+  <line x1="642" y1="294" x2="642" y2="326" stroke="#047857" stroke-width="1.8" marker-end="url(#d4-g)"/>
+
+  <rect x="38" y="330" width="798" height="128" rx="11" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="355" class="t bt">architect 三条硬裁决标准（不靠“看起来优雅”，靠可核查的结构属性）</text>
+
+  <rect x="56" y="370" width="242" height="72" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="70" y="392" class="t bt" style="fill:#1d4ed8">① 每份状态一个 Owner</text>
+  <text x="70" y="411" class="t bs">谁写、谁读边界唯一，</text>
+  <text x="70" y="427" class="t bs">杜绝双份状态手工同步。</text>
+
+  <rect x="316" y="370" width="242" height="72" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="330" y="392" class="t bt" style="fill:#1d4ed8">② 每件事一条受支持的路</text>
+  <text x="330" y="411" class="t bs">删掉旧路与重复包装，</text>
+  <text x="330" y="427" class="t bs">防止后续 Agent 抄错路。</text>
+
+  <rect x="576" y="370" width="242" height="72" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="590" y="392" class="t bt" style="fill:#1d4ed8">③ 调用者知道最少</text>
+  <text x="590" y="411" class="t bs">隐藏内部实现细节，</text>
+  <text x="590" y="427" class="t bs">减少阅读器心智负载。</text>
 </svg>

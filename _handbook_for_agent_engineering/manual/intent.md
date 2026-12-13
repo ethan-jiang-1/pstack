@@ -1,112 +1,104 @@
-# 1 意图与入口：prompt、mode、playbook、skill
+# 1 意图与入口：prompt、显式路由、步骤锁与反 spec 取舍
 
-> **一句话：** 先把"什么算对"说清楚，再选入口。入口选错，流程会替你补上不必要的仪式；意图说不清，后面每一步都在替它猜。
+> **一句话：** 把路由权从模型的概率猜测收回给人，把意图从会漂移的 spec 压进贴近执行的五格 prompt，再用“步骤原样进 todo”锁死关键门禁。
 
-![一条 prompt 的五个位置](../figures/00-five-slots.svg)
+![Prompt 五格压缩管道](../figures/00-five-slots.svg)
 
 ## 背后的判断
 
-pstack 把意图放在离执行最近的地方：prompt、plan、kickoff。它不写 spec，因为 spec 会和代码形成两份事实源；它也不让模型按 description 自己选 skill，因为选路需要人的判断。
+大多数 Agent 工程框架都在试图解决同一个痛点：“用户随口说一句话，怎么让模型自动选对工具和流程？”pstack 的判断非常锋利且反主流——**在顺序敏感的工程任务里，语义自动路由是不可靠的**。
 
-这个选择买的是：没有第二份要同步的意图工件；开工前能看见顺序；入口和流程可以由人打断。它不买的是：需求发现、需求可追溯，以及"模型自动选对流程"。
+外部可复现对照实验已经给这条判断提供了实证（见 [共鸣与分歧](../../_digest/landscape/corroboration.md#赌注-1让一个人来选路别让模型猜)）：两个 description 高度重叠的 skill，在三个模型上各跑十次，只要允许模型自动触发——**哪怕把两者的 description 互换**——模型依然每次都选错；改用单一手动 router 写死触发条件后，每次都选对。说明 description 根本不是决定因素。
 
-## 1.1 prompt 的五项
+因此 pstack 押了两个强耦合的赌注：
 
-pstack 不要求先写 spec。它建议把意图放进最多五个位置，每个位置一句话：
+1. **59/60 个 skill 禁用自动触发（`disable-model-invocation: true`）。** 唯一由自然语言触发的只有装配置用的 `setup-pstack`，其余全部经由手动入口 `/poteto-mode` 或人直接点名。
+2. **不写独立 spec，把意图压进贴近执行的三处。** prompt 五格、跨 PR 的 `multi-phase plan`、委派时的 `kickoff`——实现完毕不需继续维护，消灭第二份会漂移的事实源。
+
+## 1.1 prompt 的五项：核心承重在 done check 与 proof
+
+pstack 不要求先写重型 spec，而是建议把一次请求压进最多五个位置：
 
 | 位置 | 回答什么 | 例子 |
 |---|---|---|
-| goal | 哪里不对，或你要什么 | 导出从昨天开始丢最后一行 |
-| done check | 哪句话能判真假 | 6 万行 fixture 导出后行数与源数据一致 |
-| proof | 你打开什么来看 | 前后行数、最后一行内容、命令输出 |
-| known | 你已经知道什么 | 昨天部署后开始；失败 job id 4812 |
-| constraints | 什么不能动 | 先复现；不改列顺序；合并前让我看 |
+| `goal` | 哪里不对，或你要什么 | 导出从昨天开始丢最后一行 |
+| `done check` | 哪句话能判真假 | 6 万行 fixture 导出后行数与源数据一致 |
+| `proof` | 你打开什么来看 | 前后行数、最后一行内容、命令输出 |
+| `known` | 你已经知道什么 | 昨天部署后开始；失败 job id 4812 |
+| `constraints` | 什么不能动 | 先复现；不改列顺序；合并前让我看 |
 
-三个要点：
+三个容易误读的要点：
 
-1. **五是个上限，不是表格。** 一条清楚的 bug 报告可能只写前三项；上下文已经足够时，`do it`、`continue`、`keep going until done` 也是完整 prompt。
-2. **done check 和 proof 最值得写。** 一个告诉你终点，一个让你能自己检查。写不出 done check，说明还没想清要什么。
-3. **第一轮先复述。** `poteto-mode` 的第一条非协商规则是：先复述用户的目标和满足它的最小改动，再开始。复述错了，改一句话；修错了，改一堆代码。
+1. **五是个上限，不是必填表单。** 上下文已经足够时，`do it`、`continue`、`keep going until done` 同样是合法的完整 prompt。
+2. **`done check` 和 `proof` 是承重锚点。** 写不出 `done check`，通常意味着问题本身还没想清；写不出 `proof`，后面的验证就会退化成 Agent 口头说“我测过了”。
+3. **第一轮强制复述校准。** `poteto-mode` 的首条非协商规则要求：先复述用户的目标以及满足它的最小改动，再开工。复述错了只改一句话；动手修错了要返工一堆代码。
 
 源码：[`docs/guide/02-poteto-mode.md`](../../docs/guide/02-poteto-mode.md) 的 "What goes in a prompt"；[`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md) 的 Non-negotiables。
 
-## 1.2 入口：mode 还是单 skill
+## 1.2 入口路由：`/poteto-mode` 还是单 skill
 
-`poteto-mode` 是前门。它读请求，匹配一个 playbook，把该 playbook 的步骤复制进 todo，再在步骤需要时调用其他 skill。
+![入口路由决策树](../figures/01-entry.svg)
 
-单 skill 是"只做一个动作"。它没有外层编排，也没有多步顺序。
+`poteto-mode` 是唯一多步前门：读请求 → 匹配 22 份 playbook 之一 → 把步骤原样复制进 todo → 按步拉起 skill 或 subagent。单 skill 只做单一动作，不套外层编排。
 
 | 情况 | 入口 | 理由 |
 |---|---|---|
-| 修一个有复现的 bug | mode → Bug fix | 复现、根因、修、同表面验证，顺序不能省 |
-| 做 feature、重构、性能修复 | mode → 对应 playbook | 有设计、委派、验证、提交多个阶段 |
-| 把栈推到可合并 | mode → Babysit | 冲突、线程、CI 有固定顺序 |
-| 栈已有 verdict，要落地 | mode → Shipping | 连续段、patch-id、落地顺序 |
-| 只读地问"X 怎么工作" | `how` | 一个动作，交付一个带引用的答案 |
-| 只想让一个 diff 被拆 | `interrogate` | 它本身就是完整流程 |
-| 只想先写失败测试 | `tdd` | 目标单一，不需要外层编排 |
-| 只想清英文或写 PR 正文 | `unslop` / `technical-writing` | 一次编辑动作 |
+| 修一个有复现的 bug | mode → Bug fix | 复现、根因、红绿测试、同表面验证，顺序不能省 |
+| 做 feature、重构、性能爬坡 | mode → 对应 playbook | 有形状设计、切片、委派、验证、提交多个阶段 |
+| 把栈推到可合并 | mode → Babysit | 冲突、评审线程、CI 有固定处理顺序，且绝不越界合并 |
+| 栈已有 verdict，要落地 | mode → Shipping | 底部连续验证段、patch-id 复核、逐个落地 |
+| 跨领域/无现成 playbook 的长活 | mode → `figure-it-out` | 现场设计一次性可审计协议，不沉淀垃圾 skill |
+| 只读查机制或历史 | `how` / `why` | 单一动作，交付带引用的事实说明 |
+| 拆一个 diff / 写红绿测试 / 去噪 | `interrogate` / `tdd` / `unslop` / `no-comments` | 目标单一且边界清楚 |
+| 改一行文案或单文件可逆小修 | 直接改（不进 mode） | 避免流程税大于任务本身 |
 
-拿不准就用 mode。它的成本是 token、缺 skill 时的降级、harness 缺工具时的替代；不是学习成本。
+源码：[`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md) 的 Playbooks；[`skills/figure-it-out/SKILL.md`](../../skills/figure-it-out/SKILL.md)。
 
-源码：[`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md) 的 Playbooks；[`docs/guide/02-poteto-mode.md`](../../docs/guide/02-poteto-mode.md)。
+## 1.3 反概括步骤锁：playbook 必须原样复制进 todo
 
-## 1.3 playbook 与 todo
+![反概括步骤锁](../figures/02-order.svg)
 
-匹配到 playbook 后，`poteto-mode` 先把步骤复制进 todo，再写任务特有的 todo。
+Agent 最隐蔽的偷工减料不是拒绝执行，而是把 5 步硬门禁**概括**成一句“排查导出 bug 并修复测试”。一概括，复现、根因追踪和同表面验证就悄悄蒸发了。
 
-为什么原样复制，不概括？因为概括会丢步骤。一份 Bug fix 的步骤被概括成"修一下并验证"之后，复现和同表面验证就没了。
+- **原样复制的价值：** 在写第一行代码之前就把整条路线摊开在 todo 里；路由错或顺序错，第一轮就能低成本打断。
+- **当前源码的真实规则：** 旧版文档里常被转述的通用 `skip: <reason>` 逃生口**已不在当前源码中**；`feature` 第 4 步甚至明文写明 *“no skip-with-reason escape”*。唯一保留占位写法的是 `feature` 第 3 步的四个 throughput checkpoint：某个维度不适用时不删项，改写 `n/a: <reason>`。
 
-todo 是最便宜的状态记录：你在开工前就能看到它打算怎么走。走错了，现在打断最便宜。
+源码：[`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md) 的 Playbooks；[`skills/poteto-mode/playbooks/feature.md`](../../skills/poteto-mode/playbooks/feature.md) 第 3–4 步。
 
-当前源码没有"不做的步骤写 `skip: <reason>`"这条规则。唯一要求保留条目的是 `feature` 第 3 步的 throughput checkpoint：某个维度确实不适用时，保留该项并写 `n/a: <reason>`。
+## 1.4 写不出 done check 时的三把前置工具
 
-源码：[`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md) 的 Playbooks；[`skills/poteto-mode/playbooks/feature.md`](../../skills/poteto-mode/playbooks/feature.md) 第 3 步。
+“说不清”分三个层次，用错工具只会越聊越乱：
 
-## 1.4 说不清的时候
+1. **知道要什么，但上下文很吵 → `in-your-own-words`**：只回放理解到的目标与问题，不做任何修改。
+2. **知道方向，但问法太浅 → `sharpen`**：输出四件东西——顶级从业者会做而你没提的事、原始材料起点、方法与工具、独立外部检验手段，再交回更深版本的 prompt（不代你执行）。
+3. **连自己到底在解决哪个问题都没命名清 → `reframe`**：从文件和原话出发，给出 8–12 个按“会改变你建什么”排序的专家术语（每个绑真实项目），并借 2–3 个邻接领域的词同时说明类比在哪里断掉，最后用新词重写你的问题。
 
-有三种"说不清"，用的工具不同。
-
-**请求很吵，但你知道要什么。** 先让它复述。`in-your-own-words` 只回放它理解的目标和问题，不做别的。
-
-**你知道要什么，但说不准。** 用 `sharpen`。它给你四样东西：顶级从业者会做而你没要求的事、他会从什么原始材料开始、他会用什么方法、除了你和 agent 之外什么能证明结果对。然后它把 prompt 改写成更深的版本，不替你做任务。
-
-**你连自己在做哪个问题都不确定。** 用 `reframe`。它从你的文件和原话出发，给你 8 到 12 个专家术语，按"会改变你建什么"排序；每个术语配一个真实项目、它命中的你描述里的哪句话，以及它让你能向 agent 要什么。它还会借两三个邻接领域的词，说明类比在哪里断掉，最后用新词重写你的描述。
-
-一个粗糙的分界：**复述校准理解，sharpen 改问法，reframe 改问题。**
+一句分界：**复述校准理解，`sharpen` 深化问法，`reframe` 重定义问题。**
 
 源码：[`skills/in-your-own-words/SKILL.md`](../../skills/in-your-own-words/SKILL.md)、[`skills/sharpen/SKILL.md`](../../skills/sharpen/SKILL.md)、[`skills/reframe/SKILL.md`](../../skills/reframe/SKILL.md)。
 
-## 1.5 不写 spec，写承诺
+## 1.5 正面继承与反面躲避
 
-pstack 的 README 原话是 "the best spec is code"。一份 spec 是第二份事实源，实现一变它就要跟着变，最后没人知道哪份是真的。
-
-意图被压进三个更靠近执行的位置：
-
-- **prompt 的五项。** 一次请求。
-- **multi-phase plan。** 跨多个 PR 时，把这次工作切成可检查的段。
-- **kickoff。** 一次委派的输入。
-
-三者都不是 spec：它们不需要在实现之后继续维护，也不会和代码形成两份事实源。
-
-**它买什么。** 没有第二份需要同步的意图工件；代码、测试、verdict 在同一层收口。
-
-**它不买什么。** 需求歧义、需求可追溯、合规工件。如果你的返工主要是"做完了不是用户要的"，pstack 没有一套需求访谈；它只能靠产品岔口的提问和开工后的返工暴露。
-
-源码：[`README.md`](../../README.md#why-are-there-no-planning-skills)、[`skills/poteto-mode/playbooks/multi-phase-plan.md`](../../skills/poteto-mode/playbooks/multi-phase-plan.md)、[`skills/poteto-mode/worker.md`](../../skills/poteto-mode/worker.md)。
+- **正面继承 ✓：** 对顺序敏感的工程任务，放弃“靠润色描述让模型自动选对流程”的幻想；收拢成 1 个显式入口 + 外化不可概括的步骤清单 + 先复述再动手的校准门。
+- **反面躲避 ⚠：**
+  1. **静默失效：** 忘了输入 `/poteto-mode` 时没有任何报错，整套纪律悄无声息地失效（见 [调用模型](../../_digest/system/invocation-model.md)）。
+  2. **固定上下文税：** router 在开工前就先吃掉一截上下文，小而可逆的单文件改动背它得不偿失。
+  3. **需求前段真空：** “the best spec is code” 省掉了 spec 同步债，但完全不治“需求本身没想清”。
 
 ## 代价与边界
 
 ### 它不解决什么
 
-- **mode 不在开头做需求澄清。** 它先匹配 playbook 再开工；选错的代价在长流程里放大。
-- **五格不是表单。** 全部填满不保证清楚；填不满也不代表不能开工。
-- **没有 spec，就没有可追溯的需求工件。** 需要合规或跨团队审计时，pstack 不提供。
-- **只装一部分 skill 时，mode 可能点到不存在的 skill。**
+- **不做需求访谈。** 你的返工如果主要是“做完了才发现不是用户要的”，pstack 不会替你追问需求；应先用外部追问式工具或 spec-first 对齐。
+- **没有可追溯的合规工件。** prompt、plan、kickoff 都是执行态输入，实现完成后不维护生命周期。
+- **todo 仍是自述。** 步骤抄进 todo 防止了开工前偷步，但无法替代事后的真实产物与 transcript 审计。
+- **部分安装会断链。** 只装部分 skill 时，`poteto-mode` 的 playbook 可能点到未安装的 skill。
 
 ## 源码
 
 - [`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md)
 - [`docs/guide/02-poteto-mode.md`](../../docs/guide/02-poteto-mode.md)
+- [`skills/poteto-mode/playbooks/feature.md`](../../skills/poteto-mode/playbooks/feature.md)
 - [`skills/sharpen/SKILL.md`](../../skills/sharpen/SKILL.md)、[`skills/reframe/SKILL.md`](../../skills/reframe/SKILL.md)、[`skills/in-your-own-words/SKILL.md`](../../skills/in-your-own-words/SKILL.md)
 - [`README.md`](../../README.md#why-are-there-no-planning-skills)
+- 延伸对照：[共鸣与分歧](../../_digest/landscape/corroboration.md#赌注-1让一个人来选路别让模型猜)

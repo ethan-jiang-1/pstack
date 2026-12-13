@@ -1,56 +1,43 @@
-# 3 委派与自主：subagent、brief、角色、授权、长任务
+# 3 委派与容错自主：无状态 Fresh、反加码纪律与分布式长跑
 
-> **一句话：** 派独立的工作，不派需要中间过程的工作。brief 的第一行是 `worker.md`，bar 是全部 bar；默认 fresh，不 resume。
+> **一句话：** 把子 Agent 当作随时会挂、上下文会腐化的无状态执行节点——默认 fresh 不 resume，`kickoff` 里的 bar 就是全部 bar，长跑任务靠副作用探活与 Root 副签守住门禁。
 
 ![一份 brief 的五件事](../../_faq_on_digest/03_how-should-i-run-it/figures/delegation-brief.svg)
 
 ## 背后的判断
 
-委派的目的不是"让 agent 多干活"，是把上下文和判断分开：批量阅读、独立切片、并行设计、对抗评审，各自需要不同的上下文。主线程保留目标和判断，子 agent 拿一个能独立执行的 brief。
+大多数多 Agent 教程把委派想象成“招几个长期在线的员工互相聊天”。pstack 的实践判断恰恰相反：
 
-这个选择买的是：主线程不被大输出撑爆；独立工作可以并行；子 agent 的报告可以被父 agent 复核。它不买的是：自动协调、自动合并、以及"派出去就不用管"。
+1. **上下文是稀缺资源，长对话会腐化判断。** 主线程只保留目标、决策和摘要，大文件、trace 和批量扫描全部移出去（`principle-guard-the-context-window`）；每一轮修复或重试默认开干净的 **fresh subagent**，避免带着前几轮的失败包袱越修越偏。
+2. **多级委派天然会“层层加码”。** 如果每个子 Agent 都自作主张多加一道审查、多问人一次、多开一个 check，成本会乘上每个 worker。所以 `worker.md` 直接用硬约束封死加码冲动。
+3. **长跑任务必须按分布式容错系统设计。** 跑几小时甚至过夜的 Agent 一定会遇到 VM 挂掉、进程假死、trunk 漂移和利益冲突（想让 PR 变绿的 Owner 有动机放宽检查）。`autopilot-full` 针对这四件事各给了明确的工程原语。
 
-## 3.1 subagent 类型与默认值
+## 3.1 `worker.md` 与 `kickoff`：反加码的委派契约
 
-playbook 步骤里直接派的 subagent，默认用 `poteto-agent`。它会先完整读 `poteto-mode` 的 `SKILL.md`（包括 Principles 索引），再开始工作；跳过这一步会漂移。
+派给 subagent 的 `kickoff` 不是繁琐的九字段表单，只需写清五件事：
 
-有两种情况改用 `generalPurpose`：
+1. **第一行死规定：`Read <path>/worker.md before anything else.`** 因为操作者的规则藏在斜杠触发的 skill 里，不会自动继承给子 Agent。
+2. **目标与范围：** 做什么、不做什么。
+3. **验收（bar）：** 什么算完成，要什么可复查证据。
+4. **指针（不内联）：** 文件路径、分支、日志位置，防止把大段载荷搬回主线程。
+5. **权限边界：** 哪些可直接做，哪些必须停。
 
-- 角色行写的是 `inherit-parent` 或 `auto`。这时省略 `model`，用父模型。
-- `interrogate` 明确要求 `generalPurpose`。
+[`worker.md`](../../skills/poteto-mode/worker.md) 里藏着三条极锋利的工程纪律：
 
-如果 harness 没有注册 `poteto-agent`，就派一个普通 subagent，prompt 第一行写：`Read <poteto-mode 的绝对路径> in full, including its Principles section, before any work.`
-
-默认值：
-
-- **后台运行。** `run_in_background: true`。
-- **agent 模式。** readonly 会剥掉 MCP，不要用。
-- **给指针，不内联。** 文件路径、分支、日志位置；大段内容内联等于把上下文又搬回主线程。
-- **按角色给模型。** 见 3.3；没有角色行就用 skill 内默认值。
-
-**fresh 是默认。** 修一轮、跟进、重试、下一个队列项，都开一个新 subagent，带上原始 brief、后续指令和上一个 agent 的报告。只有工作依赖它内部的状态（checkout、未提交改动、还在跑的进程）时，才 resume。
-
-源码：[`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md) 的 Subagents；[`agents/poteto-agent.md`](../../agents/poteto-agent.md)。
-
-## 3.2 brief 与 worker.md
-
-一份够用的 brief 写五件事。它不是固定 schema：源码只要求第一行和 bar，其余按任务写。
-
-1. **第一行：`Read <path>/worker.md before anything else.`** 操作者的规则不会自动到达 subagent。
-2. **目标与范围。** 这次做什么，不做什么。
-3. **验收。** 什么算完成，要什么证据。
-4. **指针。** 文件路径、分支、日志位置。
-5. **权限。** 哪些可以直接做，哪些要停。
-
-`worker.md` 的规则对每个 worker 生效，kickoff 只在明确写出时覆盖它。最重要的一条是：**kickoff 里的 bar 就是全部 bar。不要在它上面再加检查、gate、sign-off 或 review round。** 你加一层"再确认一下"，成本会乘上每个 worker。
-
-`worker.md` 还规定了 PR 的形状：PR 打开就是 ready，不是 draft；标题 `type(scope): subject`；正文最多 40 行，`##` 标题按顺序是 `Why`、`What changed`、`Scope`、`Tradeoffs`、`Blast Radius`、`Verification`，空的丢掉；长日志和表格放文件或 PR 评论里，从正文链过去。
+- **效忠对象清晰：** *“You are working for the operator. The operator is the person this whole run works for, not the agent that wrote your kickoff.”*
+- **bar 就是全部 bar：** *“The bar in your kickoff is the whole bar. Add no check, gate, sign-off or review round above it.”*（没写 bar 时，默认不劣于 base 且过自身测试。）
+- **只为真实故障阻塞 + 不打断人：** 仅在当前 head 跑出失败或用户会撞到的 bug 时阻塞（base 既有问题一行带过）；永远不向人弹提问工具，可逆选择自己做完说明，只在不可逆写入前停下。
+- **PR 统一形状：** 打开即 ready（不开 draft），标题 `type(scope): subject`，正文 ≤ 40 行，固定六节顺序 `Why` / `What changed` / `Scope` / `Tradeoffs` / `Blast Radius` / `Verification`（空节丢弃），长日志放文件或 PR 评论链过去。
 
 源码：[`skills/poteto-mode/worker.md`](../../skills/poteto-mode/worker.md)；[`skills/poteto-mode/playbooks/opening-a-pr.md`](../../skills/poteto-mode/playbooks/opening-a-pr.md)。
 
-## 3.3 角色、模型与独立性
+## 3.2 Subagent 类型、Fresh 默认与九行角色模型
 
-`setup-pstack` 把九个角色写进设置文件：
+- **类型：** playbook 步骤直接派发默认用 `poteto-agent`（先完整读 `poteto-mode/SKILL.md` 及 Principles 索引，防漂移）。角色行设为 `inherit-parent` / `auto`，或 `interrogate` 时，改用 `generalPurpose`。无注册自定义 subagent 的 harness，在普通 subagent 首行写：`Read <poteto-mode 绝对路径> in full, including its Principles section, before any work.`
+- **默认参数：** `run_in_background: true`、agent 模式（不用 readonly，否则剥掉 MCP）、传路径指针而非内联全文。
+- **Fresh 是默认，Resume 是例外：** 修一轮、跟进、重试、下一队列项一律开新 subagent，传入整合后的原始 kickoff + 后续指令 + 上一轮报告与分支。**只有依赖昂贵本地状态（checkout、未提交改动、运行中进程）时才 resume。**
+
+`setup-pstack` 将九个角色映射到模型与预算（`large` 保持默认，`medium` 降一档，`small` 降两档；等级 `low < medium < high < xhigh`，无角色高于 `xhigh`）：
 
 | 角色 | 默认模型 |
 |---|---|
@@ -64,78 +51,63 @@ playbook 步骤里直接派的 subagent，默认用 `poteto-agent`。它会先�
 | `interrogate reviewers` | `claude-fable-5-2-high`、`claude-opus-5-5-high-fast`、`gemini-4-neon-xhigh` |
 | `swarm workers` | `claude-opus-5-5-high-fast` |
 
-预算按角色默认移动：`large` 保持默认，`medium` 降一档，`small` 降两档。等级从低到高是 low、medium、high、xhigh；没有角色能高于 xhigh。`-fast` 只用在 Opus 5.5 上；Fable 5.2 和 Gemini 没有 fast slug。
+两条模型铁律：**① 跨厂商隔离**——`arena` judge 不能来自父模型厂商（Fable 算 Claude，自动选异厂商项）；**② Fable 5.2 节制触发**——面板之外仅在用户点名，或同一 brief 连续两次 Opus 5.5 xhigh 均未过检时才启用（单纯“难”不够格）。验证固定走 `swarm workers` 模型。
 
-**跨厂商。** `arena` 的 judge 不能来自父模型的厂商；Fable 算 Claude，取第一个其他厂商的条目。同一家族的模型会犯相似的错，所以独立性是模型层面的要求，不是礼貌。
+源码：[`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md) 的 Subagents；[`skills/setup-pstack/SKILL.md`](../../skills/setup-pstack/SKILL.md)；[`agents/poteto-agent.md`](../../agents/poteto-agent.md)。
 
-**验证固定在 `swarm workers` 模型上。** 验证者不该和写代码的人用同一双眼睛。
+## 3.3 授权边界：可逆直接做，不可逆永停，产品取舍归人
 
-源码：[`skills/setup-pstack/SKILL.md`](../../skills/setup-pstack/SKILL.md)；[`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md) 的 Subagents；[`skills/arena/SKILL.md`](../../skills/arena/SKILL.md)。
-
-## 3.4 授权：可逆、不可逆、产品取舍
-
-授权规则只有三句：
-
-- 可逆的事，直接做，做完报告。
-- 不可逆的写，停下来等：force-push 到共享分支、部署、删数据、给客户发消息。
-- 跑一下就能回答的分叉，去跑，不要问人。
-
-| 情况 | 处理 |
+| 情况 | 处理方式 |
 |---|---|
-| 跑一下就能观察的事实 | 不问，去跑 |
-| 可逆的普通工作 | 直接做，做完报告 |
-| 产品 / 偏好 / 方向 | 交回 operator；grant 不替它拍板 |
-| operator 点名的 gate | 有授权也要等 |
-| Always pause 的不可逆写入 | 永远等 |
+| 跑一下就能观察的技术分叉 | 不问人，去跑（`prototype`） |
+| 可逆的常规工程与外部动作 | 直接做，做完报告（`principle-never-block-on-the-human`） |
+| 产品 / 偏好 / 方向取舍 | 交回 operator；自主授权不替人拍板 |
+| operator 点名的 gate | 即使有自主授权也必须停下等 |
+| **Always pause** 不可逆写入 | 永远等：force-push 共享分支、部署、删数据、发客户消息 |
 
-一句话：**能靠做出来回答的，不属于人；跑不出来的产品取舍，仍然属于人。**
+另外还有一条反拍马屁规则（`No is an acceptable answer`）：被问到是否加 scope 或评估方案时，可以也应该直接拒绝或指出“不值当”，坦诚优先于顺从。
 
-grant 扩大的是"不用问"的范围，不是"替人拍板"的范围。这也解释了为什么 `Autopilot-stack` 只授权构建与验证，落地仍归 operator：落地是不可逆的那一步。
+源码：[`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md) 的 Autonomy；[`skills/principle-never-block-on-the-human/SKILL.md`](../../skills/principle-never-block-on-the-human/SKILL.md)。
 
-源码：[`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md) 的 Autonomy；[`skills/poteto-mode/playbooks/autonomous-run.md`](../../skills/poteto-mode/playbooks/autonomous-run.md)；[`skills/poteto-mode/playbooks/multi-phase-plan.md`](../../skills/poteto-mode/playbooks/multi-phase-plan.md)。
+## 3.4 `autopilot-full`：把长周期 Agent 当作不可靠分布式节点
 
-## 3.5 上下文、暂停与接手
+这是 pstack 最硬核、也最容易被低估的工程模块——它把多 PR 无人值守交付拆成了清晰的**监督层（Root）vs 执行层（Owners）vs 裁判层（Swarm）**：
 
-上下文快满时，第一反应不是停，是把批量工作移出去。主线程留摘要和指针，不留原文。
+![Autopilot-full 分布式容错架构](../figures/autopilot-fault-tolerance.svg)
 
-三种情况要分开：
+五个值得直接抄走的分布式系统设计：
 
-- **占用太多但还能继续。** 分派。读大 trace、扫几十个文件、一次 fan-out 的规划，都移出去。
-- **必须中断。** 用 `Pause safely`。在安全边界停，不启动新工作，未提交的改动做成 `wip:` 提交，恢复说明写在上下文之外。
-- **已中断要接上。** 用 Session pickup。先读原轨迹，重建分支、worktree、已落地/未落地、已有决定；diff 已完成与待办；路由到对应 playbook 继续。不要重做已经完成的工作。
+1. **假定 VM 随时崩溃（Assume the VM dies）：** 每个 PR 一个并行 Owner（一律直接从 trunk 拉分支，**绝不互相 stack**）。启动不久即 push 并向 Root 的持久存储写入只追加决策流，每完成一个单元就先 push 再做下一个；`--force-with-lease` 必须钉死在自己上次推送的 SHA 上，若发现未知 push 立刻停机上报。
+2. **只按副作用探测假死，不信状态文本：** Root 启动 `/loop 1h` 审计循环，每次 tick 从 trunk 重读协议（防漂移），向下穿透探测每个子 Agent——判断假死只看**副作用**（报错、无法起新轮、超过同类任务 `stuck-after` 时长仍无新 push 或新 trail 写入），绝不轻信“正在努力工作”的自述摘要；确认假死后**立刻派新节点替换**，不等旧节点慢慢停。
+3. **利益冲突隔离与 Root 副签（Countersign）：** 任何放宽门禁的动作（调高预算、加白名单），Owner 无权自批（*“because the owner is the one who wants green”*）——必须先由独立 verifier 证明合理性，再由 Root 给出新鲜副签；被禁用或软失败的检查一律强制移除，绝不绕过 forge 原生审批。
+4. **合前防活锁与三次 rebase 熔断：** 临合并前拉取 trunk，仅当冲突、改动同一文件、改动调用方/依赖或改动 CI 规则时才 rebase；双改 lockfile 时只要在合并结果上 `frozen install` 通过且相关包解析一致就免 rebase；**若 trunk 迫使同一个 PR 在 merge prep 之后进入第三次 rebase，直接熔断上报 Root 统一排期**，防止无休止重跑 CI。
+5. **收尾急停与分级验证：** 收到 operator 停令立即广播 zero-writes 急停；全量 swarm 只在 `deslop` + `no-comments` 定稿后的 code-ready head 跑一次，rebase/小修降为单 verifier，纯措辞改动零重验。若你不想自动合并，改用 **`Autopilot-stack`**——走完同一套验证闭环，停在 merge-ready 交给人按合并键。
 
-"继续"、"去睡觉，继续跑"、"别停"都是**不要暂停**的意思。真想停，说"暂停"或"停在这里"。
+源码：[`skills/poteto-mode/playbooks/autopilot-full.md`](../../skills/poteto-mode/playbooks/autopilot-full.md)；[`skills/poteto-mode/playbooks/autopilot-stack.md`](../../skills/poteto-mode/playbooks/autopilot-stack.md)；[`docs/guide/07-overnight.md`](../../docs/guide/07-overnight.md)。
 
-源码：[`skills/principle-guard-the-context-window/SKILL.md`](../../skills/principle-guard-the-context-window/SKILL.md)；[`skills/poteto-mode/playbooks/pause-safely.md`](../../skills/poteto-mode/playbooks/pause-safely.md)；[`skills/poteto-mode/playbooks/session-pickup.md`](../../skills/poteto-mode/playbooks/session-pickup.md)。
+## 3.5 上下文管理、干净暂停与中途接管
 
-## 3.6 长任务与 autopilot
+- **上下文将满但还能跑：** 优先把大载荷分派出去，主线程留指针与摘要。
+- **必须暂停（`Pause safely`）：** 在原子步骤边界停下，取消嵌套 subagent，不启动新工作，未提交改动打 `wip:` 提交，在上下文之外写恢复说明；未推过的分支不主动推。
+- **接管他人半成品（`Session pickup`）：** 先读原 transcript 重建分支、worktree、已落地/未落地状态和已有决定，diff 待办后再路由到对应 playbook，不重做已完成工作（`recall` 只重建你自己的近期上下文，不接他人半成品）。
 
-放手前确认四件事：
+源码：[`skills/poteto-mode/playbooks/pause-safely.md`](../../skills/poteto-mode/playbooks/pause-safely.md)；[`skills/poteto-mode/playbooks/session-pickup.md`](../../skills/poteto-mode/playbooks/session-pickup.md)。
 
-1. 你亲手做过一次，或看 agent 做过一次，知道什么算好。
-2. agent 有你本来会用的工具和信号：验证 skill、profiler、日志。
-3. 每个阶段都能证明自己的产出，并在不达标时停下来。
-4. 你读过几次 transcript，把重复的失败变成了工具、skill 或检查。
+## 3.6 正面继承与反面躲避
 
-`Autonomous run` 是一个任务跑到一个可检查的谓词；谓词不能悄悄放宽。用谓词，不用时长。
-
-`Autopilot-full` 跑一个独立 PR 队列：每个 PR 一个 owner，owner 构建、开 PR、babysit；根上的 swarm（没写这份代码）验证 code-ready head；owner 只合根上验证过的 patch，并在它落地的那个 trunk 上测试。
-
-`Autopilot-stack` 是同一个 run，但不合并：验证并绿在当前 head 就交给 operator，由 operator 落地。只有当 PR 真的建立在另一个 PR 上时才 stack。
-
-授权可以扩大，门不扩大。`Autopilot-stack` 不自动合并；`Autopilot-full` 也只合并有干净 verdict 的 patch，operator 点名的 gate 仍然要等。
-
-源码：[`docs/guide/07-overnight.md`](../../docs/guide/07-overnight.md)；[`skills/poteto-mode/playbooks/autopilot-full.md`](../../skills/poteto-mode/playbooks/autopilot-full.md)；[`skills/poteto-mode/playbooks/autopilot-stack.md`](../../skills/poteto-mode/playbooks/autopilot-stack.md)。
+- **正面继承 ✓：** 默认开 fresh subagent 防上下文腐化；在 worker 协议里写死“bar 就是全部 bar”；长跑任务用“副作用探活 + 只追加轨迹 + 放宽门禁必经副签 + 三次 rebase 熔断”管理不可靠执行节点。
+- **反面躲避 ⚠：**
+  1. **别过早开 `autopilot-full`：** 源码 `07-overnight.md` 明确设了四道前提——亲手跑通过、验证基建齐全、每阶段可停线、读过多次 transcript 并把重复失败编码进环境。四缺一就开过夜无人值守，等于批量生产失控 PR。
+  2. **算清并发 Token 账：** 多 Owner + Swarm + Root 定时循环非常烧钱；小团队先用单 Owner + `Autopilot-stack`（不自动合）。
+  3. **别替小活写 brief：** brief 比任务还长时直接自己做。
 
 ## 代价与边界
 
 ### 它不解决什么
 
-- **派出去不等于做完。** 你仍然要复核 diff、证据和总结。
-- **brief 可能比任务还长。** 小任务不要派。
-- **模型差异不是自动的。** 只有一个模型时，只能串行和干净上下文重跑，不能假装有独立厂商。
-- **autopilot 不是无人值守的合并。** 合并仍要干净 verdict；不可逆动作仍要停。
-- **resume 有状态成本。** 只在 checkout、未提交改动、运行中的进程值得迁移时才用。
+- **派出去不等于不用负责。** 主线程依然拥有每个 subagent 的工作，必须审 diff 并自己写总结。
+- **单模型无法伪装跨厂商独立性。** 环境只有一个模型家族时，只能靠干净上下文串行复查，不能假装具备异厂商信号。
+- **Harness 差异真实存在。** `autopilot-full` 依赖 Cursor cloud agent 与 `/loop`；在其他 harness 上需降级为本地 worktree + 定时脚本轮询（见 [附录 A.7](../hardcore/source.md#a7-harness-映射)）。
 
 ## 源码
 
@@ -143,4 +115,5 @@ grant 扩大的是"不用问"的范围，不是"替人拍板"的范围。这也�
 - [`skills/poteto-mode/worker.md`](../../skills/poteto-mode/worker.md)
 - [`agents/poteto-agent.md`](../../agents/poteto-agent.md)
 - [`skills/setup-pstack/SKILL.md`](../../skills/setup-pstack/SKILL.md)
+- [`skills/poteto-mode/playbooks/autopilot-full.md`](../../skills/poteto-mode/playbooks/autopilot-full.md)、[`autopilot-stack.md`](../../skills/poteto-mode/playbooks/autopilot-stack.md)
 - [`docs/guide/07-overnight.md`](../../docs/guide/07-overnight.md)

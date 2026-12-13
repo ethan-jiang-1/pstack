@@ -68,7 +68,10 @@ PR 栈的合并前沿：最低的未合并 PR 是唯一要处理的，直到它�
 ## 环境
 
 **`correct`**：
-把 operator 反复纠正的同一类错误变成仓库里最强的可行约束：架构 → 类型 / lint → 测试 → 文档；每条新检查要证明它在真实历史错误上会失败。源码：`skills/correct/SKILL.md`。
+基于“假定每个贡献者都是只看当前文件的短视 Agent”公理，把 operator 反复纠正的同一类错误升维成仓库里最强的可行约束：架构 → 类型 / lint → 测试 → 文档；每条新检查要证明它在真实历史错误上会失败。源码：`skills/correct/SKILL.md`。
+
+**`no-prose` 与盲测消融（Blinded Ablation）**：
+盘点 Agent 面向的 Markdown（`AGENTS.md`、rules、skills），先删重述代码的死散文并将可机械化规则转为类型/lint/测试，再对幸存文档跑 A（全量）/ B（仅领域）/ C（极简零 skill）三组盲测对照（按 `playbooks/eval.md` 禁考场词、查原始 transcript、异厂商盲评并互换 A/B 顺序），未达预注册门槛的文档直接删除。源码：`skills/no-prose/SKILL.md`、`skills/poteto-mode/playbooks/eval.md`。
 
 **`reflect`**：
 读整段 transcript，找五类东西：用户纠正、发现的命令与怪癖、本可自取的上下文、被跳过或没在真实产物上跑的检查、应该触发却没触发的 skill。产出 Accepted / Rejected / Backlog；Accepted 等明确批准后才改 skill，不替用户开 PR，也不 push。源码：`skills/reflect/SKILL.md`。

@@ -1,42 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="检查器把文档和源码对齐">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 440" width="1080" height="440" role="img" aria-label="check_docs.py 十项自动化门禁流水线">
   <defs>
-    <marker id="cf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    <marker id="cf-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="cf-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#047857"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 12px; fill: #475569; }
-      .note { font-size: 13px; fill: #1e3a8a; }
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .bs { font-size: 11px; fill: #475569; }
+      .tag { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="360" fill="#ffffff"/>
-  <text x="480" y="40" text-anchor="middle" class="t h">检查器怎么拦</text>
-  <text x="480" y="64" text-anchor="middle" class="t s">文档、源码、图放在一起对</text>
 
-  <rect x="40" y="110" width="240" height="130" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="60" y="142" class="t bt">输入</text>
-  <text x="60" y="172" class="t bs">文档里的断言</text>
-  <text x="60" y="196" class="t bs">源码里的计数与字段</text>
-  <text x="60" y="220" class="t bs">图与链接</text>
+  <rect width="1080" height="440" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="408" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
 
-  <rect x="360" y="110" width="240" height="130" rx="12" fill="#f5f3ff" stroke="#c4b5fd"/>
-  <text x="380" y="142" class="t bt">check_docs.py</text>
-  <text x="380" y="172" class="t bs">十项检查：守卫、链接、锚点</text>
-  <text x="380" y="196" class="t bs">计数、图、事实、契约</text>
-  <text x="380" y="220" class="t bs">术语、交叉、覆盖</text>
+  <text x="42" y="52" class="t h">文档防漂移门禁：check_docs.py 十项自动校验流水线</text>
+  <text x="42" y="74" class="t sub">把 pstack 的“结构约束取代人肉提醒”直接用到本仓库自身：所有断言、计数、链接、图和页面契约由脚本现算</text>
 
-  <rect x="680" y="110" width="240" height="130" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <text x="700" y="142" class="t bt">输出</text>
-  <text x="700" y="172" class="t bs">finding：哪一页、哪一行、为什么</text>
-  <text x="700" y="196" class="t bs">0 findings：可以提交</text>
-  <text x="700" y="220" class="t bs">--no-git：退出码 2</text>
+  <!-- Left: Inputs -->
+  <rect x="38" y="102" width="208" height="242" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+  <rect x="38" y="102" width="208" height="32" rx="11" fill="#eff6ff"/>
+  <rect x="38" y="122" width="208" height="12" fill="#eff6ff"/>
+  <text x="54" y="123" class="t tag" style="fill:#1d4ed8">双源输入</text>
+  <text x="54" y="156" class="t bt">上游事实源</text>
+  <text x="54" y="176" class="mono" style="font-size:10.5px;fill:#334155">origin/main</text>
+  <text x="54" y="194" class="mono" style="font-size:10.5px;fill:#334155">skills/*/SKILL.md</text>
+  <text x="54" y="212" class="mono" style="font-size:10.5px;fill:#334155">playbooks/*.md</text>
+  <line x1="54" y1="228" x2="230" y2="228" stroke="#e2e8f0"/>
+  <text x="54" y="250" class="t bt">三个消化层目录</text>
+  <text x="54" y="270" class="mono" style="font-size:10.5px;fill:#334155">_digest/</text>
+  <text x="54" y="288" class="mono" style="font-size:10.5px;fill:#334155">_faq_on_digest/</text>
+  <text x="54" y="306" class="mono" style="font-size:10.5px;fill:#334155">_handbook_for_agent…</text>
+  <text x="54" y="328" class="t bs">含全部 .md 与 figures/*.svg</text>
 
-  <line x1="284" y1="175" x2="354" y2="175" stroke="#475569" stroke-width="1.6" marker-end="url(#cf)"/>
-  <line x1="604" y1="175" x2="674" y2="175" stroke="#475569" stroke-width="1.6" marker-end="url(#cf)"/>
+  <line x1="246" y1="223" x2="274" y2="223" stroke="#334155" stroke-width="1.8" marker-end="url(#cf-d)"/>
 
-  <rect x="96" y="286" width="768" height="40" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="480" y="312" text-anchor="middle" class="t note">有 finding 就改；0 findings 才提交。</text>
+  <!-- Middle: 3 Gate Groups (10 checks total) -->
+  <rect x="278" y="102" width="510" height="242" rx="11" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <rect x="278" y="102" width="510" height="32" rx="11" fill="#f5f3ff"/>
+  <rect x="278" y="122" width="510" height="12" fill="#f5f3ff"/>
+  <text x="294" y="123" class="t tag" style="fill:#6d28d9">check_docs.py · 三组共十项检查（按顺序执行）</text>
+
+  <rect x="294" y="146" width="152" height="182" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="306" y="168" class="t tag" style="fill:#0f172a">A. 边界与拓扑</text>
+  <text x="306" y="192" class="t bs"><tspan font-weight="700" fill="#1d4ed8">1. guard</tspan></text>
+  <text x="306" y="207" class="t bs">禁改非下划线文件</text>
+  <text x="306" y="229" class="t bs"><tspan font-weight="700" fill="#1d4ed8">2. links</tspan></text>
+  <text x="306" y="244" class="t bs">相对/引用链接解析</text>
+  <text x="306" y="266" class="t bs"><tspan font-weight="700" fill="#1d4ed8">3. anchors</tspan></text>
+  <text x="306" y="281" class="t bs">#fragment 标题存在</text>
+  <text x="306" y="303" class="t bs"><tspan font-weight="700" fill="#1d4ed8">4. figures</tspan></text>
+  <text x="306" y="318" class="t bs">SVG 归位且零孤儿</text>
+
+  <rect x="458" y="146" width="152" height="182" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="470" y="168" class="t tag" style="fill:#0f172a">B. 源码事实对齐</text>
+  <text x="470" y="192" class="t bs"><tspan font-weight="700" fill="#065f46">5. counts</tspan></text>
+  <text x="470" y="207" class="t bs">60/24/36/1/22 现算</text>
+  <text x="470" y="229" class="t bs"><tspan font-weight="700" fill="#065f46">6. facts</tspan></text>
+  <text x="470" y="244" class="t bs">模型 slug / 角色行 /</text>
+  <text x="470" y="259" class="t bs">playbook 骨架计数</text>
+  <text x="470" y="283" class="t bs"><tspan font-weight="700" fill="#065f46">7. coverage</tspan></text>
+  <text x="470" y="298" class="t bs">skill/playbook/原则</text>
+  <text x="470" y="313" class="t bs">全覆盖无漏项</text>
+
+  <rect x="622" y="146" width="152" height="182" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="634" y="168" class="t tag" style="fill:#0f172a">C. 契约与纪律</text>
+  <text x="634" y="192" class="t bs"><tspan font-weight="700" fill="#6d28d9">8. contract</tspan></text>
+  <text x="634" y="207" class="t bs">手册/FAQ/digest 必备</text>
+  <text x="634" y="222" class="t bs">小节强制存在</text>
+  <text x="634" y="246" class="t bs"><tspan font-weight="700" fill="#6d28d9">9. terms</tspan></text>
+  <text x="634" y="261" class="t bs">拦截 STYLE.md 禁词</text>
+  <text x="634" y="285" class="t bs"><tspan font-weight="700" fill="#6d28d9">10. cross</tspan></text>
+  <text x="634" y="300" class="t bs">裸 URL 隔离 · 入口连线</text>
+  <text x="634" y="315" class="t bs">防双份路由表</text>
+
+  <line x1="788" y1="223" x2="816" y2="223" stroke="#047857" stroke-width="1.8" marker-end="url(#cf-g)"/>
+
+  <!-- Right: Exit Codes -->
+  <rect x="820" y="102" width="222" height="242" rx="11" fill="#0f172a"/>
+  <text x="838" y="130" class="t tag" style="fill:#f8fafc">退出码语义（无模糊绿灯）</text>
+
+  <rect x="836" y="148" width="190" height="54" rx="7" fill="#064e3b" stroke="#10b981"/>
+  <text x="850" y="169" class="mono" style="font-size:12px;font-weight:700;fill:#6ee7b7">exit 0 · PASS</text>
+  <text x="850" y="189" class="t bs" style="fill:#d1fae5">0 findings，允许提交</text>
+
+  <rect x="836" y="212" width="190" height="54" rx="7" fill="#7f1d1d" stroke="#f87171"/>
+  <text x="850" y="233" class="mono" style="font-size:12px;font-weight:700;fill:#fca5a5">exit 1 · FAIL</text>
+  <text x="850" y="253" class="t bs" style="fill:#fecaca">逐行报 check path:line 原因</text>
+
+  <rect x="836" y="276" width="190" height="54" rx="7" fill="#78350f" stroke="#fbbf24"/>
+  <text x="850" y="297" class="mono" style="font-size:12px;font-weight:700;fill:#fcd34d">exit 2 · --no-git</text>
+  <text x="850" y="317" class="t bs" style="fill:#fef3c7">跳过 guard 绝不伪装成 0</text>
+
+  <!-- Bottom note -->
+  <rect x="38" y="366" width="1004" height="38" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="540" y="390" text-anchor="middle" class="t" style="font-size:12px;font-weight:700;fill:#1e3a8a">⚠ 已知盲区：check_docs.py 目前只扫描 .md 文本，不解析 .svg 内部计数与排版——改动 SVG 后需配合 rsvg-convert 渲染复核。</text>
 </svg>

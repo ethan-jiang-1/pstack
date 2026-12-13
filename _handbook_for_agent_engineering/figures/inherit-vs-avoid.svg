@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" width="1080" height="620" role="img" aria-label="ROI 适用边界四象限与正反面取舍账本">
+  <defs>
+    <marker id="q-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .qt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .qs { font-size: 11px; fill: #475569; }
+      .ax { font-size: 11px; font-weight: 700; fill: #334155; }
+      .ct { font-size: 12.5px; font-weight: 700; }
+      .cs { font-size: 11px; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="620" fill="#ffffff"/>
+  <rect x="16" y="16" width="1048" height="588" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <text x="42" y="52" class="t h">什么时候用、什么时候躲：ROI 象限与正反面取舍</text>
+  <text x="42" y="74" class="t sub">pstack 的价值不在于“处处更强”，在于它明确押注了一类瓶颈，同时留下了必须绕开的代价与盲区</text>
+
+  <!-- LEFT: 2x2 Quadrant -->
+  <rect x="38" y="96" width="540" height="486" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="58" y="122" class="t qt">一、适用边界四象限（按返工根因 × 改动代价）</text>
+
+  <!-- Quadrant cells: center at (318, 344), box x=74..554 (w=480), y=156..532 (h=376) -->
+  <!-- Top-Left: High cost + Wrong requirements -->
+  <rect x="76" y="160" width="234" height="178" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="90" y="184" class="t qt" style="fill:#92400e">需求歧义 / 强合规禁区</text>
+  <text x="90" y="205" class="t qs">• 做完了不是用户要的东西</text>
+  <text x="90" y="223" class="t qs">• 金融 / 医疗等不可回滚领域</text>
+  <text x="90" y="241" class="t qs">• 需要可追溯 spec / 事前审批链</text>
+  <rect x="90" y="260" width="204" height="62" rx="6" fill="#fef3c7"/>
+  <text x="100" y="279" class="t" style="font-size:11px;font-weight:700;fill:#92400e">⚠ pstack 不覆盖此区</text>
+  <text x="100" y="296" class="t qs">应先走 grill-me / SpecKit /</text>
+  <text x="100" y="311" class="t qs">OpenSpec 对齐，再决定是否进场</text>
+
+  <!-- Top-Right: High cost + Execution/Verification failure (SWEET SPOT) -->
+  <rect x="322" y="160" width="234" height="178" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="336" y="184" class="t qt" style="fill:#065f46">★ pstack 甜蜜区（高 ROI）</text>
+  <text x="336" y="205" class="t qs">• 深度根因调查 / 跨模块重构</text>
+  <text x="336" y="223" class="t qs">• 复杂 PR 栈 / 过夜自主运行</text>
+  <text x="336" y="241" class="t qs">• 并发/状态机缺陷、性能爬坡</text>
+  <rect x="336" y="260" width="204" height="62" rx="6" fill="#d1fae5"/>
+  <text x="346" y="279" class="t" style="font-size:11px;font-weight:700;fill:#065f46">✓ 上完整 /poteto-mode</text>
+  <text x="346" y="296" class="t qs">多付 2× 时间换真实产物、</text>
+  <text x="346" y="311" class="t qs">独立 verdict 与防假声明</text>
+
+  <!-- Bottom-Left: Low cost + Unclear goal -->
+  <rect x="76" y="350" width="234" height="178" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="90" y="374" class="t qt" style="fill:#334155">探索草图 / 试错区</text>
+  <text x="90" y="395" class="t qs">• 还没想清方向的小原型</text>
+  <text x="90" y="413" class="t qs">• 一次性的提问与命名校准</text>
+  <rect x="90" y="446" width="204" height="66" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="100" y="465" class="t" style="font-size:11px;font-weight:700;fill:#1d4ed8">→ 轻量单点工具</text>
+  <text x="100" y="482" class="t qs">用 reframe / sharpen /</text>
+  <text x="100" y="497" class="t qs">prototype 快速把分叉跑出来</text>
+
+  <!-- Bottom-Right: Low cost + Clear small change -->
+  <rect x="322" y="350" width="234" height="178" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="336" y="374" class="t qt" style="fill:#991b1b">过度设计陷阱区（低 ROI）</text>
+  <text x="336" y="395" class="t qs">• 改一行文案 / 小 UI 样式微调</text>
+  <text x="336" y="413" class="t qs">• 单文件、一眼可验的可逆改动</text>
+  <rect x="336" y="446" width="204" height="66" rx="6" fill="#fee2e2"/>
+  <text x="346" y="465" class="t" style="font-size:11px;font-weight:700;fill:#991b1b">⚠ 别套重流程</text>
+  <text x="346" y="482" class="t qs">直接改或调单 skill（tdd/how）</text>
+  <text x="346" y="497" class="t qs">否则流程税大于任务本身</text>
+
+  <!-- Axes -->
+  <line x1="316" y1="538" x2="316" y2="144" stroke="#475569" stroke-width="1.6" marker-end="url(#q-arr)"/>
+  <line x1="68" y1="344" x2="564" y2="344" stroke="#475569" stroke-width="1.6" marker-end="url(#q-arr)"/>
+  <text x="316" y="139" text-anchor="middle" class="t ax">改动贵 · 难回滚 · 影响面大</text>
+  <text x="316" y="556" text-anchor="middle" class="t ax">改动小 · 易回滚 · 单文件</text>
+  <text x="76" y="572" class="t ax" style="fill:#92400e">← 返工来自“做错东西”（需求/产品）</text>
+  <text x="556" y="572" text-anchor="end" class="t ax" style="fill:#065f46">返工来自“顺序乱/不敢合”（执行/验证）→</text>
+
+  <!-- RIGHT: Positive Inherit vs Negative Avoid -->
+  <rect x="598" y="96" width="444" height="236" rx="12" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+  <rect x="598" y="96" width="444" height="32" rx="12" fill="#ecfdf5"/>
+  <rect x="598" y="116" width="444" height="12" fill="#ecfdf5"/>
+  <text x="614" y="117" class="t ct" style="fill:#065f46">✓ 正面继承：跨框架、跨编辑器都成立的硬核遗产</text>
+
+  <text x="614" y="149" class="t cs"><tspan font-weight="700" fill="#065f46">1. 显式路由与步骤锁</tspan>：关键流程不赌模型语义自动匹配</text>
+  <text x="614" y="173" class="t cs"><tspan font-weight="700" fill="#065f46">2. 验证做仓库基建</tspan>：verify skill + feature map 变成共享资产</text>
+  <text x="614" y="197" class="t cs"><tspan font-weight="700" fill="#065f46">3. 生产/裁判分离</tspan>：非作者 verdict + 跨厂商盲评抓盲区</text>
+  <text x="614" y="221" class="t cs"><tspan font-weight="700" fill="#065f46">4. 实跑证伪与补丁指纹</tspan>：interrogate 零运行即丢 + patch-id</text>
+  <text x="614" y="245" class="t cs"><tspan font-weight="700" fill="#065f46">5. 结构升维 + 盲测消融</tspan>：correct 升维 + no-prose 删废话</text>
+  <text x="614" y="269" class="t cs"><tspan font-weight="700" fill="#065f46">6. 无状态容错执行</tspan>：fresh 优先 + 副作用探针 + 零私加 bar</text>
+  <text x="614" y="293" class="t cs"><tspan font-weight="700" fill="#065f46">7. 追问限制因素</tspan>：用 explain-the-number 审一切收益宣称</text>
+  <text x="614" y="317" class="t cs"><tspan font-weight="700" fill="#065f46">8. 按需判断词汇</tspan>：引用原则必须交代“改变了哪个决定”</text>
+
+  <rect x="598" y="346" width="444" height="236" rx="12" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
+  <rect x="598" y="346" width="444" height="32" rx="12" fill="#fef2f2"/>
+  <rect x="598" y="366" width="444" height="12" fill="#fef2f2"/>
+  <text x="614" y="367" class="t ct" style="fill:#991b1b">⚠ 反面躲避：外部实测与源码暴露的真实陷阱</text>
+
+  <text x="614" y="399" class="t cs"><tspan font-weight="700" fill="#991b1b">1. 静默失效与上下文税</tspan>：忘敲 /poteto-mode 零报错直接裸奔</text>
+  <text x="614" y="423" class="t cs"><tspan font-weight="700" fill="#991b1b">2. 三笔隐性成本</tspan>：token 钱包 + 验证基建时间 + 规则注意力</text>
+  <text x="614" y="447" class="t cs"><tspan font-weight="700" fill="#991b1b">3. 自报数字泡沫</tspan>：2,500 PR/月未审计且多维护改动，别当基准</text>
+  <text x="614" y="471" class="t cs"><tspan font-weight="700" fill="#991b1b">4. Feature Map 腐化债</tspan>：文档过时会系统性误导 Agent</text>
+  <text x="614" y="495" class="t cs"><tspan font-weight="700" fill="#991b1b">5. 单模型伪独立性</tspan>：shipping 不强制跨厂商，同族共享盲点</text>
+  <text x="614" y="519" class="t cs"><tspan font-weight="700" fill="#991b1b">6. 需求与高合规真空</tspan>：无需求访谈，对不可回滚领域无解</text>
+  <text x="614" y="543" class="t cs"><tspan font-weight="700" fill="#991b1b">7. Harness 强锁定</tspan>：重度依赖 Cursor cloud / team-kit</text>
+  <text x="614" y="567" class="t cs"><tspan font-weight="700" fill="#991b1b">8. 盲目照搬他人设定</tspan>：流程接管控制权后，流程 bug 难排障</text>
+</svg>
