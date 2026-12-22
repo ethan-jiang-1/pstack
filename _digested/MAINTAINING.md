@@ -48,6 +48,8 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
 
 ## 每次同步的流程
 
+0. 先确认上游真的变了再动手。本仓库的"上游"指 [`cursor/plugins` 的 `pstack/` 子目录](https://github.com/cursor/plugins/tree/main/pstack)，不是 GitHub fork 关系里的 `backnotprop/pstack`；三层镜像拓扑、remotes 与核查命令见 [`_change_log/README.md`](./_change_log/README.md)。
+
 1. 更新同步线。
 
    ```bash

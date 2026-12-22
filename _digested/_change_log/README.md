@@ -4,6 +4,57 @@
 
 > 本地对 `_digested/`、`_faq_on_digested/`、`_handbook_for_agent_engineering/` 的修订**不属于这里**。2026-10-19 至 10-23 期间按当时一条自相矛盾的规则写下的 11 条本地批次记录，已原样移入 [`local/`](./local/README.md) 存档；它们不代表上游变过。此后本地修订只留在 git 提交里。
 
+## "upstream" 指哪儿：三层镜像拓扑
+
+GitHub 上本仓库（`ethan-jiang-1/pstack`）是 **`backnotprop/pstack` 的 fork**，但这只是建仓方式。说"上游"时，永远指 [`cursor/plugins` 的 `pstack/` 子目录](https://github.com/cursor/plugins/tree/main/pstack)——Poteto（Lauren Tan）在 Cursor 维护的源头，上游 `plugin.json` 的 `homepage`/`repository` 也指向它。
+
+```text
+cursor/plugins（monorepo，源头）
+   └─ pstack/                 ← "upstream" 就指这个路径
+        │  backnotprop 每日核查同步，SYNC-LOG.md 记录
+        ▼
+backnotprop/pstack（独立分发镜像，非 fork）
+        │  GitHub fork 关系：只是建仓来源，内容不再从它同步
+        ▼
+ethan-jiang-1/pstack（本仓库）
+   ├─ main / origin/main    镜像线：cursor 的 pstack 内容 + 镜像侧编辑
+   └─ ethan                 main + 三个下划线目录（本目录属于 ethan）
+```
+
+| 仓库 | 内容形态 | 判断"上游变了"时的角色 |
+|---|---|---|
+| [`cursor/plugins`](https://github.com/cursor/plugins) | monorepo 里的 `pstack/` 子目录 | **权威**。有且只有它的 `pstack/` 路径变了，才算上游变化 |
+| [`backnotprop/pstack`](https://github.com/backnotprop/pstack) | 内容在仓库根；每日提交 "Sync log: …, no upstream change" | 旁证。它的 `SYNC-LOG.md` 可快速扫一眼，但镜像可能滞后，不作数 |
+| 本仓库 | 同 backnotprop 布局 + 三个下划线目录 | 被同步方 |
+
+### 为什么容易搞混
+
+- GitHub API 里本仓库的 `parent`/`source` 都是 `backnotprop/pstack`，乍看"原始仓库"是 backnotprop；但 backnotprop 自己的 README 写明它是 cursor/plugins/pstack 的 mirror，也在追 cursor 同步。
+- 只盯 backnotprop 的提交流，会把它每天的 "Sync log" 提交误当成上游变化。
+- 一句话：**两层镜像，一个源头**。fork 关系回答"仓库从哪儿复制来"，不回答"内容从哪儿来"。
+
+### 怎么查上游有没有更新
+
+本机 remotes（2026-12 配置；换机器 clone 后需重加）：
+
+```bash
+git remote add upstream    https://github.com/cursor/plugins.git      # 权威上游
+git remote add backnotprop https://github.com/backnotprop/pstack.git # 可选旁证
+```
+
+核查命令（`<同步点>` 取[已有记录](#已有记录)最新一条的上游短 SHA，当前是 `ecaecf2`，对应 `0.15.51`）：
+
+```bash
+git fetch upstream main
+git log --oneline <同步点>..upstream/main -- pstack/
+git diff --stat <同步点> upstream/main -- pstack/   # 双保险：内容级比对
+```
+
+- 输出为空 = 上游没变：不编号、不写记录。
+- 有输出 = 上游变了：按 [`MIRROR.md`](../../MIRROR.md) 把快照导入 `main`，再走下面[每次同步的流程](#每次同步的流程)，编号取下一个同步序号。
+- `plugin.json` 的 `version` 跳变是最直观的信号，但没有跳变不代表没变化，一切以 `pstack/` 路径的 diff 为准。
+- 快速旁证：`git fetch backnotprop main && git show backnotprop/main:SYNC-LOG.md | head -20`。
+
 ## 与当前解读的边界
 
 `_change_log/` 回答"上游从什么变成什么、为什么需要改解读"；[`_digested/system/`](../system/README.md)、[`_digested/patterns/`](../patterns/README.md)、[`_digested/skills/`](../skills/README.md) 只描述当前行为与当前结构。
@@ -68,6 +119,8 @@ _change_log/
 ```
 
 ## 每次同步的流程
+
+0. 前置：先按上文["怎么查上游有没有更新"](#怎么查上游有没有更新)确认 `pstack/` 有变化；没变化就整段流程都不用走，也不编号。
 
 1. 更新同步线：
 
