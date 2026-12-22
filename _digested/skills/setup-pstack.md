@@ -26,7 +26,7 @@
 
 默认映射就是后面写出的那份规则形状。文件已存在时，`# budget` 行和角色值就是当前选择；不在该形状里的角色行（源码举例 `hardest tasks`、`architect runners`、`reflect tooling`、`why investigators`）视为已退役，丢掉。
 
-需要迁移的旧配置由源码在生成 working table 前统一处理，并把替换过的条目告诉用户：没有 `# defaults: 3` 行的设置、面板里的旧 Gemini 条目（`gemini-4-neon-high`，或 `gemini-4-*` 但不是 `gemini-4-neon-*`）、旧的 `claude-* + grok-*` 交叉评判池，以及 `# budget: unlimited`。规则细节在源码，页面不重抄。
+需要迁移的旧配置由源码在生成 working table 前统一处理，并把替换过的条目告诉用户：没有 `# defaults: 3` 行的设置（含 `arena cross-judge pool` 的旧 `claude-fable-* + claude-opus-* + gemini-*` 组合）、没有 `# defaults: 2` 行的 `grok-*` 旧单值与旧面板（`claude-opus-* + grok-*`）、任何规则里的旧 Gemini 条目（`gemini-4-neon-high`，或非 `gemini-4-neon-*` 的 `gemini-4-*`），以及 `# budget: unlimited`。规则细节在源码，页面不重抄。
 
 ### 3. 问预算，标签固定
 

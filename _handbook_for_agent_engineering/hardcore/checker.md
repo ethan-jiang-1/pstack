@@ -4,6 +4,8 @@
 
 ![检查器把文档和源码对齐](../figures/checker-flow.svg)
 
+> **读图判断：** 标绿的 `#06 svg` 是新补齐的自动门禁——它直接解析全部 43 张 `.svg` 的 XML、禁用符号与关键计数，把旧盲区焊死了。
+
 ## B.1 怎么跑
 
 ```bash
@@ -21,6 +23,7 @@ python3 _digested/tools/check_docs.py
 | anchors | `#fragment` 在目标页不存在 |
 | counts | 文档里的 skill / principle / playbook 数字与源码不符 |
 | figures | SVG 不在白名单目录，或没有被任何页面引用 |
+| svg | SVG XML 合法性、禁止跨平台易崩 Unicode 符号（须用内联矢量图标）、校验内部 skill/playbook/principle 计数 |
 | facts | 模型 slug 不存在、角色行与 `setup-pstack` 不一致、playbook 形状计数不符、harness 小节缺失 |
 | contract | 页面缺必备小节（系统页、机制页、skill 页、FAQ、手册章） |
 | terms | 命中 `STYLE.md` 的禁用术语 |
@@ -67,7 +70,7 @@ python3 _digested/tools/check_docs.py
 1. 每张图至少被一个页面用相对路径引用；没被引用的图会被 `figures` 拦下。
 2. 图不能放在别处；路径会按上面的模式校验。
 3. 图必须表达清晰的空间隐喻（信任边界、防线漏斗、状态机、并发拓扑、升维金字塔或决策象限），拒绝纯文字色块拼盘；能复用 digest 或 FAQ 的图就复用，不复制。
-4. `check_docs.py` 目前只扫描 `.md` 文本，不解析 `.svg` 内部计数与排版；每次修改或新增 SVG 后，应使用 `rsvg-convert` 转成 PNG 肉眼复核文字对比度与边界零溢出。
+4. `check_docs.py` 的 `svg` 检查自动校验 XML 合法性、禁用易变 Unicode 符号与关键计数；排版溢出、对比度与视觉张力仍须在修改 SVG 后用 `rsvg-convert` 转成 PNG 肉眼复核。
 
 ## B.5 计数
 

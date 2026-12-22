@@ -1,159 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 548" width="960" height="548" role="img" aria-label="四段 PR 栈：只落地底部连续通过的一段">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 528" width="960" height="528" role="img" aria-label="四段 PR 栈：只落地底部连续通过的一段">
   <defs>
-    <pattern id="f4a-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="1" fill="#cbd5e1" opacity="0.48"/>
+    <pattern id="q4a-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
     </pattern>
-    <linearGradient id="f4a-dark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
-    </linearGradient>
-    <linearGradient id="f4a-hero" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="100%" stop-color="#0f172a"/>
-    </linearGradient>
-    <linearGradient id="f4a-soft-blue" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#eff6ff"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="f4a-soft-green" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ecfdf5"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="f4a-soft-violet" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f5f3ff"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="f4a-soft-amber" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fffbeb"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="f4a-soft-red" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fef2f2"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <filter id="f4a-sh-sm" x="-6%" y="-8%" width="112%" height="124%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.06"/>
-    </filter>
-    <filter id="f4a-sh-md" x="-8%" y="-10%" width="116%" height="130%">
-      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.10"/>
-    </filter>
-    <marker id="f4a-arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    <marker id="q4a-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
     </marker>
-    <marker id="f4a-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    <marker id="q4a-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
     </marker>
-    <marker id="f4a-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    <marker id="q4a-ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
     </marker>
-    <marker id="f4a-arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed"/>
+    <marker id="q4a-av" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7C3AED"/>
     </marker>
-    <marker id="f4a-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/>
+    <marker id="q4a-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
     </marker>
     <style>
       .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
       .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-      .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; }
-      .h { font-size: 22px; font-weight: 750; fill: #0f172a; }
-      .sub { font-size: 12.5px; fill: #475569; }
-      .ct { font-size: 14.5px; font-weight: 700; }
-      .cb { font-size: 12px; }
-      .cs { font-size: 11px; }
-      .code { font-size: 11px; }
-      .pill { font-size: 10.5px; font-weight: 700; }
+      .kicker { font-size: 10px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 22.5px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12px; font-weight: 500; }
+      .bt { font-size: 14px; font-weight: 800; }
+      .bs { font-size: 11px; font-weight: 500; }
+      .tag { font-size: 10px; font-weight: 800; }
+      .big { font-size: 36px; font-weight: 900; letter-spacing: -1px; }
     </style>
   </defs>
-  <rect width="960" height="548" fill="#f1f5f9"/>
-  <rect x="14" y="14" width="932" height="520" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <rect x="14" y="14" width="932" height="520" rx="16" fill="url(#f4a-dots)"/>
-  <!-- Top accent bar -->
-  <rect x="14" y="14" width="932" height="5" rx="2.5" fill="url(#f4a-hero)"/>
-  <!-- Header -->
-  <rect x="42" y="34" width="139" height="22" rx="11" fill="#ecfdf5" stroke="#059669" stroke-opacity="0.28"/>
-  <text x="111.5" y="49" text-anchor="middle" class="t eyebrow" fill="#059669">质量 · 落地闸门</text>
-  <text x="42" y="84" class="t h">一个栈，只合底部连续通过的那一段</text>
-  <text x="42" y="106" class="t sub">从最低未合并 PR 往上扫，撞见第一个无 PASS / PASS+NOTES 的 PR 就是硬停止点</text>
+  <rect width="960" height="528" fill="#E2E8F0"/>
+  <rect x="16" y="16" width="932" height="500" rx="5" fill="#0B0F19"/>
+  <rect x="10" y="10" width="932" height="500" rx="5" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="12" y="12" width="928" height="496" rx="3" fill="url(#q4a-grid)"/>
+  <rect x="10" y="10" width="11" height="500" fill="#E11D48"/>
+  <rect x="40" y="28" width="126" height="21" rx="3" fill="#0B0F19"/>
+  <text x="103.0" y="42" text-anchor="middle" class="t kicker" fill="#FFFFFF">STACK GATE</text>
+  <rect x="173" y="28" width="9" height="21" rx="2" fill="#E11D48"/>
+  <text x="40" y="78" class="t h" fill="#0B0F19">一棵 PR 栈，中间断一个上面全得等</text>
+  <text x="40" y="99" class="t sub" fill="#475569">左堵“夹带未验底座”，右堵“rebase 改 SHA 后旧绿灯失效”</text>
+  <line x1="40" y1="112" x2="924" y2="112" stroke="#0B0F19" stroke-width="2"/>
 
-  <!-- Left: Physical PR Stack Tower -->
-  <g filter="url(#f4a-sh-sm)">
-    <rect x="42" y="130" width="528" height="330" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
-    <text x="64" y="158" class="t ct">四段 PR 栈 · 自底向上核验</text>
-  </g>
-  <!-- Direction arrow -->
-  <line x1="80" y1="418" x2="80" y2="184" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#f4a-arr-dark)"/>
-  <text x="64" y="302" text-anchor="middle" class="t cs" transform="rotate(-90 64 302)">栈的堆叠方向</text>
+  <rect x="44" y="138" width="528" height="314" rx="5" fill="#0B0F19"/>
+  <rect x="40" y="134" width="528" height="314" rx="5" fill="#FFFFFF" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="40" y="134" width="528" height="36" fill="#0B0F19"/>
+  <text x="58" y="157" class="t tag" fill="#10B981">四段 PR 栈 · 自底向上核验</text>
 
-  <!-- PR4 -->
-  <rect x="110" y="182" width="330" height="54" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="128" y="206" class="t ct" style="font-size:13.5px">PR #4</text>
-  <rect x="182" y="192" width="52" height="19" rx="9.5" fill="#d1fae5"/><text x="208" y="205" text-anchor="middle" class="t pill" fill="#065f46">PASS</text>
-  <text x="128" y="225" class="t cs">虽然自己过了，但脚下隔着未验的 PR #2</text>
-  <rect x="456" y="198" width="94" height="24" rx="12" fill="#fee2e2"/><text x="503" y="214" text-anchor="middle" class="t pill" fill="#991b1b">被迫等待</text>
+  <rect x="66" y="186" width="330" height="50" rx="4" fill="#F1F5F9" stroke="#475569"/>
+  <text x="84" y="208" class="t bt" fill="#0B0F19">PR #4</text>
+  <rect x="142" y="193" width="50" height="18" rx="2" fill="#059669"/><text x="167" y="206" text-anchor="middle" class="t tag" fill="#FFFFFF">PASS</text>
+  <text x="84" y="227" class="t bs" fill="#475569">虽过，脚下隔着未验的 PR #2</text>
+  <rect x="414" y="199" width="134" height="24" rx="3" fill="#FFF1F2" stroke="#E11D48"/><text x="481" y="215" text-anchor="middle" class="t tag" fill="#9F1239">被迫等待</text>
 
-  <!-- PR3 -->
-  <rect x="110" y="246" width="330" height="54" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
-  <text x="128" y="270" class="t ct" style="font-size:13.5px">PR #3</text>
-  <rect x="182" y="256" width="92" height="19" rx="9.5" fill="#fef3c7"/><text x="228" y="269" text-anchor="middle" class="t pill" fill="#92400e">PASS+NOTES</text>
-  <text x="128" y="289" class="t cs">必须读完 notes，且不能越过 PR #2</text>
-  <rect x="456" y="262" width="94" height="24" rx="12" fill="#fef3c7"/><text x="503" y="278" text-anchor="middle" class="t pill" fill="#92400e">被迫等待</text>
+  <rect x="66" y="246" width="330" height="50" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+  <text x="84" y="268" class="t bt" fill="#92400E">PR #3</text>
+  <rect x="142" y="253" width="88" height="18" rx="2" fill="#D97706"/><text x="186" y="266" text-anchor="middle" class="t tag" fill="#FFFFFF">PASS+NOTES</text>
+  <text x="84" y="287" class="t bs" fill="#0B0F19">必读 notes，不能越过 PR #2</text>
+  <rect x="414" y="259" width="134" height="24" rx="3" fill="#FFFBEB" stroke="#D97706"/><text x="481" y="275" text-anchor="middle" class="t tag" fill="#92400E">被迫等待</text>
 
-  <!-- Laser hard stop line -->
-  <line x1="98" y1="308" x2="562" y2="308" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7 5"/>
-  <rect x="444" y="297" width="114" height="22" rx="11" fill="#b91c1c"/>
-  <text x="501" y="312" text-anchor="middle" class="t pill" fill="#ffffff">停止点 · CEILING</text>
+  <line x1="54" y1="304" x2="554" y2="304" stroke="#E11D48" stroke-width="3" stroke-dasharray="8 4"/>
+  <rect x="412" y="292" width="138" height="24" rx="3" fill="#E11D48"/><text x="481" y="308" text-anchor="middle" class="t tag" fill="#FFFFFF">停止点 · CEILING</text>
 
-  <!-- PR2 -->
-  <rect x="110" y="316" width="330" height="54" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="1.5"/>
-  <text x="128" y="340" class="t ct" style="font-size:13.5px" fill="#991b1b">PR #2</text>
-  <rect x="182" y="326" width="76" height="19" rx="9.5" fill="#fee2e2"/><text x="220" y="339" text-anchor="middle" class="t pill" fill="#991b1b">无 VERDICT</text>
-  <text x="128" y="359" class="t cs" fill="#b91c1c">绿 CI / bot approve 一律不算</text>
+  <rect x="66" y="314" width="330" height="50" rx="4" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.2"/>
+  <text x="84" y="336" class="t bt" fill="#9F1239">PR #2</text>
+  <rect x="142" y="321" width="80" height="18" rx="2" fill="#E11D48"/><text x="182" y="334" text-anchor="middle" class="t tag" fill="#FFFFFF">无 VERDICT</text>
+  <text x="84" y="355" class="t bs" fill="#9F1239">绿 CI / bot approve 一律不算</text>
 
-  <!-- PR1 -->
-  <rect x="110" y="380" width="330" height="54" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
-  <text x="128" y="404" class="t ct" style="font-size:13.5px" fill="#065f46">PR #1 · 前沿</text>
-  <rect x="226" y="390" width="52" height="19" rx="9.5" fill="#059669"/><text x="252" y="403" text-anchor="middle" class="t pill" fill="#ffffff">PASS</text>
-  <text x="128" y="423" class="t cs" fill="#047857">非作者 verifier 驱动真实表面通过</text>
-  <rect x="456" y="395" width="94" height="24" rx="12" fill="#059669"/>
-  <text x="503" y="411" text-anchor="middle" class="t pill" fill="#ffffff">可落地段</text>
+  <rect x="66" y="374" width="330" height="48" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="2.5"/>
+  <text x="84" y="396" class="t bt" fill="#065F46">PR #1 · 前沿</text>
+  <rect x="188" y="381" width="50" height="18" rx="2" fill="#059669"/><text x="213" y="394" text-anchor="middle" class="t tag" fill="#FFFFFF">PASS</text>
+  <text x="84" y="413" class="t bs" fill="#065F46">非作者 verifier 驱动真实表面</text>
+  <rect x="414" y="386" width="134" height="24" rx="3" fill="#059669"/><text x="481" y="402" text-anchor="middle" class="t tag" fill="#FFFFFF">唯一可落地段</text>
 
-  <!-- Foundation trunk -->
-  <rect x="110" y="438" width="330" height="16" rx="5" fill="#0f172a"/>
-  <text x="275" y="450" text-anchor="middle" class="m" style="font-size:9.5px" fill="#cbd5e1">trunk / main</text>
+  <rect x="66" y="426" width="330" height="14" rx="2" fill="#0B0F19"/><text x="231" y="437" text-anchor="middle" class="m" style="font-size:9px" fill="#CBD5E1">trunk / main</text>
 
-  <!-- Right: git patch-id decision card -->
-  <g filter="url(#f4a-sh-sm)">
-    <rect x="594" y="130" width="324" height="330" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
-    <rect x="594" y="130" width="324" height="44" rx="14" fill="url(#f4a-soft-blue)"/>
-    <rect x="594" y="160" width="324" height="14" fill="#eff6ff"/>
-    <line x1="594" y1="174" x2="918" y2="174" stroke="#dbeafe"/>
-  </g>
-  <g transform="translate(620,152)" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M 5.5 -2 A 6 6 0 1 0 5.5 3.5"/><path d="M 2.5 -2 H 6 V -5.5"/></g>
-  <text x="640" y="157" class="t ct" fill="#1e3a8a">rebase 之后：旧结论还算不算？</text>
-  <text x="614" y="200" class="t cb">SHA 会因为 rebase 改写，所以 pstack 盯的是</text>
-  <rect x="614" y="212" width="284" height="36" rx="8" fill="#0f172a"/>
-  <text x="756" y="235" text-anchor="middle" class="m" style="font-size:12px" fill="#6ee7b7">git patch-id（补丁内容指纹）</text>
+  <rect x="598" y="138" width="326" height="314" rx="5" fill="#0B0F19"/>
+  <rect x="594" y="134" width="326" height="314" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
+  <rect x="594" y="134" width="326" height="36" fill="#2563EB"/>
+  <text x="612" y="157" class="t bt" fill="#FFFFFF">rebase 之后：旧结论还算吗？</text>
+  <rect x="616" y="190" width="282" height="38" rx="4" fill="#0B0F19"/>
+  <text x="757" y="214" text-anchor="middle" class="m bt" fill="#10B981">git patch-id</text>
+  <rect x="616" y="246" width="282" height="62" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <g transform="translate(636,270)"><circle r="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/><path d="M -3.4 0.3 L -0.8 2.7 L 3.5 -2.4" fill="none" stroke="#059669" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g><text x="652" y="275" class="t bt" fill="#065F46">patch-id 没变</text>
+  <text x="632" y="296" class="t bs" fill="#0B0F19">补丁语义一致 → 旧 verdict 存活</text>
+  <rect x="616" y="322" width="282" height="62" rx="4" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/>
+  <g transform="translate(636,346)"><circle r="8" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/><path d="M -2.7 -2.7 L 2.7 2.7 M 2.7 -2.7 L -2.7 2.7" fill="none" stroke="#E11D48" stroke-width="2.1" stroke-linecap="round"/></g><text x="652" y="351" class="t bt" fill="#9F1239">patch-id 变了</text>
+  <text x="632" y="372" class="t bs" fill="#9F1239">旧结论作废 → 派新 verifier 重验</text>
+  <text x="616" y="414" class="t bs" fill="#475569">特例：完全独立的 PR 改挂 trunk</text>
+  <text x="616" y="431" class="t bs" fill="#475569">拿新 verdict 后可单独落地。</text>
 
-  <g transform="translate(614,266)">
-    <rect width="284" height="62" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
-    <g transform="translate(20,22)"><circle r="9" fill="#d1fae5"/><path d="M -3.8 0.2 L -1.1 2.9 L 4.0 -2.7" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
-    <text x="38" y="27" class="t ct" style="font-size:13px" fill="#065f46">patch-id 没变</text>
-    <text x="16" y="48" class="t cs" fill="#047857">补丁语义一致 → 旧 verdict 存活，不必重验</text>
-  </g>
-  <g transform="translate(614,340)">
-    <rect width="284" height="62" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
-    <g transform="translate(20,22)"><circle r="9" fill="#fee2e2"/><path d="M -3.1 -3.1 L 3.1 3.1 M 3.1 -3.1 L -3.1 3.1" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/></g>
-    <text x="38" y="27" class="t ct" style="font-size:13px" fill="#991b1b">patch-id 变了</text>
-    <text x="16" y="48" class="t cs" fill="#b91c1c">旧 verdict 失效 → 派新 verifier 重新验</text>
-  </g>
-  <text x="614" y="434" class="t cs">特例：上层 PR 若完全不依赖下层，</text>
-  <text x="614" y="449" class="t cs">改挂 trunk 并拿新 verdict 后可单独落地。</text>
-
-  <!-- Bottom dark bar -->
-  <g filter="url(#f4a-sh-sm)">
-    <rect x="42" y="478" width="876" height="44" rx="11" fill="url(#f4a-dark)"/>
-  </g>
-  <text x="480" y="505" text-anchor="middle" class="t cb" fill="#f8fafc" style="font-weight:600">“每个 PR 都绿” ≠ “整个栈能安全合并”：堵住夹带未验底座 + 验后偷改两道洞。</text>
-
+  <rect x="43" y="467" width="880" height="38" rx="4" fill="#0B0F19"/>
+  <rect x="40" y="464" width="880" height="38" rx="4" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <text x="480" y="488" text-anchor="middle" class="t tag" fill="#FFFFFF" style="font-size:11.5px">“每个 PR 都绿” ≠ “整个栈能安全合并”——用激光停止线 + 补丁指纹把两道漏洞同时焊死。</text>
 </svg>

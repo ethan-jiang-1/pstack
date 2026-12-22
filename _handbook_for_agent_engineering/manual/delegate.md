@@ -33,7 +33,7 @@
 
 ## 3.2 Subagent 类型、Fresh 默认与九行角色模型
 
-- **类型：** playbook 步骤直接派发默认用 `poteto-agent`（先完整读 `poteto-mode/SKILL.md` 及 Principles 索引，防漂移）。角色行设为 `inherit-parent` / `auto`，或 `interrogate` 时，改用 `generalPurpose`。无注册自定义 subagent 的 harness，在普通 subagent 首行写：`Read <poteto-mode 绝对路径> in full, including its Principles section, before any work.`
+- **类型：** playbook 步骤直接派发默认用 `poteto-agent`（先完整读 `poteto-mode/SKILL.md` 及 Principles 索引，防漂移）。角色行设为 `inherit-parent` / `auto`，或调用 `interrogate` / `swarm` / `how` 时，改用 `generalPurpose`。无注册自定义 subagent 的 harness，在普通 subagent 首行写：`Read <poteto-mode 绝对路径> in full, including its Principles section, before any work.`
 - **默认参数：** `run_in_background: true`、agent 模式（不用 readonly，否则剥掉 MCP）、传路径指针而非内联全文。
 - **Fresh 是默认，Resume 是例外：** 修一轮、跟进、重试、下一队列项一律开新 subagent，传入整合后的原始 kickoff + 后续指令 + 上一轮报告与分支。**只有依赖昂贵本地状态（checkout、未提交改动、运行中进程）时才 resume。**
 
@@ -74,6 +74,8 @@
 这是 pstack 最硬核、也最容易被低估的工程模块——它把多 PR 无人值守交付拆成了清晰的**监督层（Root）vs 执行层（Owners）vs 裁判层（Swarm）**：
 
 ![Autopilot-full 分布式容错架构](../figures/autopilot-fault-tolerance.svg)
+
+> **读图判断：** 别把 AI 当听话助手，把它当随时会猝死的分布式节点——探活只看新 push 和账本副作用，不听自白。
 
 五个值得直接抄走的分布式系统设计：
 

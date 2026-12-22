@@ -1,146 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 548" width="960" height="548" role="img" aria-label="自主授权的渐进阶梯与不动的门">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 526" width="960" height="526" role="img" aria-label="自主授权的渐进阶梯与不动的门">
   <defs>
-    <pattern id="f3a-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="1" fill="#cbd5e1" opacity="0.48"/>
+    <pattern id="q3a-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
     </pattern>
-    <linearGradient id="f3a-dark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
-    </linearGradient>
-    <linearGradient id="f3a-hero" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#7c3aed"/>
-      <stop offset="100%" stop-color="#0f172a"/>
-    </linearGradient>
-    <linearGradient id="f3a-soft-blue" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#eff6ff"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="f3a-soft-green" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ecfdf5"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="f3a-soft-violet" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f5f3ff"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="f3a-soft-amber" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fffbeb"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="f3a-soft-red" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fef2f2"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <filter id="f3a-sh-sm" x="-6%" y="-8%" width="112%" height="124%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.06"/>
-    </filter>
-    <filter id="f3a-sh-md" x="-8%" y="-10%" width="116%" height="130%">
-      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.10"/>
-    </filter>
-    <marker id="f3a-arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    <marker id="q3a-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
     </marker>
-    <marker id="f3a-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    <marker id="q3a-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
     </marker>
-    <marker id="f3a-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    <marker id="q3a-ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
     </marker>
-    <marker id="f3a-arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed"/>
+    <marker id="q3a-av" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7C3AED"/>
     </marker>
-    <marker id="f3a-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/>
+    <marker id="q3a-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
     </marker>
     <style>
       .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
       .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-      .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; }
-      .h { font-size: 22px; font-weight: 750; fill: #0f172a; }
-      .sub { font-size: 12.5px; fill: #475569; }
-      .ct { font-size: 14.5px; font-weight: 700; }
-      .cb { font-size: 12px; }
-      .cs { font-size: 11px; }
-      .code { font-size: 11px; }
-      .pill { font-size: 10.5px; font-weight: 700; }
+      .kicker { font-size: 10px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 22.5px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12px; font-weight: 500; }
+      .bt { font-size: 14px; font-weight: 800; }
+      .bs { font-size: 11px; font-weight: 500; }
+      .tag { font-size: 10px; font-weight: 800; }
+      .big { font-size: 36px; font-weight: 900; letter-spacing: -1px; }
     </style>
   </defs>
-  <rect width="960" height="548" fill="#f1f5f9"/>
-  <rect x="14" y="14" width="932" height="520" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <rect x="14" y="14" width="932" height="520" rx="16" fill="url(#f3a-dots)"/>
-  <!-- Top accent bar -->
-  <rect x="14" y="14" width="932" height="5" rx="2.5" fill="url(#f3a-hero)"/>
-  <!-- Header -->
-  <rect x="42" y="34" width="152" height="22" rx="11" fill="#f5f3ff" stroke="#7c3aed" stroke-opacity="0.28"/>
-  <text x="118.0" y="49" text-anchor="middle" class="t eyebrow" fill="#7c3aed">方法与执行 · 授权</text>
-  <text x="42" y="84" class="t h">自主是加授权，不是减证据</text>
-  <text x="42" y="106" class="t sub">每往上扩一级，先确认上一级的决策轨迹、独立验证与停止条件都已经跑稳</text>
+  <rect width="960" height="526" fill="#E2E8F0"/>
+  <rect x="16" y="16" width="932" height="498" rx="5" fill="#0B0F19"/>
+  <rect x="10" y="10" width="932" height="498" rx="5" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="12" y="12" width="928" height="494" rx="3" fill="url(#q3a-grid)"/>
+  <rect x="10" y="10" width="11" height="498" fill="#7C3AED"/>
+  <rect x="40" y="28" width="176" height="21" rx="3" fill="#0B0F19"/>
+  <text x="128.0" y="42" text-anchor="middle" class="t kicker" fill="#FFFFFF">AUTONOMY LADDER</text>
+  <rect x="223" y="28" width="9" height="21" rx="2" fill="#7C3AED"/>
+  <text x="40" y="78" class="t h" fill="#0B0F19">放权往上爬，底线焊死在地上</text>
+  <text x="40" y="99" class="t sub" fill="#475569">自主加的是“不用问你”，绝不是“少交证据”——红顶黑梁一步都不许往上挪</text>
+  <line x1="40" y1="112" x2="924" y2="112" stroke="#0B0F19" stroke-width="2"/>
 
-  <!-- Vertical escalation rail -->
-  <line x1="76" y1="398" x2="76" y2="148" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#f3a-arr-violet)"/>
-  <rect x="46" y="242" width="60" height="58" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
-  <text x="76" y="266" text-anchor="middle" class="t pill" fill="#6d28d9">授权</text>
-  <text x="76" y="284" text-anchor="middle" class="t pill" fill="#6d28d9">逐级扩大</text>
+  <line x1="72" y1="392" x2="72" y2="144" stroke="#7C3AED" stroke-width="3" marker-end="url(#q3a-av)"/>
+  <rect x="40" y="236" width="64" height="54" rx="3" fill="#7C3AED"/>
+  <text x="72" y="259" text-anchor="middle" class="t tag" fill="#FFFFFF">授权</text>
+  <text x="72" y="277" text-anchor="middle" class="t tag" fill="#EDE9FE">逐级放大</text>
 
-  <!-- Staircase Steps -->
-  <g filter="url(#f3a-sh-sm)">
-    <rect x="130" y="344" width="540" height="58" rx="11" fill="#ffffff" stroke="#86efac" stroke-width="1.4"/>
-    <rect x="130" y="344" width="8" height="58" rx="4" fill="#16a34a"/>
-  </g>
-  <circle cx="164" cy="373" r="14" fill="#16a34a"/>
-  <text x="164" y="378" text-anchor="middle" class="t pill" style="font-size:13px" fill="#ffffff">1</text>
-  <text x="190" y="368" class="t ct">只读 Investigation</text>
-  <text x="190" y="388" class="t cs">一个可检查的答案；不改代码，不开 PR</text>
-  <rect x="576" y="362" width="76" height="22" rx="11" fill="#dcfce7"/>
-  <text x="614" y="377" text-anchor="middle" class="t pill" fill="#166534">试点起点</text>
+  <rect x="130" y="340" width="540" height="54" rx="4" fill="#0B0F19"/>
+  <rect x="126" y="336" width="540" height="54" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="2.2"/><rect x="126" y="336" width="44" height="54" fill="#059669"/><text x="148" y="370" text-anchor="middle" class="t bt" style="font-size:20px" fill="#FFFFFF">1</text><text x="186" y="359" class="t bt" fill="#0B0F19">只读 Investigation</text><text x="186" y="378" class="t bs" fill="#475569">一个可检查的答案；不改代码不开 PR</text><rect x="578" y="351" width="72" height="24" rx="3" fill="#0B0F19"/><text x="614" y="367" text-anchor="middle" class="t tag" fill="#10B981">试点起点</text><rect x="178" y="272" width="576" height="54" rx="4" fill="#0B0F19"/>
+  <rect x="174" y="268" width="576" height="54" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/><rect x="174" y="268" width="44" height="54" fill="#2563EB"/><text x="196" y="302" text-anchor="middle" class="t bt" style="font-size:20px" fill="#FFFFFF">2</text><text x="234" y="291" class="t bt" fill="#0B0F19">单 bug fix</text><text x="234" y="310" class="t bs" fill="#475569">真实表面先复现 → 修根因 → 同表面再验</text><rect x="662" y="283" width="72" height="24" rx="3" fill="#0B0F19"/><text x="698" y="299" text-anchor="middle" class="t tag" fill="#10B981">闭环练手</text><rect x="226" y="204" width="612" height="54" rx="4" fill="#0B0F19"/>
+  <rect x="222" y="200" width="612" height="54" rx="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2.2"/><rect x="222" y="200" width="44" height="54" fill="#D97706"/><text x="244" y="234" text-anchor="middle" class="t bt" style="font-size:20px" fill="#FFFFFF">3</text><text x="282" y="223" class="t bt" fill="#0B0F19">单 PR shipping</text><text x="282" y="242" class="t bs" fill="#475569">非作者 verdict + 底部连续段 + patch-id</text><rect x="746" y="215" width="72" height="24" rx="3" fill="#0B0F19"/><text x="782" y="231" text-anchor="middle" class="t tag" fill="#10B981">可信落地</text><rect x="274" y="136" width="648" height="54" rx="4" fill="#0B0F19"/>
+  <rect x="270" y="132" width="648" height="54" rx="4" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.2"/><rect x="270" y="132" width="44" height="54" fill="#7C3AED"/><text x="292" y="166" text-anchor="middle" class="t bt" style="font-size:20px" fill="#FFFFFF">4</text><text x="330" y="155" class="t bt" fill="#0B0F19">PR 栈 / 队列 / 多天 program</text><text x="330" y="174" class="t bs" fill="#475569">Autopilot-stack / full · Assume VM dies</text><rect x="830" y="147" width="72" height="24" rx="3" fill="#0B0F19"/><text x="866" y="163" text-anchor="middle" class="t tag" fill="#F59E0B">通宵自治</text>
 
-  <g filter="url(#f3a-sh-sm)">
-    <rect x="180" y="274" width="560" height="58" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
-    <rect x="180" y="274" width="8" height="58" rx="4" fill="#2563eb"/>
-  </g>
-  <circle cx="214" cy="303" r="14" fill="#2563eb"/>
-  <text x="214" y="308" text-anchor="middle" class="t pill" style="font-size:13px" fill="#ffffff">2</text>
-  <text x="240" y="298" class="t ct">单 bug fix</text>
-  <text x="240" y="318" class="t cs">真实表面先复现 → 修根因 → 同表面再验证</text>
-  <rect x="646" y="292" width="76" height="22" rx="11" fill="#dbeafe"/>
-  <text x="684" y="307" text-anchor="middle" class="t pill" fill="#1e40af">闭环练手</text>
-
-  <g filter="url(#f3a-sh-sm)">
-    <rect x="230" y="204" width="580" height="58" rx="11" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4"/>
-    <rect x="230" y="204" width="8" height="58" rx="4" fill="#d97706"/>
-  </g>
-  <circle cx="264" cy="233" r="14" fill="#d97706"/>
-  <text x="264" y="238" text-anchor="middle" class="t pill" style="font-size:13px" fill="#ffffff">3</text>
-  <text x="290" y="228" class="t ct">单 PR shipping</text>
-  <text x="290" y="248" class="t cs">非作者 verdict + 底部连续验证段 + patch-id 复核</text>
-  <rect x="716" y="222" width="76" height="22" rx="11" fill="#fef3c7"/>
-  <text x="754" y="237" text-anchor="middle" class="t pill" fill="#92400e">可信落地</text>
-
-  <g filter="url(#f3a-sh-md)">
-    <rect x="280" y="134" width="636" height="58" rx="11" fill="url(#f3a-soft-violet)" stroke="#8b5cf6" stroke-width="1.5"/>
-    <rect x="280" y="134" width="8" height="58" rx="4" fill="#7c3aed"/>
-  </g>
-  <circle cx="314" cy="163" r="14" fill="#7c3aed"/>
-  <text x="314" y="168" text-anchor="middle" class="t pill" style="font-size:13px" fill="#ffffff">4</text>
-  <text x="340" y="158" class="t ct" fill="#4c1d95">PR 栈 / 队列 / 多天 program</text>
-  <text x="340" y="178" class="t cs" fill="#5b21b6">Autopilot-stack · Autopilot-full · figure-it-out（Assume the VM dies）</text>
-  <rect x="822" y="152" width="76" height="22" rx="11" fill="#ede9fe"/>
-  <text x="860" y="167" text-anchor="middle" class="t pill" fill="#5b21b6">通宵自治</text>
-
-  <!-- Anchored Steel Floor Beam -->
-  <g filter="url(#f3a-sh-md)">
-    <rect x="42" y="426" width="874" height="92" rx="13" fill="url(#f3a-dark)"/>
-    <rect x="42" y="426" width="874" height="6" rx="3" fill="#ef4444"/>
-  </g>
-  <g transform="translate(72,464)" fill="none" stroke="#f87171" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="-5.5" y="-1" width="11" height="8" rx="1.8"/><path d="M -3.2 -1 V -4 A 3.2 3.2 0 0 1 3.2 -4 V -1"/></g>
-  <text x="92" y="469" class="t ct" fill="#ffffff">焊死不动的底线门（绝不随授权向上移动）</text>
-  <g transform="translate(60,482)">
-    <rect x="0" y="0" width="94" height="24" rx="12" fill="#334155"/><text x="47" y="16" text-anchor="middle" class="t pill" fill="#fca5a5">先复现再修</text>
-    <rect x="104" y="0" width="110" height="24" rx="12" fill="#334155"/><text x="159" y="16" text-anchor="middle" class="t pill" fill="#fca5a5">独立 verdict</text>
-    <rect x="224" y="0" width="128" height="24" rx="12" fill="#334155"/><text x="288" y="16" text-anchor="middle" class="t pill" fill="#fca5a5">benchmark 七问</text>
-    <rect x="362" y="0" width="120" height="24" rx="12" fill="#334155"/><text x="422" y="16" text-anchor="middle" class="t pill" fill="#fca5a5">operator 点名门</text>
-    <rect x="492" y="0" width="136" height="24" rx="12" fill="#7f1d1d"/><text x="560" y="16" text-anchor="middle" class="t pill" fill="#fecaca">Always pause 不可逆</text>
-    <text x="646" y="16" class="t cs" fill="#cbd5e1">授权只改“问不问”，不改“过不过”</text>
-  </g>
-
+  <rect x="45" y="417" width="880" height="86" rx="5" fill="#0B0F19"/>
+  <rect x="40" y="412" width="880" height="86" rx="5" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="40" y="412" width="880" height="8" fill="#E11D48"/>
+  <g transform="translate(68,444)"><circle r="11" fill="#E11D48"/><rect x="-5.7" y="-2.0" width="11.4" height="4.0" rx="1.2" fill="#FFFFFF"/></g>
+  <text x="88" y="449" class="t bt" fill="#FFFFFF">焊死不动的钢梁底线（任何 grant / “going to bed” 都不豁免）</text>
+  <rect x="58" y="463" width="132" height="24" rx="3" fill="#1E293B"/><text x="124" y="479" text-anchor="middle" class="t tag" fill="#FDA4AF">先复现再修</text><rect x="200" y="463" width="132" height="24" rx="3" fill="#1E293B"/><text x="266" y="479" text-anchor="middle" class="t tag" fill="#FDA4AF">独立 verdict</text><rect x="342" y="463" width="132" height="24" rx="3" fill="#1E293B"/><text x="408" y="479" text-anchor="middle" class="t tag" fill="#FDA4AF">benchmark 七问</text><rect x="484" y="463" width="132" height="24" rx="3" fill="#1E293B"/><text x="550" y="479" text-anchor="middle" class="t tag" fill="#FDA4AF">点名 gate 必等</text><rect x="626" y="463" width="132" height="24" rx="3" fill="#E11D48"/><text x="692" y="479" text-anchor="middle" class="t tag" fill="#FFFFFF">Always pause</text><rect x="768" y="463" width="132" height="24" rx="3" fill="#059669"/><text x="834" y="479" text-anchor="middle" class="t tag" fill="#FFFFFF">不改“过不过”</text>
 </svg>

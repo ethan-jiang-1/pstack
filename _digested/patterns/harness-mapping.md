@@ -38,10 +38,10 @@ Cursor 自动加载 `~/.cursor/rules/pstack-models.mdc`。Claude Code 读 `~/.cl
 
 映射不是等价替换。各 skill 在落不回去时都要求把降级说出来：
 
-- `arena`：配置的条目被拒，该 runner 在同家族默认模型上跑，并说明。
-- `interrogate`：配置的条目被拒，该 reviewer 用同家族默认值，并说明；拒绝默认值时才从有效 slug 里找最近的。
-- `swarm`：slug 被拒时用默认模型并说明。`auto` 或 `inherit-parent` 的 worker 跑在父 chat 的模型上。
-- `reflect`：slug 被拒时用默认值并说明；`auto` 或 `inherit-parent` 时省略 `model`。
+- `arena`：配置的条目被拒，改用同家族最近的有效 slug 或去掉该席位（至少保留 2 个 runner），并说明。
+- `interrogate`：Phase A 第 3–4 步直接复用 `arena` 的选人与降级规则。
+- `swarm`：slug 被拒时先用默认值，仍被拒则用同家族最近的有效 slug，并说明。`auto` 或 `inherit-parent` 的 worker 跑在父 chat 的模型上（省略 `model`）。
+- `reflect`：当前版本单遍执行、不派子代理，无模型与降级逻辑。
 
 源码：[`skills/arena/SKILL.md`](../../skills/arena/SKILL.md)、[`skills/interrogate/SKILL.md`](../../skills/interrogate/SKILL.md)、[`skills/swarm/SKILL.md`](../../skills/swarm/SKILL.md)、[`skills/reflect/SKILL.md`](../../skills/reflect/SKILL.md)。
 

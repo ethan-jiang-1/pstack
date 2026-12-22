@@ -26,7 +26,7 @@ arena runners: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-x
 
 ## 默认 role line
 
-以下是 plugin `0.15.51`（2026-12-07）的默认值；slug 会随模型发布过时。
+以下是 plugin `0.15.51`（2026-12-09）的默认值；slug 会随模型发布过时。
 
 | role | 默认 | 用途 |
 |---|---|---|
@@ -75,7 +75,7 @@ arena runners: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-x
 所有 skill 共享同一套写法：
 
 1. 设置文件或该行缺失：用 skill 内的默认值。
-2. 值是 `auto` / `inherit-parent`：省略 `model`，跟随父会话。
+2. 值是 `auto` / `inherit-parent`：省略 `model` 并改派 `generalPurpose`（因为 `poteto-agent` 固定写了 Opus 5.5），跟随父会话。
 3. 调整后的 slug 被 harness 拒绝：**不要再传同一个 slug**。依次退到 role line 或默认值，再退到调用方 skill 的 fallback，再取同家族最近的可用 slug。
 4. 都不行：省略 `model`，并说明。降级必须可解释，不悄悄换家族。
 
@@ -86,7 +86,7 @@ arena runners: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-x
 - **role 名是自由文本。** 设置文件没有 schema 校验，拼错 role 名不会报错，只会悄悄退回默认值。
 - **effort 只有部分 harness 支持。** Claude Code 的 `Agent` 有 effort 选项；别处可能只能靠 slug 本身编码档位。
 - **列表型 role line 的成本会叠加。** `arena runners`、`interrogate reviewers` 各三项时，一次运行可能派出多个 agent，再加 judge。
-- **旧配置需要迁移。** 没有 `# defaults: 3` 的设置会按版本规则改写，包括 `unlimited` → `large`、面板里的旧 Gemini 条目 → `gemini-4-neon-xhigh`。
+- **旧配置需要迁移。** 没有 `# defaults: 3` 的设置会按版本规则改写（如 `unlimited` → `large`），任何规则里的旧 Gemini 条目都会重置为 `gemini-4-neon-xhigh`。
 
 ## 关键洞察
 

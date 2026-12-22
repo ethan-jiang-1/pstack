@@ -4,6 +4,8 @@
 
 ![机制到源码的映射](../figures/source-map.svg)
 
+> **读图判断：** 写不出右边具体文件路径的结论，一律当二手传说砍掉。
+
 ## A.1 计数
 
 当前仓库（pstack 0.15.51）的计数由 [`check_docs.py`](../../_digested/tools/check_docs.py) 现算：

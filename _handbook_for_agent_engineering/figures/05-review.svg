@@ -1,132 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 540" width="1080" height="540" role="img" aria-label="对抗评审与形式验证光谱：从廉价去噪到实跑证伪再到状态空间穷举">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 534" width="1080" height="534" role="img" aria-label="对抗评审与形式验证光谱">
   <defs>
-    <pattern id="bp19-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    <pattern id="h7-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
     </pattern>
-    <linearGradient id="bp19-dark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
-    </linearGradient>
-    <linearGradient id="bp19-top" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#2563eb"/>
-      <stop offset="55%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#334155"/>
-    </linearGradient>
-    <filter id="bp19-sh" x="-4%" y="-6%" width="108%" height="118%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
-    </filter>
-    <filter id="bp19-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
-      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
-    </filter>
-    <marker id="rv-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    <marker id="h7-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
+    </marker>
+    <marker id="h7-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="h7-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="h7-av" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="h7-ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="h7-aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#D97706"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
-      .sub { font-size: 12.5px; fill: #475569; }
-      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 11px; fill: #475569; }
-      .tag { font-size: 10.5px; font-weight: 700; }
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 23.5px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12.2px; font-weight: 500; }
+      .bt { font-size: 13.5px; font-weight: 800; }
+      .bs { font-size: 11px; font-weight: 500; }
+      .tag { font-size: 10.2px; font-weight: 800; }
+      .big { font-size: 36px; font-weight: 900; letter-spacing: -1px; }
     </style>
   </defs>
+  <rect width="1080" height="534" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="502" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="502" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="498" rx="4" fill="url(#h7-grid)"/>
+  <rect x="12" y="12" width="12" height="502" fill="#E11D48"/>
+  <rect x="44" y="30" width="178" height="22" rx="3" fill="#0B0F19"/>
+  <text x="133.0" y="45" text-anchor="middle" class="t kicker" fill="#FFFFFF">REVIEW SPECTRUM</text>
+  <rect x="230" y="30" width="10" height="22" rx="2" fill="#E11D48"/>
+  <text x="44" y="80" class="t h" fill="#0B0F19">评审不是提意见：从疯子删注释到 TLA+ 穷举</text>
+  <text x="44" y="102" class="t sub" fill="#475569">左端用几秒砍掉噪音，右端把并发竞态翻译成 Mermaid 让人不用学形式语言也能审</text>
+  <line x1="44" y1="114" x2="1040" y2="114" stroke="#0B0F19" stroke-width="2"/>
 
-  <rect width="1080" height="540" fill="#f1f5f9"/>
-  <rect x="16" y="16" width="1048" height="508" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp19-sh)"/>
-  <rect x="16" y="16" width="1048" height="508" rx="14" fill="url(#bp19-dots)"/>
-  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp19-top)"/>
+  <!-- 4-Step Escalating Power Spectrum -->
+  <line x1="64" y1="146" x2="1016" y2="146" stroke="#0B0F19" stroke-width="3" marker-end="url(#h7-ad)"/>
+  <text x="64" y="138" class="t tag" fill="#475569">成本低 · 快（每次 PR 都跑）</text>
+  <text x="1016" y="138" text-anchor="end" class="t tag" fill="#E11D48">成本高 · 深（专打测试摸不到的死角）</text>
 
-  <text x="42" y="52" class="t h">对抗评审与形式验证光谱：按风险深度逐级升级，且评审永远不等于合并</text>
-  <text x="42" y="74" class="t sub">从低成本的注释去噪，到单事实爆破半径证明、多模型实跑证伪，再到测试触达不到的 TLA+/Lean4 状态穷举</text>
+  
+  <g transform="translate(44, 168)">
+    <rect x="4" y="4" width="232" height="268" rx="5" fill="#0B0F19"/>
+  <rect x="0" y="0" width="232" height="268" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
+    <rect x="0" y="0" width="232" height="54" fill="#2563EB"/>
+    <text x="14" y="23" class="m tag" fill="#FFFFFF" opacity="0.85">LEVEL 01</text>
+    <text x="14" y="44" class="t bt" fill="#FFFFFF">去噪 · 删废话</text>
+    <text x="14" y="80" class="t bt" style="font-size:12.5px" fill="#0B0F19">Comment Sicko 砍注释</text>
+    <text x="14" y="106" class="t bs" fill="#475569">白名单极短，疑罪从删</text>
+    <text x="14" y="126" class="t bs" fill="#475569">自家绕路标 MUST KILL</text>
+    <rect x="14" y="150" width="204" height="54" rx="4" fill="#0B0F19"/>
+    <text x="26" y="172" class="m tag" fill="#10B981">Yes... Ha ha ha!</text>
+    <text x="26" y="191" class="t bs" fill="#CBD5E1">打断老好人圆场倾向</text>
+    <text x="14" y="234" class="t tag" fill="#2563EB">代表：no-comments / deslop</text>
+    <text x="14" y="252" class="t bs" fill="#64748B">极低 · 提 PR 前必跑</text>
+  </g>
+  <g transform="translate(298, 168)">
+    <rect x="4" y="4" width="232" height="268" rx="5" fill="#0B0F19"/>
+  <rect x="0" y="0" width="232" height="268" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="2.2"/>
+    <rect x="0" y="0" width="232" height="54" fill="#D97706"/>
+    <text x="14" y="23" class="m tag" fill="#FFFFFF" opacity="0.85">LEVEL 02</text>
+    <text x="14" y="44" class="t bt" fill="#FFFFFF">单事实爆破半径</text>
+    <text x="14" y="80" class="t bt" style="font-size:12.5px" fill="#0B0F19">拒绝风险大清单</text>
+    <text x="14" y="106" class="t bs" fill="#475569">只锁决定安全的 1 条事实</text>
+    <text x="14" y="126" class="t bs" fill="#475569">跑真代码导入真实依赖证明</text>
+    <rect x="14" y="150" width="204" height="54" rx="4" fill="#0B0F19"/>
+    <text x="26" y="172" class="m tag" fill="#10B981">Step 4+: 实跑证明</text>
+    <text x="26" y="191" class="t bs" fill="#CBD5E1">停在嘴说 = 零分</text>
+    <text x="14" y="234" class="t tag" fill="#D97706">代表：blast-radius</text>
+    <text x="14" y="252" class="t bs" fill="#64748B">低 · 改小diff但不放心</text>
+  </g>
+  <g transform="translate(552, 168)">
+    <rect x="4" y="4" width="232" height="268" rx="5" fill="#0B0F19"/>
+  <rect x="0" y="0" width="232" height="268" rx="5" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.2"/>
+    <rect x="0" y="0" width="232" height="54" fill="#E11D48"/>
+    <text x="14" y="23" class="m tag" fill="#FFFFFF" opacity="0.85">LEVEL 03</text>
+    <text x="14" y="44" class="t bt" fill="#FFFFFF">多模型实跑证伪</text>
+    <text x="14" y="80" class="t bt" style="font-size:12.5px" fill="#0B0F19">没跑出失败全进 Dropped</text>
+    <text x="14" y="106" class="t bs" fill="#475569">独立 worktree 试图弄坏</text>
+    <text x="14" y="126" class="t bs" fill="#475569">主流程重跑验真才留</text>
+    <rect x="14" y="150" width="204" height="54" rx="4" fill="#0B0F19"/>
+    <text x="26" y="172" class="m tag" fill="#10B981">ZERO PROSE REVIEW</text>
+    <text x="26" y="191" class="t bs" fill="#CBD5E1">Dropped 公开可推翻</text>
+    <text x="14" y="234" class="t tag" fill="#E11D48">代表：interrogate</text>
+    <text x="14" y="252" class="t bs" fill="#64748B">中 · 高危/争议 PR</text>
+  </g>
+  <g transform="translate(806, 168)">
+    <rect x="4" y="4" width="232" height="268" rx="5" fill="#0B0F19"/>
+  <rect x="0" y="0" width="232" height="268" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.2"/>
+    <rect x="0" y="0" width="232" height="54" fill="#7C3AED"/>
+    <text x="14" y="23" class="m tag" fill="#FFFFFF" opacity="0.85">LEVEL 04</text>
+    <text x="14" y="44" class="t bt" fill="#FFFFFF">形式验证+状态图</text>
+    <text x="14" y="80" class="t bt" style="font-size:12.5px" fill="#0B0F19">穷举测试摸不到的竞态</text>
+    <text x="14" y="106" class="t bs" fill="#475569">乱序/重试/锁过期不变量</text>
+    <text x="14" y="126" class="t bs" fill="#475569">先在故意改坏代码上见红</text>
+    <rect x="14" y="150" width="204" height="54" rx="4" fill="#0B0F19"/>
+    <text x="26" y="172" class="m tag" fill="#F59E0B">TLA+ / Lean 4</text>
+    <text x="26" y="191" class="t bs" fill="#CBD5E1">statechart 译成人话图</text>
+    <text x="14" y="234" class="t tag" fill="#7C3AED">代表：create-formal + chart</text>
+    <text x="14" y="252" class="t bs" fill="#64748B">高 · 并发/核心状态机</text>
+  </g>
 
-  <!-- Depth bar -->
-  <rect x="38" y="94" width="1004" height="28" rx="6" fill="#e2e8f0"/>
-  <text x="56" y="112" class="t tag" style="fill:#334155">成本低 · 局部 diff 卫生</text>
-  <line x1="210" y1="108" x2="840" y2="108" stroke="#475569" stroke-width="1.6" marker-end="url(#rv-d)"/>
-  <text x="1024" y="112" text-anchor="end" class="t tag" style="fill:#6d28d9">成本高 · 并发/不变量数学穷举</text>
+  <rect x="48" y="464" width="992" height="48" rx="4" fill="#0B0F19"/>
+  <rect x="44" y="460" width="992" height="48" rx="4" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <text x="540" y="489" text-anchor="middle" class="t bt" fill="#FFFFFF">一句话记住：没有跑出失败的 review 都是嘴炮——左边省力气，右边买命，按风险跳档。</text>
 
-  <!-- 4 Escalation Cards -->
-  <!-- Card 1: no-comments -->
-  <rect x="38" y="138" width="238" height="248" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-  <rect x="38" y="138" width="238" height="44" rx="11" fill="#f1f5f9"/>
-  <rect x="38" y="170" width="238" height="12" fill="#f1f5f9"/>
-  <text x="54" y="158" class="t bt">1. no-comments</text>
-  <text x="54" y="174" class="t bs">对象：AI 废话注释与噪音</text>
-  <text x="54" y="204" class="t tag" style="fill:#334155">角色分离</text>
-  <text x="54" y="222" class="t bs">• Comment Sicko 只读审查，</text>
-  <text x="54" y="238" class="t bs">  绝不直接改文件</text>
-  <text x="54" y="256" class="t bs">• 报告 MUST KILL / skips</text>
-  <text x="54" y="274" class="t bs">• 主流程复核后再删改</text>
-  <rect x="52" y="294" width="210" height="76" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="64" y="314" class="t tag" style="fill:#047857">高阶价值</text>
-  <text x="64" y="332" class="t bs">对注释里声称的约束，</text>
-  <text x="64" y="348" class="t bs">建议转成类型 / lint / 测试，</text>
-  <text x="64" y="362" class="t bs">而不是留着文字提醒。</text>
-
-  <!-- Card 2: blast-radius -->
-  <rect x="292" y="138" width="238" height="248" rx="11" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
-  <rect x="292" y="138" width="238" height="44" rx="11" fill="#ecfdf5"/>
-  <rect x="292" y="170" width="238" height="12" fill="#ecfdf5"/>
-  <text x="308" y="158" class="t bt" style="fill:#065f46">2. blast-radius</text>
-  <text x="308" y="174" class="t bs">对象：看似很小的危险改动</text>
-  <text x="308" y="204" class="t tag" style="fill:#065f46">实证锚点</text>
-  <text x="308" y="222" class="t bs">• 不交“可能会影响 ABC”</text>
-  <text x="308" y="238" class="t bs">  的废话风险清单</text>
-  <text x="308" y="256" class="t bs">• 锁定决定安全性的那一条</text>
-  <text x="308" y="274" class="t bs">  承重事实，用跑代码证明</text>
-  <rect x="306" y="294" width="210" height="76" rx="7" fill="#ecfdf5" stroke="#a7f3d0"/>
-  <text x="318" y="314" class="t tag" style="fill:#065f46">适用时机</text>
-  <text x="318" y="332" class="t bs">“只改了一行，但怕把别处</text>
-  <text x="318" y="348" class="t bs">悄悄炸掉”——放行前最后</text>
-  <text x="318" y="362" class="t bs">一次低成本定点核查。</text>
-
-  <!-- Card 3: interrogate -->
-  <rect x="546" y="138" width="240" height="248" rx="11" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
-  <rect x="546" y="138" width="240" height="44" rx="11" fill="#fef2f2"/>
-  <rect x="546" y="170" width="240" height="12" fill="#fef2f2"/>
-  <text x="562" y="158" class="t bt" style="fill:#991b1b">3. interrogate</text>
-  <text x="562" y="174" class="t bs">对象：有争议的 diff / 设计</text>
-  <text x="562" y="204" class="t tag" style="fill:#991b1b">证伪式评审</text>
-  <text x="562" y="222" class="t bs">• 多厂商对手在独立 worktree</text>
-  <text x="562" y="238" class="t bs">  里实跑复现脚本打破改动</text>
-  <text x="562" y="256" class="t bs">• 主流程重跑验真才进 Findings</text>
-  <text x="562" y="274" class="t bs">• 无运行证据一律进 Dropped</text>
-  <rect x="560" y="294" width="212" height="76" rx="7" fill="#fef2f2" stroke="#fecaca"/>
-  <text x="572" y="314" class="t tag" style="fill:#991b1b">防误杀设计</text>
-  <text x="572" y="332" class="t bs">只报告，不自动改代码；</text>
-  <text x="572" y="348" class="t bs">强制列出 Dropped 计数与理由，</text>
-  <text x="572" y="362" class="t bs">允许人类推翻系统过滤。</text>
-
-  <!-- Card 4: Formal + statechart -->
-  <rect x="802" y="138" width="240" height="248" rx="11" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
-  <rect x="802" y="138" width="240" height="44" rx="11" fill="#f5f3ff"/>
-  <rect x="802" y="170" width="240" height="12" fill="#f5f3ff"/>
-  <text x="818" y="158" class="t bt" style="fill:#6d28d9">4. 形式验证 + statechart</text>
-  <text x="818" y="174" class="t bs">对象：竞态 / 重试 / 状态机</text>
-  <text x="818" y="204" class="t tag" style="fill:#6d28d9">穷举边界</text>
-  <text x="818" y="222" class="t bs">• 选最高伤害目标，不选好证的</text>
-  <text x="818" y="238" class="t bs">• 乱序事件→TLA+；输入→验证器</text>
-  <text x="818" y="256" class="t bs">• 必先在故意破坏的代码上失败</text>
-  <text x="818" y="274" class="t bs">• 记 sync commit 追踪代码漂移</text>
-  <rect x="816" y="294" width="212" height="76" rx="7" fill="#f5f3ff" stroke="#ddd6fe"/>
-  <text x="828" y="314" class="t tag" style="fill:#6d28d9">可读性桥梁</text>
-  <text x="828" y="332" class="t bs">/statechart 把 TLA+/Lean4</text>
-  <text x="828" y="348" class="t bs">画成 Mermaid 并给出最短反例，</text>
-  <text x="828" y="362" class="t bs">Owner 不用学形式语言也能审。</text>
-
-  <!-- Bottom Separation Wall: babysit vs shipping -->
-  <rect x="38" y="406" width="1004" height="98" rx="11" fill="url(#bp19-dark)" filter="url(#bp19-sh-dark)"/>
-  <text x="58" y="430" class="t tag" style="fill:#fcd34d">职责边界墙：评审与推绿（babysit）永远停在 merge-ready，绝不自动越界到合并（shipping）</text>
-
-  <rect x="58" y="442" width="464" height="46" rx="7" fill="#1e293b" stroke="#334155"/>
-  <text x="72" y="462" class="t bt" style="font-size:12.5px;fill:#93c5fd">babysit（drive / threads-only / check）</text>
-  <text x="72" y="479" class="t bs" style="fill:#cbd5e1">只处理最低 frontier：冲突 → 评审线程（真修/假反证）→ CI；不 rebase 不合并</text>
-
-  <line x1="526" y1="465" x2="554" y2="465" stroke="#fca5a5" stroke-width="2" stroke-dasharray="4 3"/>
-  <text x="540" y="458" text-anchor="middle" class="t tag" style="fill:#fca5a5">停</text>
-
-  <rect x="558" y="442" width="464" height="46" rx="7" fill="#1e293b" stroke="#047857"/>
-  <text x="572" y="462" class="t bt" style="font-size:12.5px;fill:#6ee7b7">shipping（独立合并决定）</text>
-  <text x="572" y="479" class="t bs" style="fill:#cbd5e1">校验非作者 verdict + patch-id + 连续验证段，确认后才执行落地</text>
 </svg>

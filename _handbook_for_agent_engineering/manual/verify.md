@@ -4,6 +4,8 @@
 
 ![四道证据防线瑞士奶酪模型](../figures/07-evidence.svg)
 
+> **读图判断：** 单独哪层都有孔，叠起来才拦死。注意第 4 层最容易被高估——`shipping` 不强制换厂商，单模型仍共享同族盲点。
+
 ## 背后的判断
 
 软件工程里最昂贵的幻觉是“CI 绿了 = 可以放心合”。测试和 CI 只验证**曾经有人写下过的断言**，对三类高发故障天然存在空洞：
@@ -55,6 +57,8 @@ pstack 把验证视为软件开发的**限制步骤（limiting step）**——�
 ## 4.4 第 3 层与落地闸门：非作者 Verdict、连续段与 Patch-ID 状态机
 
 ![Shipping 落地状态机](../figures/shipping-state-machine.svg)
+
+> **读图判断：** 左边红激光（`CEILING`）堵死“夹带未验底座”，右边 `git patch-id` 盯着补丁内容不盯 SHA——这两招能直接抄进任何 CI。
 
 [`shipping.md`](../../skills/poteto-mode/playbooks/shipping.md) 把 stacked PR 的安全落地做成了一个严密状态机：
 

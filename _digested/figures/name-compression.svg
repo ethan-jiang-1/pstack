@@ -1,96 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="1080" height="500" role="img" aria-label="principle 名字作为判断的压缩层与两条反退化引用义务">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 506" width="1080" height="506" role="img" aria-label="principle 名字作为判断的压缩层与两条反退化引用义务">
   <defs>
-    <pattern id="bp8-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    <pattern id="d10-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
     </pattern>
-    <linearGradient id="bp8-dark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
+    <linearGradient id="d10-ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0F19"/>
+      <stop offset="100%" stop-color="#1E293B"/>
     </linearGradient>
-    <linearGradient id="bp8-top" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="55%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#334155"/>
-    </linearGradient>
-    <filter id="bp8-sh" x="-4%" y="-6%" width="108%" height="118%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
-    </filter>
-    <filter id="bp8-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
-      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
-    </filter>
-    <marker id="nc-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    <marker id="d10-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
     </marker>
-    <marker id="nc-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#047857"/>
+    <marker id="d10-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="d10-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="d10-aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="d10-ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
-      .sub { font-size: 12.5px; fill: #475569; }
-      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 11px; fill: #475569; }
-      .tag { font-size: 10.5px; font-weight: 700; }
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 24px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12.5px; font-weight: 500; }
+      .bt { font-size: 14px; font-weight: 800; }
+      .bs { font-size: 11.2px; font-weight: 500; }
+      .tag { font-size: 10.5px; font-weight: 800; }
+      .big { font-size: 38px; font-weight: 900; letter-spacing: -1px; }
     </style>
   </defs>
+  <!-- Hard Swiss Poster Frame -->
+  <rect width="1080" height="506" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="474" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="474" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="470" rx="4" fill="url(#d10-grid)"/>
+  <!-- Bold accent left-top block -->
+  <rect x="12" y="12" width="12" height="474" fill="#7C3AED"/>
+  <!-- Header -->
+  <rect x="44" y="32" width="158" height="22" rx="3" fill="#0B0F19"/>
+  <text x="123.0" y="47" text-anchor="middle" class="t kicker" fill="#FFFFFF">LEXICON PRESS</text>
+  <rect x="210" y="32" width="10" height="22" rx="2" fill="#7C3AED"/>
+  <text x="44" y="84" class="t h" fill="#0B0F19">起名字不是为了装高深：是为了让争论变便宜</text>
+  <text x="44" y="106" class="t sub" fill="#475569">Rule 替你决定，Principle 拦住你让你决定——再用两条强制引用义务防退化成喊口号</text>
+  <line x1="44" y1="118" x2="1040" y2="118" stroke="#0B0F19" stroke-width="2"/>
 
-  <rect width="1080" height="500" fill="#f1f5f9"/>
-  <rect x="16" y="16" width="1048" height="468" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp8-sh)"/>
-  <rect x="16" y="16" width="1048" height="468" rx="14" fill="url(#bp8-dots)"/>
-  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp8-top)"/>
+  <!-- Left: Uncompressed Messy Debate -->
+  <rect x="48" y="150" width="330" height="174" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="146" width="330" height="174" rx="5" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/>
+  <rect x="44" y="146" width="330" height="36" fill="#E11D48"/>
+  <text x="60" y="169" class="t tag" fill="#FFFFFF">没有名字时：每次从零吵 300 字</text>
+  <text x="60" y="206" class="t bs" fill="#0B0F19">“我觉得这里先别抽象，代码才调用一次，</text>
+  <text x="60" y="226" class="t bs" fill="#0B0F19">加了新层以后排查要跳三步，而且这跟</text>
+  <text x="60" y="246" class="t bs" fill="#0B0F19">之前那次一样，还是能删就删吧……”</text>
+  <text x="60" y="294" class="t tag" fill="#9F1239">× 吵完不留痕，下次同结构再吵一遍</text>
 
-  <text x="42" y="52" class="t h">名字是判断的压缩层：24 条 principle 如何把隐性品味变成可审计轨迹</text>
-  <text x="42" y="74" class="t sub">规则拿走判断权，名字保留判断权；一条短语能精确转向，靠的是“按需读 leaf + 交代改变了哪个具体决定”</text>
+  <!-- Center Hydraulic Press Arrow -->
+  <path d="M 380 233 L 456 233" stroke="#0B0F19" stroke-width="5" marker-end="url(#d10-ad)"/>
+  <rect x="386" y="198" width="66" height="24" rx="3" fill="#0B0F19"/>
+  <text x="419" y="214" text-anchor="middle" class="t tag" fill="#F59E0B">压缩起名</text>
 
-  <!-- Top Row: 3-stage Compression Pipeline -->
-  <rect x="38" y="98" width="298" height="128" rx="11" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
-  <rect x="38" y="98" width="298" height="32" rx="11" fill="#f5f3ff"/>
-  <rect x="38" y="118" width="298" height="12" fill="#f5f3ff"/>
-  <text x="54" y="119" class="t tag" style="fill:#6d28d9">1. 一句点名（便宜的共同语言）</text>
-  <text x="54" y="154" class="mono" style="font-size:11.5px;font-weight:700;fill:#5b21b6">"use subtract before you add"</text>
-  <text x="54" y="178" class="t bs">把每次从头争论背景与价值排序，</text>
-  <text x="54" y="196" class="t bs">压缩成一句共享指向（不喊空口号）。</text>
+  <!-- Right: Single Compressed Token -->
+  <rect x="469" y="151" width="572" height="174" rx="5" fill="#0B0F19"/>
+  <rect x="464" y="146" width="572" height="174" rx="5" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <text x="488" y="182" class="t tag" fill="#10B981">有名字以后：一句话精准转向</text>
+  <rect x="488" y="198" width="524" height="58" rx="4" fill="#1E293B" stroke="#10B981" stroke-width="2"/>
+  <text x="750" y="234" text-anchor="middle" class="m bt" style="font-size:20px" fill="#10B981">"use laziness-protocol here."</text>
+  <text x="488" y="292" class="t bs" fill="#CBD5E1">名字背后是一份已经读过的完整规则——</text>
+  <text x="748" y="292" class="t bt" fill="#FFFFFF">词汇让高维争论变便宜。</text>
 
-  <line x1="336" y1="162" x2="380" y2="162" stroke="#334155" stroke-width="1.8" marker-end="url(#nc-d)"/>
+  <!-- Bottom Split: Dead Rule vs Principle + 2 Anti-Rot Seals -->
+  <rect x="48" y="348" width="480" height="134" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="344" width="480" height="134" rx="5" fill="#FFFFFF" stroke="#E11D48" stroke-width="2"/>
+  <g transform="translate(72,376)"><circle r="10" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.5"/><path d="M -3.4 -3.4 L 3.4 3.4 M 3.4 -3.4 L -3.4 3.4" fill="none" stroke="#E11D48" stroke-width="2.1" stroke-linecap="round"/></g>
+  <text x="92" y="381" class="t bt" fill="#9F1239">死板 Rule 拿走的：判断权</text>
+  <text x="64" y="410" class="t bs" fill="#475569">“永远不准抽象” → 照做也可能错得离谱，因为它</text>
+  <text x="64" y="430" class="t bs" fill="#475569">看不到当下上下文。</text>
+  <text x="64" y="458" class="t tag" fill="#9F1239">结果：要么僵死，要么被无视</text>
 
-  <rect x="386" y="98" width="308" height="128" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
-  <rect x="386" y="98" width="308" height="32" rx="11" fill="#eff6ff"/>
-  <rect x="386" y="118" width="308" height="12" fill="#eff6ff"/>
-  <text x="402" y="119" class="t tag" style="fill:#1d4ed8">2. 本轮完整读取 Leaf SKILL.md</text>
-  <text x="402" y="152" class="t bs">• 名字不是背景噪音：24/24 均禁用自动触发</text>
-  <text x="402" y="172" class="t bs">• 触发时读完整 leaf，不凭记忆猜规则</text>
-  <text x="402" y="192" class="t bs">• 规则间故意留张力（如最小改动 vs 重设计）</text>
-  <text x="402" y="212" class="mono" style="font-size:10.5px;fill:#1d4ed8">skills/principle-&lt;name&gt;/SKILL.md</text>
+  <rect x="560" y="348" width="480" height="134" rx="5" fill="#0B0F19"/>
+  <rect x="556" y="344" width="480" height="134" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="2.4"/>
+  <g transform="translate(584,376)"><circle r="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/><path d="M -4.2 0.4 L -1.0 3.4 L 4.4 -3.0" fill="none" stroke="#059669" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="604" y="381" class="t bt" fill="#065F46">Principle 留住的：带张力的锚点 + 两条防伪义务</text>
+  <text x="576" y="410" class="t bs" fill="#0B0F19">① 必须点名<tspan font-weight="800" fill="#065F46">它改变了哪个具体决定</tspan>（封死喊口号）</text>
+  <text x="576" y="433" class="t bs" fill="#0B0F19">② <tspan font-weight="800" fill="#065F46">只准引用本次 session 读过 leaf</tspan> 的原则（封死瞎编）</text>
+  <text x="576" y="458" class="t tag" fill="#065F46">品味没法写进编译器，但可以逼它留审计轨迹</text>
 
-  <line x1="694" y1="162" x2="738" y2="162" stroke="#047857" stroke-width="1.8" marker-end="url(#nc-g)"/>
-
-  <rect x="744" y="98" width="298" height="128" rx="11" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>
-  <rect x="744" y="98" width="298" height="32" rx="11" fill="#ecfdf5"/>
-  <rect x="744" y="118" width="298" height="12" fill="#ecfdf5"/>
-  <text x="760" y="119" class="t tag" style="fill:#065f46">3. 落到回复里的具体决策改变</text>
-  <text x="760" y="152" class="t bs">“按 subtract-before-you-add，先删了</text>
-  <text x="760" y="170" class="t bs">3 个废弃适配器，再重写第 4 个。”</text>
-  <text x="760" y="196" class="t tag" style="fill:#047857">→ 可复查、可反驳，而非事后贴标签</text>
-
-  <!-- Middle Row: Rule vs Principle Name -->
-  <rect x="38" y="246" width="490" height="114" rx="11" fill="#fef2f2" stroke="#fca5a5"/>
-  <g transform="translate(62.0,268.0)"><circle r="6.2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/><path d="M -2.2 -2.2 L 2.2 2.2 M 2.2 -2.2 L -2.2 2.2" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/></g>
-  <text x="73.5" y="272" class="t bt" style="fill:#991b1b">死板规则拿走的东西：上下文判断权</text>
-  <text x="56" y="296" class="t bs" style="fill:#7f1d1d">• “永远做最小改动”在架构已腐烂需要彻底重写时会酿成大错</text>
-  <text x="56" y="316" class="t bs" style="fill:#7f1d1d">• 24 条同时常驻系统提示词 = 背景噪音，等于哪条都不生效</text>
-  <text x="56" y="336" class="t bs" style="fill:#7f1d1d">• 无张力的清单只需机械查表，不会逼出真正的工程思考</text>
-
-  <rect x="552" y="246" width="490" height="114" rx="11" fill="#ecfdf5" stroke="#6ee7b7"/>
-  <g transform="translate(576.0,268.0)"><circle r="6.2" fill="#d1fae5" stroke="#059669" stroke-width="1"/><path d="M -2.7 0.2 L -0.7 2.2 L 2.9 -2.0" fill="none" stroke="#047857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="587.5" y="272" class="t bt" style="fill:#065f46">Principle 名字留住的东西：带张力的判断锚点</text>
-  <text x="570" y="296" class="t bs" style="fill:#064e3b">• 名字不替你拍板，它拦住你，把该权衡的关切摆上台面</text>
-  <text x="570" y="316" class="t bs" style="fill:#064e3b">• laziness-protocol vs redesign-from-first-principles 的冲突是设计出来的</text>
-  <text x="570" y="336" class="t bs" style="fill:#064e3b">• 逼迫执行者解释“为什么在这个上下文里选 A 不选 B”</text>
-
-  <!-- Bottom Row: 2 Anti-Degradation Obligations -->
-  <rect x="38" y="378" width="1004" height="86" rx="10" fill="url(#bp8-dark)" filter="url(#bp8-sh-dark)"/>
-  <text x="56" y="404" class="t tag" style="fill:#fcd34d">两条强制引用义务（各自封死一种退化；也是外部独立重建项目认定的“让词汇层保持真实的前提”）：</text>
-  <text x="56" y="428" class="t bs" style="fill:#f8fafc">1. 必须说清改变了哪个具体选择  →  封死 name-dropping（只报名字不落决策 = 喊口号破绽）</text>
-  <text x="56" y="448" class="t bs" style="fill:#cbd5e1">2. 只能引用本轮真正读过 leaf 的原则  →  封死凭模糊记忆乱引（印象会漂移，原文不会）</text>
 </svg>

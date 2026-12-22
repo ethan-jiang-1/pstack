@@ -16,19 +16,19 @@ AI 写的英文通常没有语法错误，问题是一组高频习惯叠加出�
 
 ## 核心机制
 
-### 1. 七类分组
+### 1. 扁平编号清单
 
-现存规则分在 Content、Language、Style、Communication artifacts、Filler、Jargon、Plain speech 七组。分组是目录，不是扫描流水线：源码只说 "scan for the patterns below, then rewrite"，没有规定顺序，也没有把标点与格式放在最后（Style 是第三组）。
+现存 28 条规则按 `3`–`33` 扁平编号（无分类小标题），缺 `1, 2, 4, 6, 21`——因为编号是稳定接口，删规则只留空号不重排。源码只说 "scan for the patterns below, then rewrite"，没有规定分组或扫描顺序。
 
 ### 2. 编号是接口
 
-规则编号是稳定 id。删掉一条规则要留下空号，不能重排。因此现存编号里缺 1、2、4、6、21，顶到 33。这个约定服务的是引用：`poteto-mode` 的正文引用 "unslop rule 14"（句中冒号），`technical-writing` 把新增的隐喻词作为 rule 26 的补充提案。规则表因此成了一个共享命名空间，其他 skill 是提议者，`unslop` 是词表的 owner。
+规则编号是稳定 id。删掉一条规则要留下空号，不能重排。因此现存编号里缺 1、2、4、6、21，顶到 33。这样别的 skill 可以长期引用同一条规则编号而不必担心编号漂移（`unslop` 是这份词表的 owner）。
 
 ### 3. 三条接近绝对的规则
 
-- **rule 13，em dash。** 标题写 overuse，正文要求完全避免，连括号、短横替代和 en dash 都不接受。需要停顿就断句或用逗号。
+- **rule 13，em dash。** 直接禁止 em dash、en dash、用作破折号的短横及替代括号，断句改用句号或逗号。
 - **rule 14，冒号。** 只在列表或例子前可用，不能当句子中段的连接件。用冒号引出对照，往往是在替一个站不住的句子搭脚手架。
-- **rule 26，抽象隐喻名词。** 一张点名表，包含 substrate、wedge、vector、locus、harness、surface、ratchet、evacuate、endgame、north star 这类词。要求换成具体词，或者用机制的真名。这是整份清单里最长之一、也最容易过时的一条。
+- **rule 26，抽象隐喻名词。** 点名表包含 `substrate, wedge, vector, nexus, primitive, harness, surface, scaffolding, paradigm, ratchet, north star, flywheel`。要求换成具体词，或者用机制的真名。这是整份清单里最容易随模型周期漂移的一条。
 
 这三条之所以接近绝对，是因为它们是最可靠的生成痕迹，逐例权衡的成本高于一律禁掉。
 
@@ -47,7 +47,7 @@ rule 27 要求说机制而不是感觉，并给出一个可执行的检查：如
 ## 设计意图
 
 - **先命名，才能检测。** 没有名字的味道只能靠直觉争论；有编号之后，评审可以说"这是 rule 16"。
-- **分类让评审能按组定位。** 七组是目录，不是扫描顺序；源码没有要求从内容到格式逐层过一遍。
+- **扁平编号换来引用稳定。** 没有分组目录，但稳定 id 让别的 skill 可以长期指向同一条规则。
 - **稳定 id 换引用稳定。** 空号是阅读成本，换来的是别的 skill 可以长期指向同一条规则。
 - **绝对规则替代逐例判断。** em dash 在生成文本里出现得太频繁，一律禁掉；冒号只禁句中连接，列表和例子前可以用。
 - **反向规则防过度矫正。** 清理的目标是清楚，不是把文章削成电报。
@@ -57,8 +57,7 @@ rule 27 要求说机制而不是感觉，并给出一个可执行的检查：如
 
 - **独立。** 仓库 README 把它列在"不调用其他 pstack skill、可单独安装"的一组，任何英文写作表面都能直接用。
 - **下游很广。** `poteto-mode` 规定所有散文表面（包括给用户的回复）走 `unslop`；`teach`、`recall`、`blast-radius`、`show-me-your-work`、`automate-me` 与 benny 的自动化都点名它；`opening-a-pr` 对 PR 描述与 commit body 应用它。
-- **与 `technical-writing` 的分工。** `technical-writing` 把 slop 目录整体委托给 `unslop`，自己负责文档模式（Diátaxis）与句法层（Google developer style、STE、Global English）。两者叠加使用，不互相替代。
-- **提案关系。** `technical-writing` 要求把新发现的隐喻词和替换词作为 rule 26 的补充提案写进回复，附 diff，并且明确不要直接编辑 `unslop`。词表变更因此走提案，不走就地修改。
+- **与 `technical-writing` 的分工。** `technical-writing` 把 slop 目录整体委托给 `unslop`（`That skill owns the slop-pattern catalog`），自己负责文档模式（Diátaxis）与句法层（Google developer style、STE、Global English）。两者叠加使用，不互相替代。
 
 ## 使用边界
 
@@ -73,7 +72,7 @@ rule 27 要求说机制而不是感觉，并给出一个可执行的检查：如
 - **缺号是阅读成本。** 第一次读的人会以为 1、2、4、6、21 被漏掉了，实际是已删除规则留下的位置。
 - **规则没有严重度。** 28 条现存规则平铺，一次机械 pass 完全可能修掉所有格式问题，却漏掉 rule 27 这种最需要判断的一条。
 - **没有回读验证。** 技能要求保留原意，但重写之后是否真的保住了，只能靠人再读一遍。长文上这是实打实的风险。
-- **rule 13 的标题与正文强度不一致。** 标题写 overuse，正文要求完全避免；只读标题的引用者会低估这条规则的硬度。
+- **rule 13 没有缓冲余地。** 正文直接禁绝破折号与替代括号，连合理停顿也被一刀切掉。
 - **与 `technical-writing` 的禁则部分重叠。** em dash 两边都禁；分号与斜杠是 `technical-writing` 的规则，`unslop` 没有对应条目。两处维护，存在慢慢不一致的风险。
 
 ## 关键洞察

@@ -4,6 +4,8 @@
 
 ![对抗评审与形式验证光谱](../figures/05-review.svg)
 
+> **读图判断：** 越往右越狠：最左是疯子砍注释去噪，最右把 TLA+/Lean 4 翻译成人话状态图——核心就一句，没跑出失败的 review 都是嘴炮。
+
 ## 背后的判断
 
 AI 时代的 Code Review 最容易落入两个极端：要么走马观花全部 `LGTM`，要么由另一个 LLM 生成 30 条关于命名、风格和“未来如果扩展可能如何”的废话评论，把真正致命的缺陷淹没在噪音里。
@@ -35,10 +37,10 @@ pstack 在评审层做了四件极其清醒的事：
 
 ## 5.3 `no-comments` 与 Comment Sicko：删废话注释，升维隐含约束
 
-AI 极爱写复述代码的噪音注释（“// increment counter”）或替坏设计辩解的注释。[`no-comments`](../../skills/no-comments/SKILL.md) 派只读审查员 [`comment-sicko`](../../agents/comment-sicko.md) 扫这次 diff：
+AI 极爱写复述代码的噪音注释（“// increment counter”）或替坏设计辩解的注释。[`no-comments`](../../skills/no-comments/SKILL.md) 派独立审查员 [`comment-sicko`](../../agents/comment-sicko.md) 扫这次 diff：
 
-- Comment Sicko **只读不改**：列出触及文件、建议删多少行、`MUST KILL` 清单、跳过项与理由；
-- `no-comments` 复核报告后执行 accepted 删除；
+- Comment Sicko **直接删除注释、绝不碰应用代码**：在报告里列出触及文件、删除行数、`MUST KILL` 清单与跳过项；
+- `no-comments` 审完报告与 diff 后，仅对符合豁免清单的误删做恢复，再处理接受的 `MUST KILL` 重构；
 - **最值钱的一步：** 如果某条注释声称一条必须遵守的业务/技术约束（例如“必须先锁 A 再锁 B”），它不是留着注释祈祷下次 Agent 会看，而是给出把约束编码进**类型、lint 或测试**的方案。
 
 源码：[`skills/no-comments/SKILL.md`](../../skills/no-comments/SKILL.md)；[`agents/comment-sicko.md`](../../agents/comment-sicko.md)。
@@ -53,7 +55,7 @@ AI 极爱写复述代码的噪音注释（“// increment counter”）或替坏
 2. **让问题选工具：** 事件乱序/并发交错默认选模型检查器 **TLA+**；输入全空间性质（内存安全、溢出、数据结构不变量）选直接跑在代码上的验证器；无界性质才上定理证明器（如 Lean 4）。
 3. **没见过失败的检查什么也证明不了：** 交付前必须在故意破坏的临时代码变体上先抓出失败，撤回破坏后再确认回到基线；绝不为了变绿而悄悄削弱模型或性质。
 4. **追踪漂移：** 生成的项目本地 skill 必须记录覆盖的文件/函数与 `sync commit`；代码变动后用 [`maintain-formal-verification-skill`](../../skills/maintain-formal-verification-skill/SKILL.md) 复跑，明确区分“验证模型漂移”还是“产品代码真出 bug”。
-5. **用 [`statechart`](../../skills/statechart/SKILL.md) 消掉阅读门槛：** 把 TLA+ 模型或 Lean 4 证明渲染成 Mermaid 状态图/证明树，标出规则破坏点或未证缺口，并用**代码自己的名词**给出最短复现路径——行为 Owner 不用学 TLA+ 也能看懂并拍板。
+5. **用 [`statechart`](../../skills/statechart/SKILL.md) 消掉阅读门槛：** 把 TLA+ 模型或 Lean 4 证明渲染成 Mermaid 状态图/证明树，标出规则破坏点或未证缺口，并用**操作者看得懂的话**（不含变量名或 TLA+ action 名）给出最短复现路径——行为 Owner 不用学 TLA+ 也能看懂并拍板。
 
 源码：[`skills/create-formal-verification-skill/SKILL.md`](../../skills/create-formal-verification-skill/SKILL.md)；[`skills/maintain-formal-verification-skill/SKILL.md`](../../skills/maintain-formal-verification-skill/SKILL.md)；[`skills/statechart/SKILL.md`](../../skills/statechart/SKILL.md)。
 

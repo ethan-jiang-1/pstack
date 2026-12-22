@@ -54,7 +54,7 @@
 
 交付前它自己跑一遍：启动、检查、驱动一个功能、留下证据、清理，再确认证据在清理后还在。这一步失败，就不要用它的输出。
 
-这份 skill 是基础设施，不是一次性脚本。提交它，团队里每个人和每个 agent 都用同一种方式驱动应用。应用变了，用 `maintain-verification-skill` 至少每天对一遍 feature map，产出 `clean`、`changed` 或 `blocked`。它只改验证 skill，不改产品代码；如果真实运行抓到了产品回归，它报告回归，不用改文档盖过去。
+这份 skill 是基础设施，不是一次性脚本。提交它，团队里每个人和每个 agent 都用同一种方式驱动应用。应用变了，定期用 `maintain-verification-skill` 对一遍 feature map，产出 `clean`、`changed` 或 `blocked`。它只改验证 skill，不改产品代码；如果真实运行抓到了产品回归，它报告回归，不用改文档盖过去。
 
 形式验证和 `statechart` 处理测试到不了的路径，细节在[方法与执行](../03_how-should-i-run-it/answer.md)那一问。这里只记一句：一个你从没见过失败的检查，证明不了什么。
 

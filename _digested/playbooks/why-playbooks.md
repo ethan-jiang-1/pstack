@@ -8,6 +8,8 @@ pstack 有 60 个 skill，却只有 22 个 playbook，而且这 22 个被单独�
 
 ![skill 与 playbook 的分工](../figures/skill-vs-playbook.svg)
 
+> **读图判断：** 60 个 skill 是扳手，22 份 playbook 是铁轨——“干得扎实”和“顺序别乱”必须拆成两层，否则每换一个模型就会漏一次步骤。
+
 | | skill | playbook |
 |---|---|---|
 | 回答 | 这件事怎么做好 | 先做什么、什么算做完 |
@@ -40,7 +42,7 @@ pstack 有 60 个 skill，却只有 22 个 playbook，而且这 22 个被单独�
 
 - `poteto-mode/SKILL.md` 的 Playbooks 节只要求把匹配到的 playbook 步骤逐字复制进 todo，不再提供通用 `skip` 语法；
 - `feature.md` 第 4 步（委派实现）甚至明文堵死：**`Mandatory: no skip-with-reason escape, and Laziness Protocol does not override it (the gain is review separation, not lines saved).`**
-- 唯一保留占位标记的位置是 `feature.md` 第 3 步的四个 throughput checkpoint：某个维度确实不适用（如单文件无并行）时，不删项而是写 `n/a: <reason>`。
+- 唯一保留占位标记的位置是若干 playbook 中的 `n/a: <reason>`：比如 `feature.md` 第 3 步的四个 throughput checkpoint（单文件无并行等维度不适用时不删项而是写 `n/a: <reason>`），以及 `investigation.md`、`runtime-forensics.md`、`trace-forensics.md` 里的只读 `throughput checkpoint: n/a, read-only ...`。
 
 这个收紧极具启发意义：给 Agent 一个“只要编出一句合理理由就能跳过关键门”的通用逃生口，它很快就会学会为偷懒写出极其通顺的理由。**宁可在个别结构维度留 `n/a`，也不在核心隔离门上留通用跳过口。**
 
@@ -102,7 +104,7 @@ pstack 有 60 个 skill，却只有 22 个 playbook，而且这 22 个被单独�
 ## 关键洞察
 
 1. **能力不缺，纪律才缺。** 一个知道所有技能的执行者仍然会顺序颠倒、过早收工；playbook 约束的正是这两件事。
-2. **协议必须抵抗转述，并收紧借口逃生口。** 约束活不过概括，而通用跳过口容易被 Agent 用来为偷懒写通顺理由，因此 0.15.51 只在 `feature` 维度保留 `n/a: <reason>`。
+2. **协议必须抵抗转述，并收紧借口逃生口。** 约束活不过概括，而通用跳过口容易被 Agent 用来为偷懒写通顺理由，因此 0.15.51 只在 `feature` 维度与只读 playbook 的 `throughput checkpoint` 保留 `n/a: <reason>`。
 3. **分类轴是证据，不是领域。** 该用哪份 playbook，取决于什么证据能结案，不取决于你在做哪个方向。
 4. **`figure-it-out` 说明这 22 份是缓存。** 有出口的菜单才是协议，没出口的菜单只是笼子。
 5. **读得多不如选得对。** 综合多份会把门稀释掉，一份的门才是有效约束。

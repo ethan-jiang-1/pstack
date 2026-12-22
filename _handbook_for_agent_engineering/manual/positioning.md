@@ -4,6 +4,8 @@
 
 ![ROI 适用边界四象限与正反面取舍账本](../figures/inherit-vs-avoid.svg)
 
+> **读图判断：** 看清右下角红框——小、可逆、单文件的改动强行套 `/poteto-mode`，不是严谨，是过度设计。
+
 ## 背后的判断
 
 把市面上所有 Agent 工程框架摆在同一张排行榜上打分是错的。它们解决的是**不同层面的不确定性**（完整对照见 [同类做法](../../_digested/landscape/alternatives.md)）：

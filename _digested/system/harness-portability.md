@@ -8,9 +8,9 @@ pstack 按 Cursor 的模型写成。镜像在 `poteto-mode` 的 **Harness** 一�
 
 逐项的对照表在 [poteto-mode 的 Harness](../patterns/harness-mapping.md)，只在那里维护。本页只记这张表的范围和它的代价，不复制表格，避免两处各自漂移。
 
-覆盖的七类：subagent 工具（`Task` → `Agent` / `task` / `spawn_agent`）、云端 agent、`poteto-agent` 的替代、模型设置文件、推理档位与速度、会话记录路径、skill 目录与结构化提问。
+覆盖的八类：subagent 工具（`Task` → `Agent` / `task` / `spawn_agent`）、`poteto-agent` 的替代、模型设置文件、会话记录路径、skill 目录、结构化提问、以及生态插件与 `/loop` 缺失时的替代。
 
-各 skill 正文不再重复这张表；`how`、`why`、`reflect`、`swarm`、`interrogate` 里用到 Cursor 名字的地方，统一按 Harness 一节映射。
+各 skill 正文不再重复这张表；`reflect`、`swarm`、`interrogate` 等里用到 Cursor 名字的地方，统一按 Harness 一节映射（当前 `why/SKILL.md` 已无 Cursor 专属名称）。
 
 ## 缺生态插件时的替代
 

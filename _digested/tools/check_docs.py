@@ -11,6 +11,7 @@ Checks, in order:
   7. terms       handbook banned terms from _handbook_for_agent_engineering/STYLE.md
   8. cross       handbook links into _digested and _faq_on_digested
   9. coverage    every non-principle skill / playbook / principle has a page or index row
+ 10. svg         every SVG parses as XML, has no emoji/symbol glyphs, and matches live repo counts
 
 Usage: python3 _digested/tools/check_docs.py [--no-git]
 Exit code 0 means every check passed. Each finding prints as
@@ -25,6 +26,7 @@ import os
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from urllib.parse import unquote
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -267,6 +269,73 @@ def check_figures() -> None:
         r = rel(p)
         if not re.fullmatch(r"_faq_on_digested/\d\d_[^/]+/figures/[^/]+\.svg", r):
             add("cross", r, "-", "FAQ figure must live at _faq_on_digested/NN_slug/figures/")
+
+
+# ---------------------------------------------------------------- 4c. svg
+SVG_SYMBOL_RE = re.compile(r"[\u2600-\u27BF\U0001F300-\U0001FAFF]")
+SVG_SINGLE_PB_CTX = re.compile(r"(?:匹配|选|只用|用|单|那|这|每)\s*$")
+
+
+def check_svg_contents() -> None:
+    """Validate every SVG parses as XML, uses vector icons (no emoji glyphs), and matches live counts."""
+    total, principles, model_invoked, playbooks = count_skills()
+    expected = {
+        "skills": total,
+        "nonprinciple": total - principles,
+        "principles": principles,
+        "playbooks": playbooks,
+        "model_invoked": model_invoked,
+        "user_invoked": total - model_invoked,
+    }
+    svgs = []
+    for root in DOC_ROOTS:
+        svgs.extend(sorted(glob.glob(os.path.join(ROOT, root, "**", "*.svg"), recursive=True)))
+    for p in svgs:
+        r = rel(p)
+        try:
+            tree = ET.parse(p)
+        except ET.ParseError as e:
+            add("svg", r, "-", f"invalid XML: {e}")
+            continue
+        text = read(p)
+        for i, line in enumerate(text.splitlines(), 1):
+            sym = SVG_SYMBOL_RE.search(line)
+            if sym:
+                add("svg", r, i, f"disallowed Unicode symbol '{sym.group(0)}' (use inline SVG vector icon)")
+        # Inspect visible text nodes for stale repo counts.
+        for elem in tree.getroot().iter():
+            tag = elem.tag.split("}")[-1]
+            if tag not in ("text", "tspan"):
+                continue
+            s = (elem.text or "").strip()
+            if not s:
+                continue
+            for m in re.finditer(r"(\d+)\s*(?:份|个|条)?\s*(?:playbooks?\b|流程)", s, re.I):
+                n = int(m.group(1))
+                ctx = s[: m.start()]
+                if n == 1 and SVG_SINGLE_PB_CTX.search(ctx):
+                    continue
+                if n != expected["playbooks"]:
+                    add("svg", r, "-", f"stale playbook count '{m.group(0)}' (repo has {expected['playbooks']})")
+            for m in re.finditer(r"(\d+)\s*(?:个|条)?\s*(?:principles?\b|原则|词汇)", s, re.I):
+                n = int(m.group(1))
+                if n == 1 and re.search(r"(?:用|每|任一|单|那|这)\s*$", s[: m.start()]):
+                    continue
+                if n != expected["principles"]:
+                    add("svg", r, "-", f"stale principle count '{m.group(0)}' (repo has {expected['principles']})")
+            for m in re.finditer(r"(\d+)\s*(?:个)?\s*skills?\b", s, re.I):
+                n = int(m.group(1))
+                okay = {expected["skills"], expected["nonprinciple"]}
+                if n == 1 and re.search(r"(?:用|每|单|只|唯一|那|这|1)\s*$", s[: m.start()]):
+                    continue
+                if re.search(r"里|中有|其中|禁用|仅人|手动|自动", s):
+                    okay |= {expected["user_invoked"], expected["model_invoked"]}
+                if n not in okay:
+                    add("svg", r, "-", f"stale skill count '{m.group(0)}' (repo has {expected['skills']})")
+            for m in re.finditer(r"(?<![\w.])(\d+)\s*/\s*(\d+)(?![\w.])", s):
+                n, d = int(m.group(1)), int(m.group(2))
+                if d == total and n not in (model_invoked, total - model_invoked):
+                    add("svg", r, "-", f"invalid fraction '{m.group(0)}' for {total} skills")
 
 
 # ---------------------------------------------------------------- 5. facts
@@ -702,6 +771,7 @@ def main() -> int:
     check_links_and_anchors()
     check_counts()
     check_figures()
+    check_svg_contents()
     check_facts()
     check_contract()
     check_terms()

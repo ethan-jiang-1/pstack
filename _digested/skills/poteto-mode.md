@@ -18,12 +18,13 @@
 
 ### 1. **Non-negotiables** 是触发表
 
-这一节排了 18 条"条件 → 该做什么"。它们不是步骤，而是在某个转移点必须想起的东西：
+这一节排了 11 条"条件 → 该做什么"。它们不是步骤，而是在某个转移点必须想起的东西：
 
-- 非平凡改动、"我们确定吗" → `how`；代码跨函数边界 → `architect`；并行扇出 → `swarm`；设计竞赛 → `arena`；有争议的设计 → `interrogate`。
-- 任何文字表面（包括给用户的回复）→ `unslop`；提交前 → `deslop`；评审前 → `no-comments`；报性能数字前 → `benchmark-checklist`。
-- PR 状态 → Babysit playbook，而不是 Cursor 的同名内置 skill；绿色栈要落地 → Shipping playbook，"绿不等于安全"。
-- Bugbot 评论 → 怀疑姿态，按 [`references/bugbot-triage.md`](../../skills/poteto-mode/references/bugbot-triage.md) 分 fix / dismiss / ask；长任务或用户要离开 → `show-me-your-work` 的 decision trail。
+- 首条消息先复述目标和最小改动再推进；派任何 agent（Task subagent 或 Project worker）的首行 kickoff 必写 `Read <path>/worker.md before anything else.`（`poteto-mode` 源码点破了原因：操作者的规则写在只有 `/` 命令才能加载的 skill 里，不这样传，别的 agent 根本拿不到）；对 `poteto-agent` 还要附上本文件的绝对路径。
+- 跑一下就能定下来的分叉 → 按 `prototype.md` 做原型，别问人。
+- 写代码 → 先命名数据形状；跨函数边界 → `architect`；并行扇出 → `swarm`；设计竞赛 → `arena`；有争议的设计 → `interrogate`。
+- 任何文字表面（包括给用户的回复）→ `unslop`；文档/PR/提交信息 → `technical-writing`；提交前 → `deslop`；评审前 → `no-comments`；报性能数字前 → `benchmark-checklist`。
+- PR 状态 → Babysit playbook，而不是 Cursor 的同名内置 skill；绿色栈要落地 → Shipping playbook；bot 评论 → 按事实逐条判断（`judge each on its merits`）；长任务或用户要离开 → `show-me-your-work` 的 decision trail。
 
 每条都规定"在什么时候"，不规定"要做多少"。判断被挂在事件上，避免退化成一句笼统的"要谨慎"。
 
@@ -45,15 +46,13 @@
 
 ### 5. **Subagents** 是契约，不是建议
 
-这一节给每条派发定默认值：后台运行、agent 模式（只读会剥掉 MCP）、给文件指针而不内联内容、按角色指定模型。模型从角色行或默认值起步，再按任务调：最难或最微妙的升一档（封顶 `xhigh`，无 `max`），判断类降一档，例行工作降两档以上；Opus 5.5 始终使用 `-fast` slug，Fable 5.2 与 Gemini 4 Neon 没有 fast slug；Fable 5.2 在面板外仅用户点名或连续两次 Opus 5.5 xhigh 失败后才允许使用；验证固定用 `swarm workers` 模型。父 agent 拥有每个 subagent 的产出，自己看 diff、自己写摘要，不转述。
+这一节给每条派发定默认值：后台运行、agent 模式（只读会剥掉 MCP）、给文件指针而不内联内容、按角色指定模型。模型从角色行或默认值起步，再按任务调：最难或最微妙的升一档（封顶 `xhigh`，无 `max`），判断类降一档，例行工作降两档以上；Opus 5.5 始终使用 `-fast` slug，Fable 5.2 与 Gemini 4 Neon 没有 fast slug；Fable 5.2 在面板外仅用户点名或同一 brief 两次 Opus 5.5 xhigh 运行均未过检后才允许使用；验证固定用 `swarm workers` 模型。父 agent 拥有每个 subagent 的产出，自己看 diff、自己写摘要，不转述。
 
 有两处边界值得单记。带 `subagent_type` 的 skill 不被 `poteto-agent` 覆盖。默认派新 subagent 并给它合并后的范围，只有新工作确实依赖旧 agent 里的状态（本地 checkout、未提交改动、还在跑的进程）时才续用。kickoff 的形状见 [Subagent 与 kickoff](../patterns/subagent-topology.md)。
 
 ### 6. **Writing the reply** 规定交付的文体
 
-短句，一句一个意思；不出现长破折号；句中不用冒号连接；但内容不能因为短而变少。每条主张在同一句里带证据或标签：实测、推断、猜测。不编造链接、引用或 transcript。先讲对使用者和维护者的影响，再讲实现细节。
-
-**Comments** 沿用同一套规则，并要求写的时候就写干净。验证脚本里不写叙述阶段的注释，用断言字符串记录步骤。规则清单在 [unslop 与 technical-writing](../patterns/prose-discipline.md)。
+短句，一句一个意思；不出现长破折号；句中不用冒号连接；先讲对使用者有啥变化；每条断言带证据或标签（measured、inferred、guess）；绝不把你能自己跑的检查交给人。规则清单在 [unslop 与 technical-writing](../patterns/prose-discipline.md)。
 
 ### 7. **Harness** 承认自己是 Cursor 优先
 
@@ -70,7 +69,7 @@
 ## 依赖关系
 
 - **上游**：人输入 `/poteto-mode` 或把它设成 Custom Mode；`poteto-help` 把它作为多数问题的默认答案。
-- **下游**：22 个 playbook；24 个 principle skill；被点名的 `how`、`why`、`architect`、`arena`、`swarm`、`interrogate`、`reflect`、`unslop`、`technical-writing`、`no-comments`、`benchmark-checklist`、`show-me-your-work`、`figure-it-out`；需要开 PR 的 playbook 最后都走 `opening-a-pr`。
+- **下游**：22 个 playbook；24 个 principle skill；被 `SKILL.md` 直接点名的 `architect`、`arena`、`swarm`、`interrogate`、`unslop`、`technical-writing`、`no-comments`、`benchmark-checklist`、`show-me-your-work`、`figure-it-out`（`why` 仅在 `bug-fix.md` / `investigation.md` 出现）；需要开 PR 的 playbook 最后都走 `opening-a-pr`。
 - **共享**：`setup-pstack` 写出的角色模型文件；`poteto-agent` 的 subagent 定义；`worker.md`；`scripts/` 下的 `watch-pr`、`worktree-audit.sh`、`bootstrap.ts`；`references/bugbot-triage.md`。
 - **外部**：`cursor-team-kit` 的 `deslop`、`control-cli`、`control-ui`；Cursor 内置的 `/loop` 与 `create-skill`。
 - **对照**：单点 skill 只负责一件事，mode 负责顺序、验收与收尾。

@@ -1,129 +1,141 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" width="1080" height="620" role="img" aria-label="pstack 六个设计赌注与外部印证及裂缝对照">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 628" width="1080" height="628" role="img" aria-label="pstack 六个设计赌注与外部印证及裂缝对照">
   <defs>
-    <pattern id="bp5-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    <pattern id="d7-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
     </pattern>
-    <linearGradient id="bp5-dark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
+    <linearGradient id="d7-ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0F19"/>
+      <stop offset="100%" stop-color="#1E293B"/>
     </linearGradient>
-    <linearGradient id="bp5-top" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="55%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#334155"/>
-    </linearGradient>
-    <filter id="bp5-sh" x="-4%" y="-6%" width="108%" height="118%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
-    </filter>
-    <filter id="bp5-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
-      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
-    </filter>
+    <marker id="d7-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
+    </marker>
+    <marker id="d7-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="d7-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="d7-aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="d7-ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
-      .sub { font-size: 12.5px; fill: #475569; }
-      .bt { font-size: 13px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 11px; fill: #475569; }
-      .lbl { font-size: 11px; font-weight: 700; fill: #64748b; }
-      .code { font-size: 10px; fill: #334155; }
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 24px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12.5px; font-weight: 500; }
+      .bt { font-size: 14px; font-weight: 800; }
+      .bs { font-size: 11.2px; font-weight: 500; }
+      .tag { font-size: 10.5px; font-weight: 800; }
+      .big { font-size: 38px; font-weight: 900; letter-spacing: -1px; }
     </style>
   </defs>
+  <!-- Hard Swiss Poster Frame -->
+  <rect width="1080" height="628" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="596" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="596" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="592" rx="4" fill="url(#d7-grid)"/>
+  <!-- Bold accent left-top block -->
+  <rect x="12" y="12" width="12" height="596" fill="#D97706"/>
+  <!-- Header -->
+  <rect x="44" y="32" width="108" height="22" rx="3" fill="#0B0F19"/>
+  <text x="98.0" y="47" text-anchor="middle" class="t kicker" fill="#FFFFFF">SIX BETS</text>
+  <rect x="160" y="32" width="10" height="22" rx="2" fill="#D97706"/>
+  <text x="44" y="84" class="t h" fill="#0B0F19">六个赌注的拔河杆：赢在哪，裂在哪</text>
+  <text x="44" y="106" class="t sub" fill="#475569">每条外部印证都配一条真实裂缝——只吹优点不亮裂缝的解读，一律当软文处理</text>
+  <line x1="44" y1="118" x2="1040" y2="118" stroke="#0B0F19" stroke-width="2"/>
 
-  <rect width="1080" height="620" fill="#f1f5f9"/>
-  <rect x="16" y="16" width="1048" height="588" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp5-sh)"/>
-  <rect x="16" y="16" width="1048" height="588" rx="14" fill="url(#bp5-dots)"/>
-  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp5-top)"/>
+  <text x="246" y="138" class="t tag" fill="#64748B">印证硬度 ←——— 权衡天平 ———→ 裂缝风险</text>
+  
+  <rect x="47" y="151" width="992" height="56" rx="4" fill="#0B0F19"/>
+  <rect x="44" y="148" width="992" height="56" rx="4" fill="#FFFFFF" stroke="#0B0F19" stroke-width="1.6"/>
+  <rect x="44" y="148" width="184" height="56" fill="#0B0F19"/>
+  <text x="60" y="172" class="t bt" fill="#FFFFFF" style="font-size:13px">01 显式选路</text>
+  <text x="60" y="191" class="m bs" fill="#94A3B8" style="font-size:10px">59/60 手动触发</text>
+  <!-- Strength meter bar -->
+  <rect x="246" y="168" width="260" height="16" rx="3" fill="#FFF1F2" stroke="#0B0F19" stroke-width="1"/>
+  <rect x="246" y="168" width="187" height="16" rx="2" fill="#059669"/>
+  <line x1="433" y1="162" x2="433" y2="190" stroke="#0B0F19" stroke-width="2.5"/>
+  <text x="524" y="172" class="t tag" fill="#065F46">外部印证</text>
+  <text x="524" y="191" class="t bs" fill="#0B0F19">ThinhDA 实测全对</text>
+  <line x1="756" y1="156" x2="756" y2="196" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="772" y="172" class="t tag" fill="#9F1239">暴露的裂缝</text>
+  <text x="772" y="191" class="t bs" fill="#9F1239">忘敲入口=静默裸奔</text>
+  <rect x="47" y="221" width="992" height="56" rx="4" fill="#0B0F19"/>
+  <rect x="44" y="218" width="992" height="56" rx="4" fill="#FFFFFF" stroke="#0B0F19" stroke-width="1.6"/>
+  <rect x="44" y="218" width="184" height="56" fill="#0B0F19"/>
+  <text x="60" y="242" class="t bt" fill="#FFFFFF" style="font-size:13px">02 顺序锁</text>
+  <text x="60" y="261" class="m bs" fill="#94A3B8" style="font-size:10px">逐字进 todo</text>
+  <!-- Strength meter bar -->
+  <rect x="246" y="238" width="260" height="16" rx="3" fill="#FFF1F2" stroke="#0B0F19" stroke-width="1"/>
+  <rect x="246" y="238" width="176" height="16" rx="2" fill="#059669"/>
+  <line x1="422" y1="232" x2="422" y2="260" stroke="#0B0F19" stroke-width="2.5"/>
+  <text x="524" y="242" class="t tag" fill="#065F46">外部印证</text>
+  <text x="524" y="261" class="t bs" fill="#0B0F19">独立 Wiki 同构收敛</text>
+  <line x1="756" y1="226" x2="756" y2="266" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="772" y="242" class="t tag" fill="#9F1239">暴露的裂缝</text>
+  <text x="772" y="261" class="t bs" fill="#9F1239">todo 仍是自述非编译</text>
+  <rect x="47" y="291" width="992" height="56" rx="4" fill="#0B0F19"/>
+  <rect x="44" y="288" width="992" height="56" rx="4" fill="#FFFFFF" stroke="#0B0F19" stroke-width="1.6"/>
+  <rect x="44" y="288" width="184" height="56" fill="#0B0F19"/>
+  <text x="60" y="312" class="t bt" fill="#FFFFFF" style="font-size:13px">03 判断词汇</text>
+  <text x="60" y="331" class="m bs" fill="#94A3B8" style="font-size:10px">读 leaf + 改啥决定</text>
+  <!-- Strength meter bar -->
+  <rect x="246" y="308" width="260" height="16" rx="3" fill="#FFF1F2" stroke="#0B0F19" stroke-width="1"/>
+  <rect x="246" y="308" width="161" height="16" rx="2" fill="#2563EB"/>
+  <line x1="407" y1="302" x2="407" y2="330" stroke="#0B0F19" stroke-width="2.5"/>
+  <text x="524" y="312" class="t tag" fill="#065F46">外部印证</text>
+  <text x="524" y="331" class="t bs" fill="#0B0F19">引用义务防喊口号</text>
+  <line x1="756" y1="296" x2="756" y2="336" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="772" y="312" class="t tag" fill="#9F1239">暴露的裂缝</text>
+  <text x="772" y="331" class="t bs" fill="#9F1239">24 词学习墙 / 贴标签</text>
+  <rect x="47" y="361" width="992" height="56" rx="4" fill="#0B0F19"/>
+  <rect x="44" y="358" width="992" height="56" rx="4" fill="#FFFFFF" stroke="#0B0F19" stroke-width="1.6"/>
+  <rect x="44" y="358" width="184" height="56" fill="#0B0F19"/>
+  <text x="60" y="382" class="t bt" fill="#FFFFFF" style="font-size:13px">04 裁判隔离</text>
+  <text x="60" y="401" class="m bs" fill="#94A3B8" style="font-size:10px">非作者 + 异厂商</text>
+  <!-- Strength meter bar -->
+  <rect x="246" y="378" width="260" height="16" rx="3" fill="#FFF1F2" stroke="#0B0F19" stroke-width="1"/>
+  <rect x="246" y="378" width="197" height="16" rx="2" fill="#059669"/>
+  <line x1="443" y1="372" x2="443" y2="400" stroke="#0B0F19" stroke-width="2.5"/>
+  <text x="524" y="382" class="t tag" fill="#065F46">外部印证</text>
+  <text x="524" y="401" class="t bs" fill="#0B0F19">EMNLP + Cognition 印证</text>
+  <line x1="756" y1="366" x2="756" y2="406" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="772" y="382" class="t tag" fill="#9F1239">暴露的裂缝</text>
+  <text x="772" y="401" class="t bs" fill="#9F1239">shipping 不强制跨厂</text>
+  <rect x="47" y="431" width="992" height="56" rx="4" fill="#0B0F19"/>
+  <rect x="44" y="428" width="992" height="56" rx="4" fill="#FFFFFF" stroke="#0B0F19" stroke-width="1.6"/>
+  <rect x="44" y="428" width="184" height="56" fill="#0B0F19"/>
+  <text x="60" y="452" class="t bt" fill="#FFFFFF" style="font-size:13px">05 反熵增</text>
+  <text x="60" y="471" class="m bs" fill="#94A3B8" style="font-size:10px">升维 + 盲测砍文</text>
+  <!-- Strength meter bar -->
+  <rect x="246" y="448" width="260" height="16" rx="3" fill="#FFF1F2" stroke="#0B0F19" stroke-width="1"/>
+  <rect x="246" y="448" width="171" height="16" rx="2" fill="#D97706"/>
+  <line x1="417" y1="442" x2="417" y2="470" stroke="#0B0F19" stroke-width="2.5"/>
+  <text x="524" y="452" class="t tag" fill="#065F46">外部印证</text>
+  <text x="524" y="471" class="t bs" fill="#0B0F19">90 commits 删步骤留门</text>
+  <line x1="756" y1="436" x2="756" y2="476" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="772" y="452" class="t tag" fill="#9F1239">暴露的裂缝</text>
+  <text x="772" y="471" class="t bs" fill="#9F1239">依赖模型不退化</text>
+  <rect x="47" y="501" width="992" height="56" rx="4" fill="#0B0F19"/>
+  <rect x="44" y="498" width="992" height="56" rx="4" fill="#FFFFFF" stroke="#0B0F19" stroke-width="1.6"/>
+  <rect x="44" y="498" width="184" height="56" fill="#0B0F19"/>
+  <text x="60" y="522" class="t bt" fill="#FFFFFF" style="font-size:13px">06 追问数字</text>
+  <text x="60" y="541" class="m bs" fill="#94A3B8" style="font-size:10px">Why not double?</text>
+  <!-- Strength meter bar -->
+  <rect x="246" y="518" width="260" height="16" rx="3" fill="#FFF1F2" stroke="#0B0F19" stroke-width="1"/>
+  <rect x="246" y="518" width="140" height="16" rx="2" fill="#E11D48"/>
+  <line x1="386" y1="512" x2="386" y2="540" stroke="#0B0F19" stroke-width="2.5"/>
+  <text x="524" y="522" class="t tag" fill="#065F46">外部印证</text>
+  <text x="524" y="541" class="t bs" fill="#0B0F19">反身照出 2,500 泡沫</text>
+  <line x1="756" y1="506" x2="756" y2="546" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="772" y="522" class="t tag" fill="#9F1239">暴露的裂缝</text>
+  <text x="772" y="541" class="t bs" fill="#9F1239">自报未审计 · 维护多</text>
+  <rect x="44" y="574" width="992" height="30" rx="3" fill="#E11D48"/>
+  <text x="540" y="594" text-anchor="middle" class="t tag" fill="#FFFFFF">看图规矩：第 6 条最绝——拿 pstack 自己的 principle-explain-the-number 一照，“月合 2,500 PR”立刻现形，别当 KPI</text>
 
-  <text x="42" y="50" class="t h">六个设计赌注：外部独立印证 vs 真实暴露的裂缝（0.15.51）</text>
-  <text x="42" y="72" class="t sub">左列是源码押注，中列是外部证据强度（绿=可检验/独立重建，黄=反身检验自身宣传），右列是社区最锋利的追问</text>
-
-  <text x="46" y="100" class="t lbl">pstack 的赌注（源码锚定）</text>
-  <text x="396" y="100" class="t lbl">外部印证与强度</text>
-  <text x="742" y="100" class="t lbl">暴露的裂缝与代价</text>
-  <line x1="38" y1="108" x2="1042" y2="108" stroke="#cbd5e1"/>
-
-  <!-- Row 1 -->
-  <rect x="38" y="120" width="332" height="66" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
-  <text x="54" y="142" class="t bt" style="fill:#1d4ed8">① 由人显式选路，不让模型猜</text>
-  <text x="54" y="161" class="t bs">59/60 个 skill 禁止模型自动触发</text>
-  <text x="54" y="177" class="mono code">disable-model-invocation: true</text>
-  <line x1="370" y1="153" x2="394" y2="153" stroke="#94a3b8" stroke-width="1.5"/>
-  <rect x="396" y="124" width="320" height="58" rx="9" fill="#ecfdf5" stroke="#6ee7b7"/>
-  <text x="412" y="146" class="t bt" style="fill:#065f46">可复现对照实验（ThinhDA · 3 模型）</text>
-  <text x="412" y="166" class="t bs">无 router 互换描述仍全错；加 router 全对</text>
-  <line x1="716" y1="153" x2="740" y2="153" stroke="#94a3b8" stroke-width="1.5"/>
-  <rect x="742" y="124" width="300" height="58" rx="9" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="758" y="146" class="t bs" style="fill:#991b1b">• router 是开工前的固定上下文税</text>
-  <text x="758" y="166" class="t bs" style="fill:#991b1b">• 忘了敲 /poteto-mode = 静默裸奔</text>
-
-  <!-- Row 2 -->
-  <rect x="38" y="198" width="332" height="66" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
-  <text x="54" y="220" class="t bt" style="fill:#1d4ed8">② 顺序写死外化，禁止概括偷步</text>
-  <text x="54" y="239" class="t bs">步骤逐字进 todo；feature 维度留 n/a</text>
-  <text x="54" y="255" class="mono code">no skip-with-reason escape (0.15.51)</text>
-  <line x1="370" y1="231" x2="394" y2="231" stroke="#94a3b8" stroke-width="1.5"/>
-  <rect x="396" y="202" width="320" height="58" rx="9" fill="#ecfdf5" stroke="#6ee7b7"/>
-  <text x="412" y="224" class="t bt" style="fill:#065f46">独立重建（SDLC Skill Wiki）</text>
-  <text x="412" y="244" class="t bs">只读源码收敛到“步骤外化 + 按任务缩放”</text>
-  <line x1="716" y1="231" x2="740" y2="231" stroke="#94a3b8" stroke-width="1.5"/>
-  <rect x="742" y="202" width="300" height="58" rx="9" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="758" y="224" class="t bs" style="fill:#991b1b">• todo 仍是自述，无编译器核对一致性</text>
-  <text x="758" y="244" class="t bs" style="fill:#991b1b">• 小/可逆改动背整套流程像仪式</text>
-
-  <!-- Row 3 -->
-  <rect x="38" y="276" width="332" height="66" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
-  <text x="54" y="298" class="t bt" style="fill:#1d4ed8">③ 判断做成可点名词汇，引用付代价</text>
-  <text x="54" y="317" class="t bs">24 条 principle + 读过 leaf 才可引</text>
-  <text x="54" y="333" class="mono code">必须交代“改变了哪个具体决定”</text>
-  <line x1="370" y1="309" x2="394" y2="309" stroke="#94a3b8" stroke-width="1.5"/>
-  <rect x="396" y="280" width="320" height="58" rx="9" fill="#ecfdf5" stroke="#6ee7b7"/>
-  <text x="412" y="302" class="t bt" style="fill:#065f46">独立重建（SDLC Skill Wiki）</text>
-  <text x="412" y="322" class="t bs">“只引用本轮读过的”是词汇层不塌的前提</text>
-  <line x1="716" y1="309" x2="740" y2="309" stroke="#94a3b8" stroke-width="1.5"/>
-  <rect x="742" y="280" width="300" height="58" rx="9" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="758" y="302" class="t bs" style="fill:#991b1b">• 24 个词对新人是一面学习墙</text>
-  <text x="758" y="322" class="t bs" style="fill:#991b1b">• 存在事后贴标签（name-dropping）风险</text>
-
-  <!-- Row 4 -->
-  <rect x="38" y="354" width="332" height="66" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
-  <text x="54" y="376" class="t bt" style="fill:#1d4ed8">④ 生产与裁判隔离：作者不自发通行证</text>
-  <text x="54" y="395" class="t bs">非作者 verdict + 异厂商 judge / 轨迹审</text>
-  <text x="54" y="411" class="mono code">shipping · arena · show-me-your-work</text>
-  <line x1="370" y1="387" x2="394" y2="387" stroke="#94a3b8" stroke-width="1.5"/>
-  <rect x="396" y="358" width="320" height="58" rx="9" fill="#ecfdf5" stroke="#6ee7b7"/>
-  <text x="412" y="380" class="t bt" style="fill:#065f46">学术论文（EMNLP）+ 生产（Cognition）</text>
-  <text x="412" y="400" class="t bs">自评偏差可量化；单写者+干净审查者同构</text>
-  <line x1="716" y1="387" x2="740" y2="387" stroke="#94a3b8" stroke-width="1.5"/>
-  <rect x="742" y="358" width="300" height="58" rx="9" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="758" y="380" class="t bs" style="fill:#991b1b">• shipping 只要求非作者，不强制跨厂商</text>
-  <text x="758" y="400" class="t bs" style="fill:#991b1b">• 单模型运行时同家族仍共享盲点</text>
-
-  <!-- Row 5 -->
-  <rect x="38" y="432" width="332" height="66" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
-  <text x="54" y="454" class="t bt" style="fill:#1d4ed8">⑤ 能编码的编码，能删的散文消融删</text>
-  <text x="54" y="473" class="t bs">架构→类型→lint→测试；no-prose 盲测砍文</text>
-  <text x="54" y="489" class="mono code">correct · no-prose · encode-in-structure</text>
-  <line x1="370" y1="465" x2="394" y2="465" stroke="#94a3b8" stroke-width="1.5"/>
-  <rect x="396" y="436" width="320" height="58" rx="9" fill="#ecfdf5" stroke="#6ee7b7"/>
-  <text x="412" y="458" class="t bt" style="fill:#065f46">上游提交史（Desty 拆 90 commits）</text>
-  <text x="412" y="478" class="t bs">随模型升级删“怎么做”，硬约束一字未动</text>
-  <line x1="716" y1="465" x2="740" y2="465" stroke="#94a3b8" stroke-width="1.5"/>
-  <rect x="742" y="436" width="300" height="58" rx="9" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="758" y="458" class="t bs" style="fill:#991b1b">• 强依赖“模型只会变强不退化”</text>
-  <text x="758" y="478" class="t bs" style="fill:#991b1b">• 切弱模型时被删脚手架无自动兜底</text>
-
-  <!-- Row 6 -->
-  <rect x="38" y="510" width="332" height="66" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
-  <text x="54" y="532" class="t bt" style="fill:#1d4ed8">⑥ 说不出限在哪，数字就等于没量</text>
-  <text x="54" y="551" class="t bs">benchmark 七问首问：Why not double?</text>
-  <text x="54" y="567" class="mono code">principle-explain-the-number</text>
-  <line x1="370" y1="543" x2="394" y2="543" stroke="#94a3b8" stroke-width="1.5"/>
-  <rect x="396" y="514" width="320" height="58" rx="9" fill="#fffbeb" stroke="#fcd34d"/>
-  <text x="412" y="536" class="t bt" style="fill:#92400e">双向反身检验（同一规则审自身宣传）</text>
-  <text x="412" y="556" class="t bs">直接照出“月合 2,500 PR”的样本与口径限制</text>
-  <line x1="716" y1="543" x2="740" y2="543" stroke="#94a3b8" stroke-width="1.5"/>
-  <rect x="742" y="514" width="300" height="58" rx="9" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="758" y="536" class="t bs" style="fill:#991b1b">• 2,500 自报未审计且多维护性改动</text>
-  <text x="758" y="556" class="t bs" style="fill:#991b1b">• 实际是 post-merge 看 trunk，非不看代码</text>
 </svg>

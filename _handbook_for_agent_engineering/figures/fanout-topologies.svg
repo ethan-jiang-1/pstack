@@ -1,170 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="三种多 Agent Fan-out 拓扑对照：swarm、arena 与 interrogate">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 536" width="1080" height="536" role="img" aria-label="三种多 Agent Fan-out 拓扑对照">
   <defs>
-    <pattern id="bp25-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    <pattern id="h13-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
     </pattern>
-    <linearGradient id="bp25-dark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
-    </linearGradient>
-    <linearGradient id="bp25-top" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#2563eb"/>
-      <stop offset="55%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#334155"/>
-    </linearGradient>
-    <filter id="bp25-sh" x="-4%" y="-6%" width="108%" height="118%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
-    </filter>
-    <filter id="bp25-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
-      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
-    </filter>
-    <marker id="ft-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    <marker id="h13-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
+    </marker>
+    <marker id="h13-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="h13-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="h13-av" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="h13-ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="h13-aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#D97706"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
-      .sub { font-size: 12.5px; fill: #475569; }
-      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 11px; fill: #475569; }
-      .tag { font-size: 10.5px; font-weight: 700; }
-      .box { font-size: 11px; font-weight: 700; fill: #1e293b; }
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 23.5px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12.2px; font-weight: 500; }
+      .bt { font-size: 13.5px; font-weight: 800; }
+      .bs { font-size: 11px; font-weight: 500; }
+      .tag { font-size: 10.2px; font-weight: 800; }
+      .big { font-size: 36px; font-weight: 900; letter-spacing: -1px; }
     </style>
   </defs>
+  <rect width="1080" height="536" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="504" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="504" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="500" rx="4" fill="url(#h13-grid)"/>
+  <rect x="12" y="12" width="12" height="504" fill="#7C3AED"/>
+  <rect x="44" y="30" width="148" height="22" rx="3" fill="#0B0F19"/>
+  <text x="118.0" y="45" text-anchor="middle" class="t kicker" fill="#FFFFFF">3 TOPOLOGIES</text>
+  <rect x="200" y="30" width="10" height="22" rx="2" fill="#7C3AED"/>
+  <text x="44" y="80" class="t h" fill="#0B0F19">并发不是“开三个聊天室瞎聊”：三种拓扑各管一件事</text>
+  <text x="44" y="102" class="t sub" fill="#475569">swarm 拼覆盖，arena 拼最优解再嫁接，interrogate 只留跑出失败的并集</text>
+  <line x1="44" y1="114" x2="1040" y2="114" stroke="#0B0F19" stroke-width="2"/>
 
-  <rect width="1080" height="560" fill="#f1f5f9"/>
-  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp25-sh)"/>
-  <rect x="16" y="16" width="1048" height="528" rx="14" fill="url(#bp25-dots)"/>
-  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp25-top)"/>
+  
+  <g transform="translate(44, 144)">
+    <rect x="5" y="5" width="316" height="304" rx="5" fill="#0B0F19"/>
+  <rect x="0" y="0" width="316" height="304" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+    <rect x="0" y="0" width="316" height="48" fill="#2563EB"/>
+    <text x="16" y="23" class="m tag" fill="#FFFFFF" opacity="0.85">PARTITION</text>
+    <text x="16" y="41" class="t bt" fill="#FFFFFF" style="font-size:16px">swarm · 切切片</text>
+    <!-- Mini Visual Topology -->
+    <rect x="18" y="64" width="280" height="106" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-dasharray="4 3"/>
+    <rect x="34" y="82" width="70" height="32" rx="3" fill="#2563EB"/><text x="69" y="102" text-anchor="middle" class="m tag" fill="#FFFFFF">S1</text><rect x="123" y="82" width="70" height="32" rx="3" fill="#2563EB"/><text x="158" y="102" text-anchor="middle" class="m tag" fill="#FFFFFF">S2</text><rect x="212" y="82" width="70" height="32" rx="3" fill="#2563EB"/><text x="247" y="102" text-anchor="middle" class="m tag" fill="#FFFFFF">S3</text><path d="M 69 114 L 158 134 M 158 114 L 158 134 M 247 114 L 158 134" stroke="#0B0F19" stroke-width="2"/><rect x="86" y="136" width="144" height="24" rx="3" fill="#0B0F19"/><text x="158" y="152" text-anchor="middle" class="t tag" fill="#FFFFFF">汇总 1 份报告</text>
+    <text x="18" y="198" class="t tag" fill="#2563EB">输入契约：不同切片 / 竞速臂</text>
+    <text x="18" y="220" class="t tag" fill="#0B0F19">合并语义：全覆盖聚合（PASS/ISSUES）</text>
+    <text x="18" y="246" class="t bs" fill="#475569">每个 worker 管一块互不重叠的范围</text>
+    <text x="18" y="266" class="t bs" fill="#475569">缺口与掉队者必须明写</text>
+    <rect x="18" y="276" width="280" height="18" rx="2" fill="#0B0F19"/>
+    <text x="158" y="289" text-anchor="middle" class="t tag" style="font-size:9.5px" fill="#F59E0B">适合：全仓扫描 / 多包检查</text>
+  </g>
+  <g transform="translate(382, 144)">
+    <rect x="5" y="5" width="316" height="304" rx="5" fill="#0B0F19"/>
+  <rect x="0" y="0" width="316" height="304" rx="5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+    <rect x="0" y="0" width="316" height="48" fill="#7C3AED"/>
+    <text x="16" y="23" class="m tag" fill="#FFFFFF" opacity="0.85">COMPETE &amp; GRAFT</text>
+    <text x="16" y="41" class="t bt" fill="#FFFFFF" style="font-size:16px">arena · 打擂台</text>
+    <!-- Mini Visual Topology -->
+    <rect x="18" y="64" width="280" height="106" rx="4" fill="#F5F3FF" stroke="#7C3AED" stroke-dasharray="4 3"/>
+    <rect x="34" y="80" width="72" height="30" rx="3" fill="#7C3AED"/><text x="70" y="99" text-anchor="middle" class="m tag" fill="#FFFFFF">A 候选</text><rect x="122" y="80" width="72" height="30" rx="3" fill="#059669"/><text x="158" y="99" text-anchor="middle" class="m tag" fill="#FFFFFF">B 胜出</text><rect x="210" y="80" width="72" height="30" rx="3" fill="#7C3AED"/><text x="246" y="99" text-anchor="middle" class="m tag" fill="#FFFFFF">C 候选</text><path d="M 70 110 L 158 136 M 246 110 L 158 136" stroke="#D97706" stroke-width="2" stroke-dasharray="3 2"/><rect x="78" y="136" width="160" height="24" rx="3" fill="#0B0F19"/><text x="158" y="152" text-anchor="middle" class="t tag" fill="#10B981">选底座 + 嫁接败者绝招</text>
+    <text x="18" y="198" class="t tag" fill="#7C3AED">输入契约：同一个 brief 跑 N 份</text>
+    <text x="18" y="220" class="t tag" fill="#0B0F19">合并语义：异厂商判分 + 手工 graft</text>
+    <text x="18" y="246" class="t bs" fill="#475569">绝不简单平均或投票</text>
+    <text x="18" y="266" class="t bs" fill="#475569">发散过大说明 Phase A 没说清</text>
+    <rect x="18" y="276" width="280" height="18" rx="2" fill="#0B0F19"/>
+    <text x="158" y="289" text-anchor="middle" class="t tag" style="font-size:9.5px" fill="#F59E0B">适合：高价架构 / 算法 / 命名</text>
+  </g>
+  <g transform="translate(720, 144)">
+    <rect x="5" y="5" width="316" height="304" rx="5" fill="#0B0F19"/>
+  <rect x="0" y="0" width="316" height="304" rx="5" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.5"/>
+    <rect x="0" y="0" width="316" height="48" fill="#E11D48"/>
+    <text x="16" y="23" class="m tag" fill="#FFFFFF" opacity="0.85">FALSIFY ONLY</text>
+    <text x="16" y="41" class="t bt" fill="#FFFFFF" style="font-size:16px">interrogate · 实跑证伪</text>
+    <!-- Mini Visual Topology -->
+    <rect x="18" y="64" width="280" height="106" rx="4" fill="#FFF1F2" stroke="#E11D48" stroke-dasharray="4 3"/>
+    <rect x="34" y="80" width="72" height="30" rx="3" fill="#E11D48"/><text x="70" y="99" text-anchor="middle" class="m tag" fill="#FFFFFF">对手 1</text><rect x="122" y="80" width="72" height="30" rx="3" fill="#E11D48"/><text x="158" y="99" text-anchor="middle" class="m tag" fill="#FFFFFF">对手 2</text><rect x="210" y="80" width="72" height="30" rx="3" fill="#E11D48"/><text x="246" y="99" text-anchor="middle" class="m tag" fill="#FFFFFF">对手 3</text><path d="M 70 110 L 158 134 M 158 110 L 158 134 M 246 110 L 158 134" stroke="#E11D48" stroke-width="2"/><rect x="66" y="136" width="184" height="24" rx="3" fill="#0B0F19"/><text x="158" y="152" text-anchor="middle" class="t tag" fill="#FDA4AF">重跑验真 → Findings/Dropped</text>
+    <text x="18" y="198" class="t tag" fill="#E11D48">输入契约：同一份 diff + 意图</text>
+    <text x="18" y="220" class="t tag" fill="#0B0F19">合并语义：并集保留所有跑出来的 bug</text>
+    <text x="18" y="246" class="t bs" fill="#475569">没跑出失败命令的吐槽全丢</text>
+    <text x="18" y="266" class="t bs" fill="#475569">公开 Dropped 列表防误杀</text>
+    <rect x="18" y="276" width="280" height="18" rx="2" fill="#0B0F19"/>
+    <text x="158" y="289" text-anchor="middle" class="t tag" style="font-size:9.5px" fill="#F59E0B">适合：高危 PR 评审 / 排雷</text>
+  </g>
 
-  <text x="42" y="52" class="t h">同一种 Fan-out 原语，三种截然不同的并发拓扑（差异全在隔离与合并规则）</text>
-  <text x="42" y="74" class="t sub">不要把“多开几个 Agent”混为一谈：分片覆盖（swarm）、设计竞标（arena）与证伪对抗（interrogate）各自有硬契约</text>
+  <rect x="48" y="472" width="992" height="42" rx="4" fill="#0B0F19"/>
+  <rect x="44" y="468" width="992" height="42" rx="4" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <g transform="translate(68,489)"><circle r="9" fill="#0B0F19" stroke="#10B981" stroke-width="1.5"/><path d="M -3.8 0.4 L -0.9 3.1 L 4.0 -2.7" fill="none" stroke="#10B981" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="88" y="494" class="t bt" fill="#FFFFFF">千万别混用：拿 /arena 做覆盖是浪费，让 /swarm 抢同一份文件会互相踩死，拿 /interrogate 审空计划只能听嘴炮。</text>
 
-  <!-- Column 1: SWARM -->
-  <rect x="38" y="96" width="320" height="368" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
-  <rect x="38" y="96" width="320" height="44" rx="12" fill="#eff6ff"/>
-  <rect x="38" y="128" width="320" height="12" fill="#eff6ff"/>
-  <text x="56" y="117" class="t bt" style="fill:#1d4ed8">1. swarm · 分片覆盖 / 竞速</text>
-  <text x="56" y="133" class="t bs">目标：广度扫描、多包验证、N 路竞速</text>
-
-  <rect x="128" y="156" width="140" height="32" rx="7" fill="#1d4ed8"/>
-  <text x="198" y="176" text-anchor="middle" class="t tag" style="fill:#ffffff">Frame（切片或竞速规则）</text>
-
-  <line x1="164" y1="188" x2="96" y2="216" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
-  <line x1="198" y1="188" x2="198" y2="216" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
-  <line x1="232" y1="188" x2="300" y2="216" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
-
-  <rect x="54" y="220" width="84" height="50" rx="6" fill="#f8fafc" stroke="#93c5fd"/>
-  <text x="96" y="241" text-anchor="middle" class="t box">Slice 1</text>
-  <text x="96" y="258" text-anchor="middle" class="t bs">独立写目录</text>
-
-  <rect x="156" y="220" width="84" height="50" rx="6" fill="#f8fafc" stroke="#93c5fd"/>
-  <text x="198" y="241" text-anchor="middle" class="t box">Slice 2</text>
-  <text x="198" y="258" text-anchor="middle" class="t bs">记精确 SHA</text>
-
-  <rect x="258" y="220" width="84" height="50" rx="6" fill="#f8fafc" stroke="#93c5fd"/>
-  <text x="300" y="241" text-anchor="middle" class="t box">Slice 3</text>
-  <text x="300" y="258" text-anchor="middle" class="t bs">PASS/ISSUES</text>
-
-  <line x1="96" y1="270" x2="164" y2="302" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
-  <line x1="198" y1="270" x2="198" y2="302" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
-  <line x1="300" y1="270" x2="232" y2="302" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
-
-  <rect x="56" y="306" width="284" height="62" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <text x="70" y="326" class="t box">合并规则：校验收据 → 汇总 / 预设胜出法</text>
-  <text x="70" y="344" class="t bs">• 未回报 SHA/方法直接丢弃并重派一次</text>
-  <text x="70" y="360" class="t bs">• 缺口记为 gap，绝不当作 PASS</text>
-
-  <rect x="56" y="382" width="284" height="68" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="70" y="402" class="t tag" style="fill:#1d4ed8">模型与产出</text>
-  <text x="70" y="420" class="t bs">模型：swarm workers（默认 Opus high-fast）</text>
-  <text x="70" y="437" class="t bs">产出：一张汇总表 + 问题单行 + 缺口清单</text>
-
-  <!-- Column 2: ARENA -->
-  <rect x="380" y="96" width="320" height="368" rx="12" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.4"/>
-  <rect x="380" y="96" width="320" height="44" rx="12" fill="#f5f3ff"/>
-  <rect x="380" y="128" width="320" height="12" fill="#f5f3ff"/>
-  <text x="398" y="117" class="t bt" style="fill:#6d28d9">2. arena · 同题竞标 + 择优移植</text>
-  <text x="398" y="133" class="t bs">目标：防止一次尝试锁死错误架构/API 形状</text>
-
-  <rect x="454" y="156" width="172" height="32" rx="7" fill="#6d28d9"/>
-  <text x="540" y="176" text-anchor="middle" class="t tag" style="fill:#ffffff">同一 Brief（隐藏评分 Rubric）</text>
-
-  <line x1="506" y1="188" x2="438" y2="216" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
-  <line x1="540" y1="188" x2="540" y2="216" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
-  <line x1="574" y1="188" x2="642" y2="216" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
-
-  <rect x="396" y="220" width="84" height="50" rx="6" fill="#faf5ff" stroke="#c4b5fd"/>
-  <text x="438" y="241" text-anchor="middle" class="t box">Fable 5.2</text>
-  <text x="438" y="258" text-anchor="middle" class="t bs">候选 1</text>
-
-  <rect x="498" y="220" width="84" height="50" rx="6" fill="#faf5ff" stroke="#c4b5fd"/>
-  <text x="540" y="241" text-anchor="middle" class="t box">Opus 5.5</text>
-  <text x="540" y="258" text-anchor="middle" class="t bs">候选 2</text>
-
-  <rect x="600" y="220" width="84" height="50" rx="6" fill="#faf5ff" stroke="#c4b5fd"/>
-  <text x="642" y="241" text-anchor="middle" class="t box">Gemini 4</text>
-  <text x="642" y="258" text-anchor="middle" class="t bs">候选 3</text>
-
-  <line x1="438" y1="270" x2="506" y2="302" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
-  <line x1="540" y1="270" x2="540" y2="302" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
-  <line x1="642" y1="270" x2="574" y2="302" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
-
-  <rect x="398" y="306" width="284" height="62" rx="8" fill="#ede9fe" stroke="#a78bfa"/>
-  <text x="412" y="326" class="t box" style="fill:#5b21b6">合并规则：异厂商盲评 → 选底座 → 手工 Graft</text>
-  <text x="412" y="344" class="t bs">• 协调者通读全量，选最易维护的一份做底座</text>
-  <text x="412" y="360" class="t bs">• 手工吸纳落选者 1–2 个亮点（禁机械拼接）</text>
-
-  <rect x="398" y="382" width="284" height="68" rx="8" fill="#f5f3ff" stroke="#ddd6fe"/>
-  <text x="412" y="402" class="t tag" style="fill:#6d28d9">收敛信号与代价</text>
-  <text x="412" y="420" class="t bs">• 全员收敛 → 强共识；严重发散 → Brief 没写清</text>
-  <text x="412" y="437" class="t bs">• 贵：只留给公共 API / 数据结构等难改决策</text>
-
-  <!-- Column 3: INTERROGATE -->
-  <rect x="722" y="96" width="320" height="368" rx="12" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
-  <rect x="722" y="96" width="320" height="44" rx="12" fill="#fef2f2"/>
-  <rect x="722" y="128" width="320" height="12" fill="#fef2f2"/>
-  <text x="740" y="117" class="t bt" style="fill:#991b1b">3. interrogate · 证伪式对抗评审</text>
-  <text x="740" y="133" class="t bs">目标：用真实运行打破 diff，消灭嘴炮评审</text>
-
-  <rect x="752" y="156" width="260" height="32" rx="7" fill="#b91c1c"/>
-  <text x="882" y="176" text-anchor="middle" class="t tag" style="fill:#ffffff">Diff + 复述意图（in-your-own-words）</text>
-
-  <line x1="848" y1="188" x2="780" y2="216" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
-  <line x1="882" y1="188" x2="882" y2="216" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
-  <line x1="916" y1="188" x2="984" y2="216" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
-
-  <rect x="738" y="220" width="84" height="50" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="780" y="241" text-anchor="middle" class="t box">对手 1</text>
-  <text x="780" y="258" text-anchor="middle" class="t bs">独立 worktree</text>
-
-  <rect x="840" y="220" width="84" height="50" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="882" y="241" text-anchor="middle" class="t box">对手 2</text>
-  <text x="882" y="258" text-anchor="middle" class="t bs">跑复现脚本</text>
-
-  <rect x="942" y="220" width="84" height="50" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="984" y="241" text-anchor="middle" class="t box">对手 3</text>
-  <text x="984" y="258" text-anchor="middle" class="t bs">异模型家族</text>
-
-  <line x1="780" y1="270" x2="848" y2="302" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
-  <line x1="882" y1="270" x2="882" y2="302" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
-  <line x1="984" y1="270" x2="916" y2="302" stroke="#475569" stroke-width="1.4" marker-end="url(#ft-d)"/>
-
-  <rect x="740" y="306" width="284" height="62" rx="8" fill="#fee2e2" stroke="#f87171"/>
-  <text x="754" y="326" class="t box" style="fill:#991b1b">合并规则：重跑验真 → 求并集（不投票淘汰）</text>
-  <text x="754" y="344" class="t bs">• 跳过评判与择一：保留所有被运行证实的缺陷</text>
-  <text x="754" y="360" class="t bs">• 风格/命名/未运行推测全部丢进 Dropped</text>
-
-  <rect x="740" y="382" width="284" height="68" rx="8" fill="#fff1f2" stroke="#fecdd3"/>
-  <text x="754" y="402" class="t tag" style="fill:#991b1b">硬边界（只报告，不改代码）</text>
-  <text x="754" y="420" class="t bs">• 强制输出 Intent / Findings / Dropped 三节</text>
-  <text x="754" y="437" class="t bs">• 暴露 Dropped 计数与理由，人可推翻裁决</text>
-
-  <!-- Bottom note -->
-  <rect x="38" y="480" width="1004" height="46" rx="9" fill="url(#bp25-dark)" filter="url(#bp25-sh-dark)"/>
-  <text x="58" y="500" class="t" style="font-size:12px;font-weight:700;fill:#f8fafc">多 Agent 编排的第一性原理：</text>
-  <text x="234" y="500" class="t" style="font-size:11.5px;fill:#cbd5e1">并发写同一份状态一定出灾难。pstack 用独立 worktree / 独立目录消除共享写入，再按任务目标决定是“汇总”、“移植”还是“并集证伪”。</text>
-  <g transform="translate(64.0,513.0)"><circle r="6.2" fill="#d1fae5" stroke="#059669" stroke-width="1"/><path d="M -2.7 0.2 L -0.7 2.2 L 2.9 -2.0" fill="none" stroke="#047857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="75.5" y="517" class="t" style="font-size:11px;fill:#6ee7b7">任何多 Agent 框架都可直接复用这三种合并语义，避免沦为“多个模型一起瞎聊投票”。</text>
 </svg>

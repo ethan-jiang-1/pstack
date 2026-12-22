@@ -4,6 +4,8 @@
 
 ![形状先于代码](../figures/03-shape.svg)
 
+> **读图判断：** 非法状态在类型上写不出来，后面就不用在五个文件里打地鼠写 `if`。
+
 ## 背后的判断
 
 Agent 写代码时有一个极强的默认惯性：拿到需求立刻打开最近的一个文件，顺手加几个 `if` 和兼容分支让编译先过。短期最快，但每多一轮迭代就会长出散落多处的防御性补丁。
@@ -33,6 +35,8 @@ pstack 对抗这种熵增的手段不是“先写 20 页 RFC”，而是把设�
 
 ![跨边界设计选型漏斗](../figures/04-design.svg)
 
+> **读图判断：** 别靠审美争方案——拿底栏三条冷酷标准（单一 owner、单一路径、最小调用心智）直接砍掉双头持有状态。
+
 ### `architect`：跨边界改动，画两个形状择一
 
 `architect` 是短协议（当前源码没有旧版 Phase A–E 仪式），只做三步：追一遍触及的系统 → 画出两个真正不同的接口/所有权形状 → 按三条可核查标准择一，**不写实现代码**：
@@ -56,12 +60,14 @@ pstack 对抗这种熵增的手段不是“先写 20 页 RFC”，而是把设�
 
 ![三种多 Agent Fan-out 拓扑对照](../figures/fanout-topologies.svg)
 
+> **读图判断：** 三种拓扑真正的差别在底部“合并语义”：`swarm` 汇总覆盖，`arena` 选底座再嫁接，`interrogate` 只留跑出失败的并集。
+
 | 维度 | `swarm`（分片覆盖 / 竞速） | `arena`（设计竞标 + 择优移植） | `interrogate`（证伪式对抗评审） |
 |---|---|---|---|
 | **派什么** | 互斥分片，或同 brief 竞速 | N 个异模型跑同一 brief（隐藏 rubric） | N 个异模型在独立 worktree 攻破同一 diff |
 | **硬隔离** | 各自独立可写输出 + 强制记录 SHA/方法 | 独立 git worktree 或 `/tmp/arena-*` | 独立 worktree（含拷贝的未提交改动） |
 | **裁判机制** | 协调者校验收据（缺 SHA 丢弃重派，缺口记 gap） | 强制**异厂商只读 judge**按 rubric 打分 + 协调者通读全量 | 跳过投票与择一：主流程**逐条重跑命令验真** |
-| **合并规则** | 汇总覆盖表，或按预设规则（`first pass`/`rank all`/`best-of`）选胜者 | 选最易维护的一份做底座，**手工移植**落选者 1–2 个亮点（`Graft`） | **求并集**：保留所有被运行证实的缺陷，未运行意见全进 `Dropped` |
+| **合并规则** | 汇总覆盖表，或按预设规则（`first pass`/`rank all`/`best-of`）选胜者 | 选最易维护的一份做底座，**手工移植**落选者 1–2 个亮点（`Graft`） | **求并集**：保留主流程重跑证实且打破意图的缺陷，未过验真的提交项进 `Dropped`（对手侧已预先排除未运行意见） |
 | **反常信号** | 两次漏报 SHA → 记 gap，绝不算 PASS | 全员收敛 = 强共识；剧烈发散 = Phase A 没写清，重框不折中 | `no verified findings` 合法；`Dropped` 必须暴露给人推翻 |
 
 源码：[`skills/swarm/SKILL.md`](../../skills/swarm/SKILL.md)、[`skills/arena/SKILL.md`](../../skills/arena/SKILL.md)、[`skills/interrogate/SKILL.md`](../../skills/interrogate/SKILL.md)。
@@ -69,6 +75,8 @@ pstack 对抗这种熵增的手段不是“先写 20 页 RFC”，而是把设�
 ## 2.4 切片与计划：消除共享写入先于加锁
 
 ![切片与并发安全闸门](../figures/05-slice.svg)
+
+> **读图判断：** 撞树并行比串行慢十倍——先在物理上切开 worktree，再过右边四道零跳过检查点。
 
 在 `feature` 委派之前，必须先过四个 throughput checkpoint，不适用项保留写 `n/a: <reason>`，绝不直接删掉：
 

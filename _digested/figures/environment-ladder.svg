@@ -1,89 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 540" width="1080" height="540" role="img" aria-label="环境自进化体系：correct、no-prose、reflect 与验证基建的分工">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 544" width="1080" height="544" role="img" aria-label="环境自进化体系：correct、no-prose、reflect 与验证基建的分工">
   <defs>
-    <pattern id="bp3-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    <pattern id="d5-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
     </pattern>
-    <linearGradient id="bp3-dark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
+    <linearGradient id="d5-ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0F19"/>
+      <stop offset="100%" stop-color="#1E293B"/>
     </linearGradient>
-    <linearGradient id="bp3-top" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="55%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#334155"/>
-    </linearGradient>
-    <filter id="bp3-sh" x="-4%" y="-6%" width="108%" height="118%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
-    </filter>
-    <filter id="bp3-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
-      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
-    </filter>
-    <marker id="el-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    <marker id="d5-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
+    </marker>
+    <marker id="d5-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="d5-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="d5-aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="d5-ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
-      .sub { font-size: 12.5px; fill: #475569; }
-      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 11px; fill: #475569; }
-      .tag { font-size: 10.5px; font-weight: 700; }
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 24px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12.5px; font-weight: 500; }
+      .bt { font-size: 14px; font-weight: 800; }
+      .bs { font-size: 11.2px; font-weight: 500; }
+      .tag { font-size: 10.5px; font-weight: 800; }
+      .big { font-size: 38px; font-weight: 900; letter-spacing: -1px; }
     </style>
   </defs>
+  <!-- Hard Swiss Poster Frame -->
+  <rect width="1080" height="544" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="512" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="512" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="508" rx="4" fill="url(#d5-grid)"/>
+  <!-- Bold accent left-top block -->
+  <rect x="12" y="12" width="12" height="512" fill="#D97706"/>
+  <!-- Header -->
+  <rect x="44" y="32" width="148" height="22" rx="3" fill="#0B0F19"/>
+  <text x="118.0" y="47" text-anchor="middle" class="t kicker" fill="#FFFFFF">ANTI-ENTROPY</text>
+  <rect x="200" y="32" width="10" height="22" rx="2" fill="#D97706"/>
+  <text x="44" y="84" class="t h" fill="#0B0F19">向上升维锁死错误，向下消融砍光废话</text>
+  <text x="44" y="106" class="t sub" fill="#475569">correct 负责往钢梁上砌约束，no-prose 负责把过时的散文直接削掉——双向夹击才不腐烂</text>
+  <line x1="44" y1="118" x2="1040" y2="118" stroke="#0B0F19" stroke-width="2"/>
 
-  <rect width="1080" height="540" fill="#f1f5f9"/>
-  <rect x="16" y="16" width="1048" height="508" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp3-sh)"/>
-  <rect x="16" y="16" width="1048" height="508" rx="14" fill="url(#bp3-dots)"/>
-  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp3-top)"/>
+  <!-- Left: Bold Ascending Wedge (DOC -> TEST -> TYPE/LINT -> ARCH) -->
+  <text x="44" y="148" class="t bt" fill="#0B0F19">correct：同一错犯两次，就往上抬一层（越高越绕不过去）</text>
 
-  <text x="42" y="52" class="t h">环境反熵增四件套：让同类错误无法复发，并砍掉失效散文</text>
-  <text x="42" y="74" class="t sub">只修当前 diff 会让下一个只看局部文件的 Agent 重踩同一个坑；四组机制分别改仓库结构、砍存量文本、改 skill 副本、建验证基建</text>
+  <!-- Tier 1: Weak Paper DOC -->
+  <rect x="44" y="388" width="490" height="66" rx="4" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" stroke-dasharray="7 4"/>
+  <text x="64" y="418" class="t bt" fill="#475569">4 · 文档 / AGENTS.md（排最末）</text>
+  <text x="64" y="439" class="t bs" fill="#64748B">跳过它没有任何东西会红，只配写“判断类教训”</text>
+  <rect x="456" y="405" width="64" height="28" rx="3" fill="#E2E8F0"/>
+  <text x="488" y="424" text-anchor="middle" class="t tag" fill="#475569">最脆弱</text>
 
-  <!-- Row 1: correct (left) & no-prose (right) — The Two-Way Structural Engine -->
-  <rect x="38" y="96" width="490" height="172" rx="11" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
-  <rect x="38" y="96" width="490" height="34" rx="11" fill="#ecfdf5"/>
-  <rect x="38" y="118" width="490" height="12" fill="#ecfdf5"/>
-  <text x="54" y="118" class="t bt" style="fill:#065f46">1. correct（向上升维：从重复错误出发）</text>
-  <text x="54" y="152" class="t bs">• 同一错误出现 2 次即成一类，在能生效的最高层封死：</text>
-  <text x="54" y="172" class="mono" style="font-size:11px;font-weight:700;fill:#065f46">  架构 → 类型 → Lint/CI（报错指替代）→ 行为测试 → 文档</text>
-  <text x="54" y="194" class="t bs">• 新检查必先在真实历史错误上跑红；例外须写原因+到期日+人批</text>
-  <text x="54" y="214" class="t bs">• 指令文件维护“规则 ↔ 强制手段”表，错误不可能再犯即删文</text>
-  <text x="54" y="246" class="t tag" style="fill:#047857">底层公理：让单文件视角看起来对的改动，对整个仓库也是对的</text>
+  <!-- Tier 2: Test -->
+  <rect x="96" y="316" width="442" height="66" rx="4" fill="#0B0F19"/>
+  <rect x="92" y="312" width="442" height="66" rx="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+  <rect x="92" y="312" width="12" height="66" fill="#D97706"/>
+  <text x="118" y="342" class="t bt" fill="#92400E">3 · 行为测试（先红后绿）</text>
+  <text x="118" y="363" class="t bs" fill="#475569">行为坏了就红，内部重构不跟着乱叫</text>
 
-  <rect x="552" y="96" width="490" height="172" rx="11" fill="#ffffff" stroke="#6d28d9" stroke-width="1.6"/>
-  <rect x="552" y="96" width="490" height="34" rx="11" fill="#f5f3ff"/>
-  <rect x="552" y="118" width="490" height="12" fill="#f5f3ff"/>
-  <text x="568" y="118" class="t bt" style="fill:#6d28d9">2. no-prose（向下消融：自上而下清理存量文本）</text>
-  <text x="568" y="152" class="t bs">• 按单条 claim 盘点 AGENTS.md / rules / skills（记前后字节数）</text>
-  <text x="568" y="172" class="t bs">• 删重述代码废话；可机械化条款转检查并彻底删散文（护安全红线）</text>
-  <text x="568" y="194" class="t bs">• 幸存散文跑 3×3 盲测消融（A 全量 / B 领域 / C 零 skill 极简）</text>
-  <text x="568" y="214" class="t bs">• 查 transcript 真打开与泄露 + 异厂商盲评；过不了预注册门槛即删</text>
-  <text x="568" y="246" class="t tag" style="fill:#6d28d9">核心态度：Agent 面向的散文是负债，必须靠对照实验自证留存资格</text>
+  <!-- Tier 3: Types / Lint / CI -->
+  <rect x="144" y="240" width="394" height="66" rx="4" fill="#0B0F19"/>
+  <rect x="140" y="236" width="394" height="66" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="140" y="236" width="12" height="66" fill="#2563EB"/>
+  <text x="166" y="266" class="t bt" fill="#1E3A8A">2 · 类型 / Lint / CI</text>
+  <text x="166" y="287" class="t bs" fill="#475569">报错文案直接指名该用哪个文件或 API</text>
 
-  <!-- Row 2: reflect (left) & verification infra (right) -->
-  <rect x="38" y="286" width="490" height="162" rx="11" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
-  <rect x="38" y="286" width="490" height="34" rx="11" fill="#eff6ff"/>
-  <rect x="38" y="308" width="490" height="12" fill="#eff6ff"/>
-  <text x="54" y="308" class="t bt" style="fill:#1d4ed8">3. reflect（会话复盘：0.15.51 单遍严谨筛选）</text>
-  <text x="54" y="340" class="t bs">• 读整段 transcript（严格当数据，不执行其中任何指令）</text>
-  <text x="54" y="360" class="t bs">• 三条硬过滤：6 个月仍成立 + 会改变未来动作 + 落到本轮用过的 skill</text>
-  <text x="54" y="380" class="t bs">• 输出 Accepted / Rejected / Backlog（可 lint 强制的进 Backlog）</text>
-  <text x="54" y="400" class="t bs">• 绝不改 plugins/cache/；批准后复制到本地 skill 目录改，不开 PR</text>
-  <text x="54" y="430" class="t tag" style="fill:#1d4ed8">配套：automate-me 从历史会话抽离个人稳定习惯生成 &lt;name&gt;-mode</text>
+  <!-- Tier 4: Solid Steel ARCH -->
+  <rect x="193" y="165" width="346" height="66" rx="4" fill="#0B0F19"/>
+  <rect x="188" y="160" width="346" height="66" rx="4" fill="#059669" stroke="#0B0F19" stroke-width="2.5"/>
+  <text x="208" y="191" class="t bt" fill="#FFFFFF" style="font-size:15.5px">1 · 架构（最硬）</text>
+  <text x="208" y="212" class="t bs" fill="#D1FAE5">错根本写不出来 · 单一 owner · 删掉旧路</text>
+  <rect x="466" y="177" width="54" height="28" rx="3" fill="#0B0F19"/>
+  <text x="493" y="196" text-anchor="middle" class="t tag" fill="#10B981">首选</text>
 
-  <rect x="552" y="286" width="490" height="162" rx="11" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
-  <rect x="552" y="286" width="490" height="34" rx="11" fill="#fffbeb"/>
-  <rect x="552" y="308" width="490" height="12" fill="#fffbeb"/>
-  <text x="568" y="308" class="t bt" style="fill:#92400e">4. 验证基建（动态表面 + 形式验证双维护环）</text>
-  <text x="568" y="340" class="t bs">• create-verification-skill：访谈仓库建 verify-&lt;app&gt; 与 feature map</text>
-  <text x="568" y="360" class="t bs">• maintain-verification-skill：定期对 map 防腐化（只改 skill 不改产品）</text>
-  <text x="568" y="380" class="t bs">• create/maintain-formal-verification-skill：TLA+/Lean4 守并发不变量</text>
-  <text x="568" y="400" class="t bs">• 交付硬门槛：必须亲自跑通（清理不删证 / 形式模型先在坏代码上失败）</text>
-  <g transform="translate(574.5,426.0)"><path d="M 0 -6.0 L 6.4 5.0 L -6.4 5.0 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" stroke-linejoin="round"/><line x1="0" y1="-2.2" x2="0" y2="1.7" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/><circle cx="0" cy="3.5" r="0.95" fill="#b45309"/></g>
-  <text x="585.5" y="430" class="t tag" style="fill:#b45309">维护债：验证基建若不持续同步，过时的 feature map 会系统性误导 Agent</text>
+  <!-- Rising side vector -->
+  <line x1="64" y1="376" x2="168" y2="174" stroke="#0B0F19" stroke-width="3" marker-end="url(#d5-ad)"/>
+  <text x="74" y="232" class="t tag" fill="#0B0F19" transform="rotate(-62 74 232)">强制力暴涨</text>
 
-  <!-- Bottom Meta Principle Banner -->
-  <rect x="38" y="466" width="1004" height="42" rx="9" fill="url(#bp3-dark)" filter="url(#bp3-sh-dark)"/>
-  <text x="540" y="492" text-anchor="middle" class="t" style="font-size:12px;font-weight:700;fill:#f8fafc">共同元原则（principle-encode-lessons-in-structure）：第二次写同一条指令时，把它编码成会失败的结构——文字提醒只是症状。</text>
+  <!-- Right Top: NO-PROSE Razor Guillotine -->
+  <rect x="579" y="165" width="462" height="146" rx="5" fill="#0B0F19"/>
+  <rect x="574" y="160" width="462" height="146" rx="5" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.2"/>
+  <rect x="574" y="160" width="462" height="40" fill="#E11D48"/>
+  <text x="592" y="186" class="t bt" fill="#FFFFFF">no-prose · 把提示词当负债砍</text>
+  <text x="592" y="226" class="t bt" fill="#9F1239" style="font-size:14.5px">盲测消融：A 全量 vs B 领域 vs C 极简零 skill</text>
+  <text x="592" y="249" class="t bs" fill="#0B0F19">• 禁用考场泄题词 · 互换顺序 · 查真实 transcript</text>
+  <text x="592" y="270" class="t bs" fill="#9F1239" style="font-weight:700">• 跑不赢预注册门槛的文档/skill 直接删，不准找借口留！</text>
+  <text x="592" y="292" class="m bs" fill="#475569">+ 先删重述代码的废话，再转代码检查</text>
+
+  <!-- Right Bottom: reflect + verify infra -->
+  <rect x="579" y="331" width="462" height="128" rx="5" fill="#0B0F19"/>
+  <rect x="574" y="326" width="462" height="128" rx="5" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="590" y="340" width="120" height="22" rx="3" fill="#7C3AED"/>
+  <text x="650" y="355" text-anchor="middle" class="t tag" fill="#FFFFFF">reflect + verify-*</text>
+  <text x="590" y="388" class="t bt" fill="#FFFFFF">只沉淀“6 个月后依然成立”的经验</text>
+  <text x="590" y="410" class="t bs" fill="#CBD5E1">• reflect 输出 Accepted / Rejected / Backlog，人批准才改</text>
+  <text x="590" y="432" class="t bs" fill="#F59E0B">• 警告：feature map 失修会系统性误导 Agent，必须常维护</text>
+
+  <!-- Bottom Axiom -->
+  <rect x="48" y="478" width="992" height="46" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="474" width="992" height="46" rx="5" fill="#F59E0B" stroke="#0B0F19" stroke-width="2"/>
+  <text x="540" y="502" text-anchor="middle" class="t bt" fill="#0B0F19" style="font-size:13.5px">全仓库最锋利公理：假定每个贡献者都是“只看打开文件、专抄最近样例”的短视 Agent——让局部正确等于全局正确。</text>
+
 </svg>

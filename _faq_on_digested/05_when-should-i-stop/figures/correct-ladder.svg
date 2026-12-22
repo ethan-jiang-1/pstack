@@ -1,148 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 512" width="960" height="512" role="img" aria-label="修复重复错误的层级阶梯">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" width="960" height="504" role="img" aria-label="修复重复错误的层级阶梯">
   <defs>
-    <pattern id="f5a-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="1" fill="#cbd5e1" opacity="0.48"/>
+    <pattern id="q5a-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
     </pattern>
-    <linearGradient id="f5a-dark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
-    </linearGradient>
-    <linearGradient id="f5a-hero" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="100%" stop-color="#0f172a"/>
-    </linearGradient>
-    <linearGradient id="f5a-soft-blue" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#eff6ff"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="f5a-soft-green" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ecfdf5"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="f5a-soft-violet" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f5f3ff"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="f5a-soft-amber" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fffbeb"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="f5a-soft-red" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fef2f2"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <filter id="f5a-sh-sm" x="-6%" y="-8%" width="112%" height="124%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.06"/>
-    </filter>
-    <filter id="f5a-sh-md" x="-8%" y="-10%" width="116%" height="130%">
-      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.10"/>
-    </filter>
-    <marker id="f5a-arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    <marker id="q5a-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
     </marker>
-    <marker id="f5a-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    <marker id="q5a-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
     </marker>
-    <marker id="f5a-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    <marker id="q5a-ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
     </marker>
-    <marker id="f5a-arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed"/>
+    <marker id="q5a-av" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7C3AED"/>
     </marker>
-    <marker id="f5a-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/>
+    <marker id="q5a-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
     </marker>
     <style>
       .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
       .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-      .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; }
-      .h { font-size: 22px; font-weight: 750; fill: #0f172a; }
-      .sub { font-size: 12.5px; fill: #475569; }
-      .ct { font-size: 14.5px; font-weight: 700; }
-      .cb { font-size: 12px; }
-      .cs { font-size: 11px; }
-      .code { font-size: 11px; }
-      .pill { font-size: 10.5px; font-weight: 700; }
+      .kicker { font-size: 10px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 22.5px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12px; font-weight: 500; }
+      .bt { font-size: 14px; font-weight: 800; }
+      .bs { font-size: 11px; font-weight: 500; }
+      .tag { font-size: 10px; font-weight: 800; }
+      .big { font-size: 36px; font-weight: 900; letter-spacing: -1px; }
     </style>
   </defs>
-  <rect width="960" height="512" fill="#f1f5f9"/>
-  <rect x="14" y="14" width="932" height="484" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <rect x="14" y="14" width="932" height="484" rx="16" fill="url(#f5a-dots)"/>
-  <!-- Top accent bar -->
-  <rect x="14" y="14" width="932" height="5" rx="2.5" fill="url(#f5a-hero)"/>
-  <!-- Header -->
-  <rect x="42" y="34" width="139" height="22" rx="11" fill="#ecfdf5" stroke="#059669" stroke-opacity="0.28"/>
-  <text x="111.5" y="49" text-anchor="middle" class="t eyebrow" fill="#059669">复利 · 约束升维</text>
-  <text x="42" y="84" class="t h">在能生效的最高层修</text>
-  <text x="42" y="106" class="t sub">同一个错出现两次，就不是判断失误，而是仓库结构留了让人抄错的缝</text>
+  <rect width="960" height="504" fill="#E2E8F0"/>
+  <rect x="16" y="16" width="932" height="476" rx="5" fill="#0B0F19"/>
+  <rect x="10" y="10" width="932" height="476" rx="5" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="12" y="12" width="928" height="472" rx="3" fill="url(#q5a-grid)"/>
+  <rect x="10" y="10" width="11" height="476" fill="#059669"/>
+  <rect x="40" y="28" width="166" height="21" rx="3" fill="#0B0F19"/>
+  <text x="123.0" y="42" text-anchor="middle" class="t kicker" fill="#FFFFFF">CORRECT LADDER</text>
+  <rect x="213" y="28" width="9" height="21" rx="2" fill="#059669"/>
+  <text x="40" y="78" class="t h" fill="#0B0F19">提醒一次靠嘴，犯第二次直接改环境</text>
+  <text x="40" y="99" class="t sub" fill="#475569">把教训往钢梁上砌：架构最硬绕不过去，文档排最末最脆弱</text>
+  <line x1="40" y1="112" x2="924" y2="112" stroke="#0B0F19" stroke-width="2"/>
 
-  <!-- Left: Ascending Pyramid / Ladder -->
-  <line x1="72" y1="406" x2="72" y2="150" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#f5a-arr-violet)"/>
-  <text x="54" y="278" text-anchor="middle" class="t pill" fill="#6d28d9" transform="rotate(-90 54 278)">越往上越绕不过去</text>
+  <line x1="68" y1="398" x2="68" y2="148" stroke="#0B0F19" stroke-width="3" marker-end="url(#q5a-ad)"/>
+  <text x="52" y="274" text-anchor="middle" class="t tag" fill="#0B0F19" transform="rotate(-90 52 274)">越往上越绕不过去</text>
 
-  <!-- Step 4 (top, strongest) -->
-  <g filter="url(#f5a-sh-md)">
-    <rect x="108" y="138" width="400" height="60" rx="11" fill="url(#f5a-soft-green)" stroke="#10b981" stroke-width="1.8"/>
-    <rect x="108" y="138" width="8" height="60" rx="4" fill="#059669"/>
-  </g>
-  <rect x="444" y="150" width="50" height="20" rx="10" fill="#059669"/><text x="469" y="164" text-anchor="middle" class="t pill" fill="#ffffff">最硬</text>
-  <text x="130" y="164" class="t ct" fill="#065f46">1 · 架构（让错根本写不出来）</text>
-  <text x="130" y="185" class="t cs" fill="#047857">单一 owner · 隐藏内部 · 删掉会被抄走的旧路</text>
+  <rect x="109" y="143" width="404" height="58" rx="4" fill="#0B0F19"/>
+  <rect x="104" y="138" width="404" height="58" rx="4" fill="#059669" stroke="#0B0F19" stroke-width="2.5"/>
+  <text x="122" y="164" class="t bt" fill="#FFFFFF">1 · 架构（首选 · 错写不出来）</text>
+  <text x="122" y="183" class="t bs" fill="#D1FAE5">单一 owner · 隐藏内部 · 删掉会被抄的旧路</text>
+  <rect x="442" y="152" width="52" height="28" rx="3" fill="#0B0F19"/><text x="468" y="171" text-anchor="middle" class="t tag" fill="#10B981">最硬</text>
 
-  <!-- Step 3 -->
-  <g filter="url(#f5a-sh-sm)">
-    <rect x="108" y="210" width="400" height="60" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
-    <rect x="108" y="210" width="8" height="60" rx="4" fill="#2563eb"/>
-  </g>
-  <text x="130" y="236" class="t ct" fill="#1e3a8a">2 · 类型 / Lint / CI</text>
-  <text x="130" y="257" class="t cs">报错直接指名该用哪个文件、类型或函数</text>
+  <rect x="108" y="214" width="404" height="58" rx="4" fill="#0B0F19"/>
+  <rect x="104" y="210" width="404" height="58" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="104" y="210" width="12" height="58" fill="#2563EB"/>
+  <text x="128" y="236" class="t bt" fill="#1E3A8A">2 · 类型 / Lint / CI</text>
+  <text x="128" y="255" class="t bs" fill="#475569">报错文案直接指名该用哪个文件、类型或函数</text>
 
-  <!-- Step 2 -->
-  <g filter="url(#f5a-sh-sm)">
-    <rect x="108" y="282" width="400" height="60" rx="11" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4"/>
-    <rect x="108" y="282" width="8" height="60" rx="4" fill="#d97706"/>
-  </g>
-  <text x="130" y="308" class="t ct" fill="#92400e">3 · 行为测试</text>
-  <text x="130" y="329" class="t cs">用户行为坏了就红，内部重构不跟着乱红</text>
+  <rect x="108" y="286" width="404" height="58" rx="4" fill="#0B0F19"/>
+  <rect x="104" y="282" width="404" height="58" rx="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+  <rect x="104" y="282" width="12" height="58" fill="#D97706"/>
+  <text x="128" y="308" class="t bt" fill="#92400E">3 · 行为测试</text>
+  <text x="128" y="327" class="t bs" fill="#475569">用户行为坏了就红，内部重构不跟着乱叫</text>
 
-  <!-- Step 1 (bottom, weakest) -->
-  <g filter="url(#f5a-sh-sm)">
-    <rect x="108" y="354" width="400" height="60" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 3"/>
-    <rect x="108" y="354" width="8" height="60" rx="4" fill="#94a3b8"/>
-  </g>
-  <rect x="444" y="366" width="50" height="20" rx="10" fill="#e2e8f0"/><text x="469" y="380" text-anchor="middle" class="t pill" fill="#475569">最末</text>
-  <text x="130" y="380" class="t ct" fill="#475569">4 · 文档 / agent 规则</text>
-  <text x="130" y="401" class="t cs">跳过它不会有任何东西报错；只写判断类教训</text>
+  <rect x="104" y="354" width="404" height="58" rx="4" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="122" y="380" class="t bt" fill="#475569">4 · 文档 / agent 规则（最末）</text>
+  <text x="122" y="399" class="t bs" fill="#64748B">跳过它不会有任何东西报错；只写判断类教训</text>
+  <rect x="442" y="368" width="52" height="28" rx="3" fill="#E2E8F0"/><text x="468" y="387" text-anchor="middle" class="t tag" fill="#475569">最末</text>
 
-  <!-- Right: Verification & Exception card -->
-  <g filter="url(#f5a-sh-sm)">
-    <rect x="540" y="138" width="378" height="276" rx="14" fill="url(#f5a-soft-violet)" stroke="#c4b5fd" stroke-width="1.4"/>
-    <rect x="540" y="138" width="378" height="42" rx="14" fill="#ede9fe"/>
-    <rect x="540" y="166" width="378" height="14" fill="#ede9fe"/>
-  </g>
-  <g transform="translate(566,159)" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M -5 5 L 2 -2 C 1.2 -4.5 2.8 -7 5.2 -7 L 3.8 -5 L 5 -3.8 L 7 -5.2 C 7 -2.8 4.5 -1.2 2 -2"/></g>
-  <text x="586" y="164" class="t ct" fill="#4c1d95">correct 的三条硬验收</text>
+  <rect x="543" y="143" width="382" height="274" rx="5" fill="#0B0F19"/>
+  <rect x="538" y="138" width="382" height="274" rx="5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.2"/>
+  <rect x="538" y="138" width="382" height="38" fill="#7C3AED"/>
+  <text x="556" y="162" class="t bt" fill="#FFFFFF">correct 三条硬验收</text>
+  <rect x="556" y="194" width="346" height="56" rx="4" fill="#F5F3FF" stroke="#7C3AED"/><text x="572" y="217" class="t bt" style="font-size:13px" fill="#7C3AED">① 新检查必须“红过一次”</text><text x="572" y="237" class="t bs" style="font-size:10.5px" fill="#0B0F19">历史错例上先红，现行代码上绿；本地 CI 同命令</text><rect x="556" y="264" width="346" height="56" rx="4" fill="#F5F3FF" stroke="#7C3AED"/><text x="572" y="287" class="t bt" style="font-size:13px" fill="#7C3AED">② 例外贴在案发现场</text><text x="572" y="307" class="t bs" style="font-size:10.5px" fill="#0B0F19">出错行写清：原因 + 到期时间 + 人的批准</text><rect x="556" y="334" width="346" height="56" rx="4" fill="#F5F3FF" stroke="#7C3AED"/><text x="572" y="357" class="t bt" style="font-size:13px" fill="#7C3AED">③ 维护“规则 ↔ 强制物”表</text><text x="572" y="377" class="t bs" style="font-size:10.5px" fill="#0B0F19">没东西强制的重复规则 = 漏洞，按最高层重修</text>
 
-  <g transform="translate(560,196)">
-    <rect width="338" height="62" rx="9" fill="#ffffff" stroke="#e9d5ff"/>
-    <text x="16" y="24" class="t ct" style="font-size:13px" fill="#5b21b6">① 新检查必须“红过一次”</text>
-    <text x="16" y="45" class="t cs" fill="#475569" style="font-size:10.5px">在历史错例上先红，再在现行代码上绿；本地 CI 同命令</text>
-  </g>
-  <g transform="translate(560,268)">
-    <rect width="338" height="62" rx="9" fill="#ffffff" stroke="#e9d5ff"/>
-    <text x="16" y="24" class="t ct" style="font-size:13px" fill="#5b21b6">② 例外必须贴在案发现场</text>
-    <text x="16" y="45" class="t cs">写在出错行上：原因 + 到期时间 + 人的批准。</text>
-  </g>
-  <g transform="translate(560,340)">
-    <rect width="338" height="62" rx="9" fill="#ffffff" stroke="#e9d5ff"/>
-    <text x="16" y="24" class="t ct" style="font-size:13px" fill="#5b21b6">③ 维护一张“规则 ↔ 强制物”表</text>
-    <text x="16" y="45" class="t cs">没东西强制的重复规则 = 漏洞，按最高层重修一次。</text>
-  </g>
-
-  <!-- Bottom dark bar -->
-  <g filter="url(#f5a-sh-sm)">
-    <rect x="42" y="438" width="876" height="46" rx="11" fill="url(#f5a-dark)"/>
-  </g>
-  <text x="480" y="466" text-anchor="middle" class="t cb" fill="#f8fafc" style="font-weight:600">第一次提醒可以靠嘴；第二次还犯，就别写文档求记忆了——直接改环境让它写不出来。</text>
-
+  <rect x="44" y="440" width="880" height="44" rx="4" fill="#0B0F19"/>
+  <rect x="40" y="436" width="880" height="44" rx="4" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <text x="480" y="463" text-anchor="middle" class="t bt" fill="#FFFFFF">别求 AI 记住你的话——把错误改造成“只要犯错，当场编译失败或变红”。</text>
 </svg>

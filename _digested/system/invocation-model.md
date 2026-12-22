@@ -2,7 +2,7 @@
 
 ## 一句话
 
-pstack 的 skill 几乎都只能由人触发。截至 plugin `0.15.51`（2026-12-07），60 个 skill 里有 59 个的 frontmatter 写了 `disable-model-invocation: true`，只有 `setup-pstack` 省略了它。模型不会自己发现并调用 skill；路由由人输入 `/poteto-mode` 或单点命令，或 mode 在 playbook 步骤里点名后读对应的 `SKILL.md`。
+pstack 的 skill 几乎都只能由人触发。截至 plugin `0.15.51`（2026-12-09），60 个 skill 里有 59 个的 frontmatter 写了 `disable-model-invocation: true`，只有 `setup-pstack` 省略了它。模型不会自己发现并调用 skill；路由由人输入 `/poteto-mode` 或单点命令，或 mode 在 playbook 步骤里点名后读对应的 `SKILL.md`。
 
 ## 两种身份
 
@@ -31,7 +31,7 @@ pstack 的 `description` 仍写得像触发条件（"Use for /architect, 'archit
 上面那条是显性代价，还有两条更隐蔽，读源码就能推出来，不需要外部材料：
 
 1. **router 是开工前就付的固定成本。** `poteto-mode/SKILL.md` 是一份完整的匹配表加分流规则，在任何一步工作发生之前就要进上下文。这也解释了为什么它值得写得长：它替掉的是一整套"每个 skill 的 description 常驻索引"。但预算确实是在第一个 token 产出之前就花掉的。
-2. **失效是静默的。** 忘输入 `/poteto-mode`，不会有任何报错——只是所有 skill 都退回"手动、不自动触发"，mode 的门、`skip` 留痕、playbook 顺序一概不生效。用户看到的是一个"好像能用但不太灵"的会话，而不是一条错误。
+2. **失效是静默的。** 忘输入 `/poteto-mode`，不会有任何报错——只是所有 skill 都退回"手动、不自动触发"，mode 的门、playbook 顺序与步骤锁一概不生效。用户看到的是一个"好像能用但不太灵"的会话，而不是一条错误。
 
 第二条比第一条更危险，因为它没有症状。这也说明为什么 `poteto-help` 存在，以及为什么本仓库要单独写 [FAQ：方法与执行](../../_faq_on_digested/03_how-should-i-run-it/answer.md)：真正需要被解决的问题不是"怎样让模型自己选对"，而是"怎样让人不要忘了输入入口"。
 
@@ -42,16 +42,16 @@ pstack 的 `description` 仍写得像触发条件（"Use for /architect, 'archit
 
 pstack 不用调用名做符号引用，而是用正文点名加物理路径：
 
-- mode 的 **Non-negotiables** 写触发条件："Nontrivial change → the **how** skill"。
-- playbook 的步骤写 "Seed them with `how`"、"`architect` first"。
-- 一些正文直接给路径：`../how/SKILL.md`、`../principle-prove-it-works/SKILL.md`。
+- mode 的 **Non-negotiables** 写触发条件，例如 `"Across a function boundary → architect"`、`"Fan-out → swarm"`。
+- playbook 的步骤直接点名相关 skill，例如 `"architect first"`、`bug-fix.md` 的跟踪上下文步骤。
+- 一些正文直接给相对路径：例如 `poteto-mode/SKILL.md` 的 `../<name>/SKILL.md` 约定，以及 `../statechart/SKILL.md`、`../bro/SKILL.md`。
 
 执行者的实际动作通常是：读到点名，打开同仓的 `SKILL.md`，按里面的协议做。具体走 Skill 工具、斜杠命令还是文件读取，取决于 harness。
 
 两个后果：
 
 - **同仓布局是契约。** `skills/<name>/` 的相对位置不能随便改；部分安装容易断链。
-- **名字稳定，路径脆弱。** 读者可以记住 `how`，但安装器必须保证 `../how/SKILL.md` 真的存在。
+- **名字稳定，路径脆弱。** 读者可以记住 `how`，但安装器必须保证 `../<name>/SKILL.md` 真的存在。
 
 ## `setup-pstack` 为什么是例外
 

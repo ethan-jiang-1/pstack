@@ -19,7 +19,7 @@ pstack 把回复、PR 正文、提交信息、决策日志和代码注释都当�
 
 ## `unslop`
 
-规则编号是稳定 id，其他 skill 会引用（`poteto-mode` 引用 `unslop` rule 14）。删掉的规则留空号，所以不能重排。
+规则编号是稳定 id，其他 skill 会引用。删掉的规则留空号，所以不能重排（当前 `poteto-mode/SKILL.md` 精简后已不再按编号引用 `rule 14`）。
 
 - 删掉 `highlighting…`、`ensuring…` 这类现在分词装饰。
 - 不用 `serves as` / `boasts` 代替 `is` / `has`。
@@ -47,18 +47,16 @@ pstack 把回复、PR 正文、提交信息、决策日志和代码注释都当�
 
 ## `poteto-mode` 的 Writing the reply
 
-- 短陈述句，一句一个意思。
-- 任何地方不用长破折号；冒号不做句中连接。
-- 简洁不等于删内容：playbook 的 reply 要求的细节、权衡、选择、未决项都要留。
-- 先说对用户和下一个维护者的影响，再说实现细节。
-- 不编造链接、引用或 transcript 记录，只链这次 session 产出的或读过的。
-- 每条断言在同一句里带证据或标签：measured、inferred、guess。
+- 短陈述句，一句一个意思，不出现长破折号，句中不用冒号连接。
+- 先说对用户有什么变化，再说实现细节。
+- 每条断言带证据或标签：measured、inferred、guess。
+- 绝不把 agent 能自己跑的检查交给人（`Never hand the human a check you could run`）。
 
 源码：[`skills/poteto-mode/SKILL.md#writing-the-reply`](../../skills/poteto-mode/SKILL.md#writing-the-reply)。
 
 ## 注释
 
-同一个规则：只保留代码本身说不出的 non-obvious why。禁止 `// Phase 1: add cards` 这类叙述阶段的注释；步骤由 assertion 或 log 字符串体现，例如 `assert(ok, 'persisted across restart')`。源码：[`agents/comment-sicko.md`](../../agents/comment-sicko.md)、[`no-comments` 单页](../skills/no-comments.md)。
+同一个纪律：只保留代码本身说不出的外部强制约束或非显然原因，自家代码的反直觉行为绝不靠注释遮掩，标成 `MUST KILL` 逼重构。源码：[`agents/comment-sicko.md`](../../agents/comment-sicko.md)、[`no-comments` 单页](../skills/no-comments.md)。
 
 ## 代价
 

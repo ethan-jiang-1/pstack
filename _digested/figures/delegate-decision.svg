@@ -1,90 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 580" width="1080" height="580" role="img" aria-label="什么时候值得派 subagent、worker.md 与 kickoff 契约及跑偏排障">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 568" width="1080" height="568" role="img" aria-label="什么时候值得派 subagent、worker.md 与 kickoff 契约">
   <defs>
-    <pattern id="bp2-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    <pattern id="d6-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
     </pattern>
-    <linearGradient id="bp2-dark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
+    <linearGradient id="d6-ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0F19"/>
+      <stop offset="100%" stop-color="#1E293B"/>
     </linearGradient>
-    <linearGradient id="bp2-top" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="55%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#334155"/>
-    </linearGradient>
-    <filter id="bp2-sh" x="-4%" y="-6%" width="108%" height="118%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
-    </filter>
-    <filter id="bp2-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
-      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
-    </filter>
+    <marker id="d6-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
+    </marker>
+    <marker id="d6-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="d6-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="d6-aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="d6-ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
-      .sub { font-size: 12.5px; fill: #475569; }
-      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 11px; fill: #475569; }
-      .code { font-size: 10.5px; fill: #1e293b; }
-      .tag { font-size: 10.5px; font-weight: 700; }
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 24px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12.5px; font-weight: 500; }
+      .bt { font-size: 14px; font-weight: 800; }
+      .bs { font-size: 11.2px; font-weight: 500; }
+      .tag { font-size: 10.5px; font-weight: 800; }
+      .big { font-size: 38px; font-weight: 900; letter-spacing: -1px; }
     </style>
   </defs>
+  <!-- Hard Swiss Poster Frame -->
+  <rect width="1080" height="568" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="536" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="536" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="532" rx="4" fill="url(#d6-grid)"/>
+  <!-- Bold accent left-top block -->
+  <rect x="12" y="12" width="12" height="536" fill="#2563EB"/>
+  <!-- Header -->
+  <rect x="44" y="32" width="178" height="22" rx="3" fill="#0B0F19"/>
+  <text x="133.0" y="47" text-anchor="middle" class="t kicker" fill="#FFFFFF">DELEGATION DOCK</text>
+  <rect x="230" y="32" width="10" height="22" rx="2" fill="#2563EB"/>
+  <text x="44" y="84" class="t h" fill="#0B0F19">什么时候派出去？什么时候绝不派？</text>
+  <text x="44" y="106" class="t sub" fill="#475569">子代理不是长对话助手，是随时可替换的无状态节点——默认 FRESH，绝不私加 bar</text>
+  <line x1="44" y1="118" x2="1040" y2="118" stroke="#0B0F19" stroke-width="2"/>
 
-  <rect width="1080" height="580" fill="#f1f5f9"/>
-  <rect x="16" y="16" width="1048" height="548" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp2-sh)"/>
-  <rect x="16" y="16" width="1048" height="548" rx="14" fill="url(#bp2-dots)"/>
-  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp2-top)"/>
+  <!-- Left: GREEN SHIP CHUTE -->
+  <rect x="49" y="145" width="480" height="290" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="140" width="480" height="290" rx="5" fill="#FFFFFF" stroke="#059669" stroke-width="2.5"/>
+  <rect x="44" y="140" width="480" height="48" fill="#059669"/>
+  <g transform="translate(72,164)"><circle r="11" fill="#065F46" stroke="#FFFFFF" stroke-width="1.5"/><path d="M -4.6 0.4 L -1.1 3.7 L 4.8 -3.3" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="94" y="170" class="t bt" fill="#FFFFFF" style="font-size:15.5px">派出去！四种高杠杆情形</text>
+  <rect x="64" y="206" width="440" height="44" rx="4" fill="#ECFDF5" stroke="#059669"/><text x="80" y="225" class="t bt" fill="#065F46">1. 独立切片扇出</text><text x="80" y="242" class="t bs" fill="#0B0F19">每个 package / worktree 一个 worker，物理不撞树</text><rect x="64" y="260" width="440" height="44" rx="4" fill="#ECFDF5" stroke="#059669"/><text x="80" y="279" class="t bt" fill="#065F46">2. 保护主线程窗口</text><text x="80" y="296" class="t bs" fill="#0B0F19">大日志 / 长 trace / 全仓扫描只拿摘要回来</text><rect x="64" y="314" width="440" height="44" rx="4" fill="#ECFDF5" stroke="#059669"/><text x="80" y="333" class="t bt" fill="#065F46">3. 平行方案赛马</text><text x="80" y="350" class="t bs" fill="#0B0F19">arena 各写各的，再挑底座嫁接败者绝招</text><rect x="64" y="368" width="440" height="44" rx="4" fill="#ECFDF5" stroke="#059669"/><text x="80" y="387" class="t bt" fill="#065F46">4. 跨模型找茬</text><text x="80" y="404" class="t bs" fill="#0B0F19">interrogate / judge 必须异厂商，打碎同族盲点</text>
 
-  <text x="42" y="52" class="t h">Subagent 委派决策与双层契约：worker.md（共享底线）+ kickoff（本次范围）</text>
-  <text x="42" y="74" class="t sub">派发的真实成本不是 spawn，是父 agent 必须审 diff 并为结果负责；0.15.51 已取消旧九字段模板，改由双层契约承载</text>
+  <!-- Right: RED KEEP WALL -->
+  <rect x="561" y="145" width="480" height="290" rx="5" fill="#0B0F19"/>
+  <rect x="556" y="140" width="480" height="290" rx="5" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.5"/>
+  <rect x="556" y="140" width="480" height="48" fill="#E11D48"/>
+  <g transform="translate(584,164)"><circle r="11" fill="#9F1239" stroke="#FFFFFF" stroke-width="1.5"/><path d="M -3.7 -3.7 L 3.7 3.7 M 3.7 -3.7 L -3.7 3.7" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/></g>
+  <text x="606" y="170" class="t bt" fill="#FFFFFF" style="font-size:15.5px">别派！三种纯亏本反模式</text>
+  <rect x="576" y="206" width="440" height="44" rx="4" fill="#FFFFFF" stroke="#E11D48"/><text x="592" y="225" class="t bt" fill="#9F1239">× 写 brief 比自己干还长</text><text x="592" y="242" class="t bs" fill="#475569">小修直接改，别为仪式感 spawn 子代理</text><rect x="576" y="260" width="440" height="44" rx="4" fill="#FFFFFF" stroke="#E11D48"/><text x="592" y="279" class="t bt" fill="#9F1239">× 多 worker 改同一棵树</text><text x="592" y="296" class="t bs" fill="#475569">互相覆盖冲突会吃光并行省下的所有时间</text><rect x="576" y="314" width="440" height="44" rx="4" fill="#FFFFFF" stroke="#E11D48"/><text x="592" y="333" class="t bt" fill="#9F1239">× 你要过程而不是结果</text><text x="592" y="350" class="t bs" fill="#475569">主线程需要实时舵向时，派出去反而失控</text>
+  <rect x="576" y="370" width="440" height="44" rx="4" fill="#0B0F19"/>
+  <g transform="translate(598,392)"><path d="M 0 -8.8 L 9.3 7.2 L -9.3 7.2 Z" fill="#F59E0B" stroke="#0B0F19" stroke-width="1.3" stroke-linejoin="round"/><line x1="0" y1="-3.2" x2="0" y2="2.2" stroke="#0B0F19" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="5.0" r="1.2" fill="#0B0F19"/></g>
+  <text x="616" y="397" class="t tag" fill="#F59E0B" style="font-size:11.5px">铁律：严禁派 poteto-agent 跑 playbook 本身（父 chat 拥有）</text>
 
-  <!-- Top Left: When to Spawn -->
-  <rect x="38" y="96" width="490" height="190" rx="11" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>
-  <rect x="38" y="96" width="490" height="34" rx="11" fill="#ecfdf5"/>
-  <rect x="38" y="118" width="490" height="12" fill="#ecfdf5"/>
-  <g transform="translate(60.0,114.0)"><circle r="6.2" fill="#d1fae5" stroke="#059669" stroke-width="1"/><path d="M -2.7 0.2 L -0.7 2.2 L 2.9 -2.0" fill="none" stroke="#047857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="71.5" y="118" class="t bt" style="fill:#065f46">值得派出的四种情形</text>
+  <!-- Bottom: Fresh vs Resume + worker.md Seal -->
+  <rect x="49" y="455" width="992" height="92" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="450" width="992" height="92" rx="5" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="44" y="450" width="164" height="92" fill="#F59E0B"/>
+  <text x="126" y="489" text-anchor="middle" class="t bt" fill="#0B0F19" style="font-size:16px">DEFAULT</text>
+  <text x="126" y="514" text-anchor="middle" class="t big" style="font-size:28px" fill="#0B0F19">FRESH</text>
+  <text x="228" y="481" class="t bt" fill="#FFFFFF">默认开全新 subagent，不默认 resume 老会话（防上下文污染）</text>
+  <text x="228" y="504" class="m bs" fill="#10B981">第一行必写：Read &lt;path&gt;/worker.md before anything else.</text>
+  <text x="228" y="527" class="t bs" fill="#CBD5E1">worker.md 反加码死规矩：kickoff 里的 bar 就是全部 bar，严禁在上面私加检查、gate 或额外签收轮次。</text>
 
-  <text x="54" y="152" class="t bs"><tspan font-weight="700" style="fill:#065f46">1. 真并行切片：</tspan>文件、服务或 worktree 互不重叠的独立工作流</text>
-  <text x="54" y="180" class="t bs"><tspan font-weight="700" style="fill:#065f46">2. 护住上下文：</tspan>大 trace、长日志、批量扫文件移出主线程（只回摘要）</text>
-  <text x="54" y="208" class="t bs"><tspan font-weight="700" style="fill:#065f46">3. 要独立信号：</tspan>非作者验证、异厂商跨模型盲评与实跑证伪评审</text>
-  <text x="54" y="236" class="t bs"><tspan font-weight="700" style="fill:#065f46">4. 机械批处理：</tspan>边界极清的重复改动交 swarm workers 便宜档位</text>
-  <text x="54" y="268" class="mono code" style="fill:#065f46">默认：poteto-agent · run_in_background: true · fresh（不 resume）</text>
-
-  <!-- Top Right: When NOT to Spawn -->
-  <rect x="552" y="96" width="490" height="190" rx="11" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
-  <rect x="552" y="96" width="490" height="34" rx="11" fill="#fef2f2"/>
-  <rect x="552" y="118" width="490" height="12" fill="#fef2f2"/>
-  <g transform="translate(574.0,114.0)"><circle r="6.2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/><path d="M -2.2 -2.2 L 2.2 2.2 M 2.2 -2.2 L -2.2 2.2" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/></g>
-  <text x="585.5" y="118" class="t bt" style="fill:#991b1b">不值得派的三种反模式</text>
-
-  <text x="568" y="152" class="t bs"><tspan font-weight="700" style="fill:#991b1b">1. 只有一个串行下一步：</tspan>派出去只是多一次交接与上下文重读</text>
-  <text x="568" y="184" class="t bs"><tspan font-weight="700" style="fill:#991b1b">2. 需要边做边交互判断：</tspan>worker 禁止向人提问，派出去会盲猜</text>
-  <text x="568" y="216" class="t bs"><tspan font-weight="700" style="fill:#991b1b">3. 自己还没写清目标与验收：</tspan>brief 写不出说明未 scoped，必跑偏</text>
-  <rect x="568" y="236" width="458" height="36" rx="7" fill="#fef2f2" stroke="#fecaca"/>
-  <g transform="translate(586.5,255.0)"><path d="M 0 -6.0 L 6.4 5.0 L -6.4 5.0 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" stroke-linejoin="round"/><line x1="0" y1="-2.2" x2="0" y2="1.7" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/><circle cx="0" cy="3.5" r="0.95" fill="#b45309"/></g>
-  <text x="597.5" y="259" class="t bs" style="fill:#7f1d1d">严禁派 poteto-agent 去跑 playbook 本身（当前 chat 拥有 playbook）</text>
-
-  <!-- Middle: Split Contract (worker.md + kickoff) -->
-  <rect x="38" y="302" width="490" height="152" rx="11" fill="url(#bp2-dark)" filter="url(#bp2-sh-dark)"/>
-  <text x="56" y="328" class="t bt" style="fill:#93c5fd">半壁 A · worker.md（所有 worker 共享的固定底线）</text>
-  <text x="56" y="352" class="t bs" style="fill:#cbd5e1">• 为 operator 工作，而非写 kickoff 的那个 agent</text>
-  <text x="56" y="372" class="t bs" style="fill:#6ee7b7">• kickoff 里的 bar 就是全部 bar：严禁私加门禁、审查轮或签字</text>
-  <text x="56" y="392" class="t bs" style="fill:#cbd5e1">• 绝不弹提问工具；可逆直接做，仅不可逆写入停</text>
-  <text x="56" y="412" class="t bs" style="fill:#cbd5e1">• 只为当前 head 失败或用户 bug 阻塞；base 旧问题一行带过</text>
-  <text x="56" y="432" class="t bs" style="fill:#cbd5e1">• PR 打开即 ready、标题规范、正文 ≤ 40 行固定六节</text>
-
-  <rect x="552" y="302" width="490" height="152" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
-  <text x="570" y="328" class="t bt" style="fill:#1d4ed8">半壁 B · kickoff（本次任务的最小封闭输入）</text>
-  <text x="570" y="352" class="mono code" style="fill:#1d4ed8">首行必写：Read &lt;path&gt;/worker.md before anything else.</text>
-  <text x="570" y="374" class="t bs">• 一句话目标与范围（陌生人无聊天记录也能执行）</text>
-  <text x="570" y="394" class="t bs">• 验收标准与精确验证命令（给指针路径，不内联大文件）</text>
-  <text x="570" y="414" class="t bs">• 独占可写目录/分支（先消除共享写入，避免互相覆盖）</text>
-  <text x="570" y="434" class="t bs" style="fill:#92400e">• 修一轮/重试一律开 fresh 带整合范围，仅复用昂贵 checkout 时 resume</text>
-
-  <!-- Bottom: Ownership & Troubleshooting -->
-  <rect x="38" y="470" width="1004" height="76" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="56" y="494" class="t bt" style="fill:#92400e">收回来你拥有全部责任（看真实 diff，不原样转发摘要）· 跑偏先查原因再重派：</text>
-  <text x="56" y="516" class="t bs">改出范围 → kickoff 缺边界  ·  交不出实跑证明 → 缺验证命令  ·  漏掉中途指令 → 误用了被中断的 resume（应换 fresh）</text>
-  <text x="56" y="534" class="t bs">层层加码变慢 → 没在首行加载 worker.md  ·  判断粗糙 → 角色行缺失或降错模型家族</text>
 </svg>

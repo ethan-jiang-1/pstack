@@ -4,6 +4,8 @@
 
 ![pstack 信任架构全景](./figures/trust-architecture.svg)
 
+> **读图判断：** 整张图真正值钱的是中间那堵红墙：`NO SELF`——生产平面和裁判平面物理隔开，绝不许写代码的人给自己发绿灯。
+
 ---
 
 ## 一、先看清它在解决什么问题
@@ -108,6 +110,8 @@ pstack 对一切没有可执行证据的口头论证保持极高敌意，把审�
 pstack 在开源社区引发了剧烈分化——赞它的人（Theo、Flavio Copes、kayvane）夸的是“改动小、有证据、可 review”，质疑它的人（Matt Pocock、Rob Shocks、HN、V2EX、Cursor 论坛）打中的几乎全都是**真实代价和边界裂缝**。
 
 ![ROI 适用边界四象限与正反面取舍账本](./figures/inherit-vs-avoid.svg)
+
+> **读图判断：** 右上绿框是主战场，右下红框是纯亏本——改一行文案上全套 `/poteto-mode`，就像开坦克去楼下买葱。
 
 ### 正面继承（无论你用 Cursor、Claude Code、Codex 还是自建 Agent，都值得立刻带走）
 

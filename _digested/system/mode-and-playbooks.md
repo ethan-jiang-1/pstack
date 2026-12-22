@@ -10,6 +10,8 @@
 
 ![一次 mode 运行](../figures/mode-routing.svg)
 
+> **读图判断：** 真正掐死 AI 偷工减料的是第 3 站“逐字进 TODO”——别让它概括，否则 5 步硬门禁第一轮就会蒸成一句“修好并测试”。
+
 1. **读请求。** 识别任务类型、要交付的产物、以及用户已经说出的验收方式（"repro first"、"land the stack"、"pixel exact"）。
 2. **匹配 playbook。** 从 22 个里选一个。匹配依据是请求里的信号，不是关键词表。
 3. **复制步骤。** 打开 `playbooks/<title>.md`，把步骤逐字放进 todo list 的最前面，然后才写任务特有的 todo。
@@ -19,7 +21,7 @@
 ### 为什么步骤要逐字复制
 
 - **防转述漂移。** 模型概括步骤时会丢条件。"reproduce it yourself" 被概括成 "reproduce it"，责任主体就没了。
-- **防概括偷步与留痕收紧。** 当前源码（0.15.51）已取消旧版通用的跳过口，`feature` 第 4 步甚至明文要求 "no skip-with-reason escape"；仅在 `feature` 第 3 步四个 throughput checkpoint 中，对确实不适用的维度保留该项并写 `n/a: <reason>`。
+- **防概括偷步与留痕收紧。** 当前源码（0.15.51）已取消旧版通用的跳过口，`feature` 第 4 步甚至明文要求 "no skip-with-reason escape"；`n/a` 只在少数显式标注的位置出现（如 `feature` 第 3 步的 `n/a: <reason>`，以及 `investigation` / `runtime-forensics` / `trace-forensics` 的只读 checkpoint）。
 - **让进度可审计。** todo list 是最便宜的状态记录；用户扫一眼就知道现在在第几步。
 
 ## 22 个 playbook

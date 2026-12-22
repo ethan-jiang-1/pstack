@@ -2,7 +2,7 @@
 
 ## 一句话
 
-pstack 的自主写在 `poteto-mode` 的两处：**Autonomy** 规定可逆工作直接做、不可逆写入必须停；Non-negotiables 的提问分类规定遇到 fork 时先判断它属于哪一类。判断标准不是"要不要问人"，而是这个 call 属于哪一类、当前有没有覆盖它的 grant。
+pstack 的自主写在 `poteto-mode` 的 **Autonomy**（`Just do it`、`Always pause`、`Session overrides`、`No is an acceptable answer`），以及 **Non-negotiables** 第 3 条（能靠跑定下来的分叉走 prototype 别问人）；更细的产品/偏好分叉与 `merge` 授权则分散在 `autonomous-run.md`、`multi-phase-plan.md`、`autopilot-full.md` 与 `sharpen/SKILL.md` 里。判断标准是：这个 call 属于哪一类、当前有没有覆盖它的授权。
 
 ## 为什么先分类，而不是先问
 
@@ -18,11 +18,13 @@ pstack 的自主写在 `poteto-mode` 的两处：**Autonomy** 规定可逆工作
 
 ![岔口的五类分类](../figures/ask-classification.svg)
 
+> **读图判断：** 遇到岔口从上往下过四盏灯：绿灯闭嘴去跑，红灯立刻死刹，黄灯交回人，蓝灯先干再报——只有第 2、3 盏灯配打扰人类。
+
 | 类别 | 行为 | 出处 |
 |---|---|---|
-| **跑一下就能观察的事实** | 不是人的问题，不问。行为、时序、布局、输出、性能、eval 是否分得开，都去跑。归 `Prototype` playbook，或用只读 `Investigation` 直接回答（交付带引用的答案，不做探针）。 | `#Non-negotiables`、`playbooks/prototype.md` |
-| **product / preference calls** | 真正的产品、偏好或方向选择，实验无法定论。即使在 `Autonomous run` 自主模式下，仍需交回 operator 用自己的话拍板（`autonomous-run.md` step 4 明确要求上浮此类分叉）。 | `#Non-negotiables`、`playbooks/autonomous-run.md` |
-| **operator-only calls** | 只有 operator 能做的选择。没有 grant 时仍要等 operator；在 grant 下用一个默认值推进，完整报告，并说明 operator 可以让你改成什么。 | `#Non-negotiables` |
+| **跑一下就能观察的事实** | 不是人的问题，不问。行为、时序、布局、输出、性能、eval 是否分得开，都去跑。归 `Prototype` playbook，或用只读 `Investigation` 直接回答（交付带引用的答案，不做探针）。 | `SKILL.md#Non-negotiables`（第 3 条）、`playbooks/prototype.md` |
+| **product / preference calls** | 真正的产品、偏好或方向选择，实验无法定论。即使在 `Autonomous run` 自主模式下，仍需交回 operator 用自己的话拍板（`autonomous-run.md` step 4 明确要求上浮此类分叉）。 | `playbooks/autonomous-run.md`、`skills/sharpen/SKILL.md` |
+| **operator-only calls** | 只有 operator 能做的选择。没有 grant 时仍要等 operator；在 grant 下用一个默认值推进，完整报告，并说明 operator 可以让你改成什么。 | `playbooks/autonomous-run.md`、`skills/poteto-help/SKILL.md` |
 | **named gates** | operator 明确点名的 gate，即使有 grant 也要等。例：`multi-phase-plan` 的 review gate；`Autopilot-full` 里 operator 声明属于自己的 item。 | `playbooks/multi-phase-plan.md`、`playbooks/autopilot-full.md` |
 | **Always pause** | 不可逆写入：force-push 到共享分支、部署、删除数据、给客户发消息。 | `SKILL.md#Autonomy` |
 
@@ -34,13 +36,12 @@ grant 不覆盖的 call 按 product/preference call、operator-only call、named
 
 | 规则 | 行为 | 出处 |
 |---|---|---|
-| **full grant** | "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" 把授权延长到整个任务。`Autopilot-full` 是它的结构化形式；`Autopilot-stack` 只授权构建与验证，落地仍归 operator。grant 覆盖的 call 自己做，报告结果，不请求确认。 | `SKILL.md#Autonomy`、`#Non-negotiables` |
-| **merge 授权** | 合并默认不在授权内，只有两种情况例外：明确要求 merge / land / ship / merge when ready，或 grant 覆盖合并（`Autopilot-full` 会合并，`Autopilot-stack` 不会）。 | `#Non-negotiables`、`playbooks/autopilot-full.md`、`playbooks/autopilot-stack.md` |
+| **full grant** | "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" 把授权延长到整个任务。`Autopilot-full` 是它的结构化形式；`Autopilot-stack` 只授权构建与验证，落地仍归 operator。grant 覆盖的 call 自己做，报告结果，不请求确认。 | `SKILL.md#Autonomy`、`playbooks/autopilot-full.md` |
+| **merge 授权** | 合并默认不在授权内，只有两种情况例外：明确要求 merge / land / ship / merge when ready，或 grant 覆盖合并（`Autopilot-full` 会合并，`Autopilot-stack` 不会）。 | `playbooks/babysit.md`、`playbooks/shipping.md`、`playbooks/autopilot-full.md`、`playbooks/autopilot-stack.md` |
 
 ## 提问的细节
 
-- operator 用自己的话回答。不给"回复 A 表示同意"这类 shorthand token。
-- 推荐是判断，不是附和。"不做"、"这不值得占位置"都是可接受的回答。
+- 推荐是判断，不是附和。"不做"、"这不值得占位置"都是可接受的回答（`No is an acceptable answer`）。
 - 先分类再问。把所有不确定都丢给人，和从不停下来问，都是偏离。
 
 ## gate 写在步骤里

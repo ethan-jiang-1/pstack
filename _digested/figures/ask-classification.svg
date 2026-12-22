@@ -1,111 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="岔口五类分类与授权边界决策树">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 556" width="1080" height="556" role="img" aria-label="岔口五类分类与授权边界决策树">
   <defs>
-    <pattern id="bp1-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    <pattern id="d2-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
     </pattern>
-    <linearGradient id="bp1-dark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
+    <linearGradient id="d2-ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0F19"/>
+      <stop offset="100%" stop-color="#1E293B"/>
     </linearGradient>
-    <linearGradient id="bp1-top" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="55%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#334155"/>
-    </linearGradient>
-    <filter id="bp1-sh" x="-4%" y="-6%" width="108%" height="118%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
-    </filter>
-    <filter id="bp1-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
-      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
-    </filter>
-    <marker id="ac-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    <marker id="d2-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
     </marker>
-    <marker id="ac-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#047857"/>
+    <marker id="d2-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
     </marker>
-    <marker id="ac-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#b91c1c"/>
+    <marker id="d2-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="d2-aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="d2-ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
-      .sub { font-size: 12.5px; fill: #475569; }
-      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 11px; fill: #475569; }
-      .tag { font-size: 10.5px; font-weight: 700; }
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 24px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12.5px; font-weight: 500; }
+      .bt { font-size: 14px; font-weight: 800; }
+      .bs { font-size: 11.2px; font-weight: 500; }
+      .tag { font-size: 10.5px; font-weight: 800; }
+      .big { font-size: 38px; font-weight: 900; letter-spacing: -1px; }
     </style>
   </defs>
+  <!-- Hard Swiss Poster Frame -->
+  <rect width="1080" height="556" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="524" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="524" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="520" rx="4" fill="url(#d2-grid)"/>
+  <!-- Bold accent left-top block -->
+  <rect x="12" y="12" width="12" height="524" fill="#E11D48"/>
+  <!-- Header -->
+  <rect x="44" y="32" width="208" height="22" rx="3" fill="#0B0F19"/>
+  <text x="148.0" y="47" text-anchor="middle" class="t kicker" fill="#FFFFFF">SIGNAL SWITCHBOARD</text>
+  <rect x="260" y="32" width="10" height="22" rx="2" fill="#E11D48"/>
+  <text x="44" y="84" class="t h" fill="#0B0F19">四盏信号灯：能跑别问，不可逆死刹</text>
+  <text x="44" y="106" class="t sub" fill="#475569">把“要不要打扰人类”拆成硬开关——土豆姐不是放任 AI 乱冲，而是把人脑只留给第 2、3 盏灯</text>
+  <line x1="44" y1="118" x2="1040" y2="118" stroke="#0B0F19" stroke-width="2"/>
 
-  <rect width="1080" height="560" fill="#f1f5f9"/>
-  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp1-sh)"/>
-  <rect x="16" y="16" width="1048" height="528" rx="14" fill="url(#bp1-dots)"/>
-  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp1-top)"/>
+  <!-- Vertical Trunk Input Rail -->
+  <rect x="44" y="138" width="146" height="314" rx="5" fill="#0B0F19"/>
+  <text x="117" y="256" text-anchor="middle" class="t big" style="font-size:28px" fill="#FFFFFF">岔口</text>
+  <text x="117" y="286" text-anchor="middle" class="t bt" fill="#F59E0B">遇到不确定</text>
+  <text x="117" y="310" text-anchor="middle" class="t bs" fill="#CBD5E1">从上往下过 4 盏信号灯</text>
+  <text x="117" y="330" text-anchor="middle" class="t bs" fill="#CBD5E1">命中即停，绝不乱问人</text>
+  <line x1="190" y1="184" x2="226" y2="184" stroke="#059669" stroke-width="3" marker-end="url(#d2-ag)"/>
+  <line x1="190" y1="264" x2="226" y2="264" stroke="#E11D48" stroke-width="3" marker-end="url(#d2-ar)"/>
+  <line x1="190" y1="344" x2="226" y2="344" stroke="#D97706" stroke-width="3" marker-end="url(#d2-aa)"/>
+  <line x1="190" y1="422" x2="226" y2="422" stroke="#2563EB" stroke-width="3" marker-end="url(#d2-ab)"/>
 
-  <text x="42" y="52" class="t h">岔口分类决策树：先判“问题性质”，再判“授权范围”</text>
-  <text x="42" y="74" class="t sub">核心原则：能靠跑一次回答的技术分叉绝不问人；不可逆写入与产品取舍即使在自主模式下也守住红线</text>
+  <!-- Signal 1: GREEN -->
+  <rect x="236" y="150" width="804" height="68" rx="5" fill="#0B0F19"/>
+  <rect x="232" y="146" width="804" height="68" rx="5" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="232" y="146" width="190" height="68" fill="#059669"/>
+  <circle cx="262" cy="180" r="14" fill="#FFFFFF"/>
+  <circle cx="262" cy="180" r="7" fill="#059669"/>
+  <text x="286" y="176" class="t bt" fill="#FFFFFF">灯 1 · 能跑吗？</text>
+  <text x="286" y="196" class="t bs" fill="#D1FAE5">跑一次就能观察事实</text>
+  <text x="440" y="176" class="t bt" fill="#065F46" style="font-size:16px">→ 闭嘴去跑，别问人！</text>
+  <text x="440" y="197" class="t bs" fill="#475569">走 Prototype / Investigation。人靠感觉猜的答案，质量通常不如跑一次观察到的结果。</text>
+  <rect x="910" y="164" width="110" height="30" rx="4" fill="#ECFDF5" stroke="#059669"/>
+  <text x="965" y="183" text-anchor="middle" class="t tag" fill="#065F46">0 次打扰人类</text>
 
-  <!-- Start Pill -->
-  <rect x="440" y="94" width="200" height="36" rx="18" fill="url(#bp1-dark)" filter="url(#bp1-sh-dark)"/>
-  <text x="540" y="117" text-anchor="middle" class="t tag" style="fill:#ffffff">执行中遇到一个不确定岔口</text>
-  <line x1="540" y1="130" x2="540" y2="148" stroke="#334155" stroke-width="1.6" marker-end="url(#ac-d)"/>
+  <!-- Signal 2: RED -->
+  <rect x="236" y="230" width="804" height="68" rx="5" fill="#0B0F19"/>
+  <rect x="232" y="226" width="804" height="68" rx="5" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.2"/>
+  <rect x="232" y="226" width="190" height="68" fill="#E11D48"/>
+  <g transform="translate(262,260)"><circle r="14" fill="#E11D48"/><rect x="-7.3" y="-2.5" width="14.6" height="5.0" rx="1.2" fill="#FFFFFF"/></g>
+  <text x="286" y="256" class="t bt" fill="#FFFFFF">灯 2 · 不可逆？</text>
+  <text x="286" y="276" class="t bs" fill="#FFE4E6">Always pause 死红线</text>
+  <text x="440" y="256" class="t bt" fill="#9F1239" style="font-size:16px">→ 立刻死刹，永远等人！</text>
+  <text x="440" y="277" class="t bs" style="font-size:11px" fill="#9F1239">部署 · 删生产数据 · force-push 共享分支 · 给外部客户发消息（full grant 也不豁免）</text>
+  <rect x="910" y="244" width="110" height="30" rx="4" fill="#E11D48"/>
+  <text x="965" y="263" text-anchor="middle" class="t tag" fill="#FFFFFF">full grant 无效</text>
 
-  <!-- Gate 1: Runnable? -->
-  <rect x="370" y="152" width="340" height="44" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
-  <text x="540" y="179" text-anchor="middle" class="t bt">① 跑一下就能观察出事实吗？</text>
+  <!-- Signal 3: AMBER -->
+  <rect x="236" y="310" width="804" height="68" rx="5" fill="#0B0F19"/>
+  <rect x="232" y="306" width="804" height="68" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+  <rect x="232" y="306" width="190" height="68" fill="#D97706"/>
+  <g transform="translate(262,340)"><path d="M 0 -12.1 L 12.8 9.9 L -12.8 9.9 Z" fill="#F59E0B" stroke="#0B0F19" stroke-width="1.3" stroke-linejoin="round"/><line x1="0" y1="-4.4" x2="0" y2="3.1" stroke="#0B0F19" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="6.8" r="1.2" fill="#0B0F19"/></g>
+  <text x="286" y="336" class="t bt" fill="#FFFFFF">灯 3 · 归人定？</text>
+  <text x="286" y="356" class="t bs" fill="#FEF3C7">产品偏好 / 点名 gate</text>
+  <text x="440" y="336" class="t bt" fill="#92400E" style="font-size:16px">→ 交回 Operator 拍板</text>
+  <text x="440" y="357" class="t bs" fill="#475569">实验定不了的产品取舍、plan 审批、队列外 PR。给选项让人用原话定，不替人拍板。</text>
+  <rect x="910" y="324" width="110" height="30" rx="4" fill="#FFFBEB" stroke="#D97706"/>
+  <text x="965" y="343" text-anchor="middle" class="t tag" fill="#92400E">人类主权区</text>
 
-  <!-- Gate 1 YES -> Left -->
-  <line x1="370" y1="174" x2="314" y2="174" stroke="#047857" stroke-width="1.8" marker-end="url(#ac-g)"/>
-  <text x="342" y="166" text-anchor="middle" class="t tag" style="fill:#047857">是</text>
-  <rect x="38" y="142" width="270" height="72" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
-  <text x="54" y="165" class="t bt" style="fill:#065f46">不问人，直接去跑</text>
-  <text x="54" y="185" class="t bs">走 Prototype（临时对比）或 Investigation</text>
-  <text x="54" y="202" class="t bs">人凭感觉给的答案，质量低于跑一次的结果</text>
+  <!-- Signal 4: BLUE -->
+  <rect x="236" y="390" width="804" height="68" rx="5" fill="#0B0F19"/>
+  <rect x="232" y="386" width="804" height="68" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="232" y="386" width="190" height="68" fill="#2563EB"/>
+  <path d="M 252 420 L 270 420 M 262 411 L 272 420 L 262 429" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="286" y="416" class="t bt" fill="#FFFFFF">灯 4 · 可逆活？</text>
+  <text x="286" y="436" class="t bs" fill="#DBEAFE">其余全部工程动作</text>
+  <text x="440" y="416" class="t bt" fill="#1E3A8A" style="font-size:16px">→ 先干完，再汇报！</text>
+  <text x="440" y="437" class="t bs" style="font-size:11px" fill="#0B0F19">改代码、跑 eval、更新 ticket 直接推进（never-block-on-the-human）；不合理敢说 No</text>
+  <rect x="910" y="404" width="110" height="30" rx="4" fill="#0B0F19"/>
+  <text x="965" y="423" text-anchor="middle" class="t tag" fill="#FFFFFF">No is acceptable</text>
 
-  <!-- Gate 1 NO -> Gate 2 -->
-  <line x1="540" y1="196" x2="540" y2="226" stroke="#334155" stroke-width="1.6" marker-end="url(#ac-d)"/>
-  <text x="554" y="216" class="t tag" style="fill:#475569">否</text>
+  <!-- Bottom Hard Rule -->
+  <rect x="48" y="478" width="992" height="54" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="474" width="992" height="54" rx="5" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <text x="64" y="497" class="t bt" fill="#F59E0B" style="font-size:13px">核心不变量：授权（“going to bed” / full grant）只改变“要不要停下来问人”，绝不降低“什么算完成”的门禁！</text>
+  <text x="64" y="517" class="t bs" fill="#CBD5E1">合并默认不在授权内：仅明确要求 merge/land/ship 或开启 Autopilot-full 时才允许自动合；Autopilot-stack 永远停在 merge-ready。</text>
 
-  <!-- Gate 2: Irreversible? -->
-  <rect x="370" y="230" width="340" height="44" rx="9" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/>
-  <text x="540" y="257" text-anchor="middle" class="t bt" style="fill:#991b1b">② 是不可逆写入（Always pause）吗？</text>
-
-  <!-- Gate 2 YES -> Right -->
-  <line x1="710" y1="252" x2="766" y2="252" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#ac-r)"/>
-  <text x="738" y="244" text-anchor="middle" class="t tag" style="fill:#b91c1c">是</text>
-  <rect x="772" y="214" width="270" height="80" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
-  <g transform="translate(794.5,233.0)"><circle r="6.4" fill="#dc2626"/><rect x="-3.4" y="-1.2" width="6.8" height="2.4" rx="1" fill="#ffffff"/></g>
-  <text x="805.5" y="237" class="t bt" style="fill:#991b1b">永远停下等人</text>
-  <text x="788" y="256" class="t bs" style="fill:#7f1d1d">部署 · 删数据 · force-push 共享分支 ·</text>
-  <text x="788" y="272" class="t bs" style="fill:#7f1d1d">给外部客户发消息（full grant 也不豁免）</text>
-
-  <!-- Gate 2 NO -> Gate 3 -->
-  <line x1="540" y1="274" x2="540" y2="304" stroke="#334155" stroke-width="1.6" marker-end="url(#ac-d)"/>
-  <text x="554" y="294" class="t tag" style="fill:#475569">否</text>
-
-  <!-- Gate 3: Product / Preference / Named Gate? -->
-  <rect x="370" y="308" width="340" height="44" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
-  <text x="540" y="335" text-anchor="middle" class="t bt" style="fill:#92400e">③ 是产品/偏好取舍，或 operator 点名 gate？</text>
-
-  <!-- Gate 3 YES -> Left -->
-  <line x1="370" y1="330" x2="314" y2="330" stroke="#d97706" stroke-width="1.8" marker-end="url(#ac-d)"/>
-  <text x="342" y="322" text-anchor="middle" class="t tag" style="fill:#b45309">是</text>
-  <rect x="38" y="290" width="270" height="92" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="54" y="313" class="t bt" style="fill:#92400e">交回给 Operator 拍板</text>
-  <text x="54" y="333" class="t bs">• 点名 gate（如 plan 审批/队列外）：必等</text>
-  <text x="54" y="350" class="t bs">• 真正产品/偏好分叉：给选项让人用原话定</text>
-  <text x="54" y="368" class="t bs" style="fill:#92400e">（Autonomous run 亦明确上浮此类分叉）</text>
-
-  <!-- Gate 3 NO -> Bottom: Reversible work -->
-  <line x1="540" y1="352" x2="540" y2="388" stroke="#047857" stroke-width="1.8" marker-end="url(#ac-g)"/>
-  <text x="554" y="374" class="t tag" style="fill:#047857">否（可逆工程/常规外部动作）</text>
-
-  <rect x="270" y="392" width="540" height="60" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="540" y="416" text-anchor="middle" class="t bt" style="fill:#1d4ed8">④ 直接做，做完汇报（principle-never-block-on-the-human）</text>
-  <text x="540" y="437" text-anchor="middle" class="t bs">可逆代码改动、跑 eval、更新 ticket 等先推进再给人纠偏；拒绝不合理需求（No is an acceptable answer）</text>
-
-  <!-- Bottom takeaway -->
-  <rect x="38" y="472" width="1004" height="54" rx="9" fill="url(#bp1-dark)" filter="url(#bp1-sh-dark)"/>
-  <text x="56" y="494" class="t tag" style="fill:#fcd34d">核心不变量：授权（full grant / “going to bed”）只改变“要不要停下来问人”，绝不降低“什么算完成”的验证门禁。</text>
-  <text x="56" y="514" class="t bs" style="fill:#cbd5e1">合并默认不在授权内：仅当用户明确要求 merge/land/ship 或开启 Autopilot-full 时允许自动合；Autopilot-stack 停在 merge-ready 交给人合。</text>
 </svg>

@@ -1,130 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="Autopilot-full 分布式容错执行架构：Root 监控环、独立 Owner 与 Swarm 一次验证">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 558" width="1080" height="558" role="img" aria-label="Autopilot-full 分布式容错执行架构">
   <defs>
-    <pattern id="bp22-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    <pattern id="h10-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
     </pattern>
-    <linearGradient id="bp22-dark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
-    </linearGradient>
-    <linearGradient id="bp22-top" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#2563eb"/>
-      <stop offset="55%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#334155"/>
-    </linearGradient>
-    <filter id="bp22-sh" x="-4%" y="-6%" width="108%" height="118%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
-    </filter>
-    <filter id="bp22-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
-      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
-    </filter>
-    <marker id="ap-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    <marker id="h10-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
     </marker>
-    <marker id="ap-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#b91c1c"/>
+    <marker id="h10-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
     </marker>
-    <marker id="ap-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#047857"/>
+    <marker id="h10-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="h10-av" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="h10-ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="h10-aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#D97706"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
-      .sub { font-size: 12.5px; fill: #475569; }
-      .bt { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 11px; fill: #475569; }
-      .tag { font-size: 10.5px; font-weight: 700; }
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 23.5px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12.2px; font-weight: 500; }
+      .bt { font-size: 13.5px; font-weight: 800; }
+      .bs { font-size: 11px; font-weight: 500; }
+      .tag { font-size: 10.2px; font-weight: 800; }
+      .big { font-size: 36px; font-weight: 900; letter-spacing: -1px; }
     </style>
   </defs>
+  <rect width="1080" height="558" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="526" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="526" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="522" rx="4" fill="url(#h10-grid)"/>
+  <rect x="12" y="12" width="12" height="526" fill="#E11D48"/>
+  <rect x="44" y="30" width="178" height="22" rx="3" fill="#0B0F19"/>
+  <text x="133.0" y="45" text-anchor="middle" class="t kicker" fill="#FFFFFF">FAULT TOLERANCE</text>
+  <rect x="230" y="30" width="10" height="22" rx="2" fill="#E11D48"/>
+  <text x="44" y="80" class="t h" fill="#0B0F19">“Assume the VM dies”：把 AI 当不可靠节点管</text>
+  <text x="44" y="102" class="t sub" fill="#475569">想拿绿灯的人绝不能自己批放宽门槛；超时不看汇报，只看分支和账本有没有新副作用</text>
+  <line x1="44" y1="114" x2="1040" y2="114" stroke="#0B0F19" stroke-width="2"/>
 
-  <rect width="1080" height="560" fill="#f1f5f9"/>
-  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp22-sh)"/>
-  <rect x="16" y="16" width="1048" height="528" rx="14" fill="url(#bp22-dots)"/>
-  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp22-top)"/>
+  <!-- Root Supervisor Layer -->
+  <rect x="49" y="143" width="992" height="92" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="138" width="992" height="92" rx="5" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="60" y="152" width="128" height="24" rx="3" fill="#F59E0B"/>
+  <text x="124" y="169" text-anchor="middle" class="t tag" fill="#0B0F19">ROOT 裁决层</text>
+  <text x="204" y="170" class="t bt" fill="#FFFFFF" style="font-size:15.5px">只拥有 Verdict，绝不写一行 PR 代码</text>
+  <text x="60" y="200" class="t bs" fill="#CBD5E1">• 每小时 /loop 1h 重读 trunk 协议防漂移   • 放松任何门禁（调预算/白名单）必须：独立 verifier 举证 + Root 副签</text>
+  <text x="60" y="219" class="m tag" fill="#10B981">探活铁律：只看副作用（新 push / 新 decisions.tsv 行），绝不轻信状态文本！</text>
 
-  <text x="42" y="52" class="t h">Autopilot-full 分布式容错模型：把长周期 Agent 当作随时会挂的执行节点</text>
-  <text x="42" y="74" class="t sub">源码核心原则：Root 只拥有 Verdict，绝不写 PR；Owner 扛端到端交付，但假定 VM 随时崩溃，靠副作用探测活性</text>
+  <!-- Arrows down to 3 Independent PR Owners -->
+  <line x1="204" y1="230" x2="204" y2="262" stroke="#0B0F19" stroke-width="2.5" marker-end="url(#h10-ad)"/>
+  <line x1="540" y1="230" x2="540" y2="262" stroke="#0B0F19" stroke-width="2.5" marker-end="url(#h10-ad)"/>
+  <line x1="876" y1="230" x2="876" y2="262" stroke="#0B0F19" stroke-width="2.5" marker-end="url(#h10-ad)"/>
 
-  <!-- TOP: Root Layer -->
-  <rect x="38" y="96" width="1004" height="122" rx="12" fill="url(#bp22-dark)" filter="url(#bp22-sh-dark)"/>
-  <rect x="56" y="110" width="96" height="20" rx="5" fill="#6d28d9"/>
-  <text x="104" y="124" text-anchor="middle" class="t tag" style="fill:#ffffff">ROOT 监督层</text>
-  <text x="164" y="125" class="t bt" style="fill:#ffffff">拥有 Verdict 与审计循环，绝不拥有 PR 代码</text>
+  
+  <g transform="translate(44, 266)">
+    <rect x="4" y="4" width="316" height="152" rx="5" fill="#0B0F19"/>
+  <rect x="0" y="0" width="316" height="152" rx="5" fill="#FFFFFF" stroke="#059669" stroke-width="2.2"/>
+    <rect x="0" y="0" width="316" height="36" fill="#059669"/>
+    <text x="16" y="23" class="t bt" fill="#FFFFFF">Owner #1 · 健康推进</text>
+    <text x="16" y="62" class="t bs" fill="#0B0F19">• 从 trunk 独立拉分支，绝不堆栈</text>
+    <text x="16" y="84" class="t bs" fill="#0B0F19">• 早开 PR · 早推分支（防 VM 猝死）</text>
+    <text x="16" y="106" class="t bs" fill="#0B0F19">• 写只追加 trail（phase=start 标界）</text>
+    <rect x="16" y="118" width="284" height="24" rx="3" fill="#ECFDF5" stroke="#059669"/>
+    <text x="158" y="134" text-anchor="middle" class="m tag" fill="#065F46">新 push + trail → 放行进 Swarm</text>
+  </g>
+  <g transform="translate(382, 266)">
+    <rect x="4" y="4" width="316" height="152" rx="5" fill="#0B0F19"/>
+  <rect x="0" y="0" width="316" height="152" rx="5" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.2"/>
+    <rect x="0" y="0" width="316" height="36" fill="#E11D48"/>
+    <text x="16" y="23" class="t bt" fill="#FFFFFF">Owner #2 · 假死熔断</text>
+    <text x="16" y="62" class="t bs" fill="#0B0F19">• 从 trunk 独立拉分支，绝不堆栈</text>
+    <text x="16" y="84" class="t bs" fill="#0B0F19">• 早开 PR · 早推分支（防 VM 猝死）</text>
+    <text x="16" y="106" class="t bs" fill="#0B0F19">• 写只追加 trail（phase=start 标界）</text>
+    <rect x="16" y="118" width="284" height="24" rx="3" fill="#FFF1F2" stroke="#E11D48"/>
+    <text x="158" y="134" text-anchor="middle" class="m tag" fill="#9F1239">超时无副作用 → 立刻替换新 Owner</text>
+  </g>
+  <g transform="translate(720, 266)">
+    <rect x="4" y="4" width="316" height="152" rx="5" fill="#0B0F19"/>
+  <rect x="0" y="0" width="316" height="152" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="2.2"/>
+    <rect x="0" y="0" width="316" height="36" fill="#D97706"/>
+    <text x="16" y="23" class="t bt" fill="#FFFFFF">Owner #3 · 防活锁熔断</text>
+    <text x="16" y="62" class="t bs" fill="#0B0F19">• 从 trunk 独立拉分支，绝不堆栈</text>
+    <text x="16" y="84" class="t bs" fill="#0B0F19">• 早开 PR · 早推分支（防 VM 猝死）</text>
+    <text x="16" y="106" class="t bs" fill="#0B0F19">• 写只追加 trail（phase=start 标界）</text>
+    <rect x="16" y="118" width="284" height="24" rx="3" fill="#FFFBEB" stroke="#D97706"/>
+    <text x="158" y="134" text-anchor="middle" class="m tag" fill="#92400E">第 3 次被迫 rebase → 交 Root 排期</text>
+  </g>
 
-  <rect x="56" y="140" width="302" height="64" rx="8" fill="#1e293b" stroke="#334155"/>
-  <text x="70" y="160" class="t tag" style="fill:#93c5fd">/loop 1h 定时审计（每次重读 trunk 协议）</text>
-  <text x="70" y="178" class="t bs" style="fill:#cbd5e1">• 按副作用（push / trail 写入）探测假死</text>
-  <text x="70" y="194" class="t bs" style="fill:#cbd5e1">• 不信自述状态；超时假死立刻替换新节点</text>
+  <!-- Swarm Once Verification Strip -->
+  <rect x="48" y="440" width="992" height="52" rx="4" fill="#0B0F19"/>
+  <rect x="44" y="436" width="992" height="52" rx="4" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.2"/>
+  <rect x="44" y="436" width="166" height="52" fill="#7C3AED"/>
+  <text x="127" y="467" text-anchor="middle" class="t bt" fill="#FFFFFF">Swarm 一次验证</text>
+  <text x="228" y="459" class="t bt" fill="#0B0F19">仅在 code-ready head 跑一次完整验证 swarm，之后每次改动按影响面重验</text>
+  <text x="228" y="478" class="t bs" fill="#475569">为什么 Owner 不能自己签放宽门禁？源码原话：“because the owner is the one who wants green.”</text>
 
-  <rect x="378" y="140" width="320" height="64" rx="8" fill="#1e293b" stroke="#334155"/>
-  <text x="392" y="160" class="t tag" style="fill:#fcd34d">Countersign 放宽门禁闸门</text>
-  <text x="392" y="178" class="t bs" style="fill:#cbd5e1">• 调高预算/加白名单 → 必经 verifier 证明 + Root 副签</text>
-  <text x="392" y="194" class="t bs" style="fill:#fca5a5">• 禁用或软失败检查一律清除；永不绕过 forge 审批</text>
+  <!-- Hard Barrier -->
+  <rect x="44" y="502" width="992" height="32" rx="4" fill="#E11D48"/>
+  <g transform="translate(68,518)"><path d="M 0 -8.2 L 8.7 6.8 L -8.7 6.8 Z" fill="#F59E0B" stroke="#0B0F19" stroke-width="1.2" stroke-linejoin="round"/><line x1="0" y1="-3.0" x2="0" y2="2.1" stroke="#0B0F19" stroke-width="1.9" stroke-linecap="round"/><circle cx="0" cy="4.7" r="1.1" fill="#0B0F19"/></g>
+  <text x="86" y="523" class="t tag" fill="#FFFFFF">高门槛警示：没跑通手动作业、没有成熟 verify-* skill 或扛不住并发成本时，绝别开 Autopilot-full（退回 Autopilot-stack）。</text>
 
-  <rect x="718" y="140" width="306" height="64" rx="8" fill="#1e293b" stroke="#334155"/>
-  <text x="732" y="160" class="t tag" style="fill:#6ee7b7">Operator 优先级与急停广播</text>
-  <text x="732" y="178" class="t bs" style="fill:#cbd5e1">• 队列外 / operator 点名 gate 停在 merge-ready</text>
-  <text x="732" y="194" class="t bs" style="fill:#cbd5e1">• 收到停令立即向所有 Owner 发 zero-writes 急停</text>
-
-  <!-- MIDDLE: Parallel Off-Trunk Owners (left) + Swarm Verifier (right) -->
-  <!-- Left: 3 parallel owners -->
-  <rect x="38" y="246" width="600" height="218" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
-  <text x="58" y="272" class="t bt" style="fill:#1d4ed8">并行 PR Owner（一律从 trunk 拉分支，绝不互相 stack）</text>
-
-  <rect x="56" y="286" width="178" height="122" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="70" y="306" class="t bt">Owner A · PR #1</text>
-  <text x="70" y="325" class="t bs">1. 早开 PR 跑 CI</text>
-  <text x="70" y="342" class="t bs">2. deslop + no-comments</text>
-  <text x="70" y="359" class="t bs">3. rebase 报 code-ready</text>
-  <text x="70" y="376" class="t bs">4. 每步 push + 记 trail</text>
-  <text x="70" y="395" class="mono" style="font-size:10px;fill:#1d4ed8">--force-with-lease=SHA</text>
-
-  <rect x="248" y="286" width="178" height="122" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="262" y="306" class="t bt">Owner B · PR #2</text>
-  <text x="262" y="325" class="t bs">• 独立分支独立落地</text>
-  <text x="262" y="342" class="t bs">• 假定 VM 会死：</text>
-  <text x="262" y="359" class="t bs">  状态留在远端与</text>
-  <text x="262" y="376" class="t bs">  Root store 中</text>
-  <text x="262" y="395" class="mono" style="font-size:10px;fill:#b91c1c">发现未知 push → 立刻停</text>
-
-  <rect x="440" y="286" width="180" height="122" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
-  <text x="454" y="306" class="t bt" style="fill:#92400e">合前防抖与熔断</text>
-  <text x="454" y="325" class="t bs">• 仅当 trunk 撞文件/调用</text>
-  <text x="454" y="341" class="t bs">  方/检查规则时才 rebase</text>
-  <text x="454" y="358" class="t bs">• lockfile 双改可用</text>
-  <text x="454" y="374" class="t bs">  frozen install 验过免重来</text>
-  <text x="454" y="395" class="mono" style="font-size:10px;fill:#b91c1c">第 3 次被迫 rebase → 熔断</text>
-
-  <rect x="56" y="420" width="564" height="32" rx="6" fill="#f1f5f9"/>
-  <text x="70" y="440" class="t bs"><tspan font-weight="700" fill="#0f172a">只追加审计流：</tspan>decisions.tsv 交接时写 phase=start 标明前序区间；永不删改历史行，哪怕是错行也只追加覆盖</text>
-
-  <!-- Right: Swarm Verification Box -->
-  <rect x="668" y="246" width="374" height="218" rx="12" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>
-  <text x="688" y="272" class="t bt" style="fill:#065f46">独立 Swarm 验证层（只对定稿跑一次全量）</text>
-
-  <rect x="686" y="288" width="338" height="74" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
-  <text x="700" y="308" class="t bt" style="fill:#065f46">按改动级别缩放验证成本</text>
-  <text x="700" y="327" class="t bs">• code-ready / 重大重写 → 全量 swarm（含真实表面 live lane）</text>
-  <text x="700" y="344" class="t bs">• rebase / 冲突解决 / 小修 → 单 verifier 复核新 head</text>
-  <text x="700" y="358" class="t bs">• 纯措辞修改 → 0 重验（配 patch-id 延续旧 lane）</text>
-
-  <rect x="686" y="374" width="338" height="76" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
-  <text x="700" y="394" class="t bt" style="fill:#6d28d9">克制阻塞原则（防止评审吹毛求疵卡死队列）</text>
-  <text x="700" y="413" class="t bs">• 仅针对“新 head 上能跑出的用户 bug / 失败门 / 错文档”阻塞</text>
-  <text x="700" y="430" class="t bs">• base 既有问题不阻塞（除非新引入/复制），其余入 follow-up</text>
-  <text x="700" y="444" class="t bs">• 必查 Owner 合并报告的真实收据，不信口头总结</text>
-
-  <!-- Connectors -->
-  <line x1="206" y1="218" x2="206" y2="242" stroke="#334155" stroke-width="1.6" marker-end="url(#ap-d)"/>
-  <line x1="855" y1="218" x2="855" y2="242" stroke="#047857" stroke-width="1.6" marker-end="url(#ap-g)"/>
-  <line x1="638" y1="350" x2="664" y2="350" stroke="#047857" stroke-width="1.8" marker-end="url(#ap-g)"/>
-  <line x1="668" y1="378" x2="642" y2="378" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#ap-d)"/>
-
-  <!-- Bottom note -->
-  <rect x="38" y="480" width="1004" height="46" rx="9" fill="url(#bp22-dark)" filter="url(#bp22-sh-dark)"/>
-  <text x="58" y="500" class="t" style="font-size:12px;font-weight:700;fill:#f8fafc">为什么这是最被低估的工程模块：</text>
-  <text x="260" y="500" class="t" style="font-size:11.5px;fill:#cbd5e1">把“长跑自主 Agent”当分布式系统设计——有活性探针、有幂等交接、有防活锁熔断、有利益冲突隔离（Countersign）。</text>
-  <g transform="translate(64.5,513.0)"><path d="M 0 -6.0 L 6.4 5.0 L -6.4 5.0 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" stroke-linejoin="round"/><line x1="0" y1="-2.2" x2="0" y2="1.7" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/><circle cx="0" cy="3.5" r="0.95" fill="#b45309"/></g>
-  <text x="75.5" y="517" class="t" style="font-size:11px;fill:#fca5a5">门槛极高：仅在你已跑通手动作业、具备成熟 verify skill、且能承受多 agent 并发成本时启用；否则改用 Autopilot-stack（不自动合）。</text>
 </svg>

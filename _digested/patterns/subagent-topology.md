@@ -4,6 +4,8 @@
 
 ![什么时候值得派 subagent](../figures/delegate-decision.svg)
 
+> **读图判断：** 左侧四类才值得派，右侧三类纯亏本；底栏那句 `DEFAULT: FRESH` 才是精髓——子代理是无状态节点，不是长对话助手。
+
 ## 为什么 brief 是唯一的接口
 
 subagent 看不到 sibling，看不到你的 chat，也看不到你的意图。对它来说，**brief 之外的世界不存在**。
@@ -18,7 +20,7 @@ subagent 看不到 sibling，看不到你的 chat，也看不到你的意图。�
 
 - playbook 步骤里派的 subagent 用 `subagent_type: "poteto-agent"`。`interrogate`、`swarm`、`how`（`generalPurpose`）与 `no-comments`（`comment-sicko`）自带 `subagent_type`，按 skill 写的来，不覆盖成 `poteto-agent`（0.15.51 的 `why` 与 `reflect` 已改为单遍无子代理）。
 - 每次 `Task` 调用的默认：`run_in_background: true`、`readonly: false`（`readonly` 会剥掉 MCP）、给文件指针而不是内联上下文、每个角色显式指定模型。
-- 角色行缺失时用 skill 默认值；`inherit-parent` 或 `auto` 时省略 `model`。难度决定档位：最难的工作升一档（上限 `xhigh`），例行的机械改动降档；验证固定在 `swarm workers` 的模型上。
+- 角色行缺失时用 skill 默认值；`inherit-parent` 或 `auto` 时必须省略 `model` **并改派 `generalPurpose`**（因为 `poteto-agent` 固定写了 `claude-opus-5-5-xhigh-fast`）。难度决定档位：最难的工作升一档（上限 `xhigh`），例行的机械改动降档；验证固定在 `swarm workers` 的模型上。
 - 默认 fresh subagent：新任务带 consolidated scope，即原始 brief、之后每一条指令、上一个 agent 的报告和分支。只有新工作确实依赖它持有的状态（本地 checkout、未提交改动、还在跑的进程）时才 resume。interrupt 过的 resume 会静默丢指令。
 - 父 agent 拥有 subagent 的工作：自己看 diff，自己写总结，不原样转述。
 

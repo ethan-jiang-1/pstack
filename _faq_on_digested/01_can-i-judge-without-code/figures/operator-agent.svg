@@ -1,179 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 536" width="960" height="536" role="img" aria-label="你负责判断，agent 负责生产">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="操作者负责判断，agent 负责生产">
   <defs>
-    <pattern id="f1-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="1" fill="#cbd5e1" opacity="0.48"/>
+    <pattern id="q1-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
     </pattern>
-    <linearGradient id="f1-dark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
-    </linearGradient>
-    <linearGradient id="f1-hero" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#1d4ed8"/>
-      <stop offset="100%" stop-color="#0f172a"/>
-    </linearGradient>
-    <linearGradient id="f1-soft-blue" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#eff6ff"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="f1-soft-green" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ecfdf5"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="f1-soft-violet" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f5f3ff"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="f1-soft-amber" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fffbeb"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="f1-soft-red" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fef2f2"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <filter id="f1-sh-sm" x="-6%" y="-8%" width="112%" height="124%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.06"/>
-    </filter>
-    <filter id="f1-sh-md" x="-8%" y="-10%" width="116%" height="130%">
-      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.10"/>
-    </filter>
-    <marker id="f1-arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    <marker id="q1-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
     </marker>
-    <marker id="f1-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    <marker id="q1-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
     </marker>
-    <marker id="f1-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    <marker id="q1-ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
     </marker>
-    <marker id="f1-arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed"/>
+    <marker id="q1-av" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7C3AED"/>
     </marker>
-    <marker id="f1-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/>
+    <marker id="q1-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
     </marker>
     <style>
       .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
       .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-      .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; }
-      .h { font-size: 22px; font-weight: 750; fill: #0f172a; }
-      .sub { font-size: 12.5px; fill: #475569; }
-      .ct { font-size: 14.5px; font-weight: 700; }
-      .cb { font-size: 12px; }
-      .cs { font-size: 11px; }
-      .code { font-size: 11px; }
-      .pill { font-size: 10.5px; font-weight: 700; }
+      .kicker { font-size: 10px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 22.5px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12px; font-weight: 500; }
+      .bt { font-size: 14px; font-weight: 800; }
+      .bs { font-size: 11px; font-weight: 500; }
+      .tag { font-size: 10px; font-weight: 800; }
+      .big { font-size: 36px; font-weight: 900; letter-spacing: -1px; }
     </style>
   </defs>
-  <rect width="960" height="536" fill="#f1f5f9"/>
-  <rect x="14" y="14" width="932" height="508" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <rect x="14" y="14" width="932" height="508" rx="16" fill="url(#f1-dots)"/>
-  <!-- Top accent bar -->
-  <rect x="14" y="14" width="932" height="5" rx="2.5" fill="url(#f1-hero)"/>
-  <!-- Header -->
-  <rect x="42" y="34" width="113" height="22" rx="11" fill="#eff6ff" stroke="#1d4ed8" stroke-opacity="0.28"/>
-  <text x="98.5" y="49" text-anchor="middle" class="t eyebrow" fill="#1d4ed8">视角 · 分工</text>
-  <text x="42" y="84" class="t h">你负责判断，agent 负责生产</text>
-  <text x="42" y="106" class="t sub">不读 diff，也能靠“承诺 → 证据”两座桥稳稳管住一次工程任务</text>
+  <rect width="960" height="520" fill="#E2E8F0"/>
+  <rect x="16" y="16" width="932" height="492" rx="5" fill="#0B0F19"/>
+  <rect x="10" y="10" width="932" height="492" rx="5" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="12" y="12" width="928" height="488" rx="3" fill="url(#q1-grid)"/>
+  <rect x="10" y="10" width="11" height="492" fill="#2563EB"/>
+  <rect x="40" y="28" width="156" height="21" rx="3" fill="#0B0F19"/>
+  <text x="118.0" y="42" text-anchor="middle" class="t kicker" fill="#FFFFFF">WHO OWNS WHAT</text>
+  <rect x="203" y="28" width="9" height="21" rx="2" fill="#2563EB"/>
+  <text x="40" y="78" class="t h" fill="#0B0F19">你不读 diff，照样管住全局：两座桥就够</text>
+  <text x="40" y="99" class="t sub" fill="#475569">代码是 agent 的母语，你的母语是“什么算对”——中间实现黑盒你完全不用拆</text>
+  <line x1="40" y1="112" x2="924" y2="112" stroke="#0B0F19" stroke-width="2"/>
 
-  <!-- Left Card: Operator -->
-  <g filter="url(#f1-sh-sm)">
-    <rect x="42" y="130" width="332" height="316" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
-    <rect x="42" y="130" width="332" height="46" rx="14" fill="url(#f1-soft-blue)"/>
-    <rect x="42" y="162" width="332" height="14" fill="#eff6ff"/>
-    <line x1="42" y1="176" x2="374" y2="176" stroke="#dbeafe"/>
-  </g>
-  <rect x="58" y="141" width="24" height="24" rx="7" fill="#dbeafe"/>
-  <g transform="translate(70,153)" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle r="7.5"/><polygon points="-1,-1 3.5,-3.5 1,1 -3.5,3.5" fill="#1d4ed8" fill-opacity="0.25"/></g>
-  <text x="92" y="158" class="t ct" fill="#1e3a8a">你（operator）· 定方向与底线</text>
+  <rect x="45" y="139" width="326" height="294" rx="5" fill="#0B0F19"/>
+  <rect x="40" y="134" width="326" height="294" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
+  <rect x="40" y="134" width="326" height="40" fill="#2563EB"/>
+  <text x="58" y="159" class="t bt" fill="#FFFFFF">你（operator）· 握死 4 项主权</text>
+  <rect x="58" y="190" width="290" height="44" rx="4" fill="#EFF6FF" stroke="#2563EB"/><rect x="58" y="190" width="8" height="44" fill="#2563EB"/><text x="78" y="209" class="t bt" style="font-size:13px" fill="#0B0F19">1 · 问题</text><text x="78" y="226" class="t bs" fill="#475569">解什么，明确不解什么</text><rect x="58" y="246" width="290" height="44" rx="4" fill="#EFF6FF" stroke="#2563EB"/><rect x="58" y="246" width="8" height="44" fill="#2563EB"/><text x="78" y="265" class="t bt" style="font-size:13px" fill="#0B0F19">2 · 取舍</text><text x="78" y="282" class="t bs" fill="#475569">速度/完整/简单，归你拍</text><rect x="58" y="302" width="290" height="44" rx="4" fill="#EFF6FF" stroke="#059669"/><rect x="58" y="302" width="8" height="44" fill="#059669"/><text x="78" y="321" class="t bt" style="font-size:13px" fill="#0B0F19">3 · 验收</text><text x="78" y="338" class="t bs" fill="#475569">哪句话判真假，看哪份产物</text><rect x="58" y="358" width="290" height="44" rx="4" fill="#EFF6FF" stroke="#E11D48"/><rect x="58" y="358" width="8" height="44" fill="#E11D48"/><text x="78" y="377" class="t bt" style="font-size:13px" fill="#0B0F19">4 · 放行</text><text x="78" y="394" class="t bs" fill="#475569">何时合并、发布、交付</text>
 
-  <g transform="translate(58,192)">
-    <rect width="300" height="50" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
-    <rect x="0" y="10" width="3.5" height="30" rx="2" fill="#2563eb"/>
-    <text x="16" y="22" class="t ct" style="font-size:13px">1 · 问题</text>
-    <text x="16" y="39" class="t cs">要解决什么，明确不解决什么</text>
-  </g>
-  <g transform="translate(58,252)">
-    <rect width="300" height="50" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
-    <rect x="0" y="10" width="3.5" height="30" rx="2" fill="#2563eb"/>
-    <text x="16" y="22" class="t ct" style="font-size:13px">2 · 取舍</text>
-    <text x="16" y="39" class="t cs">速度 / 完整 / 简单 / 以后，归你拍板</text>
-  </g>
-  <g transform="translate(58,312)">
-    <rect width="300" height="50" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
-    <rect x="0" y="10" width="3.5" height="30" rx="2" fill="#059669"/>
-    <text x="16" y="22" class="t ct" style="font-size:13px">3 · 验收</text>
-    <text x="16" y="39" class="t cs">什么算对，打开哪份真实证据看</text>
-  </g>
-  <g transform="translate(58,372)">
-    <rect width="300" height="50" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
-    <rect x="0" y="10" width="3.5" height="30" rx="2" fill="#dc2626"/>
-    <text x="16" y="22" class="t ct" style="font-size:13px">4 · 放行</text>
-    <text x="16" y="39" class="t cs">什么时候合并、发布、交给下一个人</text>
-  </g>
+  <rect x="599" y="139" width="326" height="294" rx="5" fill="#0B0F19"/>
+  <rect x="594" y="134" width="326" height="294" rx="5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.2"/>
+  <rect x="594" y="134" width="326" height="40" fill="#0B0F19"/>
+  <text x="612" y="159" class="t bt" fill="#FFFFFF">agent · 承担全部重活</text>
+  <rect x="612" y="190" width="290" height="44" rx="4" fill="#F5F3FF" stroke="#7C3AED"/><rect x="612" y="190" width="8" height="44" fill="#7C3AED"/><text x="632" y="209" class="t bt" style="font-size:13px" fill="#0B0F19">理解</text><text x="632" y="226" class="t bs" fill="#475569">读代码、读历史、先复述</text><rect x="612" y="246" width="290" height="44" rx="4" fill="#F5F3FF" stroke="#7C3AED"/><rect x="612" y="246" width="8" height="44" fill="#7C3AED"/><text x="632" y="265" class="t bt" style="font-size:13px" fill="#0B0F19">设计</text><text x="632" y="282" class="t bs" fill="#475569">跑原型、定形状、开擂台</text><rect x="612" y="302" width="290" height="44" rx="4" fill="#F5F3FF" stroke="#7C3AED"/><rect x="612" y="302" width="8" height="44" fill="#7C3AED"/><text x="632" y="321" class="t bt" style="font-size:13px" fill="#0B0F19">实现</text><text x="632" y="338" class="t bs" fill="#475569">改代码、跑检查、修根因</text><rect x="612" y="358" width="290" height="44" rx="4" fill="#F5F3FF" stroke="#7C3AED"/><rect x="612" y="358" width="8" height="44" fill="#7C3AED"/><text x="632" y="377" class="t bt" style="font-size:13px" fill="#0B0F19">自检</text><text x="632" y="394" class="t bs" fill="#475569">实跑表面、交回可重跑产物</text>
 
-  <!-- Right Card: Agent -->
-  <g filter="url(#f1-sh-sm)">
-    <rect x="586" y="130" width="332" height="316" rx="14" fill="#ffffff" stroke="#c4b5fd"/>
-    <rect x="586" y="130" width="332" height="46" rx="14" fill="url(#f1-soft-violet)"/>
-    <rect x="586" y="162" width="332" height="14" fill="#f5f3ff"/>
-    <line x1="586" y1="176" x2="918" y2="176" stroke="#ede9fe"/>
-  </g>
-  <rect x="602" y="141" width="24" height="24" rx="7" fill="#ede9fe"/>
-  <g transform="translate(614,153)" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M 1.5 -8 L -5 1 H 0 L -1.5 8 L 5 -1 H 0 Z" fill="#6d28d9" fill-opacity="0.16"/></g>
-  <text x="636" y="158" class="t ct" fill="#4c1d95">agent · 找路线与干重活</text>
+  <rect x="406" y="188" width="156" height="76" rx="4" fill="#0B0F19"/>
+  <rect x="402" y="184" width="156" height="76" rx="4" fill="#2563EB" stroke="#0B0F19" stroke-width="2"/>
+  <text x="480" y="210" text-anchor="middle" class="t bt" fill="#FFFFFF">发出 · 承诺</text>
+  <text x="480" y="232" text-anchor="middle" class="t bs" fill="#DBEAFE">目标 + 完成条件</text>
+  <text x="480" y="248" text-anchor="middle" class="t bs" fill="#DBEAFE">证据 + 边界约束</text>
+  <line x1="366" y1="222" x2="400" y2="222" stroke="#0B0F19" stroke-width="2.8"/>
+  <line x1="558" y1="222" x2="590" y2="222" stroke="#2563EB" stroke-width="2.8" marker-end="url(#q1-ab)"/>
 
-  <g transform="translate(602,192)">
-    <rect width="300" height="50" rx="9" fill="#faf5ff" stroke="#e9d5ff"/>
-    <rect x="0" y="10" width="3.5" height="30" rx="2" fill="#7c3aed"/>
-    <text x="16" y="22" class="t ct" style="font-size:13px">理解</text>
-    <text x="16" y="39" class="t cs">读代码、读历史记录、用自己的话复述</text>
-  </g>
-  <g transform="translate(602,252)">
-    <rect width="300" height="50" rx="9" fill="#faf5ff" stroke="#e9d5ff"/>
-    <rect x="0" y="10" width="3.5" height="30" rx="2" fill="#7c3aed"/>
-    <text x="16" y="22" class="t ct" style="font-size:13px">设计</text>
-    <text x="16" y="39" class="t cs">跑原型、画数据形状、多候选打擂台</text>
-  </g>
-  <g transform="translate(602,312)">
-    <rect width="300" height="50" rx="9" fill="#faf5ff" stroke="#e9d5ff"/>
-    <rect x="0" y="10" width="3.5" height="30" rx="2" fill="#7c3aed"/>
-    <text x="16" y="22" class="t ct" style="font-size:13px">实现</text>
-    <text x="16" y="39" class="t cs">改代码、跑检查、修根因</text>
-  </g>
-  <g transform="translate(602,372)">
-    <rect width="300" height="50" rx="9" fill="#faf5ff" stroke="#e9d5ff"/>
-    <rect x="0" y="10" width="3.5" height="30" rx="2" fill="#7c3aed"/>
-    <text x="16" y="22" class="t ct" style="font-size:13px">自检</text>
-    <text x="16" y="39" class="t cs">跑真实表面、留下可重跑的产物与报告</text>
-  </g>
+  <rect x="406" y="308" width="156" height="76" rx="4" fill="#0B0F19"/>
+  <rect x="402" y="304" width="156" height="76" rx="4" fill="#059669" stroke="#0B0F19" stroke-width="2"/>
+  <text x="480" y="330" text-anchor="middle" class="t bt" fill="#FFFFFF">交回 · 证据</text>
+  <text x="480" y="352" text-anchor="middle" class="t bs" fill="#D1FAE5">真实产物 + 录屏</text>
+  <text x="480" y="368" text-anchor="middle" class="t bs" fill="#D1FAE5">独立 verdict + 轨迹</text>
+  <line x1="594" y1="342" x2="560" y2="342" stroke="#0B0F19" stroke-width="2.8"/>
+  <line x1="402" y1="342" x2="370" y2="342" stroke="#059669" stroke-width="2.8" marker-end="url(#q1-ag)"/>
 
-  <!-- Center Shuttle Bridge -->
-  <g filter="url(#f1-sh-md)">
-    <rect x="406" y="182" width="148" height="72" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
-  </g>
-  <rect x="434" y="191" width="92" height="19" rx="9.5" fill="#1d4ed8"/>
-  <text x="480" y="204" text-anchor="middle" class="t pill" fill="#ffffff">发出 · 承诺</text>
-  <text x="480" y="226" text-anchor="middle" class="t cs" fill="#1e3a8a">目标 + 完成条件</text>
-  <text x="480" y="242" text-anchor="middle" class="t cs" fill="#1e3a8a">证据 + 边界约束</text>
-  <line x1="376" y1="218" x2="404" y2="218" stroke="#2563eb" stroke-width="2"/>
-  <line x1="554" y1="218" x2="582" y2="218" stroke="#2563eb" stroke-width="2" marker-end="url(#f1-arr-blue)"/>
-
-  <g filter="url(#f1-sh-md)">
-    <rect x="406" y="314" width="148" height="72" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
-  </g>
-  <rect x="434" y="323" width="92" height="19" rx="9.5" fill="#059669"/>
-  <text x="480" y="336" text-anchor="middle" class="t pill" fill="#ffffff">交回 · 证据</text>
-  <text x="480" y="358" text-anchor="middle" class="t cs" fill="#065f46">真实产物 + 录屏</text>
-  <text x="480" y="374" text-anchor="middle" class="t cs" fill="#065f46">独立 verdict + 轨迹</text>
-  <line x1="584" y1="350" x2="556" y2="350" stroke="#059669" stroke-width="2"/>
-  <line x1="406" y1="350" x2="378" y2="350" stroke="#059669" stroke-width="2" marker-end="url(#f1-arr-green)"/>
-
-  <!-- Bottom dark takeaway -->
-  <g filter="url(#f1-sh-sm)">
-    <rect x="42" y="464" width="876" height="46" rx="11" fill="url(#f1-dark)"/>
-  </g>
-  <g transform="translate(68,487)"><circle r="10" fill="#064e3b"/><path d="M -4.2 0.2 L -1.2 3.2 L 4.4 -3.0" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="88" y="492" class="t cb" fill="#f8fafc" style="font-weight:600">你不需要读 diff：代码是 agent 的母语，你的母语是“什么算对”，和“证据能不能被别人重跑”。</text>
-
+  <rect x="44" y="452" width="880" height="44" rx="4" fill="#0B0F19"/>
+  <rect x="40" y="448" width="880" height="44" rx="4" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <g transform="translate(66,470)"><circle r="9" fill="#0B0F19" stroke="#10B981" stroke-width="1.5"/><path d="M -3.8 0.4 L -0.9 3.1 L 4.0 -2.7" fill="none" stroke="#10B981" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="86" y="475" class="t bt" fill="#FFFFFF">铁律：不看它写了什么，看它在真实使用里做了什么，以及别人能不能重跑它的证据。</text>
 </svg>

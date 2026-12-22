@@ -77,13 +77,13 @@ Poteto 引过一句话："every chef has their own set of knives, you should too
 2. **开工前先逼 AI 跳到专家视角，再改写你的问题。** `/sharpen` 不急着干活，先逼出四问：顶级行家会做什么你没要求的？他们从什么最原始的一手材料出发？用什么具体方法工具？除了你和我之外，什么能证明结果是对的？然后交回一个**更深但不是更大**的重写 prompt。如果你连问题都叫不出名字，`/reframe` 直接从你的文件里捞出 8 到 12 个专家词，再借两三个邻域的概念，同时逼它写出**类比在哪里断掉**、每个链接打开验真。
 3. **不许 AI 沿着错前提补丁叠补丁，也不许它锁死第一反应。** `principle-attack-the-premise` 立了一条很狠的规矩：共享同一个前提的两个修法都失败了，禁止写第三个补丁，必须把前提写下来直接测试它。遇到没把握的设计，`/arena` 直接开多个模型在各自目录打擂台，异厂商裁判打分，选一个底座再把败者最猛的那一两招“嫁接”进来；`/interrogate` 让不同模型专找茬，**没跑出真实失败的吐槽全进 Dropped**。
 4. **胆大到敢让 AI 通宵跑，但防死角像值班 SRE。** 可逆的事不准问人（`never-block-on-the-human`）；用户说“我要睡了”就真敢一路跑到底，`autonomous-run` 写死 `A plateau is not a stop`（卡在平台期不是停下来的理由，不准降低标准宣布胜利）。但胆大背后极其冷酷：`autopilot-full` 第一句假设“虚拟机随时会死”，要求早开 PR 早推送，Root 每小时探活只看新 push 和决策日志等**副作用**不听自白，连放宽门禁都得 Root 副签（因为想拿绿灯的人正是干活的人）。它甚至敢把 TLA+ / Lean 4 形式验证打包进 `create-formal-verification-skill` 和 `statechart`，专打普通测试摸不到的并发竞态。
-5. **最绝的反差：又“狂”又“懒”，最后还要说人话。** 她的核心口诀之一偏偏叫 `Laziness Protocol`（懒惰协议）：能删不加、能小不大；`build-the-lever` 说非平凡的活先造工具/脚本，别靠手搬砖。写完代码还不许端着：`/unslop` 和 `/no-prose` 把散文当负债，过不了盲测消融的文档直接删；嫌回复太绕就敲只有 7 行的 `/bro`（“像人一样说人话，别掉书袋”）；离开一阵回来敲谐音 catch up 的 `/ketchup`（先上图片，再把变化和等你拍板的事说清）。
+5. **最绝的反差：又“狂”又“懒”，最后还要说人话。** 她的核心口诀之一偏偏叫 `Laziness Protocol`（懒惰协议）：能删不加、能小不大；`build-the-lever` 说非平凡的活先造工具/脚本，别靠手搬砖。写完代码还不许端着：`/unslop` 和 `/no-prose` 把散文当负债，过不了盲测消融的文档直接删；嫌回复太绕就敲只有 7 行的 `/bro`（“像人一样说人话，别掉书袋”）；离开一阵回来敲谐音 catch up 的 `/ketchup`（先一句话说有没有事等你拍板，再上图，最后报变化和行动项）。
 
 顺手一提，她自己对“过度神话这套东西”也很清醒：`README.md` 写明 *"poteto-mode is my style. you may not want exactly that."* 别人觉得她胆大好玩，往往不是因为她会写多长的提示词，而是她把**“敢逼 AI 上强度”**和**“敢用冷冰冰的工程约束托底”**拧在了一起。
 
 ## README 没强调、但文章和源码里反复出现的三个洞察
 
-1. **验证 skill 是基础设施，不是一次性脚本。** `create-verification-skill` 交付前自己跑一遍；`maintain-verification-skill` 每天对 feature map。它被当成 critical infra，而不是"一个 skill"。
+1. **验证 skill 是基础设施，不是一次性脚本。** `create-verification-skill` 交付前自己跑一遍；`maintain-verification-skill` 定期对 feature map。它被当成 critical infra，而不是"一个 skill"。
 2. **每个重复失败都变成结构。** `correct` 的顺序是架构 → 类型 / lint → 测试 → 文档；`encode-lessons-in-structure` 说第二次写同一条指令时，把它变成会失败的东西。
 3. **团队放大来自非工程师也能验证。** verification skill 让不写代码的人也能驱动应用、看证据、判断改动是否成立。这是 pstack 对产品经理最重要的地方。
 

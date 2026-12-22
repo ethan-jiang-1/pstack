@@ -2,15 +2,17 @@
 
 ![pstack 系统总览](../figures/system-overview.svg)
 
+> **读图判断：** 整张图真正卡住质量的不是顶上 60 个 skill，而是下面那道红气闸——作者自述、绿 CI、bot approval 全部不算完成。
+
 ## 一句话
 
-pstack 的主入口是 `poteto-mode`。它把请求匹配到 22 个 playbook 之一，把该 playbook 的步骤逐字复制进 todo，再按步骤调用 skill、派 subagent。模型从设置文件里的 role line 开始，每个 spawn 前再按任务调整；完成的依据是 `verdict`、`benchmark-checklist` 和 `show-me-your-work` 的 decision trail。以下计数取自 plugin `0.15.51`（2026-12-07）：60 个 skill（其中 24 个 `principle-*`）和 22 个 playbook。
+pstack 的主入口是 `poteto-mode`。它把请求匹配到 22 个 playbook 之一，把该 playbook 的步骤逐字复制进 todo，再按步骤调用 skill、派 subagent。模型从设置文件里的 role line 开始，每个 spawn 前再按任务调整；完成的依据是 `verdict`、`benchmark-checklist` 和 `show-me-your-work` 的 decision trail。以下计数取自 plugin `0.15.51`（2026-12-09）：60 个 skill（其中 24 个 `principle-*`）和 22 个 playbook。
 
 ## 一次运行
 
 ### 0. 配置模型（可选）
 
-`setup-pstack` 探测当前 harness 能传的模型 slug，问一个 budget，把每个 role 的模型写进设置文件。skill 派 subagent 时先读这份设置；role line 缺失时退回 skill 内默认值。Cursor 写 `~/.cursor/rules/pstack-models.mdc`，其他 harness 写 `~/.agents/pstack-models.md`。见 [role line 与模型设置](./model-panel.md)。
+`setup-pstack` 探测当前 harness 能传的模型 slug，问一个 budget，把每个 role 的模型写进设置文件。skill 派 subagent 时先读这份设置；role line 缺失时退回 skill 内默认值。Cursor 写 `~/.cursor/rules/pstack-models.mdc`，Claude Code 写 `~/.claude/rules/pstack-models.md`，其他 harness 写 `~/.agents/pstack-models.md`。见 [role line 与模型设置](./model-panel.md)。
 
 ### 1. 用 mode 进入
 
@@ -18,7 +20,7 @@ pstack 的主入口是 `poteto-mode`。它把请求匹配到 22 个 playbook 之
 
 ### 2. 在步骤里调用 skill
 
-playbook 只规定顺序和交接点。例如 Bug fix 的步骤点名 `how`、`why`、`architect`、`tdd`，每一步的具体协议在各自的 `SKILL.md`。skill 默认不会自己触发：60 个 skill 里有 59 个写了 `disable-model-invocation: true`，只有 `setup-pstack` 例外。见 [调用模型](./invocation-model.md)。
+playbook 只规定顺序和交接点。例如 Bug fix 的步骤点名 `why`、`architect`、`tdd`（当前 `bug-fix.md` 已改为先跟踪受影响子系统，不再点名 `how`），每一步的具体协议在各自的 `SKILL.md`。skill 默认不会自己触发：60 个 skill 里有 59 个写了 `disable-model-invocation: true`，只有 `setup-pstack` 例外。见 [调用模型](./invocation-model.md)。
 
 ### 3. 派 subagent
 

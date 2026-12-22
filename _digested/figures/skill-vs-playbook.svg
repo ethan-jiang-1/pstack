@@ -1,96 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520" role="img" aria-label="60 个 skill 与 22 份 playbook 的职责分工">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 524" width="1080" height="524" role="img" aria-label="60 个 skill 与 22 份 playbook 的职责分工">
   <defs>
-    <pattern id="bp12-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    <pattern id="d13-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
     </pattern>
-    <linearGradient id="bp12-dark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
+    <linearGradient id="d13-ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0F19"/>
+      <stop offset="100%" stop-color="#1E293B"/>
     </linearGradient>
-    <linearGradient id="bp12-top" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="55%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#334155"/>
-    </linearGradient>
-    <filter id="bp12-sh" x="-4%" y="-6%" width="108%" height="118%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
-    </filter>
-    <filter id="bp12-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
-      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
-    </filter>
-    <marker id="sp-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    <marker id="d13-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
+    </marker>
+    <marker id="d13-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="d13-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="d13-aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="d13-ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-      .h { font-size: 21px; font-weight: 700; fill: #0f172a; }
-      .sub { font-size: 12.5px; fill: #475569; }
-      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 11px; fill: #475569; }
-      .code { font-size: 11px; fill: #1e293b; }
-      .num { font-size: 28px; font-weight: 700; }
-      .tag { font-size: 10.5px; font-weight: 700; }
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 24px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12.5px; font-weight: 500; }
+      .bt { font-size: 14px; font-weight: 800; }
+      .bs { font-size: 11.2px; font-weight: 500; }
+      .tag { font-size: 10.5px; font-weight: 800; }
+      .big { font-size: 38px; font-weight: 900; letter-spacing: -1px; }
     </style>
   </defs>
+  <!-- Hard Swiss Poster Frame -->
+  <rect width="1080" height="524" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="492" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="492" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="488" rx="4" fill="url(#d13-grid)"/>
+  <!-- Bold accent left-top block -->
+  <rect x="12" y="12" width="12" height="492" fill="#059669"/>
+  <!-- Header -->
+  <rect x="44" y="32" width="158" height="22" rx="3" fill="#0B0F19"/>
+  <text x="123.0" y="47" text-anchor="middle" class="t kicker" fill="#FFFFFF">TOOL VS TRACK</text>
+  <rect x="210" y="32" width="10" height="22" rx="2" fill="#059669"/>
+  <text x="44" y="84" class="t h" fill="#0B0F19">60 把扳手 vs 22 条铁轨：别再混为一谈</text>
+  <text x="44" y="106" class="t sub" fill="#475569">skill 解决“单步手艺”，playbook 解决“先做什么、谁来拦住”；顺序和能力拆开才不乱</text>
+  <line x1="44" y1="118" x2="1040" y2="118" stroke="#0B0F19" stroke-width="2"/>
 
-  <rect width="1080" height="520" fill="#f1f5f9"/>
-  <rect x="16" y="16" width="1048" height="488" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp12-sh)"/>
-  <rect x="16" y="16" width="1048" height="488" rx="14" fill="url(#bp12-dots)"/>
-  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp12-top)"/>
+  <!-- Left: 60 SKILLS TOOLBOX -->
+  <rect x="49" y="151" width="420" height="290" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="146" width="420" height="290" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="2.5"/>
+  <rect x="44" y="146" width="420" height="58" fill="#D97706"/>
+  <text x="64" y="182" class="t big" fill="#FFFFFF">60</text>
+  <text x="128" y="172" class="t bt" fill="#FFFFFF" style="font-size:17px">SKILLS · 原子扳手</text>
+  <text x="128" y="192" class="t bs" fill="#FEF3C7">回答“这一步怎么干扎实”</text>
+  <rect x="64" y="222" width="182" height="42" rx="4" fill="#FFFBEB" stroke="#D97706"/><text x="78" y="241" class="m tag" fill="#92400E">/how · /why</text><text x="78" y="256" class="t" style="font-size:10px" fill="#475569">机制与决策动机</text><rect x="258" y="222" width="182" height="42" rx="4" fill="#FFFBEB" stroke="#D97706"/><text x="272" y="241" class="m tag" fill="#92400E">/architect</text><text x="272" y="256" class="t" style="font-size:10px" fill="#475569">先定接口形状</text><rect x="64" y="276" width="182" height="42" rx="4" fill="#FFFBEB" stroke="#D97706"/><text x="78" y="295" class="m tag" fill="#92400E">/arena · /swarm</text><text x="78" y="310" class="t" style="font-size:10px" fill="#475569">打擂台 / 切切片</text><rect x="258" y="276" width="182" height="42" rx="4" fill="#FFFBEB" stroke="#D97706"/><text x="272" y="295" class="m tag" fill="#92400E">/interrogate</text><text x="272" y="310" class="t" style="font-size:10px" fill="#475569">实跑证伪找茬</text><rect x="64" y="330" width="182" height="42" rx="4" fill="#FFFBEB" stroke="#D97706"/><text x="78" y="349" class="m tag" fill="#92400E">/tdd · /verify-*</text><text x="78" y="364" class="t" style="font-size:10px" fill="#475569">先红绿 / 真实跑</text><rect x="258" y="330" width="182" height="42" rx="4" fill="#FFFBEB" stroke="#D97706"/><text x="272" y="349" class="m tag" fill="#92400E">/bro · /unslop</text><text x="272" y="364" class="t" style="font-size:10px" fill="#475569">说人话 / 去废话</text>
+  <rect x="64" y="388" width="380" height="32" rx="4" fill="#0B0F19"/>
+  <text x="254" y="409" text-anchor="middle" class="t tag" fill="#F59E0B">= 36 个能力 skill + 24 条 principle-*</text>
 
-  <text x="42" y="52" class="t h">为什么把“能力”和“流程”拆成两类：60 个 skill vs 22 份 playbook</text>
-  <text x="42" y="74" class="t sub">能力多、流程少不是巧合：一条流程可按步骤编排任意多种能力，而一种能力永远长不出顺序与停止条件</text>
+  <!-- Big Plug Arrow -->
+  <line x1="468" y1="291" x2="538" y2="291" stroke="#0B0F19" stroke-width="4" marker-end="url(#d13-ad)"/>
+  <rect x="470" y="254" width="66" height="24" rx="3" fill="#0B0F19"/>
+  <text x="503" y="270" text-anchor="middle" class="t tag" fill="#FFFFFF">被点名</text>
 
-  <!-- Left: Skills (60) -->
-  <rect x="38" y="98" width="430" height="278" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
-  <rect x="38" y="98" width="430" height="50" rx="12" fill="#eff6ff"/>
-  <rect x="38" y="136" width="430" height="12" fill="#eff6ff"/>
-  <text x="58" y="122" class="t bt" style="fill:#1d4ed8">skill（36 项能力 + 24 条判断词汇）</text>
-  <text x="58" y="140" class="t bs">回答：这件事怎么做好？</text>
-  <text x="448" y="134" text-anchor="end" class="t num" style="fill:#1d4ed8">60</text>
+  <!-- Right: 22 PLAYBOOKS RAILWAY -->
+  <rect x="549" y="151" width="492" height="290" rx="5" fill="#0B0F19"/>
+  <rect x="544" y="146" width="492" height="290" rx="5" fill="#FFFFFF" stroke="#059669" stroke-width="2.5"/>
+  <rect x="544" y="146" width="492" height="58" fill="#059669"/>
+  <text x="564" y="182" class="t big" fill="#FFFFFF">22</text>
+  <text x="628" y="172" class="t bt" fill="#FFFFFF" style="font-size:17px">PLAYBOOKS · 铁轨与门</text>
+  <text x="628" y="192" class="t bs" fill="#D1FAE5">回答“先干谁、过不了去哪”</text>
 
-  <text x="58" y="176" class="mono code">how / why        读运行机制与历史决策</text>
-  <text x="58" y="198" class="mono code">architect        跨边界画两个形状择一</text>
-  <text x="58" y="220" class="mono code">arena / swarm    竞标移植 / 并发分片</text>
-  <text x="58" y="242" class="mono code">interrogate      独立 worktree 实跑证伪</text>
-  <text x="58" y="264" class="mono code">tdd / verify-*   红绿测试与真实表面驱动</text>
-  <text x="58" y="286" class="mono code">correct/no-prose 约束升维与盲测消融删文</text>
-  <text x="58" y="308" class="mono code">principle-* (24) 可点名、带引用义务的品味</text>
+  <!-- Horizontal mini-tracks showing skills plugged into playbook steps -->
+  <g transform="translate(566,226)">
+    <text x="0" y="14" class="t tag" fill="#065F46">例：Bug fix 铁轨</text>
+    <line x1="0" y1="36" x2="438" y2="36" stroke="#0B0F19" stroke-width="3"/>
+    <rect x="0" y="22" width="96" height="28" rx="4" fill="#E11D48"/><text x="48" y="40" text-anchor="middle" class="t tag" fill="#FFFFFF">1. 复现</text><rect x="112" y="22" width="96" height="28" rx="4" fill="#2563EB"/><text x="160" y="40" text-anchor="middle" class="t tag" fill="#FFFFFF">2. /how /why</text><rect x="224" y="22" width="96" height="28" rx="4" fill="#D97706"/><text x="272" y="40" text-anchor="middle" class="t tag" fill="#FFFFFF">3. /tdd 修复</text><rect x="336" y="22" width="96" height="28" rx="4" fill="#059669"/><text x="384" y="40" text-anchor="middle" class="t tag" fill="#FFFFFF">4. 实跑验收</text>
+  </g>
+  <g transform="translate(566,300)">
+    <text x="0" y="14" class="t tag" fill="#065F46">例：Feature 铁轨</text>
+    <line x1="0" y1="36" x2="438" y2="36" stroke="#0B0F19" stroke-width="3"/>
+    <rect x="0" y="22" width="96" height="28" rx="4" fill="#7C3AED"/><text x="48" y="40" text-anchor="middle" class="t tag" fill="#FFFFFF">1. 数据形状</text><rect x="112" y="22" width="96" height="28" rx="4" fill="#2563EB"/><text x="160" y="40" text-anchor="middle" class="t tag" fill="#FFFFFF">2. /architect</text><rect x="224" y="22" width="96" height="28" rx="4" fill="#D97706"/><text x="272" y="40" text-anchor="middle" class="t tag" fill="#FFFFFF">3. 切片并行</text><rect x="336" y="22" width="96" height="28" rx="4" fill="#059669"/><text x="384" y="40" text-anchor="middle" class="t tag" fill="#FFFFFF">4. 开 PR 交验</text>
+  </g>
+  <rect x="566" y="388" width="448" height="32" rx="4" fill="#ECFDF5" stroke="#059669"/>
+  <text x="790" y="409" text-anchor="middle" class="t tag" fill="#065F46">不负责写具体手艺，只锁死顺序、停线门与交付格式</text>
 
-  <rect x="56" y="324" width="394" height="36" rx="7" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="68" y="346" class="t bs" style="fill:#1e3a8a">复用单位：一种方法或词汇，由人或 playbook 步骤按需点名加载</text>
+  <!-- Bottom crisp punchline -->
+  <rect x="48" y="460" width="992" height="42" rx="4" fill="#0B0F19"/>
+  <rect x="44" y="456" width="992" height="42" rx="4" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <text x="540" y="482" text-anchor="middle" class="t bt" fill="#FFFFFF" style="font-size:13.5px">一句话区分：只做一个动作直接敲 skill；凡是有顺序、漏一步就翻车的工作，走 playbook。</text>
 
-  <!-- Center Arrows (Playbook calls Skills) -->
-  <line x1="608" y1="186" x2="474" y2="186" stroke="#334155" stroke-width="1.8" marker-end="url(#sp-d)"/>
-  <line x1="608" y1="236" x2="474" y2="236" stroke="#334155" stroke-width="1.8" marker-end="url(#sp-d)"/>
-  <line x1="608" y1="286" x2="474" y2="286" stroke="#334155" stroke-width="1.8" marker-end="url(#sp-d)"/>
-  <rect x="484" y="212" width="112" height="48" rx="8" fill="#0f172a"/>
-  <text x="540" y="233" text-anchor="middle" class="t tag" style="fill:#ffffff">按名引用</text>
-  <text x="540" y="250" text-anchor="middle" class="t bs" style="fill:#cbd5e1">绝不抄入正文</text>
-
-  <!-- Right: Playbooks (22) -->
-  <rect x="612" y="98" width="430" height="278" rx="12" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>
-  <rect x="612" y="98" width="430" height="50" rx="12" fill="#ecfdf5"/>
-  <rect x="612" y="136" width="430" height="12" fill="#ecfdf5"/>
-  <text x="632" y="122" class="t bt" style="fill:#065f46">playbook（按“结案证据”切分的题型缓存）</text>
-  <text x="632" y="140" class="t bs">回答：先做什么、什么算过、何时停止？</text>
-  <text x="1022" y="134" text-anchor="end" class="t num" style="fill:#047857">22</text>
-
-  <text x="632" y="176" class="mono code">bug-fix          先亲自复现，再二分与修复</text>
-  <text x="632" y="198" class="mono code">feature          先定形状与 4 checkpoint</text>
-  <text x="632" y="220" class="mono code">hillclimb        冻结 harness 单变量爬坡</text>
-  <text x="632" y="242" class="mono code">shipping         非作者 verdict + patch-id</text>
-  <text x="632" y="264" class="mono code">babysit          推到 merge-ready 即停</text>
-  <text x="632" y="286" class="mono code">autopilot-full   独立 Owner + Root 副签</text>
-  <text x="632" y="308" class="mono code">eval             反污染盲评与消融实验</text>
-
-  <rect x="630" y="324" width="394" height="36" rx="7" fill="#ecfdf5" stroke="#a7f3d0"/>
-  <text x="642" y="346" class="t bs" style="fill:#064e3b">复用单位：一条带门路径，整份逐字进 todo（缺题型走 figure-it-out）</text>
-
-  <!-- Bottom Insight -->
-  <rect x="38" y="396" width="1004" height="88" rx="10" fill="url(#bp12-dark)" filter="url(#bp12-sh-dark)"/>
-  <text x="58" y="422" class="t bt" style="fill:#fcd34d">为什么绝不能混为一类</text>
-  <text x="58" y="444" class="t bs" style="fill:#cbd5e1">• 知识（skill）靠文档就能传，纪律（playbook 的顺序与停止条件）必须靠带门协议锁死。两者混写，就既无可读顺序、又无单一维护源。</text>
-  <text x="58" y="466" class="t bs" style="fill:#6ee7b7">• 60 比 22 反映复用方向：新增第 61 个能力几乎不用加 playbook；遇到 22 份外的复杂任务也不必盲增流程，直接走 figure-it-out 现场生成。</text>
 </svg>

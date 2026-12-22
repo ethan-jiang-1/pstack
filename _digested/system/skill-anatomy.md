@@ -2,7 +2,7 @@
 
 ## 一句话
 
-一个 skill 是 `skills/<name>/` 目录：`SKILL.md` 定义 frontmatter 和执行协议，可选 `references/`、`playbooks/`、`scripts/`。`agents/` 在仓库根目录，放 subagent 定义。没有额外的 Codex 元数据文件；harness 差异写在正文的 **Harness** 或 **Other harnesses** 段里。
+一个 skill 是 `skills/<name>/` 目录：`SKILL.md` 定义 frontmatter 和执行协议，可选 `references/`、`playbooks/`、`scripts/`。`agents/` 在仓库根目录，放 subagent 定义。没有额外的 Codex 元数据文件；harness 差异集中在 `poteto-mode/SKILL.md` 的 **Harness** 段里（个别 skill 如 `automate-me` 以条目补充）。
 
 ## 为什么形态是"一份文本"
 
@@ -84,7 +84,7 @@ pstack 把一部分协议做成脚本，而不是散文：
 ## 边界
 
 - **harness 映射集中在 `poteto-mode` 的 Harness 一节。** 各 skill 正文仍按 Cursor 写，换 harness 时按那一节映射；上游另有一份 `docs/harness/claude-code.md` 适配层，二者要人工保持同步。
-- **物理路径引用。** 正文直接写 `../how/SKILL.md`，目录一动就断。
+- **物理路径引用。** 正文用 `../<name>/SKILL.md` 引用兄弟 skill，目录一动就断。
 - **没有格式校验器。** frontmatter 拼错、description 缺引号、相对链接失效，都不会在提交时被拦住。
 - **`disable-model-invocation` 在各 harness 的执行方式仓库没有说明。** 见 [调用模型](./invocation-model.md)。
 
