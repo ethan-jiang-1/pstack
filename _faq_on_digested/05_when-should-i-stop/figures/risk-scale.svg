@@ -1,55 +1,143 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="按风险决定是否启动 playbook">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 528" width="960" height="528" role="img" aria-label="按风险决定是否启动 playbook">
   <defs>
-    <marker id="f6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    <pattern id="f5b-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#cbd5e1" opacity="0.48"/>
+    </pattern>
+    <linearGradient id="f5b-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="f5b-hero" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="f5b-soft-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f5b-soft-green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f5b-soft-violet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f5b-soft-amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f5b-soft-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef2f2"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <filter id="f5b-sh-sm" x="-6%" y="-8%" width="112%" height="124%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="f5b-sh-md" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <marker id="f5b-arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="f5b-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f5b-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+    <marker id="f5b-arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="f5b-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 12px; fill: #475569; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: #334155; }
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; }
+      .h { font-size: 22px; font-weight: 750; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .ct { font-size: 14.5px; font-weight: 700; }
+      .cb { font-size: 12px; }
+      .cs { font-size: 11px; }
+      .code { font-size: 11px; }
+      .pill { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="500" fill="#ffffff"/>
-  <text x="480" y="38" text-anchor="middle" class="t h">先问一个问题，再决定要不要启动 playbook</text>
-  <text x="480" y="62" text-anchor="middle" class="t s">不是看改动大小，是看错了以后你能不能兜住</text>
+  <rect width="960" height="528" fill="#f1f5f9"/>
+  <rect x="14" y="14" width="932" height="500" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="14" y="14" width="932" height="500" rx="16" fill="url(#f5b-dots)"/>
+  <!-- Top accent bar -->
+  <rect x="14" y="14" width="932" height="5" rx="2.5" fill="url(#f5b-hero)"/>
+  <!-- Header -->
+  <rect x="42" y="34" width="139" height="22" rx="11" fill="#fffbeb" stroke="#d97706" stroke-opacity="0.28"/>
+  <text x="111.5" y="49" text-anchor="middle" class="t eyebrow" fill="#d97706">边界 · 成本缩放</text>
+  <text x="42" y="84" class="t h">先问能不能兜住，再决定上多重的流程</text>
+  <text x="42" y="106" class="t sub">不是看改动大小，是看错了之后你能不能自己发现、能不能撤回来</text>
 
-  <rect x="280" y="92" width="400" height="56" rx="10" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="480" y="126" text-anchor="middle" class="t bt">错了能自己发现、也能撤回来吗？</text>
+  <!-- Decision Box -->
+  <g filter="url(#f5b-sh-md)">
+    <polygon points="480,126 676,164 480,202 284,164" fill="url(#f5b-dark)"/>
+  </g>
+  <text x="480" y="169" text-anchor="middle" class="t ct" fill="#f8fafc" style="font-size:13.5px">错了能自己发现、也能撤回吗？</text>
 
-  <line x1="400" y1="148" x2="260" y2="190" stroke="#475569" stroke-width="1.6" marker-end="url(#f6a)"/>
-  <text x="316" y="174" text-anchor="middle" class="t bs" style="fill:#15803d">能</text>
-  <line x1="560" y1="148" x2="700" y2="190" stroke="#475569" stroke-width="1.6" marker-end="url(#f6a)"/>
-  <text x="644" y="174" text-anchor="middle" class="t bs" style="fill:#b91c1c">任一不能</text>
+  <!-- Branches -->
+  <path d="M 332 174 L 246 174 L 246 218" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#f5b-arr-green)"/>
+  <rect x="256" y="156" width="54" height="20" rx="10" fill="#d1fae5"/><text x="283" y="170" text-anchor="middle" class="t pill" fill="#065f46">都能</text>
 
-  <rect x="110" y="192" width="300" height="82" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <text x="260" y="220" text-anchor="middle" class="t bt">直接做</text>
-  <text x="260" y="244" text-anchor="middle" class="t bs">单点 skill 或手工改</text>
-  <text x="260" y="262" text-anchor="middle" class="t bs">不启动 playbook</text>
+  <path d="M 628 174 L 714 174 L 714 218" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#f5b-arr-red)"/>
+  <rect x="640" y="156" width="66" height="20" rx="10" fill="#fee2e2"/><text x="673" y="170" text-anchor="middle" class="t pill" fill="#991b1b">任一不能</text>
 
-  <rect x="550" y="192" width="300" height="82" rx="12" fill="#fffbeb" stroke="#fde68a"/>
-  <text x="700" y="220" text-anchor="middle" class="t bt">走 playbook</text>
-  <text x="700" y="244" text-anchor="middle" class="t bs">顺序、证据、独立收口</text>
-  <text x="700" y="262" text-anchor="middle" class="t bs">按风险缩放，不是一律拉满</text>
+  <!-- Outcome Left -->
+  <g filter="url(#f5b-sh-sm)">
+    <rect x="76" y="222" width="340" height="82" rx="13" fill="url(#f5b-soft-green)" stroke="#6ee7b7" stroke-width="1.5"/>
+    <rect x="76" y="222" width="7" height="82" rx="3.5" fill="#059669"/>
+  </g>
+  <g transform="translate(108,252)"><circle r="10" fill="#d1fae5"/><path d="M -4.2 0.2 L -1.2 3.2 L 4.4 -3.0" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="128" y="257" class="t ct" fill="#065f46">直接做（不启动 playbook）</text>
+  <text x="98" y="284" class="t cs" fill="#047857">单点 skill 或手改 · 改错别字起全套流程纯属仪式</text>
 
-  <rect x="80" y="306" width="250" height="86" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="100" y="334" class="t bt">token</text>
-  <text x="100" y="358" class="t bs">一次运行派多个 subagent，</text>
-  <text x="100" y="376" class="t bs">模型还分层</text>
+  <!-- Outcome Right -->
+  <g filter="url(#f5b-sh-sm)">
+    <rect x="544" y="222" width="340" height="82" rx="13" fill="url(#f5b-soft-amber)" stroke="#fcd34d" stroke-width="1.5"/>
+    <rect x="544" y="222" width="7" height="82" rx="3.5" fill="#d97706"/>
+  </g>
+  <g transform="translate(576,252)" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M 0 -7.5 L 6.5 -4.5 V 1 C 6.5 4.8 3.6 7.2 0 8.5 C -3.6 7.2 -6.5 4.8 -6.5 1 V -4.5 Z"/><path d="M -2.5 0.5 L -0.5 2.5 L 3 -1.5"/></g>
+  <text x="596" y="257" class="t ct" fill="#92400e">走 playbook（按风险缩放）</text>
+  <text x="566" y="284" class="t cs" fill="#78350f">锁顺序、留证据、独立收口 · 别一律拉满</text>
 
-  <rect x="355" y="306" width="250" height="86" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="375" y="334" class="t bt">前置基建</text>
-  <text x="375" y="358" class="t bs">能跑的验证路径、</text>
-  <text x="375" y="376" class="t bs">会失败的 lint</text>
+  <!-- Three hidden costs -->
+  <text x="42" y="334" class="t pill" style="font-size:11.5px" fill="#475569">上重流程前先算清三笔隐性成本：</text>
+  <g filter="url(#f5b-sh-sm)">
+    <rect x="42" y="346" width="276" height="86" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="42" y="346" width="276" height="4" rx="2" fill="#2563eb"/>
+  </g>
+  <g transform="translate(68,376)" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M 1.5 -8 L -5 1 H 0 L -1.5 8 L 5 -1 H 0 Z" fill="#2563eb" fill-opacity="0.16"/></g>
+  <text x="86" y="381" class="t ct">1 · token 钱包</text>
+  <text x="58" y="408" class="t cs">一次运行派多个 subagent，且按角色分层</text>
 
-  <rect x="630" y="306" width="250" height="86" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="650" y="334" class="t bt">注意力</text>
-  <text x="650" y="358" class="t bs">24 条词汇、23 份流程、</text>
-  <text x="650" y="376" class="t bs">九个 brief 字段</text>
+  <g filter="url(#f5b-sh-sm)">
+    <rect x="342" y="346" width="276" height="86" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="342" y="346" width="276" height="4" rx="2" fill="#d97706"/>
+  </g>
+  <g transform="translate(368,376)" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M -5 5 L 2 -2 C 1.2 -4.5 2.8 -7 5.2 -7 L 3.8 -5 L 5 -3.8 L 7 -5.2 C 7 -2.8 4.5 -1.2 2 -2"/></g>
+  <text x="386" y="381" class="t ct">2 · 前置基建（真门槛）</text>
+  <text x="358" y="408" class="t cs">要有能跑的 verify-* 路径和会失败的 lint</text>
 
-  <rect x="110" y="416" width="740" height="56" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <text x="480" y="440" text-anchor="middle" class="t bs">轻一点用的减法顺序：一个 playbook → 减证据层 → 减词汇层</text>
-  <text x="480" y="460" text-anchor="middle" class="t bs">最后保留"非作者验收"：那是整套东西里最便宜、收益最高的一件。</text>
+  <g filter="url(#f5b-sh-sm)">
+    <rect x="642" y="346" width="276" height="86" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="642" y="346" width="276" height="4" rx="2" fill="#7c3aed"/>
+  </g>
+  <g transform="translate(668,376)" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M -8 0 C -5 -5 5 -5 8 0 C 5 5 -5 5 -8 0 Z"/><circle r="2.3" fill="#7c3aed"/></g>
+  <text x="686" y="381" class="t ct">3 · 心智注意力</text>
+  <text x="658" y="408" class="t cs">24 条词汇、22 份流程、5 项 brief 要素</text>
+
+  <!-- Bottom strip -->
+  <g filter="url(#f5b-sh-sm)">
+    <rect x="42" y="452" width="876" height="50" rx="11" fill="url(#f5b-dark)"/>
+  </g>
+  <text x="480" y="473" text-anchor="middle" class="t cb" fill="#f8fafc" style="font-weight:600">轻一点用的减法顺序：只用 1 个 playbook → 减证据层 → 不背词汇层</text>
+  <text x="480" y="492" text-anchor="middle" class="t cs" fill="#6ee7b7">最后务必保留“非作者验收”：那是整套体系里最便宜、收益最高的一件。</text>
+
 </svg>

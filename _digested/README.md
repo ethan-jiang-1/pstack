@@ -4,6 +4,17 @@
 
 > **一句话理解：** pstack 是一套把"agent 团队"按工程纪律组织起来的协议集。mode 负责选路，playbook 约束流程，principle 提供可点名的判断词汇，role line 与子代理承担并行，证据与验证负责收口。
 
+## 先闻一下它的“味”
+
+光看目录，pstack 容易显得像一本冷冰冰的工程规范。翻开源码才发现，它的脾气很鲜明：**胆子很大、不客气、反套路，但每一步狠招后面都绑着硬约束。**
+
+- **专治 AI 的“老好人病”和废话病。** `comment-sicko` 开场就是 `Yes... Ha ha ha... Yes!`，把坏注释叫“肉”，逼自己删干净；`poteto-mode` 直接写着 `No is an acceptable answer`（反拍马屁）；`unslop` 和 `no-prose` 把长破折号、套话和过不了盲测的文档全当负债砍掉。
+- **不满足于你嘴上的浅需求，敢逼 AI 往高处跳。** `sharpen` 逼出顶级专家会多做什么、最原始的一手材料和外部裁判；`reframe` 从你的文件里捞专家词、跨邻域借概念还标出类比哪里断掉；`principle-attack-the-premise` 规定同一个前提失败两次，禁止写第三个补丁，直接开火打前提。
+- **敢放手让 AI 通宵干，但骨子里像值班 SRE。** 可逆的事不准问人，遇瓶颈不准降低标准停下（`A plateau is not a stop`），默认机器随时死（`Assume the VM dies`），让几个模型在 `arena` / `interrogate` 里互殴，而写代码的人永远不能给自己发通行证。
+- **最绝的反差是又“狂”又“懒”。** 她最爱喊 `Laziness Protocol`（能删不加、能写小脚本绝不手搬砖）；嫌 AI 说话绕就敲 7 行的 `/bro`（“说人话”）；回来敲 `/ketchup`（谐音 catch up，先看图再用百词内说清变了啥）。
+
+想直接看这套性格背后的核心思想，先读 [FAQ：精髓](../_faq_on_digested/06_what-is-the-essence/answer.md) 或 [手册：核心思想与正反取舍](../_handbook_for_agent_engineering/CORE_IDEAS.md)。
+
 ## 五分钟心智模型
 
 大多数工作沿一条主线前进：

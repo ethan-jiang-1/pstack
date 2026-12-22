@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520" role="img" aria-label="机制到上游源码的双向追溯映射矩阵">
   <defs>
+    <pattern id="bp29-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp29-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp29-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp29-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp29-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="sm2-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
     </marker>
@@ -15,8 +33,10 @@
     </style>
   </defs>
 
-  <rect width="1080" height="520" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="488" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="520" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="488" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp29-sh)"/>
+  <rect x="16" y="16" width="1048" height="488" rx="14" fill="url(#bp29-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp29-top)"/>
 
   <text x="42" y="52" class="t h">源码事实锚点：本手册每一条工程判断的精确出处</text>
   <text x="42" y="74" class="t sub">硬约束：源码说行为，手册说思想与取舍，landscape 说外部印证——写不出源码出处的断言一律删除</text>
@@ -93,7 +113,7 @@
   <text x="568" y="394" class="mono code" style="fill:#64748b">skills/create-formal-verification-skill/ · statechart/</text>
 
   <!-- Row 6: Environment & Anti-Prose -->
-  <rect x="38" y="414" width="212" height="46" rx="8" fill="#0f172a"/>
+  <rect x="38" y="414" width="212" height="46" rx="8" fill="url(#bp29-dark)" filter="url(#bp29-sh-dark)"/>
   <text x="54" y="435" class="t bt" style="fill:#6ee7b7">反熵增与盲测消融</text>
   <text x="54" y="452" class="t bs" style="fill:#cbd5e1">结构升维 · 删文档 · 门禁</text>
   <line x1="250" y1="437" x2="274" y2="437" stroke="#475569" stroke-width="1.5" marker-end="url(#sm2-d)"/>

@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" width="1080" height="420" role="img" aria-label="手册四层阅读架构：核心思想、实战教程、深度手册与硬核附录">
   <defs>
+    <pattern id="bp26-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp26-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp26-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp26-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp26-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="ha-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
     </marker>
@@ -13,19 +31,21 @@
     </style>
   </defs>
 
-  <rect width="1080" height="420" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="388" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="420" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="388" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp26-sh)"/>
+  <rect x="16" y="16" width="1048" height="388" rx="14" fill="url(#bp26-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp26-top)"/>
 
   <text x="42" y="52" class="t h">手册阅读路线：先抓核心思想与正反边界，再按需切入实战、机制或源码</text>
   <text x="42" y="74" class="t sub">不是照搬说明书，而是以 pstack 为解剖样本，抽象出可迁移的 Agent Engineering 原则与必须躲开的坑</text>
 
   <!-- Stage 0: Core Ideas -->
-  <rect x="38" y="102" width="234" height="214" rx="11" fill="#0f172a"/>
+  <rect x="38" y="102" width="234" height="214" rx="11" fill="url(#bp26-dark)" filter="url(#bp26-sh-dark)"/>
   <rect x="54" y="118" width="74" height="20" rx="5" fill="#10b981"/>
   <text x="91" y="132" text-anchor="middle" class="t tag" style="fill:#0f172a">第一读物</text>
   <text x="54" y="164" class="t bt" style="fill:#ffffff">0. 核心思想与取舍</text>
   <text x="54" y="188" class="t bs" style="fill:#cbd5e1">• 7 条跨框架第一性原理</text>
-  <text x="54" y="209" class="t bs" style="fill:#cbd5e1">• 正面继承 ✓ vs 反面躲避 ⚠</text>
+  <text x="54" y="209" class="t bs" style="fill:#cbd5e1">• 正面继承 vs 反面躲避</text>
   <text x="54" y="230" class="t bs" style="fill:#cbd5e1">• ROI 四象限与外部争论</text>
   <text x="54" y="264" class="t tag" style="fill:#6ee7b7">回答：为什么值、哪部分该学、</text>
   <text x="54" y="280" class="t tag" style="fill:#6ee7b7">哪部分该躲？</text>

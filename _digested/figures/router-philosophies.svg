@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="三种技能选路哲学对照及实验结论">
   <defs>
+    <pattern id="bp11-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp11-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp11-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp11-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp11-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="rp-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#b91c1c"/>
     </marker>
@@ -20,8 +38,10 @@
     </style>
   </defs>
 
-  <rect width="1080" height="560" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="560" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp11-sh)"/>
+  <rect x="16" y="16" width="1048" height="528" rx="14" fill="url(#bp11-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp11-top)"/>
 
   <text x="42" y="52" class="t h">三种选路哲学对照：问题不在“功能多少”，在“谁决定下一步加载什么”</text>
   <text x="42" y="74" class="t sub">ThinhDA 跨 3 模型对照实验证伪了路线 A；pstack 选路线 C，用固定上下文成本和手动触发换取顺序确定性</text>
@@ -102,7 +122,7 @@
   <text x="740" y="117" class="t bt" style="fill:#065f46">C · 单一手动 Router + 叶子全手动</text>
   <text x="740" y="133" class="t bs">pstack 路线（59/60 disable-model-invocation）</text>
 
-  <rect x="748" y="156" width="268" height="32" rx="7" fill="#0f172a"/>
+  <rect x="748" y="156" width="268" height="32" rx="7" fill="url(#bp11-dark)" filter="url(#bp11-sh-dark)"/>
   <text x="882" y="177" text-anchor="middle" class="mono" style="font-size:11px;fill:#6ee7b7">user: "/poteto-mode ..."</text>
   <line x1="882" y1="188" x2="882" y2="206" stroke="#047857" stroke-width="1.6" marker-end="url(#rp-g)"/>
 
@@ -123,6 +143,6 @@
   <text x="750" y="442" class="t bs" style="fill:#991b1b">忘了输入入口 → 整套机制静默不启动</text>
 
   <!-- Bottom Decision Rule -->
-  <rect x="38" y="482" width="1004" height="44" rx="9" fill="#0f172a"/>
+  <rect x="38" y="482" width="1004" height="44" rx="9" fill="url(#bp11-dark)" filter="url(#bp11-sh-dark)"/>
   <text x="540" y="509" text-anchor="middle" class="t" style="font-size:12px;font-weight:700;fill:#f8fafc">选型口诀：顺序决定成败（先复现再修、先验证再合）→ 选 C；习惯轻且独立 → 选 B；仅少数不重名 skill → 可用 A。</text>
 </svg>

@@ -15,7 +15,7 @@
 | 不知道用哪个 skill，或 pstack 怎么配 | [`poteto-help`](./poteto-help.md) **U** | 一段可直接发送的 prompt |
 | 要做一件需要严谨工程流程的事 | [`poteto-mode`](./poteto-mode.md) **U** | 匹配 playbook 并执行 |
 | 第一次配置模型与预算 | [`setup-pstack`](./setup-pstack.md) **M** | 写出角色到模型的设置文件 |
-| 任务还没说清，先想想要什么 | [`sharpen`](./sharpen.md) **U** | 专家路径、真实目标、规格松紧 |
+| 任务还没说清，想把问法改深 | [`sharpen`](./sharpen.md) **U** | 四问诊断 + 更深不更大的重写 prompt |
 | 叫不出自己要建的东西，缺领域词 | [`reframe`](./reframe.md) **U** | 专家术语清单与重写后的描述 |
 | 只想让 agent 复述它理解的目标 | [`in-your-own-words`](./in-your-own-words.md) **U** | 一段自己的话复述 |
 | 上一段回复太绕，需要人话 | [`bro`](./bro.md) **U** | 去掉术语的重述 |

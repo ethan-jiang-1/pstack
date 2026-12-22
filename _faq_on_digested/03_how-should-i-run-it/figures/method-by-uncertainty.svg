@@ -1,61 +1,175 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="先诊断不确定，再选方法">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 576" width="960" height="576" role="img" aria-label="先诊断不确定，再选方法">
   <defs>
+    <pattern id="f3c-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#cbd5e1" opacity="0.48"/>
+    </pattern>
+    <linearGradient id="f3c-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="f3c-hero" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="f3c-soft-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f3c-soft-green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f3c-soft-violet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f3c-soft-amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f3c-soft-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef2f2"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <filter id="f3c-sh-sm" x="-6%" y="-8%" width="112%" height="124%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="f3c-sh-md" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <marker id="f3c-arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="f3c-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f3c-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+    <marker id="f3c-arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="f3c-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/>
+    </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .ct { font-size: 15px; font-weight: 700; fill: #0f172a; }
-      .cm { font-size: 12.5px; fill: #334155; }
-      .cs { font-size: 11.5px; fill: #64748b; }
-      .note { font-size: 13px; fill: #4c1d95; }
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; }
+      .h { font-size: 22px; font-weight: 750; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .ct { font-size: 14.5px; font-weight: 700; }
+      .cb { font-size: 12px; }
+      .cs { font-size: 11px; }
+      .code { font-size: 11px; }
+      .pill { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="600" fill="#ffffff"/>
-  <text x="480" y="40" text-anchor="middle" class="t h">先诊断不确定，再选方法</text>
-  <text x="480" y="64" text-anchor="middle" class="t s">方法跟着不确定性走，不跟着任务的声势走</text>
+  <rect width="960" height="576" fill="#f1f5f9"/>
+  <rect x="14" y="14" width="932" height="548" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="14" y="14" width="932" height="548" rx="16" fill="url(#f3c-dots)"/>
+  <!-- Top accent bar -->
+  <rect x="14" y="14" width="932" height="5" rx="2.5" fill="url(#f3c-hero)"/>
+  <!-- Header -->
+  <rect x="42" y="34" width="152" height="22" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-opacity="0.28"/>
+  <text x="118.0" y="49" text-anchor="middle" class="t eyebrow" fill="#2563eb">方法与执行 · 选型</text>
+  <text x="42" y="84" class="t h">先诊断不确定，再选方法</text>
+  <text x="42" y="106" class="t sub">不用死背 60 个 skill：先看你此刻卡在哪种不确定上，再挑最对症的手段</text>
 
-  <rect x="40" y="92" width="280" height="200" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="60" y="124" class="t ct">理解问题</text>
-  <text x="60" y="156" class="t cm">复述 · reframe</text>
-  <text x="60" y="182" class="t cm">Investigation</text>
-  <text x="60" y="214" class="t cs">拿到：一段可以纠正的复述</text>
-  <text x="60" y="238" class="t cs">先确认你解的是不是这个问题</text>
+  <g filter="url(#f3c-sh-sm)">
+    <rect x="42" y="132" width="276" height="162" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="42" y="132" width="276" height="44" rx="13" fill="#eff6ff"/>
+    <rect x="42" y="162" width="276" height="14" fill="#eff6ff"/>
+    <line x1="42" y1="176" x2="318" y2="176" stroke="#2563eb" stroke-opacity="0.16"/>
+  </g>
+  <rect x="56" y="142" width="24" height="24" rx="7" fill="#ffffff" stroke="#2563eb" stroke-opacity="0.25"/>
+  <g transform="translate(68,154)" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle r="7.5"/><polygon points="-1,-1 3.5,-3.5 1,1 -3.5,3.5" fill="#2563eb" fill-opacity="0.25"/></g>
+  <text x="90" y="159" class="t ct" fill="#0f172a">理解问题</text>
+  <rect x="56" y="190" width="248" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="64" y="208" class="m code" style="font-size:9.3px" fill="#2563eb">复述 · reframe · Investigation</text>
+  <text x="58" y="244" class="t cb" fill="#1e293b" style="font-weight:600">拿到：一段能被你当场纠正的复述</text>
+  <line x1="58" y1="257" x2="302" y2="257" stroke="#f1f5f9"/>
+  <text x="58" y="277" class="t cs" fill="#64748b">先确认解的是不是同一个问题</text>
 
-  <rect x="340" y="92" width="280" height="200" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <text x="360" y="124" class="t ct">理解系统</text>
-  <text x="360" y="156" class="t cm">how · why · teach</text>
-  <text x="360" y="182" class="t cm">recall · ketchup</text>
-  <text x="360" y="214" class="t cs">拿到：带引用的解释</text>
-  <text x="360" y="238" class="t cs">让 agent 把机制讲成你能检验的话</text>
+  <g filter="url(#f3c-sh-sm)">
+    <rect x="342" y="132" width="276" height="162" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="342" y="132" width="276" height="44" rx="13" fill="#ecfdf5"/>
+    <rect x="342" y="162" width="276" height="14" fill="#ecfdf5"/>
+    <line x1="342" y1="176" x2="618" y2="176" stroke="#059669" stroke-opacity="0.16"/>
+  </g>
+  <rect x="356" y="142" width="24" height="24" rx="7" fill="#ffffff" stroke="#059669" stroke-opacity="0.25"/>
+  <g transform="translate(368,154)" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M -8 0 C -5 -5 5 -5 8 0 C 5 5 -5 5 -8 0 Z"/><circle r="2.3" fill="#059669"/></g>
+  <text x="390" y="159" class="t ct" fill="#0f172a">理解系统</text>
+  <rect x="356" y="190" width="248" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="364" y="208" class="m code" style="font-size:9.3px" fill="#059669">how · why · teach · recall · ketchup</text>
+  <text x="358" y="244" class="t cb" fill="#1e293b" style="font-weight:600">拿到：带源码引用的机制与动机解释</text>
+  <line x1="358" y1="257" x2="602" y2="257" stroke="#f1f5f9"/>
+  <text x="358" y="277" class="t cs" fill="#64748b">讲不清楚，往往就是没真读懂</text>
 
-  <rect x="640" y="92" width="280" height="200" rx="12" fill="#f5f3ff" stroke="#c4b5fd"/>
-  <text x="660" y="124" class="t ct">设计形状</text>
-  <text x="660" y="156" class="t cm">prototype · architect</text>
-  <text x="660" y="182" class="t cm">arena</text>
-  <text x="660" y="214" class="t cs">拿到：能比较的产物、形状、候选</text>
-  <text x="660" y="238" class="t cs">能跑就别争；贵的决定多看几个</text>
+  <g filter="url(#f3c-sh-sm)">
+    <rect x="642" y="132" width="276" height="162" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="642" y="132" width="276" height="44" rx="13" fill="#f5f3ff"/>
+    <rect x="642" y="162" width="276" height="14" fill="#f5f3ff"/>
+    <line x1="642" y1="176" x2="918" y2="176" stroke="#7c3aed" stroke-opacity="0.16"/>
+  </g>
+  <rect x="656" y="142" width="24" height="24" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.25"/>
+  <g transform="translate(668,154)" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M 0 -6.5 L 7 -3 L 0 0.5 L -7 -3 Z"/><path d="M -7 1 L 0 4.5 L 7 1 M -7 4.8 L 0 8.3 L 7 4.8"/></g>
+  <text x="690" y="159" class="t ct" fill="#0f172a">设计形状</text>
+  <rect x="656" y="190" width="248" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="664" y="208" class="m code" style="font-size:9.3px" fill="#7c3aed">prototype · architect · arena</text>
+  <text x="658" y="244" class="t cb" fill="#1e293b" style="font-weight:600">拿到：可比较的原型、形状或候选</text>
+  <line x1="658" y1="257" x2="902" y2="257" stroke="#f1f5f9"/>
+  <text x="658" y="277" class="t cs" fill="#64748b">能跑别争；贵的决定多看几份</text>
 
-  <rect x="40" y="316" width="280" height="200" rx="12" fill="#fffbeb" stroke="#fde68a"/>
-  <text x="60" y="348" class="t ct">确认行为</text>
-  <text x="60" y="380" class="t cm">tdd · verify-*</text>
-  <text x="60" y="406" class="t cm">真实运行</text>
-  <text x="60" y="438" class="t cs">拿到：红绿、录屏、读回的值</text>
-  <text x="60" y="462" class="t cs">在用户会碰到的表面跑一遍</text>
+  <g filter="url(#f3c-sh-sm)">
+    <rect x="42" y="316" width="276" height="162" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="42" y="316" width="276" height="44" rx="13" fill="#fffbeb"/>
+    <rect x="42" y="346" width="276" height="14" fill="#fffbeb"/>
+    <line x1="42" y1="360" x2="318" y2="360" stroke="#d97706" stroke-opacity="0.16"/>
+  </g>
+  <rect x="56" y="326" width="24" height="24" rx="7" fill="#ffffff" stroke="#d97706" stroke-opacity="0.25"/>
+  <g transform="translate(68,338)" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M 1.5 -8 L -5 1 H 0 L -1.5 8 L 5 -1 H 0 Z" fill="#d97706" fill-opacity="0.16"/></g>
+  <text x="90" y="343" class="t ct" fill="#0f172a">确认行为</text>
+  <rect x="56" y="374" width="248" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="64" y="392" class="m code" style="font-size:9.3px" fill="#d97706">tdd · verify-* · 真实表面运行</text>
+  <text x="58" y="428" class="t cb" fill="#1e293b" style="font-weight:600">拿到：红绿输出、录屏、读回的值</text>
+  <line x1="58" y1="441" x2="302" y2="441" stroke="#f1f5f9"/>
+  <text x="58" y="461" class="t cs" fill="#64748b">在用户真正会碰的那一层跑通</text>
 
-  <rect x="340" y="316" width="280" height="200" rx="12" fill="#fef2f2" stroke="#fecaca"/>
-  <text x="360" y="348" class="t ct">评估风险</text>
-  <text x="360" y="380" class="t cm">blast-radius · interrogate</text>
-  <text x="360" y="406" class="t cm">形式验证 · statechart</text>
-  <text x="360" y="438" class="t cs">拿到：被跑出来的事实、反例</text>
-  <text x="360" y="462" class="t cs">让别的模型来拆，不要自证</text>
+  <g filter="url(#f3c-sh-sm)">
+    <rect x="342" y="316" width="276" height="162" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="342" y="316" width="276" height="44" rx="13" fill="#fef2f2"/>
+    <rect x="342" y="346" width="276" height="14" fill="#fef2f2"/>
+    <line x1="342" y1="360" x2="618" y2="360" stroke="#dc2626" stroke-opacity="0.16"/>
+  </g>
+  <rect x="356" y="326" width="24" height="24" rx="7" fill="#ffffff" stroke="#dc2626" stroke-opacity="0.25"/>
+  <g transform="translate(368,338)" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M 0 -7.5 L 6.5 -4.5 V 1 C 6.5 4.8 3.6 7.2 0 8.5 C -3.6 7.2 -6.5 4.8 -6.5 1 V -4.5 Z"/><path d="M -2.5 0.5 L -0.5 2.5 L 3 -1.5"/></g>
+  <text x="390" y="343" class="t ct" fill="#0f172a">评估风险</text>
+  <rect x="356" y="374" width="248" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="364" y="392" class="m code" style="font-size:9.3px" fill="#dc2626">blast-radius · interrogate · statechart</text>
+  <text x="358" y="428" class="t cb" fill="#1e293b" style="font-weight:600">拿到：跑出来的反例与安全事实</text>
+  <line x1="358" y1="441" x2="602" y2="441" stroke="#f1f5f9"/>
+  <text x="358" y="461" class="t cs" fill="#64748b">让别的模型去拆，拒绝口头风险清单</text>
 
-  <rect x="640" y="316" width="280" height="200" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="660" y="348" class="t ct">保证过程</text>
-  <text x="660" y="380" class="t cm">decision trail</text>
-  <text x="660" y="406" class="t cm">非作者 verdict · benchmark</text>
-  <text x="660" y="438" class="t cs">拿到：可审计的轨迹、独立的结论</text>
-  <text x="660" y="462" class="t cs">你回来能查它跳过了什么</text>
+  <g filter="url(#f3c-sh-sm)">
+    <rect x="642" y="316" width="276" height="162" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="642" y="316" width="276" height="44" rx="13" fill="#f1f5f9"/>
+    <rect x="642" y="346" width="276" height="14" fill="#f1f5f9"/>
+    <line x1="642" y1="360" x2="918" y2="360" stroke="#475569" stroke-opacity="0.16"/>
+  </g>
+  <rect x="656" y="326" width="24" height="24" rx="7" fill="#ffffff" stroke="#475569" stroke-opacity="0.25"/>
+  <g transform="translate(668,338)" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="-5.5" y="-1" width="11" height="8" rx="1.8"/><path d="M -3.2 -1 V -4 A 3.2 3.2 0 0 1 3.2 -4 V -1"/></g>
+  <text x="690" y="343" class="t ct" fill="#0f172a">保证过程</text>
+  <rect x="656" y="374" width="248" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="664" y="392" class="m code" style="font-size:9.3px" fill="#475569">show-me-your-work · 非作者 verdict</text>
+  <text x="658" y="428" class="t cb" fill="#1e293b" style="font-weight:600">拿到：只追加决策轨迹与独立结论</text>
+  <line x1="658" y1="441" x2="902" y2="441" stroke="#f1f5f9"/>
+  <text x="658" y="461" class="t cs" fill="#64748b">睡醒回来能查它跳过了什么</text>
 
-  <rect x="96" y="542" width="768" height="40" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
-  <text x="480" y="567" text-anchor="middle" class="t note">越贵的方法，越要确认它买的是你真正缺的那种确定性。</text>
+  <g filter="url(#f3c-sh-sm)">
+    <rect x="42" y="502" width="876" height="46" rx="11" fill="url(#f3c-dark)"/>
+  </g>
+  <g transform="translate(68,525)" fill="none" stroke="#c4b5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="0" y1="-7" x2="0" y2="7"/><line x1="-7" y1="-3.5" x2="7" y2="-3.5"/><path d="M -7 -3.5 L -9 2 H -5 Z M 7 -3.5 L 5 2 H 9 Z"/></g>
+  <text x="88" y="530" class="t cb" fill="#f8fafc" style="font-weight:600">越贵的方法，越要确认它买的是你真正缺的那种确定性；别拿 arena 改一行文案。</text>
+
 </svg>

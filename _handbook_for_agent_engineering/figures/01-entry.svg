@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="1080" height="500" role="img" aria-label="路由哲学与入口选择：反自动发现与显式 /poteto-mode 路由树">
   <defs>
+    <pattern id="bp15-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp15-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp15-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp15-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp15-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="e1-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
     </marker>
@@ -17,8 +35,10 @@
     </style>
   </defs>
 
-  <rect width="1080" height="500" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="468" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="500" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="468" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp15-sh)"/>
+  <rect x="16" y="16" width="1048" height="468" rx="14" fill="url(#bp15-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp15-top)"/>
 
   <text x="42" y="52" class="t h">入口路由决策：为什么 59/60 个 skill 禁用自动触发，只留一个手动前门</text>
   <text x="42" y="74" class="t sub">外部对照实验已证伪“写好 description 让模型自动选”——pstack 把路由权收回给人，代价是忘了敲入口会静默失效</text>
@@ -27,7 +47,8 @@
   <rect x="38" y="96" width="330" height="314" rx="12" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
   <rect x="38" y="96" width="330" height="34" rx="12" fill="#fef2f2"/>
   <rect x="38" y="118" width="330" height="12" fill="#fef2f2"/>
-  <text x="54" y="118" class="t tag" style="fill:#991b1b">✗ 被抛弃的路径：让模型按 description 自动选</text>
+  <g transform="translate(60.0,114.0)"><circle r="6.2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/><path d="M -2.2 -2.2 L 2.2 2.2 M 2.2 -2.2 L -2.2 2.2" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="71.5" y="118" class="t tag" style="fill:#991b1b">被抛弃的路径：让模型按 description 自动选</text>
 
   <text x="54" y="152" class="t bt">ThinhDA 对照实验（跨 3 模型 × 10 次）</text>
   <rect x="54" y="164" width="298" height="42" rx="6" fill="#fef2f2" stroke="#fecaca"/>
@@ -38,8 +59,9 @@
   <text x="66" y="234" class="t bs" style="fill:#065f46">改用单一手动 router 写死触发条件</text>
   <text x="66" y="250" class="t tag" style="fill:#047857">→ 每次都选对</text>
 
-  <rect x="54" y="274" width="298" height="118" rx="8" fill="#0f172a"/>
-  <text x="68" y="296" class="t tag" style="fill:#fcd34d">⚠ 手动路由的真实代价（反面警示）</text>
+  <rect x="54" y="274" width="298" height="118" rx="8" fill="url(#bp15-dark)" filter="url(#bp15-sh-dark)"/>
+  <g transform="translate(74.5,292.0)"><path d="M 0 -6.0 L 6.4 5.0 L -6.4 5.0 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" stroke-linejoin="round"/><line x1="0" y1="-2.2" x2="0" y2="1.7" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/><circle cx="0" cy="3.5" r="0.95" fill="#b45309"/></g>
+  <text x="85.5" y="296" class="t tag" style="fill:#fcd34d">手动路由的真实代价（反面警示）</text>
   <text x="68" y="317" class="t bs" style="fill:#cbd5e1">1. 静默失效：忘了敲 /poteto-mode 零报错，</text>
   <text x="68" y="333" class="t bs" style="fill:#cbd5e1">   整套顺序、验证与门禁直接不生效。</text>
   <text x="68" y="355" class="t bs" style="fill:#cbd5e1">2. 固定上下文税：router 在开工前就先</text>
@@ -50,7 +72,7 @@
   <text x="412" y="122" class="t bt">实际入口路由树（由人显式拍板）</text>
 
   <!-- Root decision -->
-  <rect x="530" y="138" width="374" height="42" rx="21" fill="#0f172a"/>
+  <rect x="530" y="138" width="374" height="42" rx="21" fill="url(#bp15-dark)" filter="url(#bp15-sh-dark)"/>
   <text x="717" y="164" text-anchor="middle" class="t tag" style="fill:#ffffff">这次任务需要多步顺序、验证门或交付收口吗？</text>
 
   <!-- Left branch: YES -> /poteto-mode -->
@@ -83,5 +105,5 @@
 
   <!-- Bottom note -->
   <rect x="38" y="428" width="1004" height="38" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="540" y="452" text-anchor="middle" class="t" style="font-size:12px;font-weight:700;fill:#1e3a8a">✓ 可迁移法则：别寄望靠润色 prompt 描述让 Agent 自己稳定触发复杂流程；把路由压成 1 个显式入口 + 明确退出通道。</text>
+  <text x="540" y="452" text-anchor="middle" class="t" style="font-size:12px;font-weight:700;fill:#1e3a8a">• 可迁移法则：别寄望靠润色 prompt 描述让 Agent 自己稳定触发复杂流程；把路由压成 1 个显式入口 + 明确退出通道。</text>
 </svg>

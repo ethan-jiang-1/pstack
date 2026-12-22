@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 640" width="1080" height="640" role="img" aria-label="pstack 0.15.51 系统总览">
   <defs>
+    <pattern id="bp13-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp13-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp13-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp13-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp13-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="so-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
     </marker>
@@ -19,14 +37,16 @@
     </style>
   </defs>
 
-  <rect width="1080" height="640" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="608" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="640" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="608" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp13-sh)"/>
+  <rect x="16" y="16" width="1048" height="608" rx="14" fill="url(#bp13-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp13-top)"/>
 
   <text x="42" y="52" class="t h">pstack 系统总览（0.15.51）：单一入口选路，三类资产支撑，证据与反熵增闭环</text>
   <text x="42" y="74" class="t sub">60 个 skill（59 个仅人触发，唯一自动加载只有 setup-pstack） · 22 份 playbook · 9 行角色配置</text>
 
   <!-- Entry Router -->
-  <rect x="260" y="94" width="560" height="58" rx="10" fill="#0f172a"/>
+  <rect x="260" y="94" width="560" height="58" rx="10" fill="url(#bp13-dark)" filter="url(#bp13-sh-dark)"/>
   <rect x="276" y="106" width="84" height="20" rx="5" fill="#3b82f6"/>
   <text x="318" y="120" text-anchor="middle" class="t tag" style="fill:#ffffff">唯一多步入口</text>
   <text x="374" y="121" class="t bt" style="fill:#ffffff">poteto-mode（路由器 + 执行者不换手）</text>
@@ -90,7 +110,7 @@
   <text x="54" y="524" class="t bs" style="fill:#991b1b">长任务另配 show-me-your-work 只追加 TSV + 原始 transcript 审计 + 异厂商模型复查；pstack 止步于 Verified Landing</text>
 
   <!-- Bottom Anti-Entropy Feedback Loop -->
-  <rect x="38" y="550" width="1004" height="58" rx="10" fill="#0f172a"/>
+  <rect x="38" y="550" width="1004" height="58" rx="10" fill="url(#bp13-dark)" filter="url(#bp13-sh-dark)"/>
   <rect x="54" y="562" width="84" height="20" rx="5" fill="#10b981"/>
   <text x="96" y="576" text-anchor="middle" class="t tag" style="fill:#0f172a">环境自进化</text>
   <text x="150" y="577" class="t bt" style="fill:#ffffff">correct 升维结构约束 · no-prose 盲测消融删文档 · reflect 提炼本地 skill 副本 · verify-* / 形式验证基建</text>

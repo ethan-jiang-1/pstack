@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="岔口五类分类与授权边界决策树">
   <defs>
+    <pattern id="bp1-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp1-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp1-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp1-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp1-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="ac-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
     </marker>
@@ -19,14 +37,16 @@
     </style>
   </defs>
 
-  <rect width="1080" height="560" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="560" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp1-sh)"/>
+  <rect x="16" y="16" width="1048" height="528" rx="14" fill="url(#bp1-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp1-top)"/>
 
   <text x="42" y="52" class="t h">岔口分类决策树：先判“问题性质”，再判“授权范围”</text>
   <text x="42" y="74" class="t sub">核心原则：能靠跑一次回答的技术分叉绝不问人；不可逆写入与产品取舍即使在自主模式下也守住红线</text>
 
   <!-- Start Pill -->
-  <rect x="440" y="94" width="200" height="36" rx="18" fill="#0f172a"/>
+  <rect x="440" y="94" width="200" height="36" rx="18" fill="url(#bp1-dark)" filter="url(#bp1-sh-dark)"/>
   <text x="540" y="117" text-anchor="middle" class="t tag" style="fill:#ffffff">执行中遇到一个不确定岔口</text>
   <line x1="540" y1="130" x2="540" y2="148" stroke="#334155" stroke-width="1.6" marker-end="url(#ac-d)"/>
 
@@ -54,7 +74,8 @@
   <line x1="710" y1="252" x2="766" y2="252" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#ac-r)"/>
   <text x="738" y="244" text-anchor="middle" class="t tag" style="fill:#b91c1c">是</text>
   <rect x="772" y="214" width="270" height="80" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
-  <text x="788" y="237" class="t bt" style="fill:#991b1b">⛔ 永远停下等人</text>
+  <g transform="translate(794.5,233.0)"><circle r="6.4" fill="#dc2626"/><rect x="-3.4" y="-1.2" width="6.8" height="2.4" rx="1" fill="#ffffff"/></g>
+  <text x="805.5" y="237" class="t bt" style="fill:#991b1b">永远停下等人</text>
   <text x="788" y="256" class="t bs" style="fill:#7f1d1d">部署 · 删数据 · force-push 共享分支 ·</text>
   <text x="788" y="272" class="t bs" style="fill:#7f1d1d">给外部客户发消息（full grant 也不豁免）</text>
 
@@ -84,7 +105,7 @@
   <text x="540" y="437" text-anchor="middle" class="t bs">可逆代码改动、跑 eval、更新 ticket 等先推进再给人纠偏；拒绝不合理需求（No is an acceptable answer）</text>
 
   <!-- Bottom takeaway -->
-  <rect x="38" y="472" width="1004" height="54" rx="9" fill="#0f172a"/>
+  <rect x="38" y="472" width="1004" height="54" rx="9" fill="url(#bp1-dark)" filter="url(#bp1-sh-dark)"/>
   <text x="56" y="494" class="t tag" style="fill:#fcd34d">核心不变量：授权（full grant / “going to bed”）只改变“要不要停下来问人”，绝不降低“什么算完成”的验证门禁。</text>
   <text x="56" y="514" class="t bs" style="fill:#cbd5e1">合并默认不在授权内：仅当用户明确要求 merge/land/ship 或开启 Autopilot-full 时允许自动合；Autopilot-stack 停在 merge-ready 交给人合。</text>
 </svg>

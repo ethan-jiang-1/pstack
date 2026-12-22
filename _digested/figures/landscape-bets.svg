@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" width="1080" height="620" role="img" aria-label="pstack 六个设计赌注与外部印证及裂缝对照">
   <defs>
+    <pattern id="bp5-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp5-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp5-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp5-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp5-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <style>
       .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -12,8 +30,10 @@
     </style>
   </defs>
 
-  <rect width="1080" height="620" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="588" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="620" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="588" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp5-sh)"/>
+  <rect x="16" y="16" width="1048" height="588" rx="14" fill="url(#bp5-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp5-top)"/>
 
   <text x="42" y="50" class="t h">六个设计赌注：外部独立印证 vs 真实暴露的裂缝（0.15.51）</text>
   <text x="42" y="72" class="t sub">左列是源码押注，中列是外部证据强度（绿=可检验/独立重建，黄=反身检验自身宣传），右列是社区最锋利的追问</text>

@@ -1,48 +1,157 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="pstack 的六个判断">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 536" width="960" height="536" role="img" aria-label="pstack 的六个核心判断">
   <defs>
+    <pattern id="f6-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#cbd5e1" opacity="0.48"/>
+    </pattern>
+    <linearGradient id="f6-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="f6-hero" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="f6-soft-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f6-soft-green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f6-soft-violet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f6-soft-amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f6-soft-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef2f2"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <filter id="f6-sh-sm" x="-6%" y="-8%" width="112%" height="124%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="f6-sh-md" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <marker id="f6-arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="f6-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f6-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+    <marker id="f6-arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="f6-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/>
+    </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 12px; fill: #475569; }
-      .note { font-size: 13px; fill: #1e3a8a; }
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; }
+      .h { font-size: 22px; font-weight: 750; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .ct { font-size: 14.5px; font-weight: 700; }
+      .cb { font-size: 12px; }
+      .cs { font-size: 11px; }
+      .code { font-size: 11px; }
+      .pill { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="540" fill="#ffffff"/>
-  <text x="480" y="40" text-anchor="middle" class="t h">pstack 的六个判断</text>
-  <text x="480" y="64" text-anchor="middle" class="t s">先深，再快；先证明，再并行；写更少，但更好</text>
+  <rect width="960" height="536" fill="#f1f5f9"/>
+  <rect x="14" y="14" width="932" height="508" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="14" y="14" width="932" height="508" rx="16" fill="url(#f6-dots)"/>
+  <!-- Top accent bar -->
+  <rect x="14" y="14" width="932" height="5" rx="2.5" fill="url(#f6-hero)"/>
+  <!-- Header -->
+  <rect x="42" y="34" width="113" height="22" rx="11" fill="#e2e8f0" stroke="#0f172a" stroke-opacity="0.28"/>
+  <text x="98.5" y="49" text-anchor="middle" class="t eyebrow" fill="#0f172a">精髓 · 总览</text>
+  <text x="42" y="84" class="t h">pstack 的六个判断</text>
+  <text x="42" y="106" class="t sub">把 60 个 skill 的外壳扒掉，真正撑起它的就是这六条带脾气的工程常识</text>
 
-  <rect x="40" y="100" width="280" height="130" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="60" y="132" class="t bt">1 先深，再快</text>
-  <text x="60" y="164" class="t bs">信任一个 agent，再并行</text>
-  <text x="60" y="190" class="t bs">深不是慢；快不是省验证</text>
+  <g filter="url(#f6-sh-sm)">
+    <rect x="42" y="132" width="276" height="140" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="42" y="132" width="276" height="5" rx="2.5" fill="#2563eb"/>
+  </g>
+  <text x="300" y="190" text-anchor="end" class="t" style="font-size:44px;font-weight:800;fill:#2563eb;opacity:0.09">01</text>
+  <rect x="60" y="152" width="32" height="32" rx="9" fill="#eff6ff"/>
+  <g transform="translate(76,168)" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M 1.5 -8 L -5 1 H 0 L -1.5 8 L 5 -1 H 0 Z" fill="#2563eb" fill-opacity="0.16"/></g>
+  <text x="102" y="173" class="t ct" fill="#0f172a">先深，再快</text>
+  <text x="60" y="214" class="t cb" fill="#1e293b" style="font-weight:600;font-size:11.2px">先把一个 agent 深到敢信，再谈并行</text>
+  <text x="60" y="238" class="t cs" fill="#64748b">否则并行只是十倍堆积未经验证的 slop</text>
+  <rect x="60" y="250" width="40" height="3" rx="1.5" fill="#2563eb" opacity="0.45"/>
 
-  <rect x="340" y="100" width="280" height="130" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <text x="360" y="132" class="t bt">2 验证是限制步骤</text>
-  <text x="360" y="164" class="t bs">verification 是长杆</text>
-  <text x="360" y="190" class="t bs">证据是 artifact，不是解释</text>
+  <g filter="url(#f6-sh-sm)">
+    <rect x="342" y="132" width="276" height="140" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="342" y="132" width="276" height="5" rx="2.5" fill="#059669"/>
+  </g>
+  <text x="600" y="190" text-anchor="end" class="t" style="font-size:44px;font-weight:800;fill:#059669;opacity:0.09">02</text>
+  <rect x="360" y="152" width="32" height="32" rx="9" fill="#ecfdf5"/>
+  <g transform="translate(376,168)" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M 0 -7.5 L 6.5 -4.5 V 1 C 6.5 4.8 3.6 7.2 0 8.5 C -3.6 7.2 -6.5 4.8 -6.5 1 V -4.5 Z"/><path d="M -2.5 0.5 L -0.5 2.5 L 3 -1.5"/></g>
+  <text x="402" y="173" class="t ct" fill="#0f172a">验证是长杆</text>
+  <text x="360" y="214" class="t cb" fill="#1e293b" style="font-weight:600;font-size:11.2px">吐司再快，蛋不熟早餐照样上不了桌</text>
+  <text x="360" y="238" class="t cs" fill="#64748b">证据是能打开看的 artifact，不是嘴上解释</text>
+  <rect x="360" y="250" width="40" height="3" rx="1.5" fill="#059669" opacity="0.45"/>
 
-  <rect x="640" y="100" width="280" height="130" rx="10" fill="#fffbeb" stroke="#fde68a"/>
-  <text x="660" y="132" class="t bt">3 写更少，但更好</text>
-  <text x="660" y="164" class="t bs">不是二十个 slop 艺术家</text>
-  <text x="660" y="190" class="t bs">小 diff 是质量</text>
+  <g filter="url(#f6-sh-sm)">
+    <rect x="642" y="132" width="276" height="140" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="642" y="132" width="276" height="5" rx="2.5" fill="#d97706"/>
+  </g>
+  <text x="900" y="190" text-anchor="end" class="t" style="font-size:44px;font-weight:800;fill:#d97706;opacity:0.09">03</text>
+  <rect x="660" y="152" width="32" height="32" rx="9" fill="#fffbeb"/>
+  <g transform="translate(676,168)" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M -5 5 L 2 -2 C 1.2 -4.5 2.8 -7 5.2 -7 L 3.8 -5 L 5 -3.8 L 7 -5.2 C 7 -2.8 4.5 -1.2 2 -2"/></g>
+  <text x="702" y="173" class="t ct" fill="#0f172a">又“狂”又“懒”</text>
+  <text x="660" y="214" class="t cb" fill="#1e293b" style="font-weight:600;font-size:11.2px">敢逼 AI 上强度，同时推崇 Laziness Protocol</text>
+  <text x="660" y="238" class="t cs" fill="#64748b">能删不加，小 diff 才真能 review</text>
+  <rect x="660" y="250" width="40" height="3" rx="1.5" fill="#d97706" opacity="0.45"/>
 
-  <rect x="40" y="260" width="280" height="130" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
-  <text x="60" y="292" class="t bt">4 最好的 spec 是代码</text>
-  <text x="60" y="324" class="t bs">不写 spec，写证据</text>
-  <text x="60" y="350" class="t bs">代码、测试、verdict 同层收口</text>
+  <g filter="url(#f6-sh-sm)">
+    <rect x="42" y="294" width="276" height="140" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="42" y="294" width="276" height="5" rx="2.5" fill="#7c3aed"/>
+  </g>
+  <text x="300" y="352" text-anchor="end" class="t" style="font-size:44px;font-weight:800;fill:#7c3aed;opacity:0.09">04</text>
+  <rect x="60" y="314" width="32" height="32" rx="9" fill="#f5f3ff"/>
+  <g transform="translate(76,330)" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M -3 -4.5 L -7.5 0 L -3 4.5 M 3 -4.5 L 7.5 0 L 3 4.5 M 1.2 -6 L -1.2 6"/></g>
+  <text x="102" y="335" class="t ct" fill="#0f172a">最好的 spec 是代码</text>
+  <text x="60" y="376" class="t cb" fill="#1e293b" style="font-weight:600;font-size:11.2px">不维护第二份容易漂移的 Markdown</text>
+  <text x="60" y="400" class="t cs" fill="#64748b">意图紧贴 prompt、kickoff 与测试收口</text>
+  <rect x="60" y="412" width="40" height="3" rx="1.5" fill="#7c3aed" opacity="0.45"/>
 
-  <rect x="340" y="260" width="280" height="130" rx="10" fill="#fef2f2" stroke="#fecaca"/>
-  <text x="360" y="292" class="t bt">5 像管理人一样管理</text>
-  <text x="360" y="324" class="t bs">瓶颈、杠杆、停线</text>
-  <text x="360" y="350" class="t bs">在最低价值阶段抓缺陷</text>
+  <g filter="url(#f6-sh-sm)">
+    <rect x="342" y="294" width="276" height="140" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="342" y="294" width="276" height="5" rx="2.5" fill="#dc2626"/>
+  </g>
+  <text x="600" y="352" text-anchor="end" class="t" style="font-size:44px;font-weight:800;fill:#dc2626;opacity:0.09">05</text>
+  <rect x="360" y="314" width="32" height="32" rx="9" fill="#fef2f2"/>
+  <g transform="translate(376,330)" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M 0 -7.5 C 4 -3 6.5 -0.5 6.5 2.5 A 6.5 6.5 0 0 1 -6.5 2.5 C -6.5 -1 -3 -3 -2 -5 C -1 -2.5 0.5 -2 0 -7.5 Z" fill="#dc2626" fill-opacity="0.16"/></g>
+  <text x="402" y="335" class="t ct" fill="#0f172a">敢逼 AI 破默认</text>
+  <text x="360" y="376" class="t cb" fill="#1e293b" style="font-weight:600;font-size:11.2px">反拍马屁 · 疯子删注释 · 同前提不过两次就掀桌</text>
+  <text x="360" y="400" class="t cs" fill="#64748b">用人设与对抗打破老好人和凑合交差</text>
+  <rect x="360" y="412" width="40" height="3" rx="1.5" fill="#dc2626" opacity="0.45"/>
 
-  <rect x="640" y="260" width="280" height="130" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="660" y="292" class="t bt">6 每个厨师有自己的刀</text>
-  <text x="660" y="324" class="t bs">fork，不要照单全收</text>
-  <text x="660" y="350" class="t bs">pstack 是起点，不是标准答案</text>
+  <g filter="url(#f6-sh-sm)">
+    <rect x="642" y="294" width="276" height="140" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="642" y="294" width="276" height="5" rx="2.5" fill="#0f172a"/>
+  </g>
+  <text x="900" y="352" text-anchor="end" class="t" style="font-size:44px;font-weight:800;fill:#0f172a;opacity:0.09">06</text>
+  <rect x="660" y="314" width="32" height="32" rx="9" fill="#f1f5f9"/>
+  <g transform="translate(676,330)" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle r="7.5"/><circle r="3.5"/><circle r="1" fill="#0f172a"/></g>
+  <text x="702" y="335" class="t ct" fill="#0f172a">各磨各的刀</text>
+  <text x="660" y="376" class="t cb" fill="#1e293b" style="font-weight:600;font-size:11.2px">poteto-mode 是她的风格，不是标准答案</text>
+  <text x="660" y="400" class="t cs" fill="#64748b">先踩自己的坑，再 fork / automate-me</text>
+  <rect x="660" y="412" width="40" height="3" rx="1.5" fill="#0f172a" opacity="0.45"/>
 
-  <rect x="96" y="440" width="768" height="48" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="480" y="470" text-anchor="middle" class="t note">pstack 的"多"是结果，不是目标。</text>
+  <g filter="url(#f6-sh-md)">
+    <rect x="42" y="458" width="876" height="52" rx="12" fill="url(#f6-dark)"/>
+  </g>
+  <g transform="translate(72,484)" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M 0 -6.5 L 7 -3 L 0 0.5 L -7 -3 Z"/><path d="M -7 1 L 0 4.5 L 7 1 M -7 4.8 L 0 8.3 L 7 4.8"/></g>
+  <text x="94" y="489" class="t cb" fill="#f8fafc" style="font-weight:600;font-size:13px">一句话：敢把 AI 逼出上限，敢用冷酷证据托底——pstack 的“多”是结果，不是目标。</text>
+
 </svg>

@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 580" width="1080" height="580" role="img" aria-label="什么时候值得派 subagent、worker.md 与 kickoff 契约及跑偏排障">
   <defs>
+    <pattern id="bp2-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp2-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp2-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp2-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp2-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <style>
       .t { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -12,8 +30,10 @@
     </style>
   </defs>
 
-  <rect width="1080" height="580" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="548" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="580" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="548" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp2-sh)"/>
+  <rect x="16" y="16" width="1048" height="548" rx="14" fill="url(#bp2-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp2-top)"/>
 
   <text x="42" y="52" class="t h">Subagent 委派决策与双层契约：worker.md（共享底线）+ kickoff（本次范围）</text>
   <text x="42" y="74" class="t sub">派发的真实成本不是 spawn，是父 agent 必须审 diff 并为结果负责；0.15.51 已取消旧九字段模板，改由双层契约承载</text>
@@ -22,7 +42,8 @@
   <rect x="38" y="96" width="490" height="190" rx="11" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>
   <rect x="38" y="96" width="490" height="34" rx="11" fill="#ecfdf5"/>
   <rect x="38" y="118" width="490" height="12" fill="#ecfdf5"/>
-  <text x="54" y="118" class="t bt" style="fill:#065f46">✓ 值得派出的四种情形</text>
+  <g transform="translate(60.0,114.0)"><circle r="6.2" fill="#d1fae5" stroke="#059669" stroke-width="1"/><path d="M -2.7 0.2 L -0.7 2.2 L 2.9 -2.0" fill="none" stroke="#047857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="71.5" y="118" class="t bt" style="fill:#065f46">值得派出的四种情形</text>
 
   <text x="54" y="152" class="t bs"><tspan font-weight="700" style="fill:#065f46">1. 真并行切片：</tspan>文件、服务或 worktree 互不重叠的独立工作流</text>
   <text x="54" y="180" class="t bs"><tspan font-weight="700" style="fill:#065f46">2. 护住上下文：</tspan>大 trace、长日志、批量扫文件移出主线程（只回摘要）</text>
@@ -34,16 +55,18 @@
   <rect x="552" y="96" width="490" height="190" rx="11" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
   <rect x="552" y="96" width="490" height="34" rx="11" fill="#fef2f2"/>
   <rect x="552" y="118" width="490" height="12" fill="#fef2f2"/>
-  <text x="568" y="118" class="t bt" style="fill:#991b1b">✗ 不值得派的三种反模式</text>
+  <g transform="translate(574.0,114.0)"><circle r="6.2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/><path d="M -2.2 -2.2 L 2.2 2.2 M 2.2 -2.2 L -2.2 2.2" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="585.5" y="118" class="t bt" style="fill:#991b1b">不值得派的三种反模式</text>
 
   <text x="568" y="152" class="t bs"><tspan font-weight="700" style="fill:#991b1b">1. 只有一个串行下一步：</tspan>派出去只是多一次交接与上下文重读</text>
   <text x="568" y="184" class="t bs"><tspan font-weight="700" style="fill:#991b1b">2. 需要边做边交互判断：</tspan>worker 禁止向人提问，派出去会盲猜</text>
   <text x="568" y="216" class="t bs"><tspan font-weight="700" style="fill:#991b1b">3. 自己还没写清目标与验收：</tspan>brief 写不出说明未 scoped，必跑偏</text>
   <rect x="568" y="236" width="458" height="36" rx="7" fill="#fef2f2" stroke="#fecaca"/>
-  <text x="580" y="259" class="t bs" style="fill:#7f1d1d">⚠ 严禁派 poteto-agent 去跑 playbook 本身（当前 chat 拥有 playbook）</text>
+  <g transform="translate(586.5,255.0)"><path d="M 0 -6.0 L 6.4 5.0 L -6.4 5.0 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" stroke-linejoin="round"/><line x1="0" y1="-2.2" x2="0" y2="1.7" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/><circle cx="0" cy="3.5" r="0.95" fill="#b45309"/></g>
+  <text x="597.5" y="259" class="t bs" style="fill:#7f1d1d">严禁派 poteto-agent 去跑 playbook 本身（当前 chat 拥有 playbook）</text>
 
   <!-- Middle: Split Contract (worker.md + kickoff) -->
-  <rect x="38" y="302" width="490" height="152" rx="11" fill="#0f172a"/>
+  <rect x="38" y="302" width="490" height="152" rx="11" fill="url(#bp2-dark)" filter="url(#bp2-sh-dark)"/>
   <text x="56" y="328" class="t bt" style="fill:#93c5fd">半壁 A · worker.md（所有 worker 共享的固定底线）</text>
   <text x="56" y="352" class="t bs" style="fill:#cbd5e1">• 为 operator 工作，而非写 kickoff 的那个 agent</text>
   <text x="56" y="372" class="t bs" style="fill:#6ee7b7">• kickoff 里的 bar 就是全部 bar：严禁私加门禁、审查轮或签字</text>

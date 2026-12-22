@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 540" width="1080" height="540" role="img" aria-label="对抗评审与形式验证光谱：从廉价去噪到实跑证伪再到状态空间穷举">
   <defs>
+    <pattern id="bp19-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp19-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp19-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp19-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp19-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="rv-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
     </marker>
@@ -14,8 +32,10 @@
     </style>
   </defs>
 
-  <rect width="1080" height="540" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="508" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="540" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="508" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp19-sh)"/>
+  <rect x="16" y="16" width="1048" height="508" rx="14" fill="url(#bp19-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp19-top)"/>
 
   <text x="42" y="52" class="t h">对抗评审与形式验证光谱：按风险深度逐级升级，且评审永远不等于合并</text>
   <text x="42" y="74" class="t sub">从低成本的注释去噪，到单事实爆破半径证明、多模型实跑证伪，再到测试触达不到的 TLA+/Lean4 状态穷举</text>
@@ -96,7 +116,7 @@
   <text x="828" y="362" class="t bs">Owner 不用学形式语言也能审。</text>
 
   <!-- Bottom Separation Wall: babysit vs shipping -->
-  <rect x="38" y="406" width="1004" height="98" rx="11" fill="#0f172a"/>
+  <rect x="38" y="406" width="1004" height="98" rx="11" fill="url(#bp19-dark)" filter="url(#bp19-sh-dark)"/>
   <text x="58" y="430" class="t tag" style="fill:#fcd34d">职责边界墙：评审与推绿（babysit）永远停在 merge-ready，绝不自动越界到合并（shipping）</text>
 
   <rect x="58" y="442" width="464" height="46" rx="7" fill="#1e293b" stroke="#334155"/>

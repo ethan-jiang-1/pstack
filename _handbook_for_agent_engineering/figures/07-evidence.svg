@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="四道防线瑞士奶酪模型：每层拦截什么故障，什么仍会穿透">
   <defs>
+    <pattern id="bp21-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp21-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp21-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp21-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp21-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="sw-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#b91c1c"/>
     </marker>
@@ -18,8 +36,10 @@
     </style>
   </defs>
 
-  <rect width="1080" height="560" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="560" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp21-sh)"/>
+  <rect x="16" y="16" width="1048" height="528" rx="14" fill="url(#bp21-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp21-top)"/>
 
   <text x="42" y="52" class="t h">四道证据防线（瑞士奶酪模型）：每层拦住一类故障，不能互相替代</text>
   <text x="42" y="74" class="t sub">绿 CI 只是第 0 层；越往右成本越高，按风险分级拉起，同时正视最右侧仍会穿透的盲区</text>
@@ -67,7 +87,7 @@
   <text x="50" y="196" class="t ls">类型错误、老测试挂掉</text>
   <line x1="218" y1="183" x2="262" y2="183" stroke="#047857" stroke-width="2.2" marker-end="url(#sw-g)"/>
   <rect x="268" y="169" width="94" height="28" rx="6" fill="#334155"/>
-  <text x="315" y="187" text-anchor="middle" class="t stop">✓ 在此拦截</text>
+  <text x="315" y="187" text-anchor="middle" class="t stop">• 在此拦截</text>
 
   <!-- Ray 2: Fake test / unverified fix -> Passes Wall 0, Stopped at Wall 1 -->
   <rect x="38" y="218" width="180" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
@@ -77,7 +97,7 @@
   <circle cx="314" cy="239" r="9" fill="#ffffff" stroke="#b91c1c" stroke-width="1.6"/>
   <text x="314" y="243" text-anchor="middle" class="t" style="font-size:10px;fill:#b91c1c">洞</text>
   <rect x="436" y="225" width="98" height="28" rx="6" fill="#1d4ed8"/>
-  <text x="485" y="243" text-anchor="middle" class="t stop">✓ 红→绿拦截</text>
+  <text x="485" y="243" text-anchor="middle" class="t stop">• 红→绿拦截</text>
 
   <!-- Ray 3: Mock passes but real UI/CLI broken -> Passes 0,1, Stopped at Wall 2 -->
   <rect x="38" y="274" width="180" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
@@ -89,7 +109,7 @@
   <circle cx="484" cy="295" r="9" fill="#ffffff" stroke="#b91c1c" stroke-width="1.6"/>
   <text x="484" y="299" text-anchor="middle" class="t" style="font-size:10px;fill:#b91c1c">洞</text>
   <rect x="606" y="281" width="98" height="28" rx="6" fill="#047857"/>
-  <text x="655" y="299" text-anchor="middle" class="t stop">✓ 实跑拦截</text>
+  <text x="655" y="299" text-anchor="middle" class="t stop">• 实跑拦截</text>
 
   <!-- Ray 4: Author blind spot / self-bias / fabricated claim -> Passes 0,1,2, Stopped at Wall 3 -->
   <rect x="38" y="330" width="180" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
@@ -103,7 +123,7 @@
   <circle cx="654" cy="351" r="9" fill="#ffffff" stroke="#b91c1c" stroke-width="1.6"/>
   <text x="654" y="355" text-anchor="middle" class="t" style="font-size:10px;fill:#b91c1c">洞</text>
   <rect x="776" y="337" width="98" height="28" rx="6" fill="#6d28d9"/>
-  <text x="825" y="355" text-anchor="middle" class="t stop">✓ 独立拦截</text>
+  <text x="825" y="355" text-anchor="middle" class="t stop">• 独立拦截</text>
 
   <!-- Ray 5: Wrong requirement / Prod-only failure -> Penetrates all 4 -->
   <rect x="38" y="386" width="180" height="50" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
@@ -119,8 +139,9 @@
   <text x="981" y="428" text-anchor="middle" class="t ls">与发布监控补</text>
 
   <!-- Bottom cost bar -->
-  <rect x="38" y="480" width="1004" height="46" rx="9" fill="#0f172a"/>
+  <rect x="38" y="480" width="1004" height="46" rx="9" fill="url(#bp21-dark)" filter="url(#bp21-sh-dark)"/>
   <text x="58" y="501" class="t" style="font-size:12px;font-weight:700;fill:#f8fafc">工程选层原则（按风险缩放，不一律拉满）：</text>
   <text x="316" y="501" class="t" style="font-size:11.5px;fill:#cbd5e1">改文档 → 渲染页即真实产物；单测路径清 → 走到第 2 层；跨 PR / 无人值守合并 → 必须过第 3 层。</text>
-  <text x="58" y="518" class="t" style="font-size:11px;fill:#fca5a5">⚠ 注意：shipping 第 3 层不强制跨厂商模型；真正要防同家族模型共享盲点，需配合 interrogate / 异厂商轨迹复查。</text>
+  <g transform="translate(64.5,514.0)"><path d="M 0 -6.0 L 6.4 5.0 L -6.4 5.0 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" stroke-linejoin="round"/><line x1="0" y1="-2.2" x2="0" y2="1.7" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/><circle cx="0" cy="3.5" r="0.95" fill="#b45309"/></g>
+  <text x="75.5" y="518" class="t" style="font-size:11px;fill:#fca5a5">注意：shipping 第 3 层不强制跨厂商模型；真正要防同家族模型共享盲点，需配合 interrogate / 异厂商轨迹复查。</text>
 </svg>

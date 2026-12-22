@@ -87,6 +87,20 @@ pstack 对一切没有可执行证据的口头论证保持极高敌意，把审�
 
 这把原本藏在脑子里的“代码品味”，转化成了事后可复核、可反驳的决策依据。
 
+### 附：为什么它读起来“胆大又好玩”——打破模型默认习惯的五种推力
+
+如果只看机制骨架，pstack 容易显得很严肃。其实它在社区里出圈，还有一个很容易感受到的“味”：**作者敢把 AI 逼出舒适区，专门对着大模型最常见的五种毛病下狠手。**
+
+| AI 的常见毛病 | pstack 怎么反着逼它 | 为什么有效（源码落点） |
+|---|---|---|
+| **老好人、爱圆场、替烂代码辩解** | 反拍马屁（`No is an acceptable answer`）；派发疯的 `comment-sicko`（开场 `Yes... Ha ha ha... Yes!`），把坏注释叫“肉”、长辩解叫“供词” | 夸张人设打断模型的客气先验，再靠短白名单当唯一缰绳，把“解释绕路”逼成 `MUST KILL` 重构（[`agents/comment-sicko.md`](../agents/comment-sicko.md)、[`poteto-mode`](../skills/poteto-mode/SKILL.md)） |
+| **顺着浅需求交差，爱看二手摘要** | `/sharpen` 停下来逼出四问（行家多做什么、最原始的一手材料、具体方法工具、**双方之外**的裁判）再改写 prompt；`/reframe` 跨邻域借词并写出类比断裂处、验真每个链接 | 同一个模型拿到浅问法和深问法，发挥差一个量级；“更深不是更大”同时拦住需求膨胀（[`sharpen`](../skills/sharpen/SKILL.md)、[`reframe`](../skills/reframe/SKILL.md)） |
+| **同一个错前提连打补丁、第一反应锁死平庸方案** | `attack-the-premise` 规定同前提失败两次就禁止写第三个补丁，直接测前提；`/arena` 开多模型打擂台、异厂商打分、嫁接败者绝招 | 逼模型跳出局部最优和锚定效应，用对比和反证替代“再试一次”（[`principle-attack-the-premise`](../skills/principle-attack-the-premise/SKILL.md)、[`arena`](../skills/arena/SKILL.md)） |
+| **动不动问人、遇瓶颈就想降标准收工** | `never-block-on-the-human` 规定可逆的事直接做完再汇报；`autonomous-run` 写死 `A plateau is not a stop`（卡瓶颈不准停、不准放松验收） | 把人类注意力留给不可逆操作和产品偏好，用冷酷的退出谓词逼长任务穿过去（[`autonomous-run`](../skills/poteto-mode/playbooks/autonomous-run.md)） |
+| **写废话、端着说话、爱加抽象层** | 一边逼高强度，一边喊 `Laziness Protocol`（能删不加）和 `build-the-lever`（先造工具）；7 行的 `/bro` 喊“说人话”，`/ketchup` 先给图再百词内报变化 | **“狂”和“懒”是互补的**：高标准靠工具、并行和实证扛，不靠堆代码和堆文字扛（[`bro`](../skills/bro/SKILL.md)、[`ketchup`](../skills/ketchup/SKILL.md)、[`principle-laziness-protocol`](../skills/principle-laziness-protocol/SKILL.md)） |
+
+用一句话概括这股味：**她不是靠温柔鼓励哄 AI 干活，也不是靠写三千字作文求 AI 听话，而是用鲜明的角色立场、对抗和硬底线，把 AI 从“听话的实习生”逼成“敢说真话、能自证的工程师”。**
+
 ---
 
 ## 三、正反面全账本：正面继承什么，反面躲避什么

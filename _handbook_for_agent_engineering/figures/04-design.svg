@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="1080" height="500" role="img" aria-label="architect 设计选型漏斗：双形状对比、三条裁决标准与升级通道">
   <defs>
+    <pattern id="bp18-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp18-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp18-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp18-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp18-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="d4-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
     </marker>
@@ -18,8 +36,10 @@
     </style>
   </defs>
 
-  <rect width="1080" height="500" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="468" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="500" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="468" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp18-sh)"/>
+  <rect x="16" y="16" width="1048" height="468" rx="14" fill="url(#bp18-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp18-top)"/>
 
   <text x="42" y="52" class="t h">跨边界设计选型：architect 双形状对比 + prototype / arena 升级通道</text>
   <text x="42" y="74" class="t sub">写跨函数边界代码前不写长篇设计文档，只画两个真有差异的形状，用三条硬标准择一</text>
@@ -29,7 +49,8 @@
   <rect x="38" y="98" width="388" height="196" rx="11" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
   <rect x="38" y="98" width="388" height="32" rx="11" fill="#fef2f2"/>
   <rect x="38" y="118" width="388" height="12" fill="#fef2f2"/>
-  <text x="54" y="119" class="t tag" style="fill:#991b1b">✗ 候选形状 A：对话框 + 父组件双头持有状态</text>
+  <g transform="translate(60.0,115.0)"><circle r="6.2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/><path d="M -2.2 -2.2 L 2.2 2.2 M 2.2 -2.2 L -2.2 2.2" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="71.5" y="119" class="t tag" style="fill:#991b1b">候选形状 A：对话框 + 父组件双头持有状态</text>
 
   <text x="54" y="152" class="mono code">ArchiveDialog</text>
   <text x="54" y="170" class="mono code">  owns: selected, submitting, error</text>
@@ -44,7 +65,8 @@
   <rect x="448" y="98" width="388" height="196" rx="11" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
   <rect x="448" y="98" width="388" height="32" rx="11" fill="#ecfdf5"/>
   <rect x="448" y="118" width="388" height="12" fill="#ecfdf5"/>
-  <text x="464" y="119" class="t tag" style="fill:#065f46">✓ 候选形状 B：单一 Hook 拥有归档状态（胜出）</text>
+  <g transform="translate(470.0,115.0)"><circle r="6.2" fill="#d1fae5" stroke="#059669" stroke-width="1"/><path d="M -2.7 0.2 L -0.7 2.2 L 2.9 -2.0" fill="none" stroke="#047857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="481.5" y="119" class="t tag" style="fill:#065f46">候选形状 B：单一 Hook 拥有归档状态（胜出）</text>
 
   <text x="464" y="152" class="mono code">useArchive(selection, { onDone })</text>
   <text x="464" y="170" class="mono code">  owns: status, result (单一真相源)</text>

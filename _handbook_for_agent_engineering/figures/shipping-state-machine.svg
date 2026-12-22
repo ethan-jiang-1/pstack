@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="Patch-ID 补丁等价性与底部连续验证段落地状态机">
   <defs>
+    <pattern id="bp28-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp28-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp28-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp28-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp28-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="sm-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
     </marker>
@@ -21,8 +39,10 @@
     </style>
   </defs>
 
-  <rect width="1080" height="560" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="560" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp28-sh)"/>
+  <rect x="16" y="16" width="1048" height="528" rx="14" fill="url(#bp28-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp28-top)"/>
 
   <text x="42" y="52" class="t h">Shipping 落地状态机：连续验证段闸门 + Patch-ID 存活判定</text>
   <text x="42" y="74" class="t sub">解决 Stacked PR 最隐蔽的两个漏洞：夹带未验底座代码，以及 rebase 改写 SHA 后 verdict 悄悄失效</text>
@@ -38,7 +58,8 @@
   <rect x="148" y="170" width="52" height="17" rx="4" fill="#d1fae5"/>
   <text x="174" y="182" text-anchor="middle" class="t tag" style="fill:#065f46">PASS</text>
   <text x="94" y="203" class="t bs">依赖 PR #3，被迫等待</text>
-  <text x="330" y="184" class="t tag" style="fill:#b91c1c">⛔ 禁止越级合</text>
+  <g transform="translate(336.5,180.0)"><circle r="6.4" fill="#dc2626"/><rect x="-3.4" y="-1.2" width="6.8" height="2.4" rx="1" fill="#ffffff"/></g>
+  <text x="347.5" y="184" class="t tag" style="fill:#b91c1c">禁止越级合</text>
   <text x="330" y="201" class="t bs">（除非脱离底座改挂</text>
   <text x="330" y="215" class="t bs">trunk 并重跑新 verdict）</text>
 
@@ -73,7 +94,7 @@
   <text x="346" y="404" class="t bs">base=trunk 且 state=merged</text>
 
   <!-- Trunk base -->
-  <rect x="78" y="428" width="236" height="22" rx="5" fill="#0f172a"/>
+  <rect x="78" y="428" width="236" height="22" rx="5" fill="url(#bp28-dark)" filter="url(#bp28-sh-dark)"/>
   <text x="196" y="443" text-anchor="middle" class="mono" style="font-size:11px;fill:#f8fafc">trunk / main</text>
 
   <!-- RIGHT PANEL: Patch-ID State Machine -->
@@ -89,7 +110,7 @@
   <line x1="780" y1="204" x2="780" y2="226" stroke="#334155" stroke-width="1.6" marker-end="url(#sm-d)"/>
 
   <!-- Decision diamond-like box -->
-  <rect x="650" y="230" width="260" height="36" rx="18" fill="#0f172a"/>
+  <rect x="650" y="230" width="260" height="36" rx="18" fill="url(#bp28-dark)" filter="url(#bp28-sh-dark)"/>
   <text x="780" y="253" text-anchor="middle" class="t tag" style="fill:#ffffff">patch-id 是否完全一致？</text>
 
   <!-- Branch Left: Same -->
@@ -128,8 +149,9 @@
   <text x="880" y="428" class="t bs">必须派新 verifier 重验</text>
 
   <!-- Bottom takeaway -->
-  <rect x="38" y="480" width="1004" height="46" rx="9" fill="#0f172a"/>
+  <rect x="38" y="480" width="1004" height="46" rx="9" fill="url(#bp28-dark)" filter="url(#bp28-sh-dark)"/>
   <text x="58" y="500" class="t" style="font-size:12px;font-weight:700;fill:#f8fafc">落地期间严禁乱动栈（Hands off the stack）：</text>
   <text x="310" y="500" class="t" style="font-size:11.5px;fill:#cbd5e1">只在当前 PR 合并后移动下一个 PR 的 base；--auto 只允许挂在 verdict 覆盖当前 head 的 PR 上。</text>
-  <text x="58" y="517" class="t" style="font-size:11px;fill:#6ee7b7">✓ 任何使用 stacked PR 的团队，都可直接把这套「连续验证段 + patch-id 存活校验」写进自己的合并脚本或 CI。</text>
+  <g transform="translate(64.0,513.0)"><circle r="6.2" fill="#d1fae5" stroke="#059669" stroke-width="1"/><path d="M -2.7 0.2 L -0.7 2.2 L 2.9 -2.0" fill="none" stroke="#047857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="75.5" y="517" class="t" style="font-size:11px;fill:#6ee7b7">任何使用 stacked PR 的团队，都可直接把这套「连续验证段 + patch-id 存活校验」写进自己的合并脚本或 CI。</text>
 </svg>

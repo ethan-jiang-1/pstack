@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" width="1080" height="620" role="img" aria-label="ROI 适用边界四象限与正反面取舍账本">
   <defs>
+    <pattern id="bp27-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp27-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp27-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp27-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp27-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="q-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
     </marker>
@@ -16,8 +34,10 @@
     </style>
   </defs>
 
-  <rect width="1080" height="620" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="588" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="620" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="588" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp27-sh)"/>
+  <rect x="16" y="16" width="1048" height="588" rx="14" fill="url(#bp27-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp27-top)"/>
 
   <text x="42" y="52" class="t h">什么时候用、什么时候躲：ROI 象限与正反面取舍</text>
   <text x="42" y="74" class="t sub">pstack 的价值不在于“处处更强”，在于它明确押注了一类瓶颈，同时留下了必须绕开的代价与盲区</text>
@@ -34,18 +54,21 @@
   <text x="90" y="223" class="t qs">• 金融 / 医疗等不可回滚领域</text>
   <text x="90" y="241" class="t qs">• 需要可追溯 spec / 事前审批链</text>
   <rect x="90" y="260" width="204" height="62" rx="6" fill="#fef3c7"/>
-  <text x="100" y="279" class="t" style="font-size:11px;font-weight:700;fill:#92400e">⚠ pstack 不覆盖此区</text>
+  <g transform="translate(106.5,275.0)"><path d="M 0 -6.0 L 6.4 5.0 L -6.4 5.0 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" stroke-linejoin="round"/><line x1="0" y1="-2.2" x2="0" y2="1.7" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/><circle cx="0" cy="3.5" r="0.95" fill="#b45309"/></g>
+  <text x="117.5" y="279" class="t" style="font-size:11px;font-weight:700;fill:#92400e">pstack 不覆盖此区</text>
   <text x="100" y="296" class="t qs">应先走 grill-me / SpecKit /</text>
   <text x="100" y="311" class="t qs">OpenSpec 对齐，再决定是否进场</text>
 
   <!-- Top-Right: High cost + Execution/Verification failure (SWEET SPOT) -->
   <rect x="322" y="160" width="234" height="178" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-  <text x="336" y="184" class="t qt" style="fill:#065f46">★ pstack 甜蜜区（高 ROI）</text>
+  <g transform="translate(342.5,180.0)"><path d="M 0 -6.4 L 1.8 -2.1 L 6.4 -1.8 L 2.8 1.2 L 3.9 5.7 L 0 3.2 L -3.9 5.7 L -2.8 1.2 L -6.4 -1.8 L -1.8 -2.1 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.6" stroke-linejoin="round"/></g>
+  <text x="353.5" y="184" class="t qt" style="fill:#065f46">pstack 甜蜜区（高 ROI）</text>
   <text x="336" y="205" class="t qs">• 深度根因调查 / 跨模块重构</text>
   <text x="336" y="223" class="t qs">• 复杂 PR 栈 / 过夜自主运行</text>
   <text x="336" y="241" class="t qs">• 并发/状态机缺陷、性能爬坡</text>
   <rect x="336" y="260" width="204" height="62" rx="6" fill="#d1fae5"/>
-  <text x="346" y="279" class="t" style="font-size:11px;font-weight:700;fill:#065f46">✓ 上完整 /poteto-mode</text>
+  <g transform="translate(352.0,275.0)"><circle r="6.2" fill="#d1fae5" stroke="#059669" stroke-width="1"/><path d="M -2.7 0.2 L -0.7 2.2 L 2.9 -2.0" fill="none" stroke="#047857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="363.5" y="279" class="t" style="font-size:11px;font-weight:700;fill:#065f46">上完整 /poteto-mode</text>
   <text x="346" y="296" class="t qs">多付 2× 时间换真实产物、</text>
   <text x="346" y="311" class="t qs">独立 verdict 与防假声明</text>
 
@@ -65,7 +88,8 @@
   <text x="336" y="395" class="t qs">• 改一行文案 / 小 UI 样式微调</text>
   <text x="336" y="413" class="t qs">• 单文件、一眼可验的可逆改动</text>
   <rect x="336" y="446" width="204" height="66" rx="6" fill="#fee2e2"/>
-  <text x="346" y="465" class="t" style="font-size:11px;font-weight:700;fill:#991b1b">⚠ 别套重流程</text>
+  <g transform="translate(352.5,461.0)"><path d="M 0 -6.0 L 6.4 5.0 L -6.4 5.0 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" stroke-linejoin="round"/><line x1="0" y1="-2.2" x2="0" y2="1.7" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/><circle cx="0" cy="3.5" r="0.95" fill="#b45309"/></g>
+  <text x="363.5" y="465" class="t" style="font-size:11px;font-weight:700;fill:#991b1b">别套重流程</text>
   <text x="346" y="482" class="t qs">直接改或调单 skill（tdd/how）</text>
   <text x="346" y="497" class="t qs">否则流程税大于任务本身</text>
 
@@ -81,7 +105,8 @@
   <rect x="598" y="96" width="444" height="236" rx="12" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
   <rect x="598" y="96" width="444" height="32" rx="12" fill="#ecfdf5"/>
   <rect x="598" y="116" width="444" height="12" fill="#ecfdf5"/>
-  <text x="614" y="117" class="t ct" style="fill:#065f46">✓ 正面继承：跨框架、跨编辑器都成立的硬核遗产</text>
+  <g transform="translate(620.0,113.0)"><circle r="6.2" fill="#d1fae5" stroke="#059669" stroke-width="1"/><path d="M -2.7 0.2 L -0.7 2.2 L 2.9 -2.0" fill="none" stroke="#047857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="631.5" y="117" class="t ct" style="fill:#065f46">正面继承：跨框架、跨编辑器都成立的硬核遗产</text>
 
   <text x="614" y="149" class="t cs"><tspan font-weight="700" fill="#065f46">1. 显式路由与步骤锁</tspan>：关键流程不赌模型语义自动匹配</text>
   <text x="614" y="173" class="t cs"><tspan font-weight="700" fill="#065f46">2. 验证做仓库基建</tspan>：verify skill + feature map 变成共享资产</text>
@@ -95,7 +120,8 @@
   <rect x="598" y="346" width="444" height="236" rx="12" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
   <rect x="598" y="346" width="444" height="32" rx="12" fill="#fef2f2"/>
   <rect x="598" y="366" width="444" height="12" fill="#fef2f2"/>
-  <text x="614" y="367" class="t ct" style="fill:#991b1b">⚠ 反面躲避：外部实测与源码暴露的真实陷阱</text>
+  <g transform="translate(620.5,363.0)"><path d="M 0 -6.0 L 6.4 5.0 L -6.4 5.0 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" stroke-linejoin="round"/><line x1="0" y1="-2.2" x2="0" y2="1.7" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/><circle cx="0" cy="3.5" r="0.95" fill="#b45309"/></g>
+  <text x="631.5" y="367" class="t ct" style="fill:#991b1b">反面躲避：外部实测与源码暴露的真实陷阱</text>
 
   <text x="614" y="399" class="t cs"><tspan font-weight="700" fill="#991b1b">1. 静默失效与上下文税</tspan>：忘敲 /poteto-mode 零报错直接裸奔</text>
   <text x="614" y="423" class="t cs"><tspan font-weight="700" fill="#991b1b">2. 三笔隐性成本</tspan>：token 钱包 + 验证基建时间 + 规则注意力</text>

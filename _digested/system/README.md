@@ -39,7 +39,7 @@ playbook 步骤里的委派默认用 `poteto-agent`；`interrogate`、`swarm`、
 | 接手别人未完成的工作 | `poteto-mode` → Session pickup | 接管在途工作 + 当前状态 |
 | 重建自己最近的工作上下文 | `recall` | 当前状态简报 + 下一步 |
 | 离开一阵后要补课 | `ketchup` | 平实语言的变更摘要 |
-| 任务本身没说清 | `sharpen` | 专家路径、真实目标、约束该松还是紧 |
+| 任务问得太浅，想先改深 | `sharpen` | 四问诊断 + 更深不更大的重写 prompt |
 | 环境反复出同一种错 | `correct` / `reflect` | 结构性检查 / 写回 skill 的改进 |
 | 想把个人习惯变成 skill | `automate-me` | 一个定制的 `-mode` skill |
 

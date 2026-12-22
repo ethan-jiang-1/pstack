@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="1080" height="500" role="img" aria-label="feature 四道切片检查点与并发安全泳道">
   <defs>
+    <pattern id="bp20-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp20-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp20-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp20-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp20-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="sl-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
     </marker>
@@ -17,8 +35,10 @@
     </style>
   </defs>
 
-  <rect width="1080" height="500" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="468" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="500" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="468" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp20-sh)"/>
+  <rect x="16" y="16" width="1048" height="468" rx="14" fill="url(#bp20-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp20-top)"/>
 
   <text x="42" y="52" class="t h">切片与并发安全闸门：先过 4 个 Checkpoint，再决定是并行还是单 Worker</text>
   <text x="42" y="74" class="t sub">来源：feature.md 第 3 步 + separate-before-serializing-shared-state —— 消除共享写入优先于加锁，不适用项留 n/a</text>
@@ -35,7 +55,8 @@
   <text x="54" y="244" class="t bs">• 已归档筛选视图</text>
   <text x="54" y="266" class="t bs">• 刷新后持久保持</text>
   <rect x="52" y="294" width="178" height="96" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="64" y="315" class="t tag" style="fill:#991b1b">✗ 禁止直接扔给多 Agent</text>
+  <g transform="translate(70.0,311.0)"><circle r="6.2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/><path d="M -2.2 -2.2 L 2.2 2.2 M 2.2 -2.2 L -2.2 2.2" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="81.5" y="315" class="t tag" style="fill:#991b1b">禁止直接扔给多 Agent</text>
   <text x="64" y="334" class="t bs" style="fill:#7f1d1d">多个 worker 改同一份</text>
   <text x="64" y="350" class="t bs" style="fill:#7f1d1d">schema / store / 路由表，</text>
   <text x="64" y="366" class="t bs" style="fill:#7f1d1d">必然互相覆盖与冲突。</text>
@@ -73,7 +94,7 @@
   <text x="684" y="123" class="t tag" style="fill:#065f46">切分结果：可逐段证明的执行泳道</text>
 
   <!-- Gate PR1 -->
-  <rect x="686" y="148" width="338" height="44" rx="7" fill="#0f172a"/>
+  <rect x="686" y="148" width="338" height="44" rx="7" fill="url(#bp20-dark)" filter="url(#bp20-sh-dark)"/>
   <text x="700" y="168" class="t tag" style="fill:#93c5fd">PR 1（前置门 · 串行）</text>
   <text x="700" y="183" class="t bs" style="fill:#cbd5e1">定 Selection / ArchiveResult 类型契约 + 单测变绿</text>
 
@@ -102,6 +123,6 @@
   <text x="700" y="370" class="t bs">改交互的 PR 等 operator review；multi-phase plan 执行前等显式批准</text>
 
   <!-- Bottom note -->
-  <rect x="38" y="426" width="1004" height="38" rx="8" fill="#0f172a"/>
+  <rect x="38" y="426" width="1004" height="38" rx="8" fill="url(#bp20-dark)" filter="url(#bp20-sh-dark)"/>
   <text x="540" y="450" text-anchor="middle" class="t" style="font-size:12px;fill:#f8fafc">sequence-verifiable-units：每个单元结束都必须落在“可被独立证明”的状态，而不是写到一半无法运行的中间态。</text>
 </svg>

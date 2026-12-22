@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 540" width="1080" height="540" role="img" aria-label="环境自进化体系：correct、no-prose、reflect 与验证基建的分工">
   <defs>
+    <pattern id="bp3-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp3-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp3-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp3-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp3-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="el-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
     </marker>
@@ -14,8 +32,10 @@
     </style>
   </defs>
 
-  <rect width="1080" height="540" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="508" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="540" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="508" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp3-sh)"/>
+  <rect x="16" y="16" width="1048" height="508" rx="14" fill="url(#bp3-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp3-top)"/>
 
   <text x="42" y="52" class="t h">环境反熵增四件套：让同类错误无法复发，并砍掉失效散文</text>
   <text x="42" y="74" class="t sub">只修当前 diff 会让下一个只看局部文件的 Agent 重踩同一个坑；四组机制分别改仓库结构、砍存量文本、改 skill 副本、建验证基建</text>
@@ -60,9 +80,10 @@
   <text x="568" y="360" class="t bs">• maintain-verification-skill：定期对 map 防腐化（只改 skill 不改产品）</text>
   <text x="568" y="380" class="t bs">• create/maintain-formal-verification-skill：TLA+/Lean4 守并发不变量</text>
   <text x="568" y="400" class="t bs">• 交付硬门槛：必须亲自跑通（清理不删证 / 形式模型先在坏代码上失败）</text>
-  <text x="568" y="430" class="t tag" style="fill:#b45309">⚠ 维护债：验证基建若不持续同步，过时的 feature map 会系统性误导 Agent</text>
+  <g transform="translate(574.5,426.0)"><path d="M 0 -6.0 L 6.4 5.0 L -6.4 5.0 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" stroke-linejoin="round"/><line x1="0" y1="-2.2" x2="0" y2="1.7" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/><circle cx="0" cy="3.5" r="0.95" fill="#b45309"/></g>
+  <text x="585.5" y="430" class="t tag" style="fill:#b45309">维护债：验证基建若不持续同步，过时的 feature map 会系统性误导 Agent</text>
 
   <!-- Bottom Meta Principle Banner -->
-  <rect x="38" y="466" width="1004" height="42" rx="9" fill="#0f172a"/>
+  <rect x="38" y="466" width="1004" height="42" rx="9" fill="url(#bp3-dark)" filter="url(#bp3-sh-dark)"/>
   <text x="540" y="492" text-anchor="middle" class="t" style="font-size:12px;font-weight:700;fill:#f8fafc">共同元原则（principle-encode-lessons-in-structure）：第二次写同一条指令时，把它编码成会失败的结构——文字提醒只是症状。</text>
 </svg>

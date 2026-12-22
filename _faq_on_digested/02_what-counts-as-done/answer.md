@@ -34,6 +34,8 @@ pstack 不要求 spec。[README](../../README.md#why-are-there-no-planning-skill
 
 ![一份承诺的五个位置](./figures/five-slots.svg)
 
+> **读图提示：** 上排高亮的 **绿色（`done check`）与琥珀（`proof`）是整张图的承重双锚**——这两格写实了，后面所有验证才不会滑成“我测过了”。
+
 反例：
 
 ```text

@@ -1,47 +1,142 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="外部回声：推荐与保留">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 534" width="960" height="534" role="img" aria-label="外部回声：推荐与保留">
   <defs>
+    <pattern id="f7-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#cbd5e1" opacity="0.48"/>
+    </pattern>
+    <linearGradient id="f7-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="f7-hero" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="f7-soft-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f7-soft-green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f7-soft-violet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f7-soft-amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f7-soft-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef2f2"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <filter id="f7-sh-sm" x="-6%" y="-8%" width="112%" height="124%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="f7-sh-md" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <marker id="f7-arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="f7-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f7-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+    <marker id="f7-arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="f7-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/>
+    </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 15px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 12px; fill: #475569; }
-      .tag { font-size: 11px; font-weight: 700; fill: #ffffff; }
-      .note { font-size: 13px; fill: #4c1d95; }
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; }
+      .h { font-size: 22px; font-weight: 750; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .ct { font-size: 14.5px; font-weight: 700; }
+      .cb { font-size: 12px; }
+      .cs { font-size: 11px; }
+      .code { font-size: 11px; }
+      .pill { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="520" fill="#ffffff"/>
-  <text x="480" y="40" text-anchor="middle" class="t h">外部回声：推荐与保留</text>
-  <text x="480" y="64" text-anchor="middle" class="t s">最值得听的，不是好用 / 不好用，是它在什么条件下好用</text>
+  <rect width="960" height="534" fill="#f1f5f9"/>
+  <rect x="14" y="14" width="932" height="506" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="14" y="14" width="932" height="506" rx="16" fill="url(#f7-dots)"/>
+  <!-- Top accent bar -->
+  <rect x="14" y="14" width="932" height="5" rx="2.5" fill="url(#f7-hero)"/>
+  <!-- Header -->
+  <rect x="42" y="34" width="139" height="22" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-opacity="0.28"/>
+  <text x="111.5" y="49" text-anchor="middle" class="t eyebrow" fill="#2563eb">外部回声 · 评价</text>
+  <text x="42" y="84" class="t h">外面的人怎么看：推荐与保留</text>
+  <text x="42" y="106" class="t sub">最值得听的不是“好用 / 不好用”，而是“它在什么条件下赚翻、什么时候亏本”</text>
 
-  <rect x="40" y="100" width="420" height="150" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
-  <rect x="60" y="116" width="70" height="22" rx="11" fill="#15803d"/>
-  <text x="95" y="131" text-anchor="middle" class="t tag">推荐 · 深度</text>
-  <text x="60" y="170" class="t bt">Theo / Flavio Copes</text>
-  <text x="60" y="198" class="t bs">Theo：underrated gem，但不要照单全收</text>
-  <text x="60" y="224" class="t bs">Flavio：深度调查、对抗评审、真实运行时证据留下</text>
+  <g filter="url(#f7-sh-sm)">
+    <rect x="42" y="132" width="426" height="142" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="42" y="132" width="6" height="142" rx="3" fill="#059669"/>
+  </g>
+  <rect x="64" y="150" width="84" height="21" rx="10.5" fill="#059669"/>
+  <text x="106" y="164" text-anchor="middle" class="t pill" fill="#ffffff">推荐 · 深度</text>
+  <rect x="156" y="150" width="64" height="21" rx="10.5" fill="#ecfdf5"/>
+  <text x="188" y="164" text-anchor="middle" class="t pill" fill="#059669">一手自述</text>
+  <circle cx="80" cy="200" r="16" fill="#ecfdf5" stroke="#059669" stroke-opacity="0.35"/>
+  <text x="80" y="205" text-anchor="middle" class="t pill" fill="#059669">TH</text>
+  <text x="106" y="205" class="t ct">Theo / Flavio Copes</text>
+  <text x="66" y="236" class="t cb">Theo 称 underrated gem，但反对盲抄；</text>
+  <text x="66" y="257" class="t cs">Flavio 把深度调查和对抗评审留给 pstack。</text>
 
-  <rect x="500" y="100" width="420" height="150" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
-  <rect x="520" y="116" width="70" height="22" rx="11" fill="#2563eb"/>
-  <text x="555" y="131" text-anchor="middle" class="t tag">推荐 · 结果</text>
-  <text x="520" y="170" class="t bt">Damon Chen / kayvane</text>
-  <text x="520" y="198" class="t bs">Damon：CWV 截图进 Cursor，指标全绿</text>
-  <text x="520" y="224" class="t bs">kayvane：两天 12 个 PR，diff 3–200 行，容易 review</text>
+  <g filter="url(#f7-sh-sm)">
+    <rect x="492" y="132" width="426" height="142" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="492" y="132" width="6" height="142" rx="3" fill="#2563eb"/>
+  </g>
+  <rect x="514" y="150" width="84" height="21" rx="10.5" fill="#2563eb"/>
+  <text x="556" y="164" text-anchor="middle" class="t pill" fill="#ffffff">推荐 · 结果</text>
+  <rect x="606" y="150" width="64" height="21" rx="10.5" fill="#eff6ff"/>
+  <text x="638" y="164" text-anchor="middle" class="t pill" fill="#2563eb">单例自述</text>
+  <circle cx="530" cy="200" r="16" fill="#eff6ff" stroke="#2563eb" stroke-opacity="0.35"/>
+  <text x="530" y="205" text-anchor="middle" class="t pill" fill="#2563eb">DK</text>
+  <text x="556" y="205" class="t ct">Damon Chen / kayvane</text>
+  <text x="516" y="236" class="t cb">Damon 丢入 CWV 截图指标全绿；</text>
+  <text x="516" y="257" class="t cs">kayvane 两天 12 PR，diff 3–200 行好审。</text>
 
-  <rect x="40" y="280" width="420" height="150" rx="12" fill="#fffbeb" stroke="#fde68a"/>
-  <rect x="60" y="296" width="70" height="22" rx="11" fill="#b45309"/>
-  <text x="95" y="311" text-anchor="middle" class="t tag">保留 · 成本</text>
-  <text x="60" y="350" class="t bt">Rob Shocks</text>
-  <text x="60" y="378" class="t bs">同一任务 1 小时 vs 30 分钟；结果更稳，多抓三条假声明</text>
-  <text x="60" y="404" class="t bs">小 UI 改动不需要这套；重，但有效</text>
+  <g filter="url(#f7-sh-sm)">
+    <rect x="42" y="294" width="426" height="142" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="42" y="294" width="6" height="142" rx="3" fill="#d97706"/>
+  </g>
+  <rect x="64" y="312" width="84" height="21" rx="10.5" fill="#d97706"/>
+  <text x="106" y="326" text-anchor="middle" class="t pill" fill="#ffffff">保留 · 成本</text>
+  <rect x="156" y="312" width="64" height="21" rx="10.5" fill="#fffbeb"/>
+  <text x="188" y="326" text-anchor="middle" class="t pill" fill="#d97706">实测对比</text>
+  <circle cx="80" cy="362" r="16" fill="#fffbeb" stroke="#d97706" stroke-opacity="0.35"/>
+  <text x="80" y="367" text-anchor="middle" class="t pill" fill="#d97706">RS</text>
+  <text x="106" y="367" class="t ct">Rob Shocks</text>
+  <text x="66" y="398" class="t cb">同一任务 1h vs 30m，多抓 3 条假声明；</text>
+  <text x="66" y="419" class="t cs">结论是“重，但有效”，小 UI 改动别上。</text>
 
-  <rect x="500" y="280" width="420" height="150" rx="12" fill="#fef2f2" stroke="#fecaca"/>
-  <rect x="520" y="296" width="70" height="22" rx="11" fill="#b91c1c"/>
-  <text x="555" y="311" text-anchor="middle" class="t tag">保留 · 维护</text>
-  <text x="520" y="350" class="t bt">Matt Pocock</text>
-  <text x="520" y="378" class="t bs">这类文档很容易过时；feature map 不维护会误导 agent</text>
-  <text x="520" y="404" class="t bs">是维护问题，不是设计问题</text>
+  <g filter="url(#f7-sh-sm)">
+    <rect x="492" y="294" width="426" height="142" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="492" y="294" width="6" height="142" rx="3" fill="#dc2626"/>
+  </g>
+  <rect x="514" y="312" width="84" height="21" rx="10.5" fill="#dc2626"/>
+  <text x="556" y="326" text-anchor="middle" class="t pill" fill="#ffffff">保留 · 维护</text>
+  <rect x="606" y="312" width="64" height="21" rx="10.5" fill="#fef2f2"/>
+  <text x="638" y="326" text-anchor="middle" class="t pill" fill="#dc2626">KOL 讨论</text>
+  <circle cx="530" cy="362" r="16" fill="#fef2f2" stroke="#dc2626" stroke-opacity="0.35"/>
+  <text x="530" y="367" text-anchor="middle" class="t pill" fill="#dc2626">MP</text>
+  <text x="556" y="367" class="t ct">Matt Pocock</text>
+  <text x="516" y="398" class="t cb">验证文档与 feature map 极易过时误导；</text>
+  <text x="516" y="419" class="t cs">这是维护债问题，不是设计错误。</text>
 
-  <rect x="96" y="456" width="768" height="40" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
-  <text x="480" y="482" text-anchor="middle" class="t note">验证是瓶颈；它像管理方法；文档会过时。</text>
+  <g filter="url(#f7-sh-sm)">
+    <rect x="42" y="458" width="876" height="50" rx="11" fill="url(#f7-dark)"/>
+  </g>
+  <g transform="translate(68,483)" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="0" y1="-7" x2="0" y2="7"/><line x1="-7" y1="-3.5" x2="7" y2="-3.5"/><path d="M -7 -3.5 L -9 2 H -5 Z M 7 -3.5 L 5 2 H 9 Z"/></g>
+  <text x="88" y="481" class="t cb" fill="#f8fafc" style="font-weight:600">社区共识：验证是瓶颈 · 更像管理方法 · 文档会过时</text>
+  <text x="88" y="499" class="t cs" fill="#94a3b8">注意：月合 2,500 PR 属自报未审计数字，别当 KPI；详细来源强度见 _digested/landscape/pstack-reception.md</text>
+
 </svg>

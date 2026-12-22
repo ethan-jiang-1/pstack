@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520" role="img" aria-label="60 个 skill 与 22 份 playbook 的职责分工">
   <defs>
+    <pattern id="bp12-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp12-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp12-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp12-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp12-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="sp-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
     </marker>
@@ -16,8 +34,10 @@
     </style>
   </defs>
 
-  <rect width="1080" height="520" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="488" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="520" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="488" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp12-sh)"/>
+  <rect x="16" y="16" width="1048" height="488" rx="14" fill="url(#bp12-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp12-top)"/>
 
   <text x="42" y="52" class="t h">为什么把“能力”和“流程”拆成两类：60 个 skill vs 22 份 playbook</text>
   <text x="42" y="74" class="t sub">能力多、流程少不是巧合：一条流程可按步骤编排任意多种能力，而一种能力永远长不出顺序与停止条件</text>
@@ -69,7 +89,7 @@
   <text x="642" y="346" class="t bs" style="fill:#064e3b">复用单位：一条带门路径，整份逐字进 todo（缺题型走 figure-it-out）</text>
 
   <!-- Bottom Insight -->
-  <rect x="38" y="396" width="1004" height="88" rx="10" fill="#0f172a"/>
+  <rect x="38" y="396" width="1004" height="88" rx="10" fill="url(#bp12-dark)" filter="url(#bp12-sh-dark)"/>
   <text x="58" y="422" class="t bt" style="fill:#fcd34d">为什么绝不能混为一类</text>
   <text x="58" y="444" class="t bs" style="fill:#cbd5e1">• 知识（skill）靠文档就能传，纪律（playbook 的顺序与停止条件）必须靠带门协议锁死。两者混写，就既无可读顺序、又无单一维护源。</text>
   <text x="58" y="466" class="t bs" style="fill:#6ee7b7">• 60 比 22 反映复用方向：新增第 61 个能力几乎不用加 playbook；遇到 22 份外的复杂任务也不必盲增流程，直接走 figure-it-out 现场生成。</text>

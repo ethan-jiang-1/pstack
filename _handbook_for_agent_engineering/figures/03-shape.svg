@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="1080" height="500" role="img" aria-label="先定数据形状：输入联合类型、结果结构与显式失败出口">
   <defs>
+    <pattern id="bp17-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp17-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp17-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp17-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp17-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="s3-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
     </marker>
@@ -18,8 +36,10 @@
     </style>
   </defs>
 
-  <rect width="1080" height="500" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="468" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="500" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="468" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp17-sh)"/>
+  <rect x="16" y="16" width="1048" height="468" rx="14" fill="url(#bp17-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp17-top)"/>
 
   <text x="42" y="52" class="t h">形状先于代码：用代数数据结构消灭散落的 if 补丁</text>
   <text x="42" y="74" class="t sub">写业务代码前先锁死三件事：输入联合形状、核心结果类型、穷举失败出口（principle-model-the-domain）</text>
@@ -77,14 +97,16 @@
 
   <!-- Bottom contrast: Anti-pattern vs Payoff -->
   <rect x="38" y="336" width="488" height="122" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="56" y="360" class="t bt" style="fill:#991b1b">✗ 反模式：跳过形状直接写逻辑</text>
+  <g transform="translate(62.0,356.0)"><circle r="6.2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/><path d="M -2.2 -2.2 L 2.2 2.2 M 2.2 -2.2 L -2.2 2.2" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="73.5" y="360" class="t bt" style="fill:#991b1b">反模式：跳过形状直接写逻辑</text>
   <text x="56" y="382" class="t bs" style="fill:#7f1d1d">• 接口只返回 { ok: boolean }，调用方被迫到处猜失败原因</text>
   <text x="56" y="401" class="t bs" style="fill:#7f1d1d">• 判空、判权限、判重复的 if 散落 5 个文件，每次修 bug 都在打补丁</text>
   <text x="56" y="420" class="t bs" style="fill:#7f1d1d">• Agent 只看局部文件时必然复制旧的防御性判断，代码迅速腐烂</text>
   <text x="56" y="442" class="mono" style="font-size:10.5px;fill:#b91c1c">对应反例：scattered conditionals</text>
 
-  <rect x="554" y="336" width="488" height="122" rx="10" fill="#0f172a"/>
-  <text x="572" y="360" class="t bt" style="fill:#6ee7b7">✓ 第一性收益（foundational-thinking）</text>
+  <rect x="554" y="336" width="488" height="122" rx="10" fill="url(#bp17-dark)" filter="url(#bp17-sh-dark)"/>
+  <g transform="translate(578.0,356.0)"><circle r="6.2" fill="#d1fae5" stroke="#059669" stroke-width="1"/><path d="M -2.7 0.2 L -0.7 2.2 L 2.9 -2.0" fill="none" stroke="#047857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="589.5" y="360" class="t bt" style="fill:#6ee7b7">第一性收益（foundational-thinking）</text>
   <text x="572" y="382" class="t bs" style="fill:#cbd5e1">• 数据结构定对之后，下游函数、测试与 UI 渲染逻辑几乎自动收敛</text>
   <text x="572" y="401" class="t bs" style="fill:#cbd5e1">• 配合 type-system-discipline：非法组合在编译期直接报错</text>
   <text x="572" y="420" class="t bs" style="fill:#cbd5e1">• 并发场景先问清“多个参与者共享什么状态”，消除共享先于加锁</text>

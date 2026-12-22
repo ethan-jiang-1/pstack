@@ -1,54 +1,175 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="一份 subagent brief 的五件事">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 524" width="960" height="524" role="img" aria-label="一份 subagent brief 的五件事">
   <defs>
+    <pattern id="f3b-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#cbd5e1" opacity="0.48"/>
+    </pattern>
+    <linearGradient id="f3b-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="f3b-hero" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="f3b-soft-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f3b-soft-green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f3b-soft-violet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f3b-soft-amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="f3b-soft-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef2f2"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <filter id="f3b-sh-sm" x="-6%" y="-8%" width="112%" height="124%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="f3b-sh-md" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <marker id="f3b-arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="f3b-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f3b-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+    <marker id="f3b-arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="f3b-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/>
+    </marker>
     <style>
-      .t { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .s { font-size: 12px; fill: #64748b; }
-      .bt { font-size: 14px; font-weight: 700; fill: #0f172a; }
-      .bs { font-size: 12px; fill: #475569; }
-      .num { font-size: 13px; font-weight: 700; fill: #ffffff; }
-      .note { font-size: 13px; fill: #1e3a8a; }
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; }
+      .h { font-size: 22px; font-weight: 750; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .ct { font-size: 14.5px; font-weight: 700; }
+      .cb { font-size: 12px; }
+      .cs { font-size: 11px; }
+      .code { font-size: 11px; }
+      .pill { font-size: 10.5px; font-weight: 700; }
     </style>
   </defs>
-  <rect width="960" height="500" fill="#ffffff"/>
-  <text x="480" y="40" text-anchor="middle" class="t h">一份 brief 的五件事</text>
-  <text x="480" y="64" text-anchor="middle" class="t s">让成果收得回来，不把上下文搬回主线程</text>
+  <rect width="960" height="524" fill="#f1f5f9"/>
+  <rect x="14" y="14" width="932" height="496" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="14" y="14" width="932" height="496" rx="16" fill="url(#f3b-dots)"/>
+  <!-- Top accent bar -->
+  <rect x="14" y="14" width="932" height="5" rx="2.5" fill="url(#f3b-hero)"/>
+  <!-- Header -->
+  <rect x="42" y="34" width="152" height="22" rx="11" fill="#f5f3ff" stroke="#7c3aed" stroke-opacity="0.28"/>
+  <text x="118.0" y="49" text-anchor="middle" class="t eyebrow" fill="#7c3aed">方法与执行 · 委派</text>
+  <text x="42" y="84" class="t h">一份 brief 的五件事</text>
+  <text x="42" y="106" class="t sub">目标是“让成果收得回来，且不把上下文搬回主线程”；默认派 fresh subagent 而非 resume</text>
 
-  <line x1="70" y1="118" x2="70" y2="372" stroke="#c4b5fd" stroke-width="2"/>
+  <!-- Left: Vertical spine with 5 items -->
+  <line x1="76" y1="162" x2="76" y2="394" stroke="#cbd5e1" stroke-width="2.5"/>
+  
+  <g transform="translate(52,134)">
+    <circle cx="24" cy="24" r="16" fill="#7c3aed" filter="url(#f3b-sh-sm)"/>
+    <text x="24" y="29" text-anchor="middle" class="t pill" style="font-size:13px" fill="#ffffff">1</text>
+    <g filter="url(#f3b-sh-sm)">
+      <rect x="52" y="2" width="414" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+      <rect x="52" y="11" width="3.5" height="26" rx="2" fill="#7c3aed"/>
+    </g>
+    <text x="68" y="21" class="t ct" style="font-size:13.5px">第一行：先读 worker.md</text>
+    <text x="68" y="37" class="t cs">操作者的铁律不会自动遗传给子代理，放第一行</text>
+  </g>
+  <g transform="translate(52,194)">
+    <circle cx="24" cy="24" r="16" fill="#2563eb" filter="url(#f3b-sh-sm)"/>
+    <text x="24" y="29" text-anchor="middle" class="t pill" style="font-size:13px" fill="#ffffff">2</text>
+    <g filter="url(#f3b-sh-sm)">
+      <rect x="52" y="2" width="414" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+      <rect x="52" y="11" width="3.5" height="26" rx="2" fill="#2563eb"/>
+    </g>
+    <text x="68" y="21" class="t ct" style="font-size:13.5px">目标与范围</text>
+    <text x="68" y="37" class="t cs">这次到底做什么，以及明确不做什么</text>
+  </g>
+  <g transform="translate(52,254)">
+    <circle cx="24" cy="24" r="16" fill="#059669" filter="url(#f3b-sh-sm)"/>
+    <text x="24" y="29" text-anchor="middle" class="t pill" style="font-size:13px" fill="#ffffff">3</text>
+    <g filter="url(#f3b-sh-sm)">
+      <rect x="52" y="2" width="414" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+      <rect x="52" y="11" width="3.5" height="26" rx="2" fill="#059669"/>
+    </g>
+    <text x="68" y="21" class="t ct" style="font-size:13.5px">验收标准</text>
+    <text x="68" y="37" class="t cs">什么算完成，交回什么可核验证据</text>
+  </g>
+  <g transform="translate(52,314)">
+    <circle cx="24" cy="24" r="16" fill="#d97706" filter="url(#f3b-sh-sm)"/>
+    <text x="24" y="29" text-anchor="middle" class="t pill" style="font-size:13px" fill="#ffffff">4</text>
+    <g filter="url(#f3b-sh-sm)">
+      <rect x="52" y="2" width="414" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+      <rect x="52" y="11" width="3.5" height="26" rx="2" fill="#d97706"/>
+    </g>
+    <text x="68" y="21" class="t ct" style="font-size:13.5px">指针而非原文</text>
+    <text x="68" y="37" class="t cs">给路径、分支、日志位置，别把大段内容塞回主线程</text>
+  </g>
+  <g transform="translate(52,374)">
+    <circle cx="24" cy="24" r="16" fill="#dc2626" filter="url(#f3b-sh-sm)"/>
+    <text x="24" y="29" text-anchor="middle" class="t pill" style="font-size:13px" fill="#ffffff">5</text>
+    <g filter="url(#f3b-sh-sm)">
+      <rect x="52" y="2" width="414" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+      <rect x="52" y="11" width="3.5" height="26" rx="2" fill="#dc2626"/>
+    </g>
+    <text x="68" y="21" class="t ct" style="font-size:13.5px">权限边界</text>
+    <text x="68" y="37" class="t cs">哪些可逆事直接干，哪些不可逆动作必须停下来</text>
+  </g>
 
-  <circle cx="70" cy="118" r="14" fill="#7c3aed"/>
-  <text x="70" y="123" text-anchor="middle" class="t num">1</text>
-  <text x="100" y="112" class="t bt">第一行：读 worker.md</text>
-  <text x="100" y="134" class="t bs">操作者的规则不会自动到达 subagent</text>
+  <!-- Right: Anti-pattern card -->
+  <g filter="url(#f3b-sh-md)">
+    <rect x="556" y="136" width="362" height="292" rx="14" fill="url(#f3b-soft-red)" stroke="#fca5a5" stroke-width="1.4"/>
+    <rect x="556" y="136" width="362" height="44" rx="14" fill="#fee2e2"/>
+    <rect x="556" y="166" width="362" height="14" fill="#fee2e2"/>
+  </g>
+  <g transform="translate(582,158)"><circle r="10" fill="#ffffff"/><path d="M -3.4 -3.4 L 3.4 3.4 M 3.4 -3.4 L -3.4 3.4" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round"/></g>
+  <text x="602" y="163" class="t ct" fill="#991b1b">五种典型写坏的 brief</text>
+  
+  <g transform="translate(576,198)">
+    <rect width="322" height="34" rx="8" fill="#ffffff" stroke="#fecaca"/>
+    <g transform="translate(18,17)"><circle r="8" fill="#fee2e2"/><path d="M -2.7 -2.7 L 2.7 2.7 M 2.7 -2.7 L -2.7 2.7" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/></g>
+    <text x="34" y="22" class="t cb" fill="#7f1d1d">把整段代码或大日志直接内联进来</text>
+  </g>
+  <g transform="translate(576,242)">
+    <rect width="322" height="34" rx="8" fill="#ffffff" stroke="#fecaca"/>
+    <g transform="translate(18,17)"><circle r="8" fill="#fee2e2"/><path d="M -2.7 -2.7 L 2.7 2.7 M 2.7 -2.7 L -2.7 2.7" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/></g>
+    <text x="34" y="22" class="t cb" fill="#7f1d1d">在 kickoff 里把 worker.md 又抄一遍</text>
+  </g>
+  <g transform="translate(576,286)">
+    <rect width="322" height="34" rx="8" fill="#ffffff" stroke="#fecaca"/>
+    <g transform="translate(18,17)"><circle r="8" fill="#fee2e2"/><path d="M -2.7 -2.7 L 2.7 2.7 M 2.7 -2.7 L -2.7 2.7" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/></g>
+    <text x="34" y="22" class="t cb" fill="#7f1d1d">嘴痒再私加一层 review / sign-off 门</text>
+  </g>
+  <g transform="translate(576,330)">
+    <rect width="322" height="34" rx="8" fill="#ffffff" stroke="#fecaca"/>
+    <g transform="translate(18,17)"><circle r="8" fill="#fee2e2"/><path d="M -2.7 -2.7 L 2.7 2.7 M 2.7 -2.7 L -2.7 2.7" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/></g>
+    <text x="34" y="22" class="t cb" fill="#7f1d1d">目标写成“顺便做得更好一点”</text>
+  </g>
+  <g transform="translate(576,374)">
+    <rect width="322" height="34" rx="8" fill="#ffffff" stroke="#fecaca"/>
+    <g transform="translate(18,17)"><circle r="8" fill="#fee2e2"/><path d="M -2.7 -2.7 L 2.7 2.7 M 2.7 -2.7 L -2.7 2.7" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/></g>
+    <text x="34" y="22" class="t cb" fill="#7f1d1d">验收没写可判真假的证据形式</text>
+  </g>
 
-  <circle cx="70" cy="180" r="14" fill="#2563eb"/>
-  <text x="70" y="185" text-anchor="middle" class="t num">2</text>
-  <text x="100" y="174" class="t bt">目标与范围</text>
-  <text x="100" y="196" class="t bs">这次做什么，不做什么</text>
+  <!-- Bottom rule -->
+  <g filter="url(#f3b-sh-sm)">
+    <rect x="42" y="452" width="876" height="46" rx="11" fill="url(#f3b-dark)"/>
+  </g>
+  <g transform="translate(68,475)"><path d="M 0 -8.3 L 8.8 6.7 L -8.8 6.7 Z" fill="#fef3c7" stroke="#fbbf24" stroke-width="1.5" stroke-linejoin="round"/><line x1="0" y1="-2.9" x2="0" y2="2.2" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round"/><circle cx="0" cy="4.5" r="1.1" fill="#fbbf24"/></g>
+  <text x="88" y="480" class="t cb" fill="#f8fafc" style="font-weight:600">worker.md 死规矩：kickoff 里的 bar 就是全部 bar，严禁在它上面层层加码。</text>
 
-  <circle cx="70" cy="242" r="14" fill="#15803d"/>
-  <text x="70" y="247" text-anchor="middle" class="t num">3</text>
-  <text x="100" y="236" class="t bt">验收</text>
-  <text x="100" y="258" class="t bs">什么算完成，要什么证据</text>
-
-  <circle cx="70" cy="304" r="14" fill="#b45309"/>
-  <text x="70" y="309" text-anchor="middle" class="t num">4</text>
-  <text x="100" y="298" class="t bt">指针</text>
-  <text x="100" y="320" class="t bs">文件路径、分支、日志位置；不要把大段内容内联</text>
-
-  <circle cx="70" cy="366" r="14" fill="#b91c1c"/>
-  <text x="70" y="371" text-anchor="middle" class="t num">5</text>
-  <text x="100" y="360" class="t bt">权限</text>
-  <text x="100" y="382" class="t bs">哪些可以直接做，哪些必须停下来</text>
-
-  <rect x="560" y="96" width="350" height="290" rx="12" fill="#fef2f2" stroke="#fecaca"/>
-  <text x="580" y="128" class="t bt">常见错误</text>
-  <text x="580" y="168" class="t bs">× 把大段代码或日志内联</text>
-  <text x="580" y="208" class="t bs">× 在 kickoff 里重抄 worker.md</text>
-  <text x="580" y="248" class="t bs">× 额外加一层 review gate</text>
-  <text x="580" y="288" class="t bs">× 目标写成"做得更好一点"</text>
-  <text x="580" y="328" class="t bs">× 验收没有可判真假的证据</text>
-
-  <rect x="96" y="418" width="768" height="48" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="480" y="447" text-anchor="middle" class="t note">kickoff 里的 bar 就是全部 bar。不要再加检查、gate 或 sign-off。</text>
 </svg>

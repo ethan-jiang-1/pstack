@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="Autopilot-full 分布式容错执行架构：Root 监控环、独立 Owner 与 Swarm 一次验证">
   <defs>
+    <pattern id="bp22-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp22-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp22-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp22-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp22-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="ap-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
     </marker>
@@ -20,14 +38,16 @@
     </style>
   </defs>
 
-  <rect width="1080" height="560" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="560" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp22-sh)"/>
+  <rect x="16" y="16" width="1048" height="528" rx="14" fill="url(#bp22-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp22-top)"/>
 
   <text x="42" y="52" class="t h">Autopilot-full 分布式容错模型：把长周期 Agent 当作随时会挂的执行节点</text>
   <text x="42" y="74" class="t sub">源码核心原则：Root 只拥有 Verdict，绝不写 PR；Owner 扛端到端交付，但假定 VM 随时崩溃，靠副作用探测活性</text>
 
   <!-- TOP: Root Layer -->
-  <rect x="38" y="96" width="1004" height="122" rx="12" fill="#0f172a"/>
+  <rect x="38" y="96" width="1004" height="122" rx="12" fill="url(#bp22-dark)" filter="url(#bp22-sh-dark)"/>
   <rect x="56" y="110" width="96" height="20" rx="5" fill="#6d28d9"/>
   <text x="104" y="124" text-anchor="middle" class="t tag" style="fill:#ffffff">ROOT 监督层</text>
   <text x="164" y="125" class="t bt" style="fill:#ffffff">拥有 Verdict 与审计循环，绝不拥有 PR 代码</text>
@@ -102,8 +122,9 @@
   <line x1="668" y1="378" x2="642" y2="378" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#ap-d)"/>
 
   <!-- Bottom note -->
-  <rect x="38" y="480" width="1004" height="46" rx="9" fill="#0f172a"/>
+  <rect x="38" y="480" width="1004" height="46" rx="9" fill="url(#bp22-dark)" filter="url(#bp22-sh-dark)"/>
   <text x="58" y="500" class="t" style="font-size:12px;font-weight:700;fill:#f8fafc">为什么这是最被低估的工程模块：</text>
   <text x="260" y="500" class="t" style="font-size:11.5px;fill:#cbd5e1">把“长跑自主 Agent”当分布式系统设计——有活性探针、有幂等交接、有防活锁熔断、有利益冲突隔离（Countersign）。</text>
-  <text x="58" y="517" class="t" style="font-size:11px;fill:#fca5a5">⚠ 门槛极高：仅在你已跑通手动作业、具备成熟 verify skill、且能承受多 agent 并发成本时启用；否则改用 Autopilot-stack（不自动合）。</text>
+  <g transform="translate(64.5,513.0)"><path d="M 0 -6.0 L 6.4 5.0 L -6.4 5.0 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" stroke-linejoin="round"/><line x1="0" y1="-2.2" x2="0" y2="1.7" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/><circle cx="0" cy="3.5" r="0.95" fill="#b45309"/></g>
+  <text x="75.5" y="517" class="t" style="font-size:11px;fill:#fca5a5">门槛极高：仅在你已跑通手动作业、具备成熟 verify skill、且能承受多 agent 并发成本时启用；否则改用 Autopilot-stack（不自动合）。</text>
 </svg>

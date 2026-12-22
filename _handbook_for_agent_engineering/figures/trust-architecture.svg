@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 680" width="1080" height="680" role="img" aria-label="pstack 信任架构全景：作者与验证者物理隔离及反熵增闭环">
   <defs>
+    <pattern id="bp30-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp30-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp30-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp30-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp30-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
     </marker>
@@ -26,8 +44,10 @@
     </style>
   </defs>
 
-  <rect width="1080" height="680" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="648" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect width="1080" height="680" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="648" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp30-sh)"/>
+  <rect x="16" y="16" width="1048" height="648" rx="14" fill="url(#bp30-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp30-top)"/>
 
   <!-- Header -->
   <text x="44" y="54" class="t h">pstack 信任架构全景：把“敢不敢合并”拆成隔离的工程系统</text>
@@ -77,7 +97,8 @@
   <rect x="58" y="422" width="512" height="72" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
   <text x="72" y="445" class="t bt">作者侧预检（必要条件，但绝非放行凭证）</text>
   <text x="72" y="465" class="t bs">tdd 先红后绿  ·  /deslop &amp; /no-comments 去噪  ·  单测 / 绿 CI  ·  babysit 推到 merge-ready</text>
-  <text x="72" y="483" class="t bs" style="fill:#b91c1c">⚠ 缺陷：作者检验的是“我想建的东西”；绿 CI 只证明既有断言没坏，不证明用户路径成立</text>
+  <g transform="translate(78.5,479.0)"><path d="M 0 -6.0 L 6.4 5.0 L -6.4 5.0 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" stroke-linejoin="round"/><line x1="0" y1="-2.2" x2="0" y2="1.7" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/><circle cx="0" cy="3.5" r="0.95" fill="#b45309"/></g>
+  <text x="89.5" y="483" class="t bs" style="fill:#b91c1c">缺陷：作者检验的是“我想建的东西”；绿 CI 只证明既有断言没坏，不证明用户路径成立</text>
 
   <line x1="314" y1="404" x2="314" y2="418" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
 
@@ -119,7 +140,7 @@
   <text x="668" y="365" class="mono code" style="fill:#047857">Artifact 必须经得起清理后独立复查</text>
 
   <!-- Verifier 3: Contiguous Run & Patch-ID Landing -->
-  <rect x="658" y="388" width="364" height="106" rx="9" fill="#0f172a"/>
+  <rect x="658" y="388" width="364" height="106" rx="9" fill="url(#bp30-dark)" filter="url(#bp30-sh-dark)"/>
   <rect x="668" y="398" width="56" height="18" rx="4" fill="#10b981"/>
   <text x="696" y="411" text-anchor="middle" class="t badge" style="fill:#0f172a">落地闸门</text>
   <text x="732" y="412" class="t bt" style="fill:#ffffff">Patch-ID 等价 + 连续验证段落地</text>
@@ -134,7 +155,7 @@
   <line x1="840" y1="372" x2="840" y2="384" stroke="#047857" stroke-width="1.8" marker-end="url(#arr-emerald)"/>
 
   <!-- Bottom Plane: Anti-Entropy Feedback Loop -->
-  <rect x="40" y="534" width="1000" height="114" rx="12" fill="#0f172a"/>
+  <rect x="40" y="534" width="1000" height="114" rx="12" fill="url(#bp30-dark)" filter="url(#bp30-sh-dark)"/>
   <rect x="56" y="548" width="56" height="18" rx="4" fill="#f59e0b"/>
   <text x="84" y="561" text-anchor="middle" class="t badge" style="fill:#0f172a">支柱 5</text>
   <text x="122" y="562" class="t bt" style="fill:#ffffff">反熵增环境回流环 · 把重复失败升维进结构，用盲测消融砍掉废话</text>

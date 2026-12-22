@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="一份 playbook 的解剖：0.15.51 骨架、四要素步骤语法与四个例外">
   <defs>
+    <pattern id="bp9-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp9-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp9-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp9-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp9-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="pa-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
     </marker>
@@ -14,8 +32,10 @@
     </style>
   </defs>
 
-  <rect width="1080" height="560" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="560" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp9-sh)"/>
+  <rect x="16" y="16" width="1048" height="528" rx="14" fill="url(#bp9-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp9-top)"/>
 
   <text x="42" y="52" class="t h">一份 Playbook 的解剖（0.15.51）：责任、带门步骤与交付面缺一不可</text>
   <text x="42" y="74" class="t sub">22 份里有 18 份共享完整三段骨架（19 份有 You own、20 份有 Reply、7 份调 Opening a PR + 共享片段自身）</text>
@@ -73,7 +93,7 @@
   <text x="830" y="345" class="mono" style="font-size:10px;fill:#991b1b">no skip-with-reason escape</text>
 
   <!-- Bottom: Exceptions -->
-  <rect x="38" y="438" width="1004" height="88" rx="10" fill="#0f172a"/>
+  <rect x="38" y="438" width="1004" height="88" rx="10" fill="url(#bp9-dark)" filter="url(#bp9-sh-dark)"/>
   <text x="56" y="462" class="t tag" style="fill:#93c5fd">先认出 4 份非完整骨架例外（22 份中其余 18 份同时具备 You own + Reply）：</text>
   <text x="56" y="484" class="mono" style="font-size:11px;fill:#f8fafc">• worktree-cleanup（无 You own，仅清理门）    • autopilot-stack（无 You own，继承 autopilot-full）</text>
   <text x="56" y="504" class="mono" style="font-size:11px;fill:#f8fafc">• babysit（有 You own，无 Reply：交付面在停止条件）   • opening-a-pr（两者皆无：共享收尾片段，不由请求直选）</text>

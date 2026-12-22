@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="1080" height="500" role="img" aria-label="Prompt 五格压缩管道：把模糊诉求压缩成可执行验收锚点">
   <defs>
+    <pattern id="bp14-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#cbd5e1" opacity="0.46"/>
+    </pattern>
+    <linearGradient id="bp14-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bp14-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="bp14-sh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="bp14-sh-dark" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="5.5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
     <marker id="p5-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
     </marker>
@@ -16,15 +34,18 @@
     </style>
   </defs>
 
-  <rect width="1080" height="500" fill="#ffffff"/>
-  <rect x="16" y="16" width="1048" height="468" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="1080" height="500" fill="#f1f5f9"/>
+  <rect x="16" y="16" width="1048" height="468" rx="14" fill="#f8fafc" stroke="#e2e8f0" filter="url(#bp14-sh)"/>
+  <rect x="16" y="16" width="1048" height="468" rx="14" fill="url(#bp14-dots)"/>
+  <rect x="16" y="16" width="1048" height="4.5" rx="2.2" fill="url(#bp14-top)"/>
 
   <text x="42" y="52" class="t h">不写重型 Spec，把意图压进 5 个执行锚点（Prompt Compression Pipeline）</text>
   <text x="42" y="74" class="t sub">五格不是必填表单；真正决定后面能不能验收的，是“done check（判真假）”和“proof（打开看什么）”两格</text>
 
   <!-- Left: Bad vague prompt -->
   <rect x="38" y="108" width="212" height="162" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="54" y="132" class="t tag" style="fill:#991b1b">✗ 模糊输入（常见失效源）</text>
+  <g transform="translate(60.0,128.0)"><circle r="6.2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/><path d="M -2.2 -2.2 L 2.2 2.2 M 2.2 -2.2 L -2.2 2.2" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="71.5" y="132" class="t tag" style="fill:#991b1b">模糊输入（常见失效源）</text>
   <rect x="54" y="144" width="180" height="44" rx="6" fill="#ffffff" stroke="#fecaca"/>
   <text x="64" y="163" class="t bs" style="fill:#7f1d1d">“把导出修一下，</text>
   <text x="64" y="179" class="t bs" style="fill:#7f1d1d"> 最近老丢数据。”</text>
@@ -54,7 +75,8 @@
 
   <!-- Highlight frame around Slot 2 & 3 -->
   <rect x="296" y="186" width="444" height="106" rx="9" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
-  <text x="646" y="201" class="t tag" style="fill:#065f46">★ 核心承重锚点</text>
+  <g transform="translate(652.5,197.0)"><path d="M 0 -6.4 L 1.8 -2.1 L 6.4 -1.8 L 2.8 1.2 L 3.9 5.7 L 0 3.2 L -3.9 5.7 L -2.8 1.2 L -6.4 -1.8 L -1.8 -2.1 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.6" stroke-linejoin="round"/></g>
+  <text x="663.5" y="201" class="t tag" style="fill:#065f46">核心承重锚点</text>
 
   <rect x="304" y="206" width="428" height="38" rx="6" fill="#ffffff" stroke="#6ee7b7"/>
   <text x="316" y="224" class="t tag" style="fill:#065f46">2. done check</text>
@@ -81,7 +103,7 @@
   <line x1="752" y1="248" x2="782" y2="248" stroke="#047857" stroke-width="1.8" marker-end="url(#p5-g)"/>
 
   <!-- Right: First-turn Restatement Gate -->
-  <rect x="786" y="108" width="256" height="302" rx="12" fill="#0f172a"/>
+  <rect x="786" y="108" width="256" height="302" rx="12" fill="url(#bp14-dark)" filter="url(#bp14-sh-dark)"/>
   <rect x="804" y="124" width="110" height="20" rx="5" fill="#10b981"/>
   <text x="859" y="138" text-anchor="middle" class="t tag" style="fill:#0f172a">第一轮校准门</text>
   <text x="804" y="170" class="t bt" style="fill:#ffffff">先复述，再动手</text>
@@ -90,12 +112,14 @@
   <text x="804" y="231" class="t bs" style="fill:#cbd5e1">满足它的最小改动，再开工。</text>
 
   <rect x="804" y="254" width="220" height="62" rx="7" fill="#1e293b" stroke="#334155"/>
-  <text x="816" y="274" class="t tag" style="fill:#6ee7b7">✓ 买到的东西</text>
+  <g transform="translate(822.0,270.0)"><circle r="6.2" fill="#d1fae5" stroke="#059669" stroke-width="1"/><path d="M -2.7 0.2 L -0.7 2.2 L 2.9 -2.0" fill="none" stroke="#047857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="833.5" y="274" class="t tag" style="fill:#6ee7b7">买到的东西</text>
   <text x="816" y="292" class="t bs" style="fill:#cbd5e1">复述错了改一句话；</text>
   <text x="816" y="308" class="t bs" style="fill:#cbd5e1">零第二份会漂移的 spec</text>
 
   <rect x="804" y="328" width="220" height="64" rx="7" fill="#1e293b" stroke="#7f1d1d"/>
-  <text x="816" y="348" class="t tag" style="fill:#fca5a5">⚠ 没买到的东西</text>
+  <g transform="translate(822.5,344.0)"><path d="M 0 -6.0 L 6.4 5.0 L -6.4 5.0 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" stroke-linejoin="round"/><line x1="0" y1="-2.2" x2="0" y2="1.7" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/><circle cx="0" cy="3.5" r="0.95" fill="#b45309"/></g>
+  <text x="833.5" y="348" class="t tag" style="fill:#fca5a5">没买到的东西</text>
   <text x="816" y="366" class="t bs" style="fill:#cbd5e1">不解决需求本身对不对，</text>
   <text x="816" y="382" class="t bs" style="fill:#cbd5e1">也不产出合规追溯工件</text>
 
