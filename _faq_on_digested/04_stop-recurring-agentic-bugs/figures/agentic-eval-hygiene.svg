@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 546" width="1080" height="546" role="img" aria-label="Agentic 系统 L4 盲测 Eval 防作弊工坊">
+  <defs>
+    <pattern id="q4e-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
+    </pattern>
+    <marker id="q4e-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 22.5px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 11.8px; font-weight: 500; }
+      .bt { font-size: 13px; font-weight: 800; }
+      .bs { font-size: 10.8px; font-weight: 500; }
+      .tag { font-size: 10px; font-weight: 800; }
+      .big { font-size: 24px; font-weight: 900; }
+    </style>
+  </defs>
+  <rect width="1080" height="546" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="514" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="514" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="510" rx="4" fill="url(#q4e-grid)"/>
+  <rect x="12" y="12" width="12" height="514" fill="#7C3AED"/>
+
+  <rect x="44" y="30" width="182" height="22" rx="3" fill="#0B0F19"/>
+  <text x="135" y="45" text-anchor="middle" class="t kicker" fill="#FFFFFF">L4 BLINDED EVAL HYGIENE</text>
+  <rect x="234" y="30" width="10" height="22" rx="2" fill="#7C3AED"/>
+  <text x="44" y="79" class="t h" fill="#0B0F19">LLM 概率 Bug 怎么防复发？6 道防自欺欺人的盲测 Eval 纪律</text>
+  <text x="44" y="100" class="t sub" fill="#475569">改完 Prompt 跑一遍觉得变好了，上线又炸——因为漏了防考场演戏、多轮方差与负向控制</text>
+  <line x1="44" y1="112" x2="1036" y2="112" stroke="#0B0F19" stroke-width="2"/>
+
+  <!-- Top Row: 3 Preparation & Execution Controls -->
+  <rect x="48" y="136" width="316" height="152" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="132" width="316" height="152" rx="5" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.2"/>
+  <rect x="44" y="132" width="316" height="40" fill="#E11D48"/>
+  <circle cx="68" cy="152" r="9" fill="#E11D48"/><rect x="62.8" y="150.0" width="10.3" height="4" rx="1" fill="#FFFFFF"/>
+  <text x="86" y="157" class="t bt" fill="#FFFFFF">01 · 严禁考场词（防演戏）</text>
+  <text x="60" y="194" class="t bs" fill="#0B0F19" style="font-weight:700">目录 / 文件 / Prompt 禁出现元词：</text>
+  <rect x="60" y="204" width="284" height="26" rx="3" fill="#FFFFFF" stroke="#E11D48"/>
+  <text x="202" y="221" text-anchor="middle" class="m" style="font-size:9.3px;font-weight:700" fill="#9F1239">eval / judge / score / benchmark / candidate</text>
+  <text x="60" y="250" class="t bs" fill="#0B0F19">• 输入必须像真实用户随口发的需求</text>
+  <text x="60" y="269" class="t bs" fill="#475569">• 不告诉它存在对照组，防观察者效应</text>
+
+  <line x1="364" y1="208" x2="384" y2="208" stroke="#0B0F19" stroke-width="2.6" marker-end="url(#q4e-ad)"/>
+
+  <rect x="392" y="136" width="316" height="152" rx="5" fill="#0B0F19"/>
+  <rect x="388" y="132" width="316" height="152" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+  <rect x="388" y="132" width="316" height="40" fill="#2563EB"/>
+  <text x="404" y="157" class="t bt" fill="#FFFFFF">02 · 预注册门槛 + 负向控制</text>
+  <text x="404" y="194" class="t bs" fill="#0B0F19" style="font-weight:700">开跑前就写死淘汰线（禁事后合理化）：</text>
+  <text x="404" y="216" class="t bs" fill="#1E3A8A">• 例：中位数至少 +2 分且探针 0 回归</text>
+  <text x="404" y="238" class="t bs" fill="#0B0F19">• 必带 1–2 个不相关的常规任务</text>
+  <text x="404" y="257" class="t bs" fill="#475569">  （防新 Prompt 过度触发把正常活搞傻）</text>
+  <text x="404" y="274" class="m" style="font-size:9.2px;font-weight:700" fill="#1E3A8A">A 新版 vs B 基线 vs C 零额外规则（消融）</text>
+
+  <line x1="708" y1="208" x2="728" y2="208" stroke="#0B0F19" stroke-width="2.6" marker-end="url(#q4e-ad)"/>
+
+  <rect x="736" y="136" width="304" height="152" rx="5" fill="#0B0F19"/>
+  <rect x="732" y="132" width="304" height="152" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.2"/>
+  <rect x="732" y="132" width="304" height="40" fill="#7C3AED"/>
+  <text x="748" y="157" class="t bt" fill="#FFFFFF">03 · 多轮独立试跑（pass^k）</text>
+  <text x="748" y="194" class="t bs" fill="#0B0F19" style="font-weight:700">LLM 有采样波动，跑 1 次 = 掷骰子：</text>
+  <text x="748" y="216" class="t bs" fill="#5B21B6">• 同任务至少跑 k ≥ 2–3 次隔离试跑</text>
+  <text x="748" y="238" class="t bs" fill="#0B0F19">• 同时看全通率 pass^k 与分数跨度</text>
+  <text x="748" y="257" class="t bs" fill="#9F1239" style="font-weight:700">• 差距落在噪声内 → 判 inconclusive</text>
+  <text x="748" y="274" class="t bs" fill="#475569">  绝不把一次运气好当成真实提升</text>
+
+  <!-- Bottom Row: 3 Grading & Audit Controls -->
+  <rect x="48" y="308" width="316" height="152" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="304" width="316" height="152" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="2.2"/>
+  <rect x="44" y="304" width="316" height="40" fill="#059669"/>
+  <text x="60" y="329" class="t bt" fill="#FFFFFF">04 · 确定性探针永远先于裁判</text>
+  <text x="60" y="366" class="t bs" fill="#0B0F19" style="font-weight:700">能写脚本判的，绝不交给裁判模型：</text>
+  <text x="60" y="388" class="t bs" fill="#065F46">• Schema 合规 / 工具调用顺序 / 越权</text>
+  <text x="60" y="408" class="t bs" fill="#065F46">• 终态文件、DB 副作用、回归单测</text>
+  <text x="60" y="428" class="t bs" fill="#0B0F19">• 只有主观质量维度才写 3–6 条 rubric</text>
+  <text x="60" y="446" class="t bs" fill="#475569">  交由下一步盲评裁判打分</text>
+
+  <line x1="364" y1="380" x2="384" y2="380" stroke="#0B0F19" stroke-width="2.6" marker-end="url(#q4e-ad)"/>
+
+  <rect x="392" y="308" width="316" height="152" rx="5" fill="#0B0F19"/>
+  <rect x="388" y="304" width="316" height="152" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2"/>
+  <rect x="388" y="304" width="316" height="40" fill="#D97706"/>
+  <text x="404" y="329" class="t bt" fill="#FFFFFF">05 · 异厂商盲评 + 互换 A/B 顺序</text>
+  <text x="404" y="366" class="t bs" fill="#0B0F19" style="font-weight:700">杜绝同家族自恋与位置/啰嗦偏见：</text>
+  <text x="404" y="388" class="t bs" fill="#92400E">• 剥离分支名、SHA、模型名与自述笔记</text>
+  <text x="404" y="408" class="t bs" fill="#0B0F19">• 裁判换不同厂商模型，统一标尺单次评</text>
+  <text x="404" y="428" class="t bs" fill="#9F1239" style="font-weight:700">• 正反互换 A/B 跑两遍：翻盘直接判平局</text>
+  <text x="404" y="446" class="t bs" fill="#475569">• 检查赢家是不是纯粹因为字写得更长</text>
+
+  <line x1="708" y1="380" x2="728" y2="380" stroke="#0B0F19" stroke-width="2.6" marker-end="url(#q4e-ad)"/>
+
+  <rect x="736" y="308" width="304" height="152" rx="5" fill="#0B0F19"/>
+  <rect x="732" y="304" width="304" height="152" rx="5" fill="#FFFFFF" stroke="#0B0F19" stroke-width="2.2"/>
+  <rect x="732" y="304" width="304" height="40" fill="#0B0F19"/>
+  <text x="748" y="329" class="t bt" fill="#F59E0B">06 · 查原始 Transcript 不听自述</text>
+  <text x="748" y="366" class="t bs" fill="#0B0F19" style="font-weight:700">核查真实轨迹文件，堵死泄题和作弊：</text>
+  <text x="748" y="388" class="t bs" fill="#0B0F19">• 确认新版真打开了你改的规则/工具文件</text>
+  <text x="748" y="408" class="t bs" fill="#0B0F19">• 确认对照组未偷看 git log 或兄弟分支</text>
+  <text x="748" y="428" class="t bs" fill="#9F1239" style="font-weight:700">• 放弃/未触发全计入总分，禁挑好切片报喜</text>
+  <text x="748" y="446" class="t bs" fill="#475569">• 人亲自读完输出：与裁判分歧先查 rubric</text>
+
+  <!-- Bottom Action Strip -->
+  <rect x="48" y="478" width="992" height="44" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="474" width="992" height="44" rx="5" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <text x="540" y="501" text-anchor="middle" class="t bt" fill="#FFFFFF">落地最小动作：建一个 <tspan class="m" fill="#34D399">evals/regressions/</tspan> 样本夹，每抓一个纯 LLM 翻车案就存一条有机样本 + 确定性探针！</text>
+</svg>
