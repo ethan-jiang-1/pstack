@@ -6,7 +6,7 @@ pstack 的六个设计赌注，各自都有来自 pstack 之外的人独立得�
 
 ## 先看这张表
 
-![六个设计赌注的拔河杆：外部印证 vs 暴露的裂缝](../figures/landscape-bets.svg)
+![六个设计赌注的拔河杆：外部印证 vs 暴露的裂缝](./figures/landscape-bets.svg)
 
 > **读图判断：** 每条赌注都配一条真实裂缝。重点看第 6 条——拿 pstack 自己的 `explain-the-number` 反审“月合 2,500 PR”，照样立刻现形。
 

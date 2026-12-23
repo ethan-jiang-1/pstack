@@ -2,7 +2,7 @@
 
 pstack 不把模型写死在每个 skill 的正文里。每个 skill 声明自己需要的角色，[`setup-pstack`](../../skills/setup-pstack/SKILL.md) 把角色到模型的映射写进全局设置文件（`# defaults: 3`，共 9 个角色）；角色行缺失时退回 skill 内默认值。
 
-![role line 与模型设置：0.15.51 角色、面板与预算](../figures/model-panel.svg)
+![role line 与模型设置：0.15.51 角色、面板与预算](./figures/model-panel.svg)
 
 > **读图判断：** 右边那三根推子是灵魂——预算只降档位不换家族，这样面板里的多厂商独立性就不会因为省钱而静默塌缩。
 

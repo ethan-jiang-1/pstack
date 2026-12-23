@@ -58,4 +58,11 @@
 |---|---|---|
 | [`encode-lessons-in-structure`](../../skills/principle-encode-lessons-in-structure/SKILL.md) | 第二次写同一条指令 | 优先编码成 lint、元数据、运行时检查或脚本；判断类教训无法编码时，才写一段带失败例子的文字 |
 
+## 本目录图解 ↔ 对应阅读页
+
+| 图解 | 讲什么 | 对应正文 |
+|---|---|---|
+| [`figures/name-compression.svg`](./figures/name-compression.svg) | 名字是判断的压缩层：一句点名替代三百字说教 | [为什么会有 principle 这个类别](./why-principles.md) |
+| [`figures/principle-lifecycle.svg`](./figures/principle-lifecycle.svg) | 24 条原则按比例切开的五阶段时间线（21/24 盯单次改动） | [为什么会有 principle 这个类别](./why-principles.md) |
+
 源码：[`skills/poteto-mode/SKILL.md#principles`](../../skills/poteto-mode/SKILL.md#principles)、[`skills/principle-*`](../../skills/)。

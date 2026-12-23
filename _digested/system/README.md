@@ -1,6 +1,6 @@
 # 系统总览
 
-![pstack 系统总览](../figures/system-overview.svg)
+![pstack 系统总览](./figures/system-overview.svg)
 
 > **读图判断：** 整张图真正卡住质量的不是顶上 60 个 skill，而是下面那道红气闸——作者自述、绿 CI、bot approval 全部不算完成。
 
@@ -67,6 +67,14 @@ playbook 步骤里的委派默认用 `poteto-agent`；`interrogate`、`swarm`、
 2. 步骤放进 todo，是最便宜的状态记录。
 3. role line 让模型选择可以一处修改；skill 内默认值是缺行时的退路。
 4. 能停下来的依据是可检查的 verdict、gate 和 decision trail，不是 agent 的自述。
+
+## 本目录图解 ↔ 对应阅读页
+
+| 图解 | 讲什么 | 对应正文 |
+|---|---|---|
+| [`figures/system-overview.svg`](./figures/system-overview.svg) | pstack 系统全景与底部红气闸 | [系统总览（本页）](./README.md) |
+| [`figures/mode-routing.svg`](./figures/mode-routing.svg) | 一次 `/poteto-mode` 运行的四步锁死流水线 | [mode 与 playbook](./mode-and-playbooks.md) |
+| [`figures/ask-classification.svg`](./figures/ask-classification.svg) | 遇到岔口的四盏硬开关信号灯 | [Autonomy 与 gate](./autonomy-and-gates.md) |
 
 ## 系统页
 

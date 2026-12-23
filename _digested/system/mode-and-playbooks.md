@@ -8,7 +8,7 @@
 
 ## 一次运行
 
-![一次 mode 运行](../figures/mode-routing.svg)
+![一次 mode 运行](./figures/mode-routing.svg)
 
 > **读图判断：** 真正掐死 AI 偷工减料的是第 3 站“逐字进 TODO”——别让它概括，否则 5 步硬门禁第一轮就会蒸成一句“修好并测试”。
 

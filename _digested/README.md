@@ -13,7 +13,7 @@
 - **敢放手让 AI 通宵干，但骨子里像值班 SRE。** 可逆的事不准问人，遇瓶颈不准降低标准停下（`A plateau is not a stop`），默认机器随时死（`Assume the VM dies`），让几个模型在 `arena` / `interrogate` 里互殴，而写代码的人永远不能给自己发通行证。
 - **最绝的反差是又“狂”又“懒”。** 她最爱喊 `Laziness Protocol`（能删不加、能写小脚本绝不手搬砖）；嫌 AI 说话绕就敲 7 行的 `/bro`（“说人话”）；回来敲 `/ketchup`（谐音 catch up，先看图再用百词内说清变了啥）。
 
-想直接看这套性格背后的核心思想，先读 [FAQ：精髓](../_faq_on_digested/06_what-is-the-essence/answer.md) 或 [手册：核心思想与正反取舍](../_handbook_for_agent_engineering/CORE_IDEAS.md)。
+想直接看这套性格背后的核心思想，先读 [FAQ：精髓](../_faq_on_digested/06_what-is-the-essence/answer.md) 或 [手册：核心思想与正反取舍](../_handbook_for_agent_engineering/01_getting_started/CORE_IDEAS.md)。
 
 ## 五分钟心智模型
 
@@ -105,16 +105,25 @@
 
 ```text
 _digested/
-├── system/          系统级机制：分发、路由、调用、模型、结构、可移植性、自主
-├── principles/      索引 + 为什么会有 principle + 怎么用
-├── playbooks/       索引 + 为什么会有 playbook + 一份的解剖
+├── system/          系统级机制 + figures/（3 张系统图）
+├── principles/      24 条原则索引与原理解读 + figures/（2 张原则图）
+├── playbooks/       22 份 playbook 索引与解剖 + figures/（2 张流程图）
 ├── skills/          36 个非 principle skill 的单页解读
-├── patterns/        按机制组织的解释页
-├── landscape/       外部图景：共鸣、同类做法、反面声音（唯一引用外部来源）
-├── figures/         机制图（手写 SVG）
-├── tools/           检查脚本（链接、锚点、计数、契约、术语、守卫）
-└── _change_log/     上游同步记录与影响矩阵
+├── patterns/        按机制组织的深度解释页 + figures/（4 张机制图）
+├── landscape/       外部图景（唯一引用外部来源）+ figures/（2 张对照图）
+├── tools/           检查脚本（11 道自动门禁，含 SVG 校验）
+└── _change_log/     上游同步记录与本地审订随记
 ```
+
+### 全目录 13 张图解速查（每张图都放在对应子目录 `figures/` 旁）
+
+| 归属子目录 | 图解 | 对应正文 |
+|---|---|---|
+| `system/figures/` | [`system-overview.svg`](./system/figures/system-overview.svg) · [`mode-routing.svg`](./system/figures/mode-routing.svg) · [`ask-classification.svg`](./system/figures/ask-classification.svg) | [系统总览](./system/README.md) · [mode 与 playbook](./system/mode-and-playbooks.md) · [Autonomy 与 gate](./system/autonomy-and-gates.md) |
+| `patterns/figures/` | [`model-panel.svg`](./patterns/figures/model-panel.svg) · [`evidence-funnel.svg`](./patterns/figures/evidence-funnel.svg) · [`delegate-decision.svg`](./patterns/figures/delegate-decision.svg) · [`environment-ladder.svg`](./patterns/figures/environment-ladder.svg) | [模型角色](./patterns/model-diversity.md) · [验证与 verdict](./patterns/evidence-first.md) · [Subagent 与 kickoff](./patterns/subagent-topology.md) · [环境反熵增](./patterns/correct-reflect-verification.md) |
+| `playbooks/figures/` | [`skill-vs-playbook.svg`](./playbooks/figures/skill-vs-playbook.svg) · [`playbook-anatomy.svg`](./playbooks/figures/playbook-anatomy.svg) | [为什么会有 playbook](./playbooks/why-playbooks.md) · [playbook 解剖](./playbooks/anatomy.md) |
+| `principles/figures/` | [`name-compression.svg`](./principles/figures/name-compression.svg) · [`principle-lifecycle.svg`](./principles/figures/principle-lifecycle.svg) | [为什么会有 principle](./principles/why-principles.md) |
+| `landscape/figures/` | [`landscape-bets.svg`](./landscape/figures/landscape-bets.svg) · [`router-philosophies.svg`](./landscape/figures/router-philosophies.svg) | [共鸣与分歧](./landscape/corroboration.md) · [同类做法](./landscape/alternatives.md) |
 
 `_digested` 是解释层，不是行为的单一事实来源。当前行为以仓库中的 `skills/**/SKILL.md` 与 `skills/poteto-mode/playbooks/` 为准；解读与源码冲突时，应修正解读。历史变化只记录在 [`_change_log`](./_change_log/README.md)，当前页尽量保持无时间依赖。
 
@@ -127,6 +136,6 @@ pstack 自带的 `docs/guide/` 是**操作教程**：英文，面向"今天要�
 姊妹目录：
 
 - [`_faq_on_digested/`](../_faq_on_digested/README.md)：操作者的判断与动作，从承诺到证据。
-- [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)：以 pstack 为样本的 Agent Engineering 手册（核心思想与正反取舍 + 教程 10 页 + 手册 7 章 + 硬核 2 页）。
+- [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)：以 pstack 为样本的 Agent Engineering 手册（严格双轨：`01_getting_started/` 领人入门 + `02_hardcore/` 硬核深潜）。
 
 历史变化只在本目录的 [`_change_log/`](./_change_log/README.md) 里，不另设目录。

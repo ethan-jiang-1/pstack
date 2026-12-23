@@ -52,6 +52,13 @@
 - **`session-pickup` vs `recall`。** 前者接别人的在途工作，后者只重建自己的上下文。
 - **`eval` vs 凭感觉。** 改了 skill 或 prompt 想知道是否真的改变行为，只有 `eval` 有盲法。
 
+## 本目录图解 ↔ 对应阅读页
+
+| 图解 | 讲什么 | 对应正文 |
+|---|---|---|
+| [`figures/skill-vs-playbook.svg`](./figures/skill-vs-playbook.svg) | 60 个能力 vs 22 份流程：瓶颈在顺序不在能力 | [为什么会有 playbook 这个类别](./why-playbooks.md) |
+| [`figures/playbook-anatomy.svg`](./figures/playbook-anatomy.svg) | 一份 playbook 的三段骨架与四个例外 | [一份 playbook 的解剖](./anatomy.md) |
+
 ## 边界
 
 骨架的四个例外（`worktree-cleanup` 与 `autopilot-stack` 无 `You own`、`babysit` 无 `Reply`、`opening-a-pr` 是片段）与"哪些流程最后开 PR"，只在 [一份 playbook 的解剖](./anatomy.md) 维护。

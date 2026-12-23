@@ -1,46 +1,91 @@
 # Agent Engineering 手册（以 pstack 为解剖样本）
 
-这是一本以 pstack 为真实工程样本、面向实践者的 Agent Engineering 手册。它不做 `SKILL.md` 的机械翻译，而是先**抽象出 pstack 最鲜明的七条核心思想与正反取舍（正面继承、反面躲避）**，再按“实战路线 → 深度机制 → 源码与门禁核对”逐层展开。
+这是一本以 pstack 为真实工程样本、面向实践者的 Agent Engineering 手册。它不做 `SKILL.md` 的机械翻译，而是先**抽干 pstack 最鲜明的七条核心思想与正反取舍（正面继承、反面躲避）**，再按两条明确分众的阅读轨道展开——**全目录只留两个子目录，谁该进哪扇门一眼看清**：
 
-全书分四层，从思想到源码：
+![手册双轨分众阅读路线](./01_getting_started/figures/handbook-arc.svg)
 
-| 层 | 给谁 | 回答什么 |
+> **读图判断：** 别把整本手册从头啃到尾。先按你的目标二选一：第一次上手走左轨 [`01_getting_started/`](./01_getting_started/README.md)，造系统或查源码走右轨 [`02_hardcore/`](./02_hardcore/README.md)。
+
+---
+
+## 一、先对号入座：不同的人走哪条道
+
+| 你现在的状态 | 直接进这扇门 | 推荐阅读顺序 | 你会带走什么 |
+|---|---|---|---|
+| **刚听说土豆姐 / pstack**，想 15 分钟抓灵魂、再跑通第一次任务 | [**`01_getting_started/`（领人入门）**](./01_getting_started/README.md) | 1. [核心思想与正反取舍](./01_getting_started/CORE_IDEAS.md)<br>2. [10 页实战教程（00–09）](./01_getting_started/tutorial/README.md) | 7 条跨框架原则、正反继承/躲避账本、一条可执行的 prompt 与端到端落地闭环 |
+| **正在搭自己的 Agent 工程体系**，想抄硬核机制、Fork 改造或做源码审计 | [**`02_hardcore/`（硬核深潜）**](./02_hardcore/README.md) | 1. [7 章深度机制手册](./02_hardcore/manual/README.md)<br>2. [源码级精确核对](./02_hardcore/audit/source.md) & [自动门禁](./02_hardcore/audit/checker.md)<br>3. [术语 / 映射 / 契约](./02_hardcore/meta/CONTEXT.md) | 分布式容错、四道防线、Patch-ID 状态机、`no-prose` 盲测消融、跨 Harness 映射与 11 道自动门禁 |
+| **手头正卡在某个操作决策上**（如“看不懂代码怎么验？”“什么时候该停？”） | [**`_faq_on_digested/`（操作者 FAQ）**](../_faq_on_digested/README.md) | 按 01–07 问题直接挑一问读 | 7 个高频判断的直接结论 + 13 张一图看懂决策图 |
+| **想查单个 skill 拆解、系统部件或外部实验印证** | [**`_digested/`（体系解剖）**](../_digested/README.md) | [系统总览](../_digested/system/README.md) · [外部图景](../_digested/landscape/README.md) · [36 个单 skill](../_digested/skills/README.md) | 每个部件的源码锚点、外部实验强度分级与反面批评（所有图解已按主题散入各子目录 `figures/`） |
+
+---
+
+## 二、目录结构：2 个子目录 + 孙目录，零杂乱
+
+```text
+_handbook_for_agent_engineering/
+├── README.md                          ← 你在这里（分众总入口 + 全图速查 + 最近随记关联）
+├── 01_getting_started/                ← 子目录 1：领人入门（新手与首次实战）
+│   ├── README.md                      · 入门路线与打卡顺序
+│   ├── CORE_IDEAS.md                  · 第一读物：7 条核心思想 + 正反取舍账本
+│   ├── figures/                       · 全景图：阅读路线 / 信任架构 / ROI 四象限
+│   └── tutorial/                      · 孙目录：10 页连贯实战教程（00–09 + tutorial/figures/）
+└── 02_hardcore/                       ← 子目录 2：硬核深潜（架构借鉴、改造与审计）
+    ├── README.md                      · 硬核导航与按工程卡点直达
+    ├── manual/                        · 孙目录：7 章深度机制与取舍（+ manual/figures/）
+    ├── audit/                         · 孙目录：源码级精确机制与 11 道门禁（+ audit/figures/）
+    └── meta/                          · 孙目录：术语表 / 全书蓝图 / 源码映射 / 写作契约
+```
+
+---
+
+## 三、按图索骥：全手册 17 张视觉图 ↔ 对应正文
+
+先看图、再点对应正文，效率最高。每张 SVG 都放在解释它的目录里的 `figures/` 旁边：
+
+### 入门轨道（`01_getting_started/` · 10 张）
+
+| 图解 | 一眼结论 | 对应正文 |
 |---|---|---|
-| [**0. 核心思想与正反取舍**](./CORE_IDEAS.md) | 所有人（第一读物） | pstack 最鲜明的 7 条第一性原理，以及正面继承 vs 反面躲避全账本 |
-| [1. 实战教程](./tutorial/README.md) | 第一次上手 | 一次真实任务怎样从 prompt 走到落地，10 页一条连续主线 |
-| [2. 机制与取舍手册](./manual/README.md) | 深度使用与架构借鉴 | 路由、三拓扑、分布式容错、四道防线、Patch-ID、证伪评审、盲测消融，7 章 |
-| [3. 硬核附录 A](./hardcore/source.md) · [B](./hardcore/checker.md) | 要 fork、改造或审计 | 源码级精确计数、角色/模型表、跨 Harness 映射、十项自动门禁，2 页 |
+| [`handbook-arc.svg`](./01_getting_started/figures/handbook-arc.svg) | 双轨分众路线：左入门、右硬核 | [本页](./README.md) · [入门导航](./01_getting_started/README.md) |
+| [`trust-architecture.svg`](./01_getting_started/figures/trust-architecture.svg) | 红墙 `NO SELF`：生产平面与裁判平面物理隔离 | [核心思想与正反取舍](./01_getting_started/CORE_IDEAS.md) |
+| [`inherit-vs-avoid.svg`](./01_getting_started/figures/inherit-vs-avoid.svg) | ROI 四象限：哪些正面继承、哪些反面躲避 | [核心思想](./01_getting_started/CORE_IDEAS.md) · [第 7 章定位](./02_hardcore/manual/positioning.md) |
+| [`00-five-slots.svg`](./01_getting_started/tutorial/figures/00-five-slots.svg) | 五格 prompt 压实：`done check` 与 `proof` 承重 | [教程 00](./01_getting_started/tutorial/00-start-here.md) · [第 1 章意图](./02_hardcore/manual/intent.md) |
+| [`01-entry.svg`](./01_getting_started/tutorial/figures/01-entry.svg) | 放弃自动猜路由：59/60 手动前门换确定性 | [教程 01](./01_getting_started/tutorial/01-choose-entry.md) · [第 1 章意图](./02_hardcore/manual/intent.md) |
+| [`02-order.svg`](./01_getting_started/tutorial/figures/02-order.svg) | 步骤原样复制进 todo，禁止概括偷步 | [教程 02](./01_getting_started/tutorial/02-order.md) · [第 1 章意图](./02_hardcore/manual/intent.md) |
+| [`03-shape.svg`](./01_getting_started/tutorial/figures/03-shape.svg) | 先定输入/输出/失败出口，消灭散落 `if` 补丁 | [教程 03](./01_getting_started/tutorial/03-shape.md) · [第 2 章设计](./02_hardcore/manual/design.md) |
+| [`04-design.svg`](./01_getting_started/tutorial/figures/04-design.svg) | 跨边界按代价升级：`architect` → `prototype` → `arena` | [教程 04](./01_getting_started/tutorial/04-design.md) · [第 2 章设计](./02_hardcore/manual/design.md) |
+| [`05-slice.svg`](./01_getting_started/tutorial/figures/05-slice.svg) | 四道切片闸门：先消除共享写入再并发 | [教程 05](./01_getting_started/tutorial/05-slice.md) · [第 2 章设计](./02_hardcore/manual/design.md) |
+| [`07-evidence.svg`](./01_getting_started/tutorial/figures/07-evidence.svg) | 四道证据防线（绿 CI 基线 + 三层真正证据） | [教程 07](./01_getting_started/tutorial/07-evidence.md) · [第 4 章验证](./02_hardcore/manual/verify.md) |
 
-![手册四层阅读路线](./figures/handbook-arc.svg)
+### 硬核轨道（`02_hardcore/` · 7 张）
 
-> **读图判断：** 先读红块 `CORE_IDEAS.md` 抢走核心思想与正反账本，再决定要跑教程、抄机制还是查硬核附录。
-
-## 按你的目标切入
-
-| 你现在最关心什么 | 直接进这里 | 你会拿到什么 |
+| 图解 | 一眼结论 | 对应正文 |
 |---|---|---|
-| 想迅速抓住 pstack 真正厉害的地方，以及哪些坑必须躲开 | [**核心思想与正反取舍**](./CORE_IDEAS.md) | 7 条跨框架原则 + 正反继承/躲避总表 + 信任架构全景图 |
-| 第一次用，想按一条真实任务跑完闭环 | [教程 00](./tutorial/00-start-here.md) | 一条带 done check 与 proof 的可执行 prompt |
-| 正在做自己的 Agent 工程体系，想抄走最硬核的机制 | [委派与容错](./manual/delegate.md) · [验证与落地](./manual/verify.md) · [环境与消融](./manual/environment.md) | 分布式容错模型、瑞士奶酪防线、Patch-ID 状态机、`no-prose` 盲测消融 |
-| 拿不准什么时候该上重流程、什么时候纯属过度设计 | [定位与边界](./manual/positioning.md) | ROI 四象限、外部争议交锋与三条路线对照 |
-| 要核对源码、跨编辑器移植或改动本仓库文档 | [硬核附录 A](./hardcore/source.md) · [B](./hardcore/checker.md) | 精确字段、Harness 映射表与 `check_docs.py` 十项检查 |
+| [`fanout-topologies.svg`](./02_hardcore/manual/figures/fanout-topologies.svg) | `swarm` / `arena` / `interrogate` 三种并发拓扑对照 | [第 2 章：设计、拓扑与切片](./02_hardcore/manual/design.md#23-同一种-fan-out-原语三种截然不同的多-agent-拓扑) |
+| [`autopilot-fault-tolerance.svg`](./02_hardcore/manual/figures/autopilot-fault-tolerance.svg) | 把长周期 Agent 当不可靠分布式节点容错 | [第 3 章：委派与容错自主](./02_hardcore/manual/delegate.md#34-autopilot-full把长周期-agent-当作不可靠分布式节点) |
+| [`shipping-state-machine.svg`](./02_hardcore/manual/figures/shipping-state-machine.svg) | `git patch-id` 存活判定 + 底部连续验证段落地 | [第 4 章：验证、证据与落地](./02_hardcore/manual/verify.md#44-第-3-层与落地闸门非作者-verdict连续段与-patch-id-状态机) |
+| [`05-review.svg`](./02_hardcore/manual/figures/05-review.svg) | 从 `interrogate` 实跑证伪到 TLA+/Lean4 形式验证 | [第 5 章：对抗与形式验证](./02_hardcore/manual/review.md) |
+| [`constraint-ablation.svg`](./02_hardcore/manual/figures/constraint-ablation.svg) | `correct` 五层升维 + `no-prose` A/B/C 盲测消融 | [第 6 章：环境、反散文与复利](./02_hardcore/manual/environment.md) |
+| [`source-map.svg`](./02_hardcore/audit/figures/source-map.svg) | 每条机制断言对应哪份真实源码 | [硬核附录 A：源码级机制](./02_hardcore/audit/source.md) |
+| [`checker-flow.svg`](./02_hardcore/audit/figures/checker-flow.svg) | `check_docs.py` 11 道自动门禁（含 `#06 svg`） | [硬核附录 B：检查器与维护](./02_hardcore/audit/checker.md) |
 
-## 两条贯穿教程的例子
+---
 
-教程 00–09 用两条连贯的真实任务线把机制串起来，避免碎片化技巧罗列：
+## 四、关联最近的同步记录与研究随记
 
-- **00–02** 用“导出丢最后一行”讲意图压缩、显式入口与反概括步骤锁。
-- **03–09** 用“列表页批量归档”讲代数数据形状、跨边界选型、并发切片、委派、证据、落地和约束升维。
+本手册只呈现当前态（基线 `pstack 0.15.51`），历史演进、外部实验溯源与本仓库的架构审订随记统一沉淀在 [`_digested/_change_log/`](../_digested/_change_log/README.md)，按需直达：
 
-## 这本书怎么保证扎实且不自嗨
+| 随记 / 变更记录 | 记录了什么 | 和本手册哪部分对应 |
+|---|---|---|
+| [上游同步 0002（`0.15.25 → 0.15.51`）](../_digested/_change_log/0002-0.15.25-to-0.15.51.md) | 最近一次上游大版本演进：收紧 `skip` 逃生口、更新 `sharpen` / `no-prose` / `setup-pstack` 与模型面板 | [第 1 章](./02_hardcore/manual/intent.md) · [第 6 章](./02_hardcore/manual/environment.md) · [附录 A](./02_hardcore/audit/source.md) |
+| [外部印证随记（0003）](../_digested/_change_log/local/0003-external-corroboration.md) | ThinhDA 路由反例实验、EMNLP 自评偏好、Cognition 架构收敛等外部来源登记表 | [核心思想](./01_getting_started/CORE_IDEAS.md) · [`_digested/landscape/`](../_digested/landscape/README.md) |
+| [同类框架对比随记（0009）](../_digested/_change_log/local/0009-spec-driven-landscape.md) | SpecKit / OpenSpec / Superpowers / grill-me / BMAD 横向拆解与来源强度 | [第 7 章：定位、争议与边界](./02_hardcore/manual/positioning.md) |
+| [手册定位与三层独立成册随记（0011 · 0012）](../_digested/_change_log/local/0011-handbook-positioning.md) | 为什么拆成 `_digested` / `_faq_on_digested` / `_handbook` 三层及各自边界（[0012](../_digested/_change_log/local/0012-self-contained-trees.md)） | [全书蓝图](./02_hardcore/meta/PLAN.md) · [维护约定](../_digested/MAINTAINING.md) |
 
-1. **事实锚定真实源码。** 每条行为断言都能落回 `skills/`、`agents/` 或 `docs/guide/`；写不出源码出处的删掉。
+---
+
+## 五、这本书怎么保证扎实且不自嗨
+
+1. **事实锚定真实源码。** 每条行为断言都能落回 `skills/`、`agents/` 或 `docs/guide/`；写不出源码出处的删掉（逐页对照见 [`PROVENANCE.md`](./02_hardcore/meta/PROVENANCE.md)）。
 2. **正反双视角，不写软文。** 每一项核心设计都同时给出“正面继承什么”和“反面躲避什么”，外部实验与社区批评统一溯源到 [`_digested/landscape/`](../_digested/landscape/README.md)。
-3. **图文有空间隐喻。** 全部 SVG 均按统一视觉语义绘制（信任边界、防线漏斗、状态机、升维金字塔、拓扑对照、ROI 象限），拒绝纯文字色块拼盘。
-4. **脚本门禁兜底。** [`_digested/tools/check_docs.py`](../_digested/tools/check_docs.py) 自动校验下划线守卫、链接、锚点、计数、图、事实、页面契约、术语、交叉引用和覆盖；提交前必须 0 findings。
-
-## 和仓库内另外两层文档的分工
-
-- [`_digested/`](../_digested/README.md)：系统架构拆解、36 个非 principle skill 单页解读，以及唯一登记外部来源与强度的 [`landscape/`](../_digested/landscape/README.md)。
-- [`_faq_on_digested/`](../_faq_on_digested/README.md)：面向操作者的 7 个高频决策问答（从“看不懂代码怎么验”到“精髓与外部回声”）。
-- **本手册（`_handbook_for_agent_engineering/`）**：把 pstack 抽丝剥茧为可迁移的 Agent Engineering 核心思想、正反取舍、实战路径与源码级参考。
+3. **脚本门禁兜底。** [`_digested/tools/check_docs.py`](../_digested/tools/check_docs.py) 自动校验下划线守卫、链接、锚点、计数、图位置与 SVG 内容（XML/禁用符号/计数）、事实、页面契约、禁用术语、交叉引用和覆盖；提交前必须 0 findings。

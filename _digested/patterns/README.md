@@ -35,6 +35,15 @@ playbook 与 principle 这两个机制各自有足够的内容，单独放在 [`
 - 页面里的名字只有 skill、playbook、字段、role 和状态，没有为方便叙述另起的名字。
 - 计数会变，所以**权威值不写在页面里，由脚本现算**：任何页面写出的 skill / principle / playbook / 骨架计数，都由 [`tools/check_docs.py`](../tools/check_docs.py) 对源码重新数一遍，不一致即失败。索引页写带基线的数字（当前 `0.15.51`）；机制页只有在数字本身是论点时才写（例如"能力多、流程少"的 60 比 22），否则写"多个"或指向索引页。
 
+## 本目录图解 ↔ 对应阅读页
+
+| 图解 | 讲什么 | 对应正文 |
+|---|---|---|
+| [`figures/model-panel.svg`](./figures/model-panel.svg) | 9 行角色调音台、异厂商盲区面板与三档预算 | [模型角色](./model-diversity.md) |
+| [`figures/evidence-funnel.svg`](./figures/evidence-funnel.svg) | 四种证据各堵一个洞，底部审计防作弊 | [验证与 verdict](./evidence-first.md) |
+| [`figures/delegate-decision.svg`](./figures/delegate-decision.svg) | 什么时候值得派 subagent + 跑偏先查 brief | [Subagent 与 kickoff](./subagent-topology.md) |
+| [`figures/environment-ladder.svg`](./figures/environment-ladder.svg) | 环境反熵增四件套：从单次修复到结构门禁 | [correct、no-prose、reflect 与验证基建](./correct-reflect-verification.md) |
+
 ## 相关入口
 
 [系统总览](../system/README.md)、[技能索引](../skills/README.md)、[playbook 索引](../playbooks/README.md)。要把一个机制放回完整流程，先读 [mode 与 playbook](../system/mode-and-playbooks.md)。

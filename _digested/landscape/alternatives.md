@@ -79,6 +79,10 @@ Matt Pocock 在 skills 仓库里直接说：SpecKit、BMAD、GSD 这类做法"tr
 
 ## 路线三：evidence-first
 
+![三种技能选路哲学对照及实验结论](./figures/router-philosophies.svg)
+
+> **读图判断：** 别迷信“把 description 写好就能自动发现”——实测互换描述依然 `0/10` 选错，顺序决定成败的工程流程只能把方向盘抢回人手里。
+
 pstack 的四个定义性选择：
 
 1. **单一手动 router。** 不让模型按 description 猜；`poteto-mode` 选 playbook，叶子全部手动。代价是固定上下文成本，忘了入口就什么都没有。

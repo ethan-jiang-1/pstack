@@ -54,7 +54,7 @@
 
 ## 图
 
-需要图时，SVG 放在 `NN_slug/figures/`，用相对路径 `./figures/<name>.svg` 嵌进 `answer.md`。每张图至少被本条目引用一次；共享图仍归 `_digested/figures/`。
+需要图时，SVG 放在 `NN_slug/figures/`，用相对路径 `./figures/<name>.svg` 嵌进 `answer.md`。每张图至少被本条目引用一次；体系机制图按归属放在 `_digested/<子目录>/figures/`。
 
 ## 提交前检查
 

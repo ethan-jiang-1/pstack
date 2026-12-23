@@ -4,7 +4,7 @@
 
 ## 骨架
 
-![一份 playbook 的解剖](../figures/playbook-anatomy.svg)
+![一份 playbook 的解剖](./figures/playbook-anatomy.svg)
 
 > **读图判断：** 读 playbook 别顺读正文，先盯三样：顶盖 `You own`（谁兜底）、核心舱里的失败出口（不过去哪）、底盖 `Reply`（怎么交账）。
 

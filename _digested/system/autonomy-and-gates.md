@@ -16,7 +16,7 @@ pstack 的自主写在 `poteto-mode` 的 **Autonomy**（`Just do it`、`Always p
 
 ## 五个类别
 
-![岔口的五类分类](../figures/ask-classification.svg)
+![岔口的五类分类](./figures/ask-classification.svg)
 
 > **读图判断：** 遇到岔口从上往下过四盏灯：绿灯闭嘴去跑，红灯立刻死刹，黄灯交回人，蓝灯先干再报——只有第 2、3 盏灯配打扰人类。
 

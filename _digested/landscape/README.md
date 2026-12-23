@@ -45,7 +45,12 @@
 | [反面的声音](./critiques.md) | 这套东西被批评在哪里，哪些批评成立，哪些是立场差异 |
 | [pstack 的外部回声](./pstack-reception.md) | KOL / 社区 / 媒体怎么评价，哪些洞察是 pstack 自己没强调的，哪些是误读 |
 
-配套图：[六个赌注与外部来源](../figures/landscape-bets.svg)、[三种选路哲学](../figures/router-philosophies.svg)。
+## 本目录图解 ↔ 对应阅读页
+
+| 图解 | 讲什么 | 对应正文 |
+|---|---|---|
+| [`figures/landscape-bets.svg`](./figures/landscape-bets.svg) | 六个设计赌注：外部印证 vs 暴露的裂缝 | [共鸣与分歧](./corroboration.md) |
+| [`figures/router-philosophies.svg`](./figures/router-philosophies.svg) | 三种技能选路哲学对照与 0/10 实测结论 | [同类做法](./alternatives.md) · [共鸣与分歧](./corroboration.md) |
 
 ## 关键洞察
 

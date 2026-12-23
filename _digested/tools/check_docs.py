@@ -8,7 +8,7 @@ Checks, in order:
   4. counts      skill / principle / playbook / invocation counts quoted in docs
   5. facts       model slugs and role names quoted in docs exist in the source
   6. contract    page section contracts from _digested/MAINTAINING.md
-  7. terms       handbook banned terms from _handbook_for_agent_engineering/STYLE.md
+  7. terms       handbook banned terms from _handbook_for_agent_engineering/02_hardcore/meta/STYLE.md
   8. cross       handbook links into _digested and _faq_on_digested
   9. coverage    every non-principle skill / playbook / principle has a page or index row
  10. svg         every SVG parses as XML, has no emoji/symbol glyphs, and matches live repo counts
@@ -243,16 +243,42 @@ def check_counts() -> None:
 
 
 # ---------------------------------------------------------------- 4b. figures
+DIGESTED_FIGURE_SUBDIRS = ("landscape", "patterns", "playbooks", "principles", "skills", "system", "tools")
+HANDBOOK_TOP_SUBDIRS = {"01_getting_started", "02_hardcore"}
+
+
 def check_figures() -> None:
-    """Every SVG lives in an allowed home and is referenced from a page."""
-    # Each tree owns its figures. A FAQ answer owns its visuals in
-    # _faq_on_digested/NN_slug/figures/; the handbook keeps its teaching
-    # figures in _handbook_for_agent_engineering/figures/.
-    figures = set(glob.glob(os.path.join(ROOT, "_digested", "figures", "*.svg")))
+    """Every SVG lives in an allowed subdir figures/ home and is referenced from a page."""
+    # Each tree disperses its figures right beside the pages that explain them:
+    #   - _digested/<subdir>/figures/*.svg
+    #   - _faq_on_digested/NN_slug/figures/*.svg
+    #   - _handbook_for_agent_engineering/{01_getting_started,02_hardcore}/**/figures/*.svg
+    digested_figures = set()
+    for sub in DIGESTED_FIGURE_SUBDIRS:
+        digested_figures |= set(glob.glob(os.path.join(ROOT, "_digested", sub, "figures", "*.svg")))
+    if os.path.isdir(os.path.join(ROOT, "_digested", "figures")):
+        add("cross", "_digested/figures", "-", "legacy central _digested/figures/ must be dispersed into topic subdirs")
     faq_figures = set(glob.glob(os.path.join(ROOT, "_faq_on_digested", "*", "figures", "*.svg")))
-    handbook_figures = set(glob.glob(os.path.join(ROOT, "_handbook_for_agent_engineering", "figures", "*.svg")))
-    figures |= faq_figures
-    figures |= handbook_figures
+    handbook_root = os.path.join(ROOT, "_handbook_for_agent_engineering")
+    handbook_subdirs = {
+        name for name in os.listdir(handbook_root)
+        if os.path.isdir(os.path.join(handbook_root, name)) and not name.startswith(".")
+    }
+    if handbook_subdirs != HANDBOOK_TOP_SUBDIRS:
+        add(
+            "cross", "_handbook_for_agent_engineering", "-",
+            f"handbook top-level subdirs must be exactly {sorted(HANDBOOK_TOP_SUBDIRS)}, got {sorted(handbook_subdirs)}",
+        )
+    handbook_figures = set()
+    for top in HANDBOOK_TOP_SUBDIRS:
+        handbook_figures |= set(glob.glob(os.path.join(handbook_root, top, "**", "figures", "*.svg"), recursive=True))
+    figures = digested_figures | faq_figures | handbook_figures
+    # Also catch any stray SVG living anywhere outside allowed homes.
+    all_svgs = set()
+    for root in DOC_ROOTS:
+        all_svgs |= set(glob.glob(os.path.join(ROOT, root, "**", "*.svg"), recursive=True))
+    for p in sorted(all_svgs - figures):
+        add("cross", rel(p), "-", "SVG is outside the allowed subdir figures/ directories")
     referenced: set[str] = set()
     for p in doc_files():
         for m in LINK.finditer(read(p)):
@@ -444,7 +470,7 @@ def check_facts() -> None:
 
     # Each manual chapter must carry a "背后的判断" insight section, plus the
     # cost layer and the external-corroboration layer that sit under it.
-    for p in sorted(glob.glob(os.path.join(ROOT, "_handbook_for_agent_engineering", "manual", "*.md"))):
+    for p in sorted(glob.glob(os.path.join(ROOT, "_handbook_for_agent_engineering", "02_hardcore", "manual", "*.md"))):
         if os.path.basename(p) in {"README.md"}:
             continue
         body = read(p)
@@ -626,7 +652,7 @@ def check_contract() -> None:
 
 # ---------------------------------------------------------------- 7. terms
 def banned_terms() -> str:
-    style = read(os.path.join(ROOT, "_handbook_for_agent_engineering", "STYLE.md"))
+    style = read(os.path.join(ROOT, "_handbook_for_agent_engineering", "02_hardcore", "meta", "STYLE.md"))
     m = re.search(r"## 禁止的术语（不再使用）\n\n(.+?)\n\n", style, re.S)
     if not m:
         return ""
@@ -662,8 +688,10 @@ def check_terms() -> None:
 # ---------------------------------------------------------------- 8. cross
 ENTRY_PAGES = {
     "_handbook_for_agent_engineering/README.md",
-    "_handbook_for_agent_engineering/tutorial/README.md",
-    "_handbook_for_agent_engineering/manual/README.md",
+    "_handbook_for_agent_engineering/01_getting_started/README.md",
+    "_handbook_for_agent_engineering/01_getting_started/tutorial/README.md",
+    "_handbook_for_agent_engineering/02_hardcore/README.md",
+    "_handbook_for_agent_engineering/02_hardcore/manual/README.md",
 }
 
 

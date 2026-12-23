@@ -6,7 +6,7 @@ pstack 有 60 个 skill，却只有 22 个 playbook，而且这 22 个被单独�
 
 ## 两类东西的分工
 
-![skill 与 playbook 的分工](../figures/skill-vs-playbook.svg)
+![skill 与 playbook 的分工](./figures/skill-vs-playbook.svg)
 
 > **读图判断：** 60 个 skill 是扳手，22 份 playbook 是铁轨——“干得扎实”和“顺序别乱”必须拆成两层，否则每换一个模型就会漏一次步骤。
 

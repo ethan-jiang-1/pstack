@@ -165,7 +165,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
 
 ### 手册章
 
-每个 `_handbook_for_agent_engineering/manual/*.md`（`README.md` 除外）必须有 `## 背后的判断`、`## 代价与边界`、`### 它不解决什么`、`## 源码`。教程页不强制这四节，但每页至少有一句话判断、一个例子、一个动作和源码位置；硬核附录按页自定，但每页至少有一张图和源码位置。
+每个 `_handbook_for_agent_engineering/02_hardcore/manual/*.md`（`README.md` 除外）必须有 `## 背后的判断`、`## 代价与边界`、`### 它不解决什么`、`## 源码`。教程页（`01_getting_started/tutorial/`）不强制这四节，但每页至少有一句话判断、一个例子、一个动作和源码位置；硬核附录（`02_hardcore/audit/`）按页自定，但每页至少有一张图和源码位置。手册顶层只保留两个子目录（`01_getting_started/` 与 `02_hardcore/`），其余内容与 `figures/` 一律下沉至孙目录。
 
 ## 写作约定
 
@@ -185,7 +185,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
 4. handbook 只讲 pstack 自身的概念，不引入外部方法。
 5. 新增或删除非 principle 的 pstack skill 时，三处必须同时改：`_digested/skills/README.md`、对应单页、`_change_log` 的最新记录；`principle-*` 没有单页，改 `_digested/principles/README.md` 和 change-log 计数。
 6. 所有相对链接与锚点在提交前由 `tools/check_docs.py` 验过，不靠人工点开。系统页要有"一句话 / 边界 / 关键洞察 / 源码"，机制页要有"代价（或边界）/ 关键洞察"，脚本会拦。
-7. 手册的入口页（`README.md`、`tutorial/README.md`、`manual/README.md`）至少各有一条指向 `_digested` 或 `_faq_on_digested` 的**延伸阅读**链接；它不是理解入口页的前提。
+7. 手册的入口页（`README.md`、`01_getting_started/README.md`、`01_getting_started/tutorial/README.md`、`02_hardcore/README.md`、`02_hardcore/manual/README.md`）至少各有一条指向 `_digested` 或 `_faq_on_digested` 的**延伸阅读**链接；它不是理解入口页的前提。
 8. 页面只描述当前状态，不写"某日已完成""评审已修正"这类写作过程记录；过程放 `_change_log`。
 9. `system/` 与 `patterns/` 的每句断言都要能落回 `skills/**/SKILL.md`；外部评价、同类对比、反面意见一律放 `landscape/`，不混进机制页。
 10. `landscape/` 每页每条结论都要标明来源强度并写出它在哪里不成立；外部 URL 只在 `_change_log` 的登记表里出现一次。

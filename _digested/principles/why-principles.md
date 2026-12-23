@@ -4,7 +4,7 @@
 
 为什么值得单独长出一个类别？因为它们要解决的问题不是"agent 不知道该怎么写代码"，而是"**人和 agent 对同一个决定有分歧时，没有共同语言可以吵**"。
 
-![名字是判断的压缩层](../figures/name-compression.svg)
+![名字是判断的压缩层](./figures/name-compression.svg)
 
 > **读图判断：** 没名字时每次从零吵 300 字；有名字后压缩成一句指令，再靠底部两条防伪义务锁死不退化成口号。
 
@@ -48,7 +48,7 @@ use laziness protocol here. this refactor doesn't need the abstraction.
 
 ## 五个分组是一条时间线
 
-![24 条 principle 的生命周期](../figures/principle-lifecycle.svg)
+![24 条 principle 的生命周期](./figures/principle-lifecycle.svg)
 
 > **读图判断：** 直接看色块宽度——21/24 都在盯“一次改动”，委派与元进化只占最右 3 格；先定位阶段，候选立刻砍半。
 

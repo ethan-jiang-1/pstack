@@ -2,7 +2,7 @@
 
 `poteto-mode` 的 Subagents 一节定基本约束，`worker.md` 与 kickoff 定输入，两者合起来才是一次委派。父 agent 保留 playbook、todo 和最终判断；subagent 是输入输出封闭的执行单元。
 
-![什么时候值得派 subagent](../figures/delegate-decision.svg)
+![什么时候值得派 subagent](./figures/delegate-decision.svg)
 
 > **读图判断：** 左侧四类才值得派，右侧三类纯亏本；底栏那句 `DEFAULT: FRESH` 才是精髓——子代理是无状态节点，不是长对话助手。
 
