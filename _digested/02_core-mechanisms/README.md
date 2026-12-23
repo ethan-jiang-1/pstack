@@ -24,8 +24,8 @@ playbook 与 principle 这两个机制各自有足够的内容，单独放在 [`
 | 这里的多个模型具体指什么？ | [模型角色](./model-diversity.md) | [role line](../01_system-architecture/model-panel.md) |
 | 什么时候派 subagent，怎样写 brief？ | [Subagent 与 brief](./subagent-topology.md) | [调用模型](../01_system-architecture/invocation-model.md) |
 | 怎样防止"测试绿了"被当成完成？ | [验证与 verdict](./evidence-first.md) | [自主与门](../01_system-architecture/autonomy-and-gates.md) |
-| 回复和 PR 正文为什么也算交付？ | [unslop 与 technical-writing](./prose-discipline.md) | [`unslop` 单页](../05_skill-reference/unslop.md) |
-| 怎样让下一次运行起步更好、同时删掉膨胀规则？ | [correct、no-prose、reflect 与验证基建](./correct-reflect-verification.md) | [`no-prose` 单页](../05_skill-reference/no-prose.md) |
+| 回复和 PR 正文为什么也算交付？ | [unslop 与 technical-writing](./prose-discipline.md) | [`unslop` 单页](../05_skill-reference/04_build-and-deslop/unslop.md) |
+| 怎样让下一次运行起步更好、同时删掉膨胀规则？ | [correct、no-prose、reflect 与验证基建](./correct-reflect-verification.md) | [`no-prose` 单页](../05_skill-reference/04_build-and-deslop/no-prose.md) |
 | 换 harness 时哪些东西会坏？ | [poteto-mode 的 Harness](./harness-mapping.md) | [分发与安装](../01_system-architecture/distribution.md) |
 
 ## 读这些页时的约定

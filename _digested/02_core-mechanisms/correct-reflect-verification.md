@@ -36,7 +36,7 @@ operator 反复纠正同一类错误（出现两次即成一类）时，按能�
 
 - **按单条 claim 分类并记字节数：** 删除重述代码的废话；可机械化条款先转为类型/lint/测试（证明在真实违规上失败）再**彻底删除对应散文**；安全/运维红线在真实强制代码就位前保留。
 - **对幸存散文跑 3×3 盲测消融（遵循 `playbooks/eval.md`）：** 预注册剪枝门槛后，在仅文本不同的干净 commit 上跑 Condition A（全量）/ B（仅领域）/ C（极简零 skill）各 3 次独立重复；审计原始 transcript 查真实打开与跨分支泄露；由异厂商盲评 judge + A/B 互换顺序评分。
-- **按预设规则铁面删文：** 未达线的 doc/rule/skill 直接删除，绝不合理化保留；跨重复失败模式回写为检查。源码：[`skills/no-prose/SKILL.md`](../../skills/no-prose/SKILL.md)、[`no-prose` 单页](../05_skill-reference/no-prose.md)。
+- **按预设规则铁面删文：** 未达线的 doc/rule/skill 直接删除，绝不合理化保留；跨重复失败模式回写为检查。源码：[`skills/no-prose/SKILL.md`](../../skills/no-prose/SKILL.md)、[`no-prose` 单页](../05_skill-reference/04_build-and-deslop/no-prose.md)。
 
 ## 3. `reflect`：单遍把 transcript 当数据筛选（0.15.51）
 
@@ -48,7 +48,7 @@ operator 反复纠正同一类错误（出现两次即成一类）时，按能�
 4. 输出 `Accepted`（问题 / 提议 / 目标 skill）、`Rejected`（原因）、`Backlog`（能由 lint/脚本强制的进 backlog，不写成散文），**等待明确批准才动手**。
 5. **绝不改 `plugins/cache/`：** 批准后把 skill 复制到 `.cursor/skills/<skill>/` 或 `~/.cursor/skills/<skill>/` 改本地副本，不开 PR 也不 push。
 
-源码：[`skills/reflect/SKILL.md`](../../skills/reflect/SKILL.md)、[`reflect` 单页](../05_skill-reference/reflect.md)。
+源码：[`skills/reflect/SKILL.md`](../../skills/reflect/SKILL.md)、[`reflect` 单页](../05_skill-reference/06_evolve-and-automate/reflect.md)。
 
 ## 4. `encode-lessons-in-structure`
 

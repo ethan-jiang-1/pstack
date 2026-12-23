@@ -766,15 +766,20 @@ def check_coverage() -> None:
         for p in glob.glob(os.path.join(ROOT, "skills", "*", ""))
         if os.path.isdir(p) and not os.path.basename(p.rstrip(os.sep)).startswith("principle-")
     }
+    skill_ref_root = os.path.join(ROOT, "_digested", "05_skill-reference")
+    # Every single-skill page must live in a numbered category folder (01_* .. 06_*), not flat at root.
+    for p in sorted(glob.glob(os.path.join(skill_ref_root, "*.md"))):
+        base = os.path.basename(p)
+        if base not in ({"README.md"} | SKILL_DEEP_PAGES):
+            add("coverage", rel(p), "-", "single-skill page must live in a 01_*..06_* category subdirectory")
     skill_pages = {
         os.path.splitext(os.path.basename(p))[0]
-        for p in glob.glob(os.path.join(ROOT, "_digested", "05_skill-reference", "*.md"))
-        if os.path.basename(p) not in ({"README.md"} | SKILL_DEEP_PAGES)
+        for p in glob.glob(os.path.join(skill_ref_root, "0[1-6]_*", "*.md"))
     }
     for name in sorted(skill_dirs - skill_pages):
-        add("coverage", f"_digested/05_skill-reference/{name}.md", "-", "upstream non-principle skill has no page")
+        add("coverage", f"_digested/05_skill-reference/**/{name}.md", "-", "upstream non-principle skill has no page")
     for name in sorted(skill_pages - skill_dirs):
-        add("coverage", f"_digested/05_skill-reference/{name}.md", "-", "page has no upstream non-principle skill")
+        add("coverage", f"_digested/05_skill-reference/**/{name}.md", "-", "page has no upstream non-principle skill")
 
     playbooks = {
         os.path.basename(p)

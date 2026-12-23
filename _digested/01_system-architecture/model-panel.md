@@ -22,7 +22,7 @@ arena runners: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-x
 - `swarm workers` 是每个 worker 的默认模型，除非 race 或 comparison 按 arm 另配。
 - 删掉一行，该 role 退回 skill 内写的默认值。
 
-`# defaults: 3` 是版本标记。没有这一行的旧设置由 `setup-pstack` 在读取时迁移，规则见 [setup-pstack 单页](../05_skill-reference/setup-pstack.md)。
+`# defaults: 3` 是版本标记。没有这一行的旧设置由 `setup-pstack` 在读取时迁移，规则见 [setup-pstack 单页](../05_skill-reference/01_entry-and-communication/setup-pstack.md)。
 
 ## 默认 role line
 

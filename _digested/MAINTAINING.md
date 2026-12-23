@@ -135,14 +135,14 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
 
 ### 单 skill 页
 
-单 skill 页都放在 `_digested/05_skill-reference/` 下，到仓库根的相对深度是 `../../`。页面标题行之下先给源码、调用身份和索引三行（方括号里写 `<skill-name>`，建页时替换成真实目录名）：
+单 skill 页按功能归入 `_digested/05_skill-reference/01_*` ~ `06_*` 六个分类子目录下，到仓库根的相对深度是 `../../../`。页面标题行之下先给源码、调用身份和索引三行（方括号里写 `<skill-name>`，建页时替换成真实目录名）：
 
 ```markdown
 # `skill-name`
 
-> 源码：`skills/skill-name/SKILL.md`（相对链接 `../../skills/skill-name/SKILL.md`）
+> 源码：`skills/skill-name/SKILL.md`（相对链接 `../../../skills/skill-name/SKILL.md`）
 > 调用：**U**（只有人能触发）｜**M**（模型也能触发）
-> 索引：[技能索引](./README.md)
+> 索引：[技能索引](../README.md)
 
 ## 一句话
 ## 它解决什么

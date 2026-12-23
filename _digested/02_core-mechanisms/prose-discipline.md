@@ -30,7 +30,7 @@ pstack 把回复、PR 正文、提交信息、决策日志和代码注释都当�
 - 说机制或数字，不说感觉。
 - 主动语态；砍副词；用平实词；不要压缩到读者要解码。
 
-源码：[`skills/unslop/SKILL.md`](../../skills/unslop/SKILL.md)、[`unslop` 单页](../05_skill-reference/unslop.md)。
+源码：[`skills/unslop/SKILL.md`](../../skills/unslop/SKILL.md)、[`unslop` 单页](../05_skill-reference/04_build-and-deslop/unslop.md)。
 
 ## `technical-writing`
 
@@ -43,7 +43,7 @@ pstack 把回复、PR 正文、提交信息、决策日志和代码注释都当�
 - PR 描述与 commit message 是写作：除 Diátaxis 外每层都适用。PR 正文是一分钟的 briefing，不贴 swarm 日志、SHA 列表或指标表。
 - codebase 就是词表：写真实的 symbol、file、flag、command。不发明 jargon。
 
-源码：[`skills/technical-writing/SKILL.md`](../../skills/technical-writing/SKILL.md)、[`technical-writing` 单页](../05_skill-reference/technical-writing.md)。
+源码：[`skills/technical-writing/SKILL.md`](../../skills/technical-writing/SKILL.md)、[`technical-writing` 单页](../05_skill-reference/04_build-and-deslop/technical-writing.md)。
 
 ## `poteto-mode` 的 Writing the reply
 
@@ -56,7 +56,7 @@ pstack 把回复、PR 正文、提交信息、决策日志和代码注释都当�
 
 ## 注释
 
-同一个纪律：只保留代码本身说不出的外部强制约束或非显然原因，自家代码的反直觉行为绝不靠注释遮掩，标成 `MUST KILL` 逼重构。源码：[`agents/comment-sicko.md`](../../agents/comment-sicko.md)、[`no-comments` 单页](../05_skill-reference/no-comments.md)。
+同一个纪律：只保留代码本身说不出的外部强制约束或非显然原因，自家代码的反直觉行为绝不靠注释遮掩，标成 `MUST KILL` 逼重构。源码：[`agents/comment-sicko.md`](../../agents/comment-sicko.md)、[`no-comments` 单页](../05_skill-reference/04_build-and-deslop/no-comments.md)。
 
 ## 代价
 
