@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 558" width="1080" height="558" role="img" aria-label="Agentic 系统五层沉淀分流阶梯与反顾忌硬闸门">
+  <defs>
+    <pattern id="q4a-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
+    </pattern>
+    <marker id="q4a-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
+    </marker>
+    <marker id="q4a-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="q4a-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 22.5px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 11.8px; font-weight: 500; }
+      .bt { font-size: 13px; font-weight: 800; }
+      .bs { font-size: 10.8px; font-weight: 500; }
+      .tag { font-size: 10px; font-weight: 800; }
+      .big { font-size: 26px; font-weight: 900; }
+    </style>
+  </defs>
+  <rect width="1080" height="558" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="526" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="526" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="522" rx="4" fill="url(#q4a-grid)"/>
+  <rect x="12" y="12" width="12" height="526" fill="#E11D48"/>
+  <rect x="44" y="30" width="176" height="22" rx="3" fill="#0B0F19"/>
+  <text x="132" y="45" text-anchor="middle" class="t kicker" fill="#FFFFFF">5-LEVEL SEDIMENTATION</text>
+  <rect x="228" y="30" width="10" height="22" rx="2" fill="#E11D48"/>
+  <text x="44" y="79" class="t h" fill="#0B0F19">反省总偏软？把沉淀按杠杆排成 5 层，逼 AI 自上而下拿最硬的锤子</text>
+  <text x="44" y="100" class="t sub" fill="#475569">AI 天生喜欢躲进最软的 L5（加两行提示词）；右边的反顾忌铁律把它堵死在 L1–L4 硬结构里</text>
+  <line x1="44" y1="112" x2="1036" y2="112" stroke="#0B0F19" stroke-width="2"/>
+
+  <!-- Left Vertical Priority Spine -->
+  <line x1="64" y1="472" x2="64" y2="140" stroke="#E11D48" stroke-width="3.5" marker-end="url(#q4a-ar)"/>
+  <rect x="42" y="254" width="44" height="96" rx="4" fill="#0B0F19"/>
+  <text x="64" y="278" text-anchor="middle" class="t tag" fill="#F59E0B">杠杆</text>
+  <text x="64" y="296" text-anchor="middle" class="t tag" fill="#FFFFFF">自上</text>
+  <text x="64" y="314" text-anchor="middle" class="t tag" fill="#FFFFFF">而下</text>
+  <text x="64" y="332" text-anchor="middle" class="t tag" fill="#FDA4AF">强制</text>
+
+  
+  <rect x="96" y="136" width="686" height="58" rx="5" fill="#0B0F19"/>
+  <rect x="92" y="132" width="686" height="58" rx="5" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/>
+  <rect x="92" y="132" width="54" height="58" fill="#E11D48"/>
+  <text x="119" y="169" text-anchor="middle" class="t big" style="font-size:22px" fill="#FFFFFF">L1</text>
+  <text x="160" y="155" class="t bt" fill="#0B0F19">架构与边界重切</text>
+  <rect x="444" y="141" width="144" height="20" rx="3" fill="#FFFFFF" stroke="#E11D48"/>
+  <text x="516" y="155" text-anchor="middle" class="t tag" fill="#E11D48">坏状态根本写不出来</text>
+  <rect x="596" y="141" width="172" height="20" rx="3" fill="#0B0F19"/>
+  <text x="682" y="155" text-anchor="middle" class="m" style="font-size:9px;font-weight:700" fill="#34D399">correct L1 · attack-the-premise</text>
+  <text x="160" y="177" class="t bs" fill="#0B0F19">单写者状态机 · Tool 入出参 Schema · 删双轨旧路径 · 同前提连错2次推倒重切</text>
+  <rect x="96" y="206" width="686" height="58" rx="5" fill="#0B0F19"/>
+  <rect x="92" y="202" width="686" height="58" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="92" y="202" width="54" height="58" fill="#2563EB"/>
+  <text x="119" y="239" text-anchor="middle" class="t big" style="font-size:22px" fill="#FFFFFF">L2</text>
+  <text x="160" y="225" class="t bt" fill="#0B0F19">类型 / Lint / 运行时硬门</text>
+  <rect x="444" y="211" width="144" height="20" rx="3" fill="#FFFFFF" stroke="#2563EB"/>
+  <text x="516" y="225" text-anchor="middle" class="t tag" fill="#2563EB">旧错必真红，修完真绿</text>
+  <rect x="596" y="211" width="172" height="20" rx="3" fill="#0B0F19"/>
+  <text x="682" y="225" text-anchor="middle" class="m" style="font-size:9px;font-weight:700" fill="#34D399">correct L2 · encode-in-structure</text>
+  <text x="160" y="247" class="t bs" fill="#0B0F19">静态类型约束 · 自定义 lint（报错直接写出正确替代）· 状态转移白名单断言</text>
+  <rect x="96" y="276" width="686" height="58" rx="5" fill="#0B0F19"/>
+  <rect x="92" y="272" width="686" height="58" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <rect x="92" y="272" width="54" height="58" fill="#059669"/>
+  <text x="119" y="309" text-anchor="middle" class="t big" style="font-size:22px" fill="#FFFFFF">L3</text>
+  <text x="160" y="295" class="t bt" fill="#0B0F19">真实行为回归与端到端驱动</text>
+  <rect x="444" y="281" width="144" height="20" rx="3" fill="#FFFFFF" stroke="#059669"/>
+  <text x="516" y="295" text-anchor="middle" class="t tag" fill="#059669">重构不碎，真实表面抓回归</text>
+  <rect x="596" y="281" width="172" height="20" rx="3" fill="#0B0F19"/>
+  <text x="682" y="295" text-anchor="middle" class="m" style="font-size:9px;font-weight:700" fill="#34D399">correct L3 · create-verification</text>
+  <text x="160" y="317" class="t bs" fill="#0B0F19">不测 mock 内部细节；写脚本驱动真实 CLI/API/Agent 主路径并落盘留证</text>
+  <rect x="96" y="346" width="686" height="58" rx="5" fill="#0B0F19"/>
+  <rect x="92" y="342" width="686" height="58" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+  <rect x="92" y="342" width="54" height="58" fill="#7C3AED"/>
+  <text x="119" y="379" text-anchor="middle" class="t big" style="font-size:22px" fill="#FFFFFF">L4</text>
+  <text x="160" y="365" class="t bt" fill="#0B0F19">盲测行为 Eval 探针（LLM 专属）</text>
+  <rect x="444" y="351" width="144" height="20" rx="3" fill="#FFFFFF" stroke="#7C3AED"/>
+  <text x="516" y="365" text-anchor="middle" class="t tag" fill="#7C3AED">证明提升超过随机噪声</text>
+  <rect x="596" y="351" width="172" height="20" rx="3" fill="#0B0F19"/>
+  <text x="682" y="365" text-anchor="middle" class="m" style="font-size:9px;font-weight:700" fill="#DDD6FE">playbooks/eval · no-prose</text>
+  <text x="160" y="387" class="t bs" fill="#0B0F19">把踩坑场景做成有机样本集：确定性探针 + 异厂商盲评 + k≥2 重复 (pass^k)</text>
+  <rect x="96" y="416" width="686" height="58" rx="5" fill="#0B0F19"/>
+  <rect x="92" y="412" width="686" height="58" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <rect x="92" y="412" width="54" height="58" fill="#D97706"/>
+  <text x="119" y="449" text-anchor="middle" class="t big" style="font-size:22px" fill="#FFFFFF">L5</text>
+  <text x="160" y="435" class="t bt" fill="#0B0F19">Prompt / Skill / 规则文档（最末位）</text>
+  <rect x="444" y="421" width="144" height="20" rx="3" fill="#FFFFFF" stroke="#D97706"/>
+  <text x="516" y="435" text-anchor="middle" class="t tag" fill="#92400E">盲测消融无增益即删除</text>
+  <rect x="596" y="421" width="172" height="20" rx="3" fill="#0B0F19"/>
+  <text x="682" y="435" text-anchor="middle" class="m" style="font-size:9px;font-weight:700" fill="#F59E0B">reflect · no-prose</text>
+  <text x="160" y="457" class="t bs" fill="#0B0F19">仅限上面 4 层全拦不住的判断原则；必带失败反例 + 登记“规则↔强制器”表</text>
+
+  <!-- Right Anti-Timidity Wall -->
+  <rect x="803" y="137" width="238" height="338" rx="5" fill="#0B0F19"/>
+  <rect x="798" y="132" width="238" height="338" rx="5" fill="#0B0F19" stroke="#E11D48" stroke-width="2.6"/>
+  <rect x="798" y="132" width="238" height="44" fill="#E11D48"/>
+  <circle cx="822" cy="154" r="10" fill="#E11D48"/><rect x="816.2" y="152.0" width="11.5" height="4" rx="1" fill="#FFFFFF"/>
+  <text x="840" y="159" class="t bt" fill="#FFFFFF">专治 AI “有顾忌”</text>
+
+  <rect x="814" y="192" width="206" height="82" rx="4" fill="#1E293B" stroke="#F59E0B"/>
+  <text x="826" y="213" class="t tag" fill="#F59E0B">铁律 1 · 强制自证降级</text>
+  <text x="826" y="233" class="t bs" fill="#FFFFFF">想落到 L5 改文档？</text>
+  <text x="826" y="250" class="t bs" fill="#CBD5E1">必须逐层写出“为何 L1–L4</text>
+  <text x="826" y="266" class="t bs" fill="#CBD5E1">全行不通”，答不出不准降！</text>
+
+  <rect x="814" y="286" width="206" height="82" rx="4" fill="#1E293B" stroke="#E11D48"/>
+  <text x="826" y="307" class="t tag" fill="#FDA4AF">铁律 2 · 二次熔断打前提</text>
+  <text x="826" y="327" class="t bs" fill="#FFFFFF">同前提修 ≥2 次仍复发？</text>
+  <text x="826" y="344" class="t bs" fill="#CBD5E1">禁止写第 3 个补丁！直接</text>
+  <text x="826" y="360" class="t bs" fill="#CBD5E1">推翻前提重切 L1 架构。</text>
+
+  <rect x="814" y="380" width="206" height="76" rx="4" fill="#1E293B" stroke="#34D399"/>
+  <text x="826" y="401" class="t tag" fill="#34D399">铁律 3 · 双轨分治</text>
+  <text x="826" y="421" class="t bs" fill="#FFFFFF">传统周边代码 → 锁进 L1–L3</text>
+  <text x="826" y="439" class="t bs" fill="#CBD5E1">LLM 概率判断 → 锁进 L4 Eval</text>
+
+  <!-- Bottom Punchline -->
+  <rect x="48" y="492" width="992" height="44" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="488" width="992" height="44" rx="5" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <text x="540" y="515" text-anchor="middle" class="t bt" fill="#FFFFFF">一句话记住沉淀去向：<tspan fill="#F59E0B">传统周边代码靠 L1–L3 锁死</tspan>，<tspan fill="#DDD6FE">LLM 概率判断靠 L4 盲测守门</tspan>，<tspan fill="#FDA4AF">文档永远排最后（L5）</tspan>。</text>
+
+</svg>

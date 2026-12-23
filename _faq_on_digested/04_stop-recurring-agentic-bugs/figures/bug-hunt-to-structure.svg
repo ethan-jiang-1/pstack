@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 518" width="1080" height="518" role="img" aria-label="从 Bug Hunt 到结构化沉淀的五步闭环协议">
+  <defs>
+    <pattern id="q4b-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
+    </pattern>
+    <marker id="q4b-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
+    </marker>
+    <marker id="q4b-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="q4b-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 22.5px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 11.8px; font-weight: 500; }
+      .bt { font-size: 13px; font-weight: 800; }
+      .bs { font-size: 10.8px; font-weight: 500; }
+      .tag { font-size: 10px; font-weight: 800; }
+      .big { font-size: 26px; font-weight: 900; }
+    </style>
+  </defs>
+  <rect width="1080" height="518" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="486" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="486" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="482" rx="4" fill="url(#q4b-grid)"/>
+  <rect x="12" y="12" width="12" height="486" fill="#059669"/>
+  <rect x="44" y="30" width="176" height="22" rx="3" fill="#0B0F19"/>
+  <text x="132" y="45" text-anchor="middle" class="t kicker" fill="#FFFFFF">BUG HUNT TO STRUCTURE</text>
+  <rect x="228" y="30" width="10" height="22" rx="2" fill="#059669"/>
+  <text x="44" y="79" class="t h" fill="#0B0F19">别再笼统问“反省一下”：把每次 Bug Hunt 变成 5 步根治流水线</text>
+  <text x="44" y="100" class="t sub" fill="#475569">直接把这份五步协议丢给任意仓库的 Agent，逼它按类归并、拆双轨、拿真红证据交卷</text>
+  <line x1="44" y1="112" x2="1036" y2="112" stroke="#0B0F19" stroke-width="2"/>
+
+  
+  <rect x="48" y="144" width="184" height="232" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="140" width="184" height="232" rx="5" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.2"/>
+  <rect x="44" y="140" width="184" height="50" fill="#E11D48"/>
+  <text x="58" y="173" class="t big" style="font-size:24px" fill="#FFFFFF">01</text>
+  <text x="100" y="171" class="t bt" fill="#FFFFFF">按类归并</text>
+  <rect x="56" y="204" width="160" height="24" rx="3" fill="#0B0F19"/>
+  <text x="136" y="220" text-anchor="middle" class="t tag" fill="#F59E0B">绝不逐个打地鼠</text>
+  <text x="58" y="254" class="t bs" fill="#0B0F19" style="font-weight:700">• 扫描 bug/revert/注释</text>
+  <text x="58" y="280" class="t bs" fill="#0B0F19">• 同类 ≥2 次升格为类</text>
+  <text x="58" y="306" class="t bs" fill="#475569">• 只修单点 = 必然复发</text>
+  <line x1="232" y1="256" x2="244" y2="256" stroke="#0B0F19" stroke-width="2.6" marker-end="url(#q4b-ad)"/>
+  <rect x="250" y="144" width="184" height="232" rx="5" fill="#0B0F19"/>
+  <rect x="246" y="140" width="184" height="232" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+  <rect x="246" y="140" width="184" height="50" fill="#2563EB"/>
+  <text x="260" y="173" class="t big" style="font-size:24px" fill="#FFFFFF">02</text>
+  <text x="302" y="171" class="t bt" fill="#FFFFFF">拆双轨</text>
+  <rect x="258" y="204" width="160" height="24" rx="3" fill="#0B0F19"/>
+  <text x="338" y="220" text-anchor="middle" class="t tag" fill="#34D399">分清代码 vs 模型</text>
+  <text x="260" y="254" class="t bs" fill="#0B0F19" style="font-weight:700">• 传统周边错 → L1–L3</text>
+  <text x="260" y="280" class="t bs" fill="#0B0F19">• LLM 概率错 → L4 Eval</text>
+  <text x="260" y="306" class="t bs" fill="#475569">• 绝不用 prompt 补代码洞</text>
+  <line x1="434" y1="256" x2="446" y2="256" stroke="#0B0F19" stroke-width="2.6" marker-end="url(#q4b-ad)"/>
+  <rect x="452" y="144" width="184" height="232" rx="5" fill="#0B0F19"/>
+  <rect x="448" y="140" width="184" height="232" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2"/>
+  <rect x="448" y="140" width="184" height="50" fill="#D97706"/>
+  <text x="462" y="173" class="t big" style="font-size:24px" fill="#FFFFFF">03</text>
+  <text x="504" y="171" class="t bt" fill="#FFFFFF">打前提</text>
+  <rect x="460" y="204" width="160" height="24" rx="3" fill="#0B0F19"/>
+  <text x="540" y="220" text-anchor="middle" class="t tag" fill="#F59E0B">≥2 次直接熔断</text>
+  <text x="462" y="254" class="t bs" fill="#0B0F19" style="font-weight:700">• 写下隐含前提并证伪</text>
+  <text x="462" y="280" class="t bs" fill="#0B0F19">• 非法状态禁加 if 吞错</text>
+  <text x="462" y="306" class="t bs" fill="#475569">• 先问能否重切 L1 边界</text>
+  <line x1="636" y1="256" x2="648" y2="256" stroke="#0B0F19" stroke-width="2.6" marker-end="url(#q4b-ad)"/>
+  <rect x="654" y="144" width="184" height="232" rx="5" fill="#0B0F19"/>
+  <rect x="650" y="140" width="184" height="232" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="2.2"/>
+  <rect x="650" y="140" width="184" height="50" fill="#059669"/>
+  <text x="664" y="173" class="t big" style="font-size:24px" fill="#FFFFFF">04</text>
+  <text x="706" y="171" class="t bt" fill="#FFFFFF">真红验绿</text>
+  <rect x="662" y="204" width="160" height="24" rx="3" fill="#0B0F19"/>
+  <text x="742" y="220" text-anchor="middle" class="t tag" fill="#34D399">无证明不算沉淀</text>
+  <text x="664" y="254" class="t bs" fill="#0B0F19" style="font-weight:700">• 新门禁须在旧错真红</text>
+  <text x="664" y="280" class="t bs" fill="#0B0F19">• LLM 改动跑盲测 pass^k</text>
+  <text x="664" y="306" class="t bs" fill="#475569">• 禁止只改文档就交差</text>
+  <line x1="838" y1="256" x2="850" y2="256" stroke="#0B0F19" stroke-width="2.6" marker-end="url(#q4b-ad)"/>
+  <rect x="856" y="144" width="184" height="232" rx="5" fill="#0B0F19"/>
+  <rect x="852" y="140" width="184" height="232" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.2"/>
+  <rect x="852" y="140" width="184" height="50" fill="#7C3AED"/>
+  <text x="866" y="173" class="t big" style="font-size:24px" fill="#FFFFFF">05</text>
+  <text x="908" y="171" class="t bt" fill="#FFFFFF">记账删废</text>
+  <rect x="864" y="204" width="160" height="24" rx="3" fill="#0B0F19"/>
+  <text x="944" y="220" text-anchor="middle" class="t tag" fill="#34D399">防规则墙膨胀</text>
+  <text x="866" y="254" class="t bs" fill="#0B0F19" style="font-weight:700">• 维护“规则↔强制器”表</text>
+  <text x="866" y="280" class="t bs" fill="#0B0F19">• 已锁死的旧文档立刻删</text>
+  <text x="866" y="306" class="t bs" fill="#475569">• 另开干净会话独立复核</text>
+
+  <!-- Bottom Split: Old Weak Reflection vs New Forced Protocol -->
+  <rect x="48" y="400" width="480" height="96" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="396" width="480" height="96" rx="5" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/>
+  <rect x="44" y="396" width="480" height="30" fill="#E11D48"/>
+  <text x="60" y="416" class="t tag" fill="#FFFFFF">旧循环为什么停不下来（治标反省）</text>
+  <text x="60" y="446" class="t bs" fill="#9F1239" style="font-weight:700">Bug Hunt → 修完 10 个点 → “你反省下文档和测试吧”</text>
+  <text x="60" y="467" class="t bs" fill="#0B0F19">AI 客气地加 3 条注意事项 + 2 个 mock 单测 → 下周同一类 bug 换个角落再炸！</text>
+
+  <rect x="560" y="400" width="480" height="96" rx="5" fill="#0B0F19"/>
+  <rect x="556" y="396" width="480" height="96" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="2.2"/>
+  <rect x="556" y="396" width="480" height="30" fill="#059669"/>
+  <text x="572" y="416" class="t tag" fill="#FFFFFF">新循环怎么彻底终结复发（pstack 根治协议）</text>
+  <text x="572" y="446" class="t bs" fill="#065F46" style="font-weight:700">Bug Hunt → 按类归并 → 强制自上而下 L1–L4 封死 → 真红验绿</text>
+  <text x="572" y="467" class="t bs" fill="#0B0F19">把“反省”拆成两把手术刀：correct 改仓库结构，reflect 改流程；越用同类 bug 越少！</text>
+
+</svg>

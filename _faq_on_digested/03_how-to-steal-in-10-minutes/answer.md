@@ -1,6 +1,6 @@
 # 我不用 Cursor（也不想照搬全家桶），今天花 10 分钟怎么抄走最值钱的 20%？
 
-> 上一问：[02 凭什么她的 Skill 能逼出超级发挥？](../02_why-does-it-beat-my-prompts/answer.md) · 返回 [灵魂三问总览](../README.md)
+> 上一问：[02 凭什么她的 Skill 能逼出超级发挥？](../02_why-does-it-beat-my-prompts/answer.md) · 返回 [FAQ 总览](../README.md) · 下一问：[04 根治 Agentic 智能体边角 Bug 复发（自包含协议）](../04_stop-recurring-agentic-bugs/answer.md)
 
 ## 直接回答
 

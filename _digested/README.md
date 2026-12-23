@@ -136,7 +136,7 @@ pstack 自带的 `docs/guide/` 是**操作教程**：英文，面向"今天要�
 
 姊妹目录：
 
-- [`_faq_on_digested/`](../_faq_on_digested/README.md)：面向真实读者的 Top 3 灵魂拷问（值不值 / 凭什么猛 / 10 分钟怎么抄）与现成模板。
+- [`_faq_on_digested/`](../_faq_on_digested/README.md)：面向真实读者与 Agent 开发者的 4 个高频硬问（值不值 / 凭什么猛 / 10 分钟怎么抄 / 根治 Agentic 重复 Bug 自包含协议）。
 - [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)：以 pstack 为样本的 Agent Engineering 手册（严格双轨：`01_getting_started/` 领人入门 + `02_hardcore/` 硬核深潜）。
 
 历史变化只在本目录的 [`_change_log/`](./_change_log/README.md) 里，不另设目录。

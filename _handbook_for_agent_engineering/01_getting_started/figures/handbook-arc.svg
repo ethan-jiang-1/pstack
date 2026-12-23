@@ -120,7 +120,7 @@
   <rect x="44" y="420" width="992" height="50" rx="5" fill="#0B0F19"/>
   <text x="64" y="449" class="t bt" fill="#F59E0B">横向联动</text>
   <rect x="148" y="431" width="254" height="28" rx="4" fill="#1E293B"/>
-  <text x="275" y="449" text-anchor="middle" class="t bs" fill="#FFFFFF">_faq_on_digested/ · 灵魂三问 Top 3</text>
+  <text x="275" y="449" text-anchor="middle" class="t bs" fill="#FFFFFF">_faq_on_digested/ · 4 个高频硬问</text>
   <rect x="416" y="431" width="286" height="28" rx="4" fill="#1E293B"/>
   <text x="559" y="449" text-anchor="middle" class="t bs" fill="#FFFFFF">_digested/ · 36 单 skill + 各子目录 figures/</text>
   <rect x="716" y="431" width="302" height="28" rx="4" fill="#E11D48"/>
