@@ -13,7 +13,7 @@
 - **敢放手让 AI 通宵干，但骨子里像值班 SRE。** 可逆的事不准问人，遇瓶颈不准降低标准停下（`A plateau is not a stop`），默认机器随时死（`Assume the VM dies`），让几个模型在 `arena` / `interrogate` 里互殴，而写代码的人永远不能给自己发通行证。
 - **最绝的反差是又“狂”又“懒”。** 她最爱喊 `Laziness Protocol`（能删不加、能写小脚本绝不手搬砖）；嫌 AI 说话绕就敲 7 行的 `/bro`（“说人话”）；回来敲 `/ketchup`（谐音 catch up，先看图再用百词内说清变了啥）。
 
-想直接看这套性格背后的核心思想，先读 [FAQ：精髓](../_faq_on_digested/06_what-is-the-essence/answer.md) 或 [手册：核心思想与正反取舍](../_handbook_for_agent_engineering/01_getting_started/CORE_IDEAS.md)。
+想直接看这套性格背后的核心思想，先读 [FAQ 02：凭什么她的 Skill 能打败 Slop？](../_faq_on_digested/02_why-does-it-beat-my-prompts/answer.md) 或 [手册：核心思想与正反取舍](../_handbook_for_agent_engineering/01_getting_started/CORE_IDEAS.md)。
 
 ## 五分钟心智模型
 
@@ -90,15 +90,15 @@
 |---|---|---|
 | 这套系统整体怎样运转？ | [系统总览](./01_system-architecture/README.md) | [mode 与 playbook](./01_system-architecture/mode-and-playbooks.md) |
 | 我现在该用哪个 skill 或 playbook？ | [技能索引](./05_skill-reference/README.md) | [playbook 索引](./03_workflow-playbooks/README.md) |
-| 为什么几乎每个 skill 都要手动触发？ | [调用模型](./01_system-architecture/invocation-model.md) | [FAQ：方法与执行](../_faq_on_digested/03_how-should-i-run-it/answer.md) |
+| 为什么几乎每个 skill 都要手动触发？ | [调用模型](./01_system-architecture/invocation-model.md) | [FAQ 02：凭什么她的 Skill 能打败 Slop？](../_faq_on_digested/02_why-does-it-beat-my-prompts/answer.md) |
 | 24 条 principle 到底怎么用？ | [principles 索引](./04_engineering-principles/README.md) | [为什么会有 principle 这个类别](./04_engineering-principles/why-principles.md) |
 | 多模型是不是必需的？ | [role line](./01_system-architecture/model-panel.md) | [模型角色](./02_core-mechanisms/model-diversity.md) |
 | 怎样防止 agent 跳过复现或过早宣布完成？ | [验证与 verdict](./02_core-mechanisms/evidence-first.md) | [自主与门](./01_system-architecture/autonomy-and-gates.md) |
 | 什么时候值得派 subagent？ | [Subagent 与 brief](./02_core-mechanisms/subagent-topology.md) | [子代理调用模型](./01_system-architecture/invocation-model.md) |
-| 换到 Claude Code / Codex / Pi 还能用吗？ | [harness 可移植性](./01_system-architecture/harness-portability.md) | [FAQ：方法与执行](../_faq_on_digested/03_how-should-i-run-it/answer.md) |
+| 换到 Claude Code / Codex / Pi 还能用吗？ | [harness 可移植性](./01_system-architecture/harness-portability.md) | [FAQ 03：不用 Cursor 怎么 10 分钟偷师？](../_faq_on_digested/03_how-to-steal-in-10-minutes/answer.md) |
 | 这套设计有没有外部依据、别人怎么看？ | [共鸣与分歧](./06_comparisons-and-critiques/corroboration.md) | [外部图景](./06_comparisons-and-critiques/README.md) |
-| 同类框架这么多，差别在哪？ | [同类做法](./06_comparisons-and-critiques/alternatives.md) | [FAQ：复利与边界](../_faq_on_digested/05_when-should-i-stop/answer.md) |
-| 它是不是太重了？ | [反面的声音](./06_comparisons-and-critiques/critiques.md) | [FAQ：复利与边界](../_faq_on_digested/05_when-should-i-stop/answer.md) |
+| 同类框架这么多，差别在哪？ | [同类做法](./06_comparisons-and-critiques/alternatives.md) | [FAQ 01：真本事还是过度设计？](../_faq_on_digested/01_is-it-over-engineered/answer.md) |
+| 它是不是太重了？ | [反面的声音](./06_comparisons-and-critiques/critiques.md) | [FAQ 01：真本事还是过度设计？](../_faq_on_digested/01_is-it-over-engineered/answer.md) |
 | 上游更新后，这些解读怎么跟上？ | [Change Log](./_change_log/README.md) | [维护约定](./MAINTAINING.md) |
 
 ## 目录边界
@@ -136,7 +136,7 @@ pstack 自带的 `docs/guide/` 是**操作教程**：英文，面向"今天要�
 
 姊妹目录：
 
-- [`_faq_on_digested/`](../_faq_on_digested/README.md)：操作者的判断与动作，从承诺到证据。
+- [`_faq_on_digested/`](../_faq_on_digested/README.md)：面向真实读者的 Top 3 灵魂拷问（值不值 / 凭什么猛 / 10 分钟怎么抄）与现成模板。
 - [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)：以 pstack 为样本的 Agent Engineering 手册（严格双轨：`01_getting_started/` 领人入门 + `02_hardcore/` 硬核深潜）。
 
 历史变化只在本目录的 [`_change_log/`](./_change_log/README.md) 里，不另设目录。

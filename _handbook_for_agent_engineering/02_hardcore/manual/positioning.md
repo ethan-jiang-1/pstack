@@ -12,7 +12,7 @@
 
 把市面上所有 Agent 工程框架摆在同一张排行榜上打分是错的。它们解决的是**不同层面的不确定性**（完整对照见 [同类做法](../../../_digested/06_comparisons-and-critiques/alternatives.md)）：
 
-![三条路线：意图放在哪，完成由谁收口](../../../_faq_on_digested/05_when-should-i-stop/figures/three-families.svg)
+![三条路线：意图放在哪，完成由谁收口](./figures/three-families.svg)
 
 - **spec-first（SpecKit / OpenSpec / Kiro / Tessl）：** 先把意图冻结成可评审文档，再生成/实现；痛点是审 Markdown 累、spec 与代码分叉漂移。
 - **追问 / 可组合（`grill-me` / Superpowers）：** 先通过设计树访谈对齐需求，再用轻量化可组合 skills 推进；痛点是无持久工件、缺乏 PR 栈级的独立落地门。

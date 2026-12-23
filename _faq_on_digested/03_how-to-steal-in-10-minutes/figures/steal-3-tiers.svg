@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 528" width="1080" height="528" role="img" aria-label="三档零负担偷师路线与跨工具平替速查">
+  <defs>
+    <pattern id="q3t-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
+    </pattern>
+    <marker id="q3t-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
+    </marker>
+    <marker id="q3t-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 22.5px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 11.8px; font-weight: 500; }
+      .bt { font-size: 13px; font-weight: 800; }
+      .bs { font-size: 10.8px; font-weight: 500; }
+      .tag { font-size: 10px; font-weight: 800; }
+      .big { font-size: 28px; font-weight: 900; }
+    </style>
+  </defs>
+  <rect width="1080" height="528" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="496" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="496" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="492" rx="4" fill="url(#q3t-grid)"/>
+  <rect x="12" y="12" width="12" height="496" fill="#2563EB"/>
+  <rect x="44" y="30" width="166" height="22" rx="3" fill="#0B0F19"/>
+  <text x="127" y="45" text-anchor="middle" class="t kicker" fill="#FFFFFF">STEAL THE BEST 20%</text>
+  <rect x="218" y="30" width="10" height="22" rx="2" fill="#2563EB"/>
+  <text x="44" y="79" class="t h" fill="#0B0F19">不用 Cursor、不想装全家桶？三档偷师路线今天立刻上手</text>
+  <text x="44" y="100" class="t sub" fill="#475569">别一口吞下 60 个 skill——按你愿意付的代价从左往右拿，5 分钟就能拿到一半威力</text>
+  <line x1="44" y1="112" x2="1036" y2="112" stroke="#0B0F19" stroke-width="2"/>
+
+  <!-- Tier 1: 5 min / 0 install -->
+  <rect x="49" y="139" width="310" height="274" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="134" width="310" height="274" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="2.2"/>
+  <rect x="44" y="134" width="310" height="54" fill="#059669"/>
+  <text x="62" y="168" class="t big" fill="#FFFFFF">5m</text>
+  <text x="122" y="156" class="t bt" fill="#FFFFFF">档 1 · 零安装偷思想</text>
+  <text x="122" y="175" class="t tag" fill="#D1FAE5">任何 AI 工具今天立刻能用</text>
+  <text x="62" y="212" class="t tag" fill="#065F46">只抄 3 条立竿见影的习惯：</text>
+  <text x="62" y="236" class="t bs" fill="#0B0F19" style="font-weight:700">1. 每条 prompt 必写 done check + proof</text>
+  <text x="62" y="256" class="t bs" fill="#475569">不写“修一下”，写你能打开看的验收证据</text>
+  <text x="62" y="282" class="t bs" fill="#0B0F19" style="font-weight:700">2. 修 bug 先复现，跑出红结果再改码</text>
+  <text x="62" y="302" class="t bs" fill="#475569">绝不听它口头说“应该是这里的问题”</text>
+  <text x="62" y="328" class="t bs" fill="#0B0F19" style="font-weight:700">3. 开一个新干净会话当裁判验真</text>
+  <text x="62" y="348" class="t bs" fill="#475569">写代码的窗口永远不配给自己签通过</text>
+  <rect x="62" y="366" width="274" height="28" rx="4" fill="#0B0F19"/>
+  <text x="199" y="384" text-anchor="middle" class="t tag" fill="#34D399">投入 0 成本 · 拿走 50% 威力</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="358" y1="271" x2="382" y2="271" stroke="#0B0F19" stroke-width="2.8" marker-end="url(#q3t-ad)"/>
+
+  <!-- Tier 2: 15 min / 5 standalone skills -->
+  <rect x="393" y="139" width="310" height="274" rx="5" fill="#0B0F19"/>
+  <rect x="388" y="134" width="310" height="274" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+  <rect x="388" y="134" width="310" height="54" fill="#2563EB"/>
+  <text x="404" y="168" class="t big" fill="#FFFFFF">15m</text>
+  <text x="476" y="156" class="t bt" fill="#FFFFFF">档 2 · 单装 5 个神 Skill</text>
+  <text x="476" y="175" class="t tag" fill="#DBEAFE">全零依赖 · 跨工具通用</text>
+  <text x="406" y="212" class="t tag" fill="#1E3A8A">最值钱的 5 个单点外挂（可单拆）：</text>
+  <text x="406" y="236" class="m bs" style="font-weight:700" fill="#1E3A8A">/sharpen     <tspan class="t" fill="#0B0F19">四问逼高你的任务深度</tspan></text>
+  <text x="406" y="262" class="m bs" style="font-weight:700" fill="#1E3A8A">/interrogate <tspan class="t" fill="#0B0F19">多模型实跑证伪挑真 bug</tspan></text>
+  <text x="406" y="288" class="m bs" style="font-weight:700" fill="#1E3A8A">/no-comments <tspan class="t" fill="#0B0F19">反派人设清光 AI 废注释</tspan></text>
+  <text x="406" y="314" class="m bs" style="font-weight:700" fill="#1E3A8A">/correct     <tspan class="t" fill="#0B0F19">把重复犯错写进代码/lint</tspan></text>
+  <text x="406" y="340" class="m bs" style="font-weight:700" fill="#1E3A8A">/unslop      <tspan class="t" fill="#0B0F19">清掉英文 AI 腔与废话</tspan></text>
+  <rect x="406" y="366" width="274" height="28" rx="4" fill="#0B0F19"/>
+  <text x="543" y="384" text-anchor="middle" class="t tag" fill="#93C5FD">不装全家桶 · 拿走 80% 威力</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="702" y1="271" x2="726" y2="271" stroke="#0B0F19" stroke-width="2.8" marker-end="url(#q3t-ad)"/>
+
+  <!-- Tier 3: 1 week / make it yours -->
+  <rect x="737" y="139" width="304" height="274" rx="5" fill="#0B0F19"/>
+  <rect x="732" y="134" width="304" height="274" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.2"/>
+  <rect x="732" y="134" width="304" height="54" fill="#7C3AED"/>
+  <text x="748" y="168" class="t big" fill="#FFFFFF">1w</text>
+  <text x="802" y="156" class="t bt" fill="#FFFFFF">档 3 · 长出你的 -mode</text>
+  <text x="802" y="175" class="t tag" fill="#EDE9FE">渐进试点，别活成第二个她</text>
+  <text x="750" y="212" class="t tag" fill="#5B21B6">按阶梯安全上车：</text>
+  <text x="750" y="236" class="t bs" fill="#0B0F19" style="font-weight:700">1. 先跑 /setup-pstack 定预算</text>
+  <text x="750" y="256" class="t bs" fill="#475569">再拿 1 个真实 bug 试 /poteto-mode</text>
+  <text x="750" y="282" class="t bs" fill="#0B0F19" style="font-weight:700">2. 给仓库建项目级 verify-* 基建</text>
+  <text x="750" y="302" class="t bs" fill="#475569">有真实表面验证，才谈通宵并行</text>
+  <text x="750" y="328" class="t bs" fill="#0B0F19" style="font-weight:700">3. 跑 /automate-me 挖自己习惯</text>
+  <text x="750" y="348" class="t bs" fill="#475569">生成你自己的 &lt;name&gt;-mode 专属版</text>
+  <rect x="750" y="366" width="268" height="28" rx="4" fill="#0B0F19"/>
+  <text x="884" y="384" text-anchor="middle" class="t tag" fill="#DDD6FE">长出贴合你团队的工程体系</text>
+
+  <!-- Bottom Cross-Harness Cheat Strip -->
+  <rect x="48" y="432" width="992" height="74" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="428" width="992" height="74" rx="5" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <text x="64" y="451" class="t bt" fill="#F59E0B" style="font-size:12.5px">不用 Cursor 怎么办？跨工具实话速查（所有 skills/ 都是纯文本目录，通用 Agent Skills 格式）</text>
+  <text x="64" y="472" class="m bs" fill="#FFFFFF">Claude Code: <tspan class="t" fill="#CBD5E1">.claude/skills/ + /pstack:poteto-mode</tspan>  |  Codex/OpenCode: <tspan class="t" fill="#CBD5E1">.agents/skills/</tspan>  |  通用平替: <tspan class="t" fill="#34D399">普通 subagent 首行读 SKILL.md</tspan></text>
+  <text x="64" y="491" class="t bs" fill="#FDA4AF">诚实边界：Cursor 原生粘性 Custom Mode、cloud verifier 与 automations 无法 100% 自动平替，换工具需显式发入口并在本地独立会话验真。</text>
+
+</svg>

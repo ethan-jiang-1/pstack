@@ -14,7 +14,7 @@
 |---|---|---|---|
 | **刚听说土豆姐 / pstack**，想 15 分钟抓灵魂、再跑通第一次任务 | [**`01_getting_started/`（领人入门）**](./01_getting_started/README.md) | 1. [核心思想与正反取舍](./01_getting_started/CORE_IDEAS.md)<br>2. [10 页实战教程（00–09）](./01_getting_started/tutorial/README.md) | 7 条跨框架原则、正反继承/躲避账本、一条可执行的 prompt 与端到端落地闭环 |
 | **正在搭自己的 Agent 工程体系**，想抄硬核机制、Fork 改造或做源码审计 | [**`02_hardcore/`（硬核深潜）**](./02_hardcore/README.md) | 1. [7 章深度机制手册](./02_hardcore/manual/README.md)<br>2. [源码级精确核对](./02_hardcore/audit/source.md) & [自动门禁](./02_hardcore/audit/checker.md)<br>3. [术语 / 映射 / 契约](./02_hardcore/meta/CONTEXT.md) | 分布式容错、四道防线、Patch-ID 状态机、`no-prose` 盲测消融、跨 Harness 映射与 11 道自动门禁 |
-| **手头正卡在某个操作决策上**（如“看不懂代码怎么验？”“什么时候该停？”） | [**`_faq_on_digested/`（操作者 FAQ）**](../_faq_on_digested/README.md) | 按 01–07 问题直接挑一问读 | 7 个高频判断的直接结论 + 13 张一图看懂决策图 |
+| **刚刷到土豆姐，只想 5 分钟搞清值不值 / 凭什么猛 / 怎么抄** | [**`_faq_on_digested/`（灵魂三问 Top 3）**](../_faq_on_digested/README.md) | 01 值不值 → 02 凭什么猛 → 03 10 分钟怎么抄 | 3 个真实灵魂拷问的直给结论 + 8 张视觉图 + 现成 Prompt 干货模板 |
 | **想查单个 skill 拆解、系统部件或外部实验印证** | [**`_digested/`（体系解剖）**](../_digested/README.md) | [系统总览](../_digested/01_system-architecture/README.md) · [外部图景](../_digested/06_comparisons-and-critiques/README.md) · [36 个单 skill](../_digested/05_skill-reference/README.md) | 每个部件的源码锚点、外部实验强度分级与反面批评（所有图解已按主题散入各子目录 `figures/`） |
 
 ---
@@ -38,11 +38,11 @@ _handbook_for_agent_engineering/
 
 ---
 
-## 三、按图索骥：全手册 17 张视觉图 ↔ 对应正文
+## 三、按图索骥：全手册 21 张视觉图 ↔ 对应正文
 
 先看图、再点对应正文，效率最高。每张 SVG 都放在解释它的目录里的 `figures/` 旁边：
 
-### 入门轨道（`01_getting_started/` · 10 张）
+### 入门轨道（`01_getting_started/` · 13 张）
 
 | 图解 | 一眼结论 | 对应正文 |
 |---|---|---|
@@ -55,9 +55,12 @@ _handbook_for_agent_engineering/
 | [`03-shape.svg`](./01_getting_started/tutorial/figures/03-shape.svg) | 先定输入/输出/失败出口，消灭散落 `if` 补丁 | [教程 03](./01_getting_started/tutorial/03-shape.md) · [第 2 章设计](./02_hardcore/manual/design.md) |
 | [`04-design.svg`](./01_getting_started/tutorial/figures/04-design.svg) | 跨边界按代价升级：`architect` → `prototype` → `arena` | [教程 04](./01_getting_started/tutorial/04-design.md) · [第 2 章设计](./02_hardcore/manual/design.md) |
 | [`05-slice.svg`](./01_getting_started/tutorial/figures/05-slice.svg) | 四道切片闸门：先消除共享写入再并发 | [教程 05](./01_getting_started/tutorial/05-slice.md) · [第 2 章设计](./02_hardcore/manual/design.md) |
+| [`06-delegate.svg`](./01_getting_started/tutorial/figures/06-delegate.svg) | 派活只写五件事，别把主线程炸了 | [教程 06](./01_getting_started/tutorial/06-delegate.md) · [第 3 章委派](./02_hardcore/manual/delegate.md) |
 | [`07-evidence.svg`](./01_getting_started/tutorial/figures/07-evidence.svg) | 四道证据防线（绿 CI 基线 + 三层真正证据） | [教程 07](./01_getting_started/tutorial/07-evidence.md) · [第 4 章验证](./02_hardcore/manual/verify.md) |
+| [`08-land.svg`](./01_getting_started/tutorial/figures/08-land.svg) | 只落地从底部开始连续通过验证的那一段 | [教程 08](./01_getting_started/tutorial/08-land.md) |
+| [`09-learn.svg`](./01_getting_started/tutorial/figures/09-learn.svg) | 在能生效的最高层修：架构 → 类型/lint → 测试 → 文档 | [教程 09](./01_getting_started/tutorial/09-learn.md) |
 
-### 硬核轨道（`02_hardcore/` · 7 张）
+### 硬核轨道（`02_hardcore/` · 8 张）
 
 | 图解 | 一眼结论 | 对应正文 |
 |---|---|---|
@@ -66,6 +69,7 @@ _handbook_for_agent_engineering/
 | [`shipping-state-machine.svg`](./02_hardcore/manual/figures/shipping-state-machine.svg) | `git patch-id` 存活判定 + 底部连续验证段落地 | [第 4 章：验证、证据与落地](./02_hardcore/manual/verify.md#44-第-3-层与落地闸门非作者-verdict连续段与-patch-id-状态机) |
 | [`05-review.svg`](./02_hardcore/manual/figures/05-review.svg) | 从 `interrogate` 实跑证伪到 TLA+/Lean4 形式验证 | [第 5 章：对抗与形式验证](./02_hardcore/manual/review.md) |
 | [`constraint-ablation.svg`](./02_hardcore/manual/figures/constraint-ablation.svg) | `correct` 五层升维 + `no-prose` A/B/C 盲测消融 | [第 6 章：环境、反散文与复利](./02_hardcore/manual/environment.md) |
+| [`three-families.svg`](./02_hardcore/manual/figures/three-families.svg) | spec-first / 对话可组合 / evidence-first 三条路线对照 | [第 7 章：定位、争议与边界](./02_hardcore/manual/positioning.md) |
 | [`source-map.svg`](./02_hardcore/audit/figures/source-map.svg) | 每条机制断言对应哪份真实源码 | [硬核附录 A：源码级机制](./02_hardcore/audit/source.md) |
 | [`checker-flow.svg`](./02_hardcore/audit/figures/checker-flow.svg) | `check_docs.py` 11 道自动门禁（含 `#06 svg`） | [硬核附录 B：检查器与维护](./02_hardcore/audit/checker.md) |
 

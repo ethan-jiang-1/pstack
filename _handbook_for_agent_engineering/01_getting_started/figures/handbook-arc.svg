@@ -39,7 +39,7 @@
   <text x="127" y="45" text-anchor="middle" class="t kicker" fill="#FFFFFF">TWO-TRACK HANDBOOK</text>
   <rect x="218" y="30" width="10" height="22" rx="2" fill="#E11D48"/>
   <text x="44" y="80" class="t h" fill="#0B0F19">两扇大门，按人分流：左轨入门跑闭环，右轨硬核抄机制</text>
-  <text x="44" y="102" class="t sub" fill="#475569">顶层严格只留 2 个子目录，所有章节与 17 张视觉图全部就近下沉至孙目录——按身份选门，不用从头硬啃</text>
+  <text x="44" y="102" class="t sub" fill="#475569">顶层严格只留 2 个子目录，所有章节与 21 张视觉图全部就近下沉至孙目录——按身份选门，不用从头硬啃</text>
   <line x1="44" y1="114" x2="1036" y2="114" stroke="#0B0F19" stroke-width="2"/>
 
   <!-- LEFT TRACK: 01_getting_started/ -->
@@ -73,7 +73,7 @@
   <text x="162" y="330" class="m bt" fill="#065F46">tutorial/ (00–09)</text>
   <text x="386" y="329" class="t tag" fill="#059669">10 页连贯实战</text>
   <text x="86" y="352" class="t bs" fill="#0B0F19">两条真实任务线：导出丢最后一行（00–02）+ 批量归档/落地/复利（03–09）</text>
-  <text x="86" y="370" class="m bs" style="font-size:10px" fill="#64748B">tutorial/figures/: 00-five-slots .. 07-evidence（7 张图紧挨教程正文）</text>
+  <text x="86" y="370" class="m bs" style="font-size:10px" fill="#64748B">tutorial/figures/: 00-five-slots .. 09-learn（10 张图紧挨教程正文）</text>
 
   <!-- CENTER BRIDGE -->
   <line x1="516" y1="266" x2="558" y2="266" stroke="#0B0F19" stroke-width="3.2" marker-end="url(#h14-ad)"/>
@@ -120,7 +120,7 @@
   <rect x="44" y="420" width="992" height="50" rx="5" fill="#0B0F19"/>
   <text x="64" y="449" class="t bt" fill="#F59E0B">横向联动</text>
   <rect x="148" y="431" width="254" height="28" rx="4" fill="#1E293B"/>
-  <text x="275" y="449" text-anchor="middle" class="t bs" fill="#FFFFFF">_faq_on_digested/ · 7 个高频决策</text>
+  <text x="275" y="449" text-anchor="middle" class="t bs" fill="#FFFFFF">_faq_on_digested/ · 灵魂三问 Top 3</text>
   <rect x="416" y="431" width="286" height="28" rx="4" fill="#1E293B"/>
   <text x="559" y="449" text-anchor="middle" class="t bs" fill="#FFFFFF">_digested/ · 36 单 skill + 各子目录 figures/</text>
   <rect x="716" y="431" width="302" height="28" rx="4" fill="#E11D48"/>

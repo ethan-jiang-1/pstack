@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="同模型下普通提示词惯性与土豆姐硬开关对照">
+  <defs>
+    <pattern id="q2s-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
+    </pattern>
+    <marker id="q2s-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
+    </marker>
+    <marker id="q2s-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 22.5px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 11.8px; font-weight: 500; }
+      .bt { font-size: 13px; font-weight: 800; }
+      .bs { font-size: 10.8px; font-weight: 500; }
+      .tag { font-size: 10px; font-weight: 800; }
+      .big { font-size: 28px; font-weight: 900; }
+    </style>
+  </defs>
+  <rect width="1080" height="560" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="528" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="528" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="524" rx="4" fill="url(#q2s-grid)"/>
+  <rect x="12" y="12" width="12" height="528" fill="#E11D48"/>
+  <rect x="44" y="30" width="166" height="22" rx="3" fill="#0B0F19"/>
+  <text x="127" y="45" text-anchor="middle" class="t kicker" fill="#FFFFFF">WHY IT BEATS SLOP</text>
+  <rect x="218" y="30" width="10" height="22" rx="2" fill="#E11D48"/>
+  <text x="44" y="79" class="t h" fill="#0B0F19">同一个模型，凭什么她逼出工程团队，你却总拿到 Slop？</text>
+  <text x="44" y="100" class="t sub" fill="#475569">差距不在多写 500 字“请认真仔细”，而在 4 个把模型从偷懒默认态硬拽出来的开关</text>
+  <line x1="44" y1="112" x2="1036" y2="112" stroke="#0B0F19" stroke-width="2"/>
+
+  <!-- Column Headers -->
+  <rect x="44" y="132" width="116" height="36" rx="4" fill="#334155"/>
+  <text x="102" y="155" text-anchor="middle" class="t tag" fill="#FFFFFF">卡点维度</text>
+
+  <rect x="172" y="132" width="390" height="36" rx="4" fill="#E11D48"/>
+  <text x="367" y="155" text-anchor="middle" class="t bt" fill="#FFFFFF">普通人的 4 种惯性 → 稳定产出 Slop</text>
+
+  <rect x="610" y="132" width="426" height="36" rx="4" fill="#059669"/>
+  <text x="823" y="155" text-anchor="middle" class="t bt" fill="#FFFFFF">土豆姐的 4 个反常识硬开关 → 逼出工程级发挥</text>
+
+  
+  <!-- Row 1 -->
+  <rect x="44" y="182" width="116" height="60" rx="4" fill="#0B0F19"/>
+  <text x="102" y="217" text-anchor="middle" class="t bt" style="font-size:12px" fill="#F59E0B">01 选路与顺序</text>
+
+  <rect x="172" y="182" width="390" height="60" rx="4" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8"/>
+  <circle cx="196" cy="212" r="10" fill="#E11D48"/><path d="M 191.8 207.8 L 200.2 216.2 M 200.2 207.8 L 191.8 216.2" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="216" y="216" class="t bs" style="font-weight:700" fill="#9F1239">让模型自己猜该干嘛 → 赶时间概括偷掉复现</text>
+
+  <line x1="566" y1="212" x2="604" y2="212" stroke="#0B0F19" stroke-width="2.6" marker-end="url(#q2s-ad)"/>
+
+  <rect x="610" y="182" width="426" height="60" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <circle cx="634" cy="212" r="10" fill="#059669"/><path d="M 629.5 212.5 L 632.8 215.8 L 638.8 208.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="654" y="216" class="t bs" style="font-weight:700" fill="#065F46">59/60 手动前门 + 步骤原样锁进 todo 禁概括</text>
+  <!-- Row 2 -->
+  <rect x="44" y="256" width="116" height="60" rx="4" fill="#0B0F19"/>
+  <text x="102" y="291" text-anchor="middle" class="t bt" style="font-size:12px" fill="#F59E0B">02 提问与人设</text>
+
+  <rect x="172" y="256" width="390" height="60" rx="4" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8"/>
+  <circle cx="196" cy="286" r="10" fill="#E11D48"/><path d="M 191.8 281.8 L 200.2 290.2 M 200.2 281.8 L 191.8 290.2" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="216" y="290" class="t bs" style="font-weight:700" fill="#9F1239">写“请仔细检查并优化” → 顺着浅目标写废话</text>
+
+  <line x1="566" y1="286" x2="604" y2="286" stroke="#0B0F19" stroke-width="2.6" marker-end="url(#q2s-ad)"/>
+
+  <rect x="610" y="256" width="426" height="60" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <circle cx="634" cy="286" r="10" fill="#059669"/><path d="M 629.5 286.5 L 632.8 289.8 L 638.8 282.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="654" y="290" class="t bs" style="font-weight:700" fill="#065F46">sharpen 四问拔高天花板 · 反派人设破老好人态</text>
+  <!-- Row 3 -->
+  <rect x="44" y="330" width="116" height="60" rx="4" fill="#0B0F19"/>
+  <text x="102" y="365" text-anchor="middle" class="t bt" style="font-size:12px" fill="#F59E0B">03 验收与评审</text>
+
+  <rect x="172" y="330" width="390" height="60" rx="4" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8"/>
+  <circle cx="196" cy="360" r="10" fill="#E11D48"/><path d="M 191.8 355.8 L 200.2 364.2 M 200.2 355.8 L 191.8 364.2" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="216" y="364" class="t bs" style="font-weight:700" fill="#9F1239">信“测试绿了 / 我查过了” → 作者盲点一路放行</text>
+
+  <line x1="566" y1="360" x2="604" y2="360" stroke="#0B0F19" stroke-width="2.6" marker-end="url(#q2s-ad)"/>
+
+  <rect x="610" y="330" width="426" height="60" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <circle cx="634" cy="360" r="10" fill="#059669"/><path d="M 629.5 360.5 L 632.8 363.8 L 638.8 356.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="654" y="364" class="t bs" style="font-weight:700" fill="#065F46">写代码绝不能自证 · 异厂商 worktree 实跑证伪</text>
+  <!-- Row 4 -->
+  <rect x="44" y="404" width="116" height="60" rx="4" fill="#0B0F19"/>
+  <text x="102" y="439" text-anchor="middle" class="t bt" style="font-size:12px" fill="#F59E0B">04 犯错后怎么改</text>
+
+  <rect x="172" y="404" width="390" height="60" rx="4" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8"/>
+  <circle cx="196" cy="434" r="10" fill="#E11D48"/><path d="M 191.8 429.8 L 200.2 438.2 M 200.2 429.8 L 191.8 438.2" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="216" y="438" class="t bs" style="font-weight:700" fill="#9F1239">往 AGENTS.md 越写越长 → 膨胀成 800 行废话墙</text>
+
+  <line x1="566" y1="434" x2="604" y2="434" stroke="#0B0F19" stroke-width="2.6" marker-end="url(#q2s-ad)"/>
+
+  <rect x="610" y="404" width="426" height="60" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <circle cx="634" cy="434" r="10" fill="#059669"/><path d="M 629.5 434.5 L 632.8 437.8 L 638.8 430.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="654" y="438" class="t bs" style="font-weight:700" fill="#065F46">correct 优先改代码/lint · no-prose 盲测删废话</text>
+
+  <!-- Bottom Punchline -->
+  <rect x="48" y="492" width="992" height="46" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="488" width="992" height="46" rx="5" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <text x="540" y="516" text-anchor="middle" class="t bt" fill="#FFFFFF">真相：她的 SKILL.md 中位数只有 <tspan fill="#F59E0B">41 行</tspan>——拉大差距的不是提示词有多长，是把“概率祈祷”换成了“物理硬门”！</text>
+
+</svg>

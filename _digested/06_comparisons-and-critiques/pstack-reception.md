@@ -10,7 +10,7 @@
 
 ## 谁在推荐
 
-人物是谁、这条评价该打几折，见 [FAQ 07](../../_faq_on_digested/07_what-do-outsiders-see/answer.md) 的"他们是谁"；本页只记来源强度。
+外部评价该打几折、哪些数字需挤水分，一图速览见 [FAQ 01：外部回声](../../_faq_on_digested/01_is-it-over-engineered/answer.md#二听听外面的冷水别被2500-pr月忽悠了)；本页只记来源强度。
 
 | 声音 | 来源强度 | 看到了什么 | 局限 |
 |---|---|---|---|
@@ -62,8 +62,8 @@ Poteto 自己在不同时间给过三个数字：
 
 ## 继续阅读
 
-- [FAQ 06：pstack 的思考精髓是什么](../../_faq_on_digested/06_what-is-the-essence/answer.md)
-- [FAQ 07：外面的人怎么看 pstack](../../_faq_on_digested/07_what-do-outsiders-see/answer.md)
+- [FAQ 01：60 个 Skill 是真本事还是过度设计？](../../_faq_on_digested/01_is-it-over-engineered/answer.md)
+- [FAQ 02：凭什么她的 Skill 能逼出超级发挥？](../../_faq_on_digested/02_why-does-it-beat-my-prompts/answer.md)
 - [共鸣与分歧](./corroboration.md)
 - [反面的声音](./critiques.md)
 - [同类做法](./alternatives.md)
