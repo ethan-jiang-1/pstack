@@ -2,6 +2,19 @@
 
 这里收录 36 个非 principle skill 的解读。24 条 `principle-*` 不逐个建页，见 [principles 索引](../04_engineering-principles/README.md)。
 
+> **先读这一篇再翻具体单页：** 为什么非要用 skill、她怎么想到这么多、这些 skill 帮她扛了什么苦力、她是怎么写 skill 以及客观质量如何——见 [**为什么会有这么多 Skill（高维度洞察 + 写作手艺审计）**](./why-skills.md)。
+
+## 本目录图解 ↔ 对应阅读页
+
+| 图解 | 一眼洞察 | 对应正文 |
+|---|---|---|
+| [`figures/why-skill-primitive.svg`](./figures/why-skill-primitive.svg) | 为什么非要用 Skill：卡在“死脚本”和“废话墙”之间的自然语言函数 | [为什么会有这么多 Skill](./why-skills.md#一为什么非要用-skill而不是-agentsmd脚本或临场聊天) |
+| [`figures/skill-evolution-loop.svg`](./figures/skill-evolution-loop.svg) | 60 个 Skill 不是白板画出来的：两次法则 + 三道反膨胀闸门 | [为什么会有这么多 Skill](./why-skills.md#二她为什么会想到这么多-skill两次法则与三道反膨胀闸门) |
+| [`figures/skill-leverage-map.svg`](./figures/skill-leverage-map.svg) | 36 个非 principle Skill 接管 6 块苦力，把人从“AI 保姆”升维成“总控者” | [为什么会有这么多 Skill](./why-skills.md#三这些-skill-到底帮她做了什么工作把高级工程师从ai-保姆升维成总控者) |
+| [`figures/skill-craft-audit.svg`](./figures/skill-craft-audit.svg) | 她是怎么写 Skill 的 & 客观质量审计（6 条 T0 手艺 vs 4 道真实裂缝） | [为什么会有这么多 Skill](./why-skills.md#四她是怎么写-skill-的质量客观打几分) |
+
+> **高效读法：** 像 `bro`（7 行）、`in-your-own-words`（7 行）、`sharpen`（16 行）这类短小工具，直接点进页顶的 `SKILL.md` 源码可能 10 秒就看完；像 `poteto-mode`、`arena`、`interrogate`、`no-prose`、`correct`、`create-verification-skill`、`show-me-your-work`、`no-comments` 这类藏着设计赌注和隐藏坑的硬核重炮，最值得进单页看拆解。
+
 标记说明：**U** = user-invoked，只有人显式触发；**M** = model-invoked，人和模型都可触发。pstack 里 59/60 是 **U**，唯一没有设置 `disable-model-invocation` 的是 `setup-pstack`。
 
 > 这些计数由 [`07_doc-checker/check_docs.py`](../07_doc-checker/check_docs.py) 对 `skills/` 与 `playbooks/` 现算，不靠人工维护。数字变化时先修页面，不是改脚本。

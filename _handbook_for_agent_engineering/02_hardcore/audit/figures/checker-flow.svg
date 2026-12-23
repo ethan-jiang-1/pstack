@@ -50,7 +50,7 @@
   <rect x="44" y="154" width="160" height="128" rx="5" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
   <text x="124" y="198" text-anchor="middle" class="m tag" fill="#10B981">3 DOC TREES</text>
   <text x="124" y="224" text-anchor="middle" class="t bt" fill="#FFFFFF">全部 .md</text>
-  <text x="124" y="248" text-anchor="middle" class="t bt" fill="#F59E0B">+ 43 张 .svg</text>
+  <text x="124" y="248" text-anchor="middle" class="t bt" fill="#F59E0B">+ 全部 .svg</text>
   <line x1="204" y1="218" x2="236" y2="218" stroke="#0B0F19" stroke-width="3" marker-end="url(#h11-ad)"/>
 
   <!-- 11-Gate Circuit Board -->
@@ -77,7 +77,7 @@
   <rect x="48" y="362" width="992" height="68" rx="4" fill="#0B0F19"/>
   <rect x="44" y="358" width="992" height="68" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="2.2"/>
   <g transform="translate(68,392)"><circle r="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/><path d="M -4.2 0.4 L -1.0 3.4 L 4.4 -3.0" fill="none" stroke="#059669" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="88" y="386" class="t bt" fill="#065F46">已补齐盲区：#06 svg 门禁现已直接解析全部 43 张 .svg</text>
+  <text x="88" y="386" class="t bt" fill="#065F46">已补齐盲区：#06 svg 门禁现已直接解析全部 .svg</text>
   <text x="88" y="408" class="t bs" fill="#0B0F19">自动拦下非法 XML、跨平台易崩 Unicode 符号与陈旧 skill/playbook/principle 计数；排版溢出与视觉冲击力仍靠 rsvg-convert PNG 目视核验。</text>
 
 </svg>

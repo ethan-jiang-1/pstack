@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 592" width="1080" height="592" role="img" aria-label="36 个非 principle Skill 的六大杠杆与角色升维图">
+  <defs>
+    <pattern id="s3-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
+    </pattern>
+    <marker id="s3-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
+    </marker>
+    <marker id="s3-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="s3-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="s3-ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="s3-aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="s3-av" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 23px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12px; font-weight: 500; }
+      .bt { font-size: 13.5px; font-weight: 800; }
+      .bs { font-size: 11px; font-weight: 500; }
+      .tag { font-size: 10.2px; font-weight: 800; }
+      .big { font-size: 32px; font-weight: 900; letter-spacing: -1px; }
+    </style>
+  </defs>
+  <rect width="1080" height="592" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="560" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="560" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="556" rx="4" fill="url(#s3-grid)"/>
+  <rect x="12" y="12" width="12" height="560" fill="#2563EB"/>
+  <rect x="44" y="30" width="176" height="22" rx="3" fill="#0B0F19"/>
+  <text x="132" y="45" text-anchor="middle" class="t kicker" fill="#FFFFFF">ROLE ELEVATION MAP</text>
+  <rect x="228" y="30" width="10" height="22" rx="2" fill="#2563EB"/>
+  <text x="44" y="80" class="t h" fill="#0B0F19">这 36 个 Skill 到底帮她干了什么？把工程师从“AI 保姆”升维成“总控者”</text>
+  <text x="44" y="102" class="t sub" fill="#475569">每个 skill 都在接管一类反复出现的人类摩擦或 AI 失控——6 大杠杆相加正好 36 个非 principle skill</text>
+  <line x1="44" y1="114" x2="1036" y2="114" stroke="#0B0F19" stroke-width="2"/>
+
+  <!-- Top Transformation Banner: BEFORE -> AFTER -->
+  <rect x="48" y="134" width="444" height="52" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="130" width="444" height="52" rx="5" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/>
+  <text x="62" y="151" class="t tag" fill="#9F1239">没有这套 Skill 前，高级工程师每天在干的三类苦力</text>
+  <text x="62" y="170" class="t bt" fill="#0B0F19" style="font-size:12.5px">当复读机（叮嘱纪律） · 当保姆（逐行盯 diff） · 当胶水（人肉比方案）</text>
+
+  <line x1="494" y1="156" x2="538" y2="156" stroke="#0B0F19" stroke-width="3.2" marker-end="url(#s3-ad)"/>
+
+  <rect x="548" y="134" width="492" height="52" rx="5" fill="#0B0F19"/>
+  <rect x="544" y="130" width="492" height="52" rx="5" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <text x="562" y="151" class="t tag" fill="#34D399">36 个非 principle Skill 接管之后，人被解放成什么角色？</text>
+  <text x="562" y="170" class="t bt" fill="#FFFFFF" style="font-size:12.5px">总控工程师：只管定目标、拍产品板、审独立证据、升级系统环境</text>
+
+  <!-- 6 Leverage Buckets (36 skills total: 9+5+4+6+8+4 = 36) -->
+  
+  <rect x="48" y="204" width="488" height="90" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="200" width="488" height="90" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="44" y="200" width="10" height="90" fill="#2563EB"/>
+  <text x="66" y="224" class="t bt" fill="#0B0F19">01 · 逼出深问题与说人话</text>
+  <rect x="470" y="210" width="48" height="20" rx="3" fill="#2563EB"/>
+  <text x="494" y="224" text-anchor="middle" class="t tag" fill="#FFFFFF">9 个</text>
+  <text x="66" y="246" class="m bs" style="font-size:8.8px;font-weight:700" fill="#2563EB">sharpen / reframe / own-words / bro | ketchup(-video) / poteto-mode / help / setup</text>
+  <rect x="66" y="257" width="452" height="24" rx="3" fill="#EFF6FF"/>
+  <text x="76" y="273" class="t bs" style="font-size:10.5px" fill="#0B0F19">替代：反复追问、把黑话翻人话、翻长对话补进度</text>
+  <rect x="552" y="204" width="488" height="90" rx="5" fill="#0B0F19"/>
+  <rect x="548" y="200" width="488" height="90" rx="5" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="548" y="200" width="10" height="90" fill="#059669"/>
+  <text x="570" y="224" class="t bt" fill="#0B0F19">02 · 改前摸清地基与爆炸半径</text>
+  <rect x="974" y="210" width="48" height="20" rx="3" fill="#059669"/>
+  <text x="998" y="224" text-anchor="middle" class="t tag" fill="#FFFFFF">5 个</text>
+  <text x="570" y="246" class="m bs" style="font-size:8.8px;font-weight:700" fill="#059669">how · why · teach | recall · blast-radius</text>
+  <rect x="570" y="257" width="452" height="24" rx="3" fill="#ECFDF5"/>
+  <text x="580" y="273" class="t bs" style="font-size:10.5px" fill="#0B0F19">替代：盲目改补丁、修 A 炸 B、忘掉昨日状态</text>
+  <rect x="48" y="306" width="488" height="90" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="302" width="488" height="90" rx="5" fill="#FFFFFF" stroke="#E11D48" stroke-width="2"/>
+  <rect x="44" y="302" width="10" height="90" fill="#E11D48"/>
+  <text x="66" y="326" class="t bt" fill="#0B0F19">03 · 把单模型盲点变多模型互殴</text>
+  <rect x="470" y="312" width="48" height="20" rx="3" fill="#E11D48"/>
+  <text x="494" y="326" text-anchor="middle" class="t tag" fill="#FFFFFF">4 个</text>
+  <text x="66" y="348" class="m bs" style="font-size:8.8px;font-weight:700" fill="#E11D48">architect · arena | interrogate · swarm</text>
+  <rect x="66" y="359" width="452" height="24" rx="3" fill="#FFF1F2"/>
+  <text x="76" y="375" class="t bs" style="font-size:10.5px" fill="#0B0F19">替代：人肉切 3 个窗口比方案、忍受嘴炮评审</text>
+  <rect x="552" y="306" width="488" height="90" rx="5" fill="#0B0F19"/>
+  <rect x="548" y="302" width="488" height="90" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+  <rect x="548" y="302" width="10" height="90" fill="#D97706"/>
+  <text x="570" y="326" class="t bt" fill="#0B0F19">04 · 专治 AI 的 Slop 垃圾病</text>
+  <rect x="974" y="312" width="48" height="20" rx="3" fill="#D97706"/>
+  <text x="998" y="326" text-anchor="middle" class="t tag" fill="#FFFFFF">6 个</text>
+  <text x="570" y="348" class="m bs" style="font-size:8.8px;font-weight:700" fill="#92400E">tdd · no-comments · unslop | no-prose · technical-writing · ts-best</text>
+  <rect x="570" y="359" width="452" height="24" rx="3" fill="#FFFBEB"/>
+  <text x="580" y="375" class="t bs" style="font-size:10.5px" fill="#0B0F19">替代：人肉删废注释、改 AI 腔、清理膨胀文档</text>
+  <rect x="48" y="408" width="488" height="90" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="404" width="488" height="90" rx="5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+  <rect x="44" y="404" width="10" height="90" fill="#7C3AED"/>
+  <text x="66" y="428" class="t bt" fill="#0B0F19">05 · 用真实产物替代口头自证</text>
+  <rect x="470" y="414" width="48" height="20" rx="3" fill="#7C3AED"/>
+  <text x="494" y="428" text-anchor="middle" class="t tag" fill="#FFFFFF">8 个</text>
+  <text x="66" y="450" class="m bs" style="font-size:8.8px;font-weight:700" fill="#7C3AED">create/maintain (formal-)verify | statechart / benchmark / show-me / figure-it-out</text>
+  <rect x="66" y="461" width="452" height="24" rx="3" fill="#F5F3FF"/>
+  <text x="76" y="477" class="t bs" style="font-size:10.5px" fill="#0B0F19">替代：自己点页面复核、核查假性能数字、怕过夜跑偏</text>
+  <rect x="552" y="408" width="488" height="90" rx="5" fill="#0B0F19"/>
+  <rect x="548" y="404" width="488" height="90" rx="5" fill="#FFFFFF" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="548" y="404" width="10" height="90" fill="#0B0F19"/>
+  <text x="570" y="428" class="t bt" fill="#0B0F19">06 · 让昨天的坑明天再也踩不到</text>
+  <rect x="974" y="414" width="48" height="20" rx="3" fill="#0B0F19"/>
+  <text x="998" y="428" text-anchor="middle" class="t tag" fill="#FFFFFF">4 个</text>
+  <text x="570" y="450" class="m bs" style="font-size:8.8px;font-weight:700" fill="#0B0F19">correct · reflect | automate-me · make-bot-ui（场景工具）</text>
+  <rect x="570" y="461" width="452" height="24" rx="3" fill="#F1F5F9"/>
+  <text x="580" y="477" class="t bs" style="font-size:10.5px" fill="#0B0F19">替代：在每个 PR 里当人类复读机纠正同一低级错</text>
+
+  <!-- Bottom Cross-Skill Composition Rail -->
+  <rect x="48" y="518" width="992" height="54" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="514" width="992" height="54" rx="5" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <text x="64" y="536" class="t bt" fill="#F59E0B" style="font-size:12.5px">为什么不是 36 个孤岛？高频复用骨架：arena 隔离扇出 → interrogate / blast-radius · how + why → teach · bro 语域 → ketchup</text>
+  <text x="64" y="556" class="t bs" fill="#CBD5E1">全部 36 篇按需查阅；想看每个 skill 怎么被编排进工作流，读 03_workflow-playbooks/；想看 24 条判断词汇，读 04_engineering-principles/。</text>
+
+</svg>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 524" width="1080" height="524" role="img" aria-label="Poteto 写 Skill 的六条手艺与四道客观裂缝">
+  <defs>
+    <pattern id="s4-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
+    </pattern>
+    <marker id="s4-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
+    </marker>
+    <marker id="s4-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="s4-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="s4-ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="s4-aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="s4-av" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 23px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12px; font-weight: 500; }
+      .bt { font-size: 13.5px; font-weight: 800; }
+      .bs { font-size: 11px; font-weight: 500; }
+      .tag { font-size: 10.2px; font-weight: 800; }
+      .big { font-size: 32px; font-weight: 900; letter-spacing: -1px; }
+    </style>
+  </defs>
+  <rect width="1080" height="524" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="492" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="492" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="488" rx="4" fill="url(#s4-grid)"/>
+  <rect x="12" y="12" width="12" height="492" fill="#E11D48"/>
+  <rect x="44" y="30" width="176" height="22" rx="3" fill="#0B0F19"/>
+  <text x="132" y="45" text-anchor="middle" class="t kicker" fill="#FFFFFF">SKILL CRAFT AUDIT</text>
+  <rect x="228" y="30" width="10" height="22" rx="2" fill="#E11D48"/>
+  <text x="44" y="80" class="t h" fill="#0B0F19">写好 Skill 极难：她是怎么写的？客观质量打几分？</text>
+  <text x="44" y="102" class="t sub" fill="#475569">开源社区 T0 级标杆——极度克制、防作弊意识拉满，但也存在跨文件步骤耦合与吃模型智商的真实代价</text>
+  <line x1="44" y1="114" x2="1036" y2="114" stroke="#0B0F19" stroke-width="2"/>
+
+  <!-- Top Empirical Strip: Real Source Numbers -->
+  <rect x="48" y="134" width="992" height="54" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="130" width="992" height="54" rx="5" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <text x="64" y="153" class="t tag" fill="#F59E0B">实测 60 份 SKILL.md 硬数据（基线 0.15.51）</text>
+  <text x="64" y="172" class="m bs" fill="#FFFFFF">36 非 principle：中位数 41 行 · 最短 7 行 (bro)  |  24 principle：均值 14 行  |  仅 7 个带 references/ · 3 个带 scripts/</text>
+
+  <!-- Left Column: 6 Craft Principles (HOW she writes) -->
+  <rect x="49" y="207" width="560" height="294" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="202" width="560" height="294" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="2.4"/>
+  <rect x="44" y="202" width="560" height="42" fill="#059669"/>
+  <circle cx="70" cy="223" r="10" fill="#FFFFFF"/><path d="M 65.5 223.5 L 68.8 226.8 L 74.8 219.5" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="90" y="229" class="t bt" fill="#FFFFFF">她怎么写 Skill：源码反推的 6 条硬核手艺（T0 级标杆）</text>
+
+  <text x="64" y="268" class="t bt" style="font-size:12px" fill="#065F46">1. 删到骨头：只留改变决策的句子</text>
+  <text x="64" y="284" class="t bs" fill="#0B0F19">“When in doubt, delete. Tell it to do the thing and skip the reason.”</text>
+
+  <text x="64" y="308" class="t bt" style="font-size:12px" fill="#065F46">2. 像调函数一样做“基类 + Diff 覆写”</text>
+  <text x="64" y="324" class="t bs" fill="#0B0F19">interrogate 仅 31 行：复用 arena Phase A/B/F + 4 处覆写，零重复抄写</text>
+
+  <text x="64" y="348" class="t bt" style="font-size:12px" fill="#065F46">3. 锁死负面边界与“合法空结果”</text>
+  <text x="64" y="364" class="t bs" fill="#0B0F19">写明“Do not apply fixes”与“No findings is a valid result”，防 AI 硬编交差</text>
+
+  <text x="64" y="388" class="t bt" style="font-size:12px" fill="#065F46">4. 用强约束与夸张人设硬拽出 RLHF 老好人态</text>
+  <text x="64" y="404" class="t bs" fill="#0B0F19">反派 Comment Sicko 删烂注释 · 禁考场词防 eval 演戏 · 1 句公理定世界观</text>
+
+  <text x="64" y="428" class="t bt" style="font-size:12px" fill="#065F46">5. 重材料外置 references/ + 6. 改 Skill 必走盲测 Eval</text>
+  <text x="64" y="444" class="t bs" fill="#0B0F19">主文件只留骨架，大段人设/脚本按需加载；禁止任务中途顺手改 skill</text>
+
+  <rect x="64" y="458" width="520" height="26" rx="3" fill="#0B0F19"/>
+  <text x="324" y="475" text-anchor="middle" class="t tag" fill="#34D399">核心原因：她把写 Skill 当“写高密度协议代码”，绝不当“写鸡汤教案”</text>
+
+  <!-- Right Column: 4 Honest Cracks (WHERE it breaks) -->
+  <rect x="629" y="207" width="412" height="294" rx="5" fill="#0B0F19"/>
+  <rect x="624" y="202" width="412" height="294" rx="5" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.4"/>
+  <rect x="624" y="202" width="412" height="42" fill="#E11D48"/>
+  <circle cx="650" cy="223" r="10" fill="#E11D48"/><rect x="644.2" y="221.0" width="11.5" height="4" rx="1" fill="#FFFFFF"/>
+  <text x="670" y="229" class="t bt" fill="#FFFFFF">客观质量审计：4 道真实裂缝（别神化）</text>
+
+  <rect x="642" y="256" width="376" height="52" rx="4" fill="#FFFFFF" stroke="#E11D48"/>
+  <text x="654" y="275" class="t bt" style="font-size:11.8px" fill="#9F1239">裂缝 1 · 脆弱的跨 Skill 步骤编号耦合</text>
+  <text x="654" y="295" class="t bs" fill="#0B0F19">“Run Phase A steps 3 and 4”无编译器检查，改序号静默错位</text>
+
+  <rect x="642" y="316" width="376" height="52" rx="4" fill="#FFFFFF" stroke="#E11D48"/>
+  <text x="654" y="335" class="t bt" style="font-size:11.8px" fill="#9F1239">裂缝 2 · 局部密度过载，中小模型吃不下</text>
+  <text x="654" y="355" class="t bs" fill="#0B0F19">如 no-comments 单段连塞 15 句指令，全靠顶级模型硬扛</text>
+
+  <rect x="642" y="376" width="376" height="52" rx="4" fill="#FFFFFF" stroke="#E11D48"/>
+  <text x="654" y="395" class="t bt" style="font-size:11.8px" fill="#9F1239">裂缝 3 · 省略“为什么”在弱模型上易跑偏</text>
+  <text x="654" y="415" class="t bs" fill="#0B0F19">只给命令不给理由极省 token，但边界场景依赖强推理补全</text>
+
+  <rect x="642" y="436" width="376" height="48" rx="4" fill="#FFFFFF" stroke="#E11D48"/>
+  <text x="654" y="455" class="t bt" style="font-size:11.8px" fill="#9F1239">裂缝 4 · 偶发细节漂移 + Cursor 基因重</text>
+  <text x="654" y="473" class="t bs" fill="#0B0F19">如 bro 描述与正文对象微差；cloud verifier 强绑 Cursor</text>
+
+</svg>

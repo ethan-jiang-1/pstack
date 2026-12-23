@@ -622,14 +622,24 @@ def headings(p: str) -> list[str]:
     return [re.sub(r"^#+\s*", "", l).strip() for l in read(p).splitlines() if l.startswith("## ")]
 
 
+SKILL_DEEP_PAGES = {"why-skills.md"}
+
+
 def check_contract() -> None:
     for p in doc_files():
         r = rel(p)
         hs = headings(p)
         if r.startswith("_digested/05_skill-reference/") and not r.endswith("README.md"):
-            missing = [h for h in SKILL_PAGE_REQUIRED if h not in hs]
-            if missing:
-                add("contract", r, "-", f"skill page missing sections {missing}")
+            if os.path.basename(p) in SKILL_DEEP_PAGES:
+                missing = [h for h in PATTERN_PAGE_REQUIRED if h not in hs]
+                if not COST_HEADINGS & set(hs):
+                    missing.append("代价/边界")
+                if missing:
+                    add("contract", r, "-", f"deep page missing sections {missing}")
+            else:
+                missing = [h for h in SKILL_PAGE_REQUIRED if h not in hs]
+                if missing:
+                    add("contract", r, "-", f"skill page missing sections {missing}")
         if r.startswith("_digested/01_system-architecture/") and os.path.basename(p) not in INDEX_PAGES:
             missing = [h for h in SYSTEM_PAGE_REQUIRED if h not in hs]
             if missing:
@@ -759,7 +769,7 @@ def check_coverage() -> None:
     skill_pages = {
         os.path.splitext(os.path.basename(p))[0]
         for p in glob.glob(os.path.join(ROOT, "_digested", "05_skill-reference", "*.md"))
-        if os.path.basename(p) != "README.md"
+        if os.path.basename(p) not in ({"README.md"} | SKILL_DEEP_PAGES)
     }
     for name in sorted(skill_dirs - skill_pages):
         add("coverage", f"_digested/05_skill-reference/{name}.md", "-", "upstream non-principle skill has no page")

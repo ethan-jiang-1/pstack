@@ -109,13 +109,13 @@ _digested/
 ├── 02_core-mechanisms/             核心机制深度拆解：证据、多模型、子代理、去噪、环境进化、跨工具映射 + figures/（4 张）
 ├── 03_workflow-playbooks/          工作流协议：22 份 playbook 索引、设计理由与解剖 + figures/（2 张）
 ├── 04_engineering-principles/      工程判断原则：24 条 principle 索引、由来与用法 + figures/（2 张）
-├── 05_skill-reference/             技能查阅手册：36 个非 principle skill 单页解读
+├── 05_skill-reference/             技能查阅手册：为什么会有这么多 skill + 36 个非 principle skill 单页解读 + figures/（4 张）
 ├── 06_comparisons-and-critiques/   外部对比与批评：实验印证、同类做法、反面声音（唯一引用外部来源）+ figures/（2 张）
 ├── 07_doc-checker/                 文档自动检查器：check_docs.py（11 道一致性和防漂移门禁）
 └── _change_log/                    上游同步记录与本地审订随记
 ```
 
-### 全目录 13 张图解速查（每张图都放在对应子目录 `figures/` 旁）
+### 全目录 17 张图解速查（每张图都放在对应子目录 `figures/` 旁）
 
 | 归属子目录 | 图解 | 对应正文 |
 |---|---|---|
@@ -123,6 +123,7 @@ _digested/
 | `02_core-mechanisms/figures/` | [`model-panel.svg`](./02_core-mechanisms/figures/model-panel.svg) · [`evidence-funnel.svg`](./02_core-mechanisms/figures/evidence-funnel.svg) · [`delegate-decision.svg`](./02_core-mechanisms/figures/delegate-decision.svg) · [`environment-ladder.svg`](./02_core-mechanisms/figures/environment-ladder.svg) | [模型角色](./02_core-mechanisms/model-diversity.md) · [验证与 verdict](./02_core-mechanisms/evidence-first.md) · [Subagent 与 kickoff](./02_core-mechanisms/subagent-topology.md) · [环境反熵增](./02_core-mechanisms/correct-reflect-verification.md) |
 | `03_workflow-playbooks/figures/` | [`skill-vs-playbook.svg`](./03_workflow-playbooks/figures/skill-vs-playbook.svg) · [`playbook-anatomy.svg`](./03_workflow-playbooks/figures/playbook-anatomy.svg) | [为什么会有 playbook](./03_workflow-playbooks/why-playbooks.md) · [playbook 解剖](./03_workflow-playbooks/anatomy.md) |
 | `04_engineering-principles/figures/` | [`name-compression.svg`](./04_engineering-principles/figures/name-compression.svg) · [`principle-lifecycle.svg`](./04_engineering-principles/figures/principle-lifecycle.svg) | [为什么会有 principle](./04_engineering-principles/why-principles.md) |
+| `05_skill-reference/figures/` | [`why-skill-primitive.svg`](./05_skill-reference/figures/why-skill-primitive.svg) · [`skill-evolution-loop.svg`](./05_skill-reference/figures/skill-evolution-loop.svg) · [`skill-leverage-map.svg`](./05_skill-reference/figures/skill-leverage-map.svg) · [`skill-craft-audit.svg`](./05_skill-reference/figures/skill-craft-audit.svg) | [为什么会有这么多 Skill](./05_skill-reference/why-skills.md) · [技能索引](./05_skill-reference/README.md) |
 | `06_comparisons-and-critiques/figures/` | [`landscape-bets.svg`](./06_comparisons-and-critiques/figures/landscape-bets.svg) · [`router-philosophies.svg`](./06_comparisons-and-critiques/figures/router-philosophies.svg) | [共鸣与分歧](./06_comparisons-and-critiques/corroboration.md) · [同类做法](./06_comparisons-and-critiques/alternatives.md) |
 
 `_digested` 是解释层，不是行为的单一事实来源。当前行为以仓库中的 `skills/**/SKILL.md` 与 `skills/poteto-mode/playbooks/` 为准；解读与源码冲突时，应修正解读。历史变化只记录在 [`_change_log`](./_change_log/README.md)，当前页尽量保持无时间依赖。

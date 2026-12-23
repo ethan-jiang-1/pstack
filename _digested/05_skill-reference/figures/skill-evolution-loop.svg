@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 518" width="1080" height="518" role="img" aria-label="60 个 Skill 的演化与淘汰闭环">
+  <defs>
+    <pattern id="s2-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.65"/>
+    </pattern>
+    <marker id="s2-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
+    </marker>
+    <marker id="s2-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="s2-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="s2-ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="s2-aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="s2-av" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 23px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12px; font-weight: 500; }
+      .bt { font-size: 13.5px; font-weight: 800; }
+      .bs { font-size: 11px; font-weight: 500; }
+      .tag { font-size: 10.2px; font-weight: 800; }
+      .big { font-size: 32px; font-weight: 900; letter-spacing: -1px; }
+    </style>
+  </defs>
+  <rect width="1080" height="518" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="486" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="486" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="482" rx="4" fill="url(#s2-grid)"/>
+  <rect x="12" y="12" width="12" height="486" fill="#7C3AED"/>
+  <rect x="44" y="30" width="176" height="22" rx="3" fill="#0B0F19"/>
+  <text x="132" y="45" text-anchor="middle" class="t kicker" fill="#FFFFFF">HOW SKILLS GROW</text>
+  <rect x="228" y="30" width="10" height="22" rx="2" fill="#7C3AED"/>
+  <text x="44" y="80" class="t h" fill="#0B0F19">60 个 Skill 不是白板画出来的：是“两次法则”筛选出的幸存者</text>
+  <text x="44" y="102" class="t sub" fill="#475569">一次性大活靠 figure-it-out 挡掉，机械错靠 correct 下沉代码，高频判断才沉淀成 Skill，还要过 eval 与 no-prose 淘汰门</text>
+  <line x1="44" y1="114" x2="1036" y2="114" stroke="#0B0F19" stroke-width="2"/>
+
+  <!-- Left Trigger: Friction in Real Work -->
+  <rect x="49" y="149" width="210" height="266" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="144" width="210" height="266" rx="5" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="44" y="144" width="210" height="44" fill="#E11D48"/>
+  <text x="149" y="171" text-anchor="middle" class="t bt" fill="#FFFFFF">源头：真实工程摩擦</text>
+  <text x="62" y="214" class="t tag" fill="#F59E0B">60 个 Skill 不是白板画的</text>
+  <text x="62" y="240" class="t bs" fill="#E2E8F0">• AI 又写出嘴炮评审</text>
+  <text x="62" y="262" class="t bs" fill="#E2E8F0">• AI 又乱加废话注释</text>
+  <text x="62" y="284" class="t bs" fill="#E2E8F0">• 挂机回来跟丢上下文</text>
+  <text x="62" y="306" class="t bs" fill="#E2E8F0">• 同一句要求重敲第 2 遍</text>
+  <rect x="60" y="330" width="178" height="62" rx="4" fill="#1E293B" stroke="#E11D48"/>
+  <text x="149" y="352" text-anchor="middle" class="t tag" fill="#FDA4AF">生长铁律（源码明文）</text>
+  <text x="149" y="372" text-anchor="middle" class="t bt" fill="#FFFFFF">出现第 2 次才动手</text>
+  <text x="149" y="386" text-anchor="middle" class="t" style="font-size:9.5px" fill="#CBD5E1">一次偶发 = 噪音，绝不建 skill</text>
+
+  <!-- Arrow to Gate 1 -->
+  <line x1="258" y1="277" x2="292" y2="277" stroke="#0B0F19" stroke-width="3" marker-end="url(#s2-ad)"/>
+
+  <!-- 3-Way Filter Switchboard -->
+  <!-- Branch 1: One-off complex -> figure-it-out -->
+  <rect x="302" y="142" width="396" height="82" rx="5" fill="#0B0F19"/>
+  <rect x="298" y="138" width="396" height="82" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+  <rect x="298" y="138" width="112" height="82" fill="#D97706"/>
+  <text x="354" y="174" text-anchor="middle" class="t bt" fill="#FFFFFF">偶发 / 一次性</text>
+  <text x="354" y="194" text-anchor="middle" class="t tag" fill="#FEF3C7">挡垃圾闸门</text>
+  <text x="424" y="164" class="t bt" fill="#92400E">绝不建新 Skill！</text>
+  <text x="424" y="185" class="t bs" fill="#0B0F19">大活走 <tspan class="m" style="font-weight:700">/figure-it-out</tspan> 现造一次性协议</text>
+  <text x="424" y="203" class="t bs" fill="#475569">用完即丢，防止仓库堆满一次性僵尸 skill</text>
+
+  <!-- Branch 2: Mechanically blockable -> correct -->
+  <rect x="302" y="240" width="396" height="82" rx="5" fill="#0B0F19"/>
+  <rect x="298" y="236" width="396" height="82" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="298" y="236" width="112" height="82" fill="#2563EB"/>
+  <text x="354" y="272" text-anchor="middle" class="t bt" fill="#FFFFFF">重复踩坑 (≥2次)</text>
+  <text x="354" y="292" text-anchor="middle" class="t tag" fill="#DBEAFE">能靠代码拦死</text>
+  <text x="424" y="262" class="t bt" fill="#1E3A8A">优先改仓库结构，别写文档！</text>
+  <text x="424" y="283" class="t bs" fill="#0B0F19">走 <tspan class="m" style="font-weight:700">/correct</tspan>：架构 → 类型/lint → 测试</text>
+  <text x="424" y="301" class="t bs" fill="#475569">每条新检查须证明能在真实旧错上真红</text>
+
+  <!-- Branch 3: Recurring judgment workflow -> New / Revised Skill -->
+  <rect x="302" y="338" width="396" height="82" rx="5" fill="#0B0F19"/>
+  <rect x="298" y="334" width="396" height="82" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="2.4"/>
+  <rect x="298" y="334" width="112" height="82" fill="#059669"/>
+  <text x="354" y="370" text-anchor="middle" class="t bt" fill="#FFFFFF">高频判断流程</text>
+  <text x="354" y="390" text-anchor="middle" class="t tag" fill="#D1FAE5">重复 ≥2 次</text>
+  <text x="424" y="360" class="t bt" fill="#065F46">沉淀或修订成 Skill！</text>
+  <text x="424" y="381" class="t bs" fill="#0B0F19"><tspan class="m" style="font-weight:700">/reflect</tspan> 改旧 · <tspan class="m" style="font-weight:700">/automate-me</tspan> 挖习惯</text>
+  <text x="424" y="399" class="t bs" fill="#475569">走 <tspan class="m" style="font-weight:700">Authoring a skill</tspan> 校验链接并开 PR</text>
+
+  <!-- Arrow from Branch 3 to Right Quality Crucible -->
+  <line x1="698" y1="375" x2="736" y2="375" stroke="#059669" stroke-width="3" marker-end="url(#s2-ag)"/>
+
+  <!-- Right Column: Darwinian Selection (eval + no-prose) -->
+  <rect x="747" y="143" width="294" height="278" rx="5" fill="#0B0F19"/>
+  <rect x="742" y="138" width="294" height="278" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.4"/>
+  <rect x="742" y="138" width="294" height="48" fill="#7C3AED"/>
+  <text x="889" y="167" text-anchor="middle" class="t bt" fill="#FFFFFF">进化淘汰门：能留下的才算资产</text>
+
+  <rect x="760" y="204" width="258" height="84" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+  <text x="774" y="226" class="t bt" fill="#5B21B6">1. 盲测验收（Eval playbook）</text>
+  <text x="774" y="246" class="t bs" fill="#0B0F19">改 skill 像改代码一样做对照实验：</text>
+  <text x="774" y="263" class="t bs" fill="#475569">禁“eval”考场词 · 查真实读文件记录</text>
+  <text x="774" y="279" class="t bs" fill="#475569">异厂商盲评，防改完反退化</text>
+
+  <rect x="760" y="302" width="258" height="96" rx="4" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8"/>
+  <text x="774" y="324" class="t bt" fill="#9F1239">2. 定期瘦身（/no-prose 消融）</text>
+  <text x="774" y="344" class="t bs" fill="#0B0F19">把规则文本当“负债”而非资产：</text>
+  <text x="774" y="361" class="t bs" fill="#9F1239" style="font-weight:700">A 全量 vs B 领域 vs C 零 skill 盲测</text>
+  <text x="774" y="381" class="t bs" fill="#0B0F19">没带来可测提升？当场删除！</text>
+
+  <!-- Bottom Takeaway -->
+  <rect x="48" y="442" width="992" height="54" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="438" width="992" height="54" rx="5" fill="#0B0F19" stroke="#0B0F19" stroke-width="2"/>
+  <text x="64" y="460" class="t bt" fill="#F59E0B" style="font-size:13px">核心反常识：pstack 有 60 个 skill，不是因为她爱囤提示词，而是“高频痛点沉淀 + 三道反膨胀闸门”筛选出的幸存者！</text>
+  <text x="64" y="480" class="t bs" fill="#CBD5E1">源码明文提醒新人：“Start smaller than you think”——第一天别全装，先干活，撞同一堵墙两次再长出你的 skill。</text>
+
+</svg>
