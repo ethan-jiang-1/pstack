@@ -15,7 +15,7 @@
 | **刚听说土豆姐 / pstack**，想 15 分钟抓灵魂、再跑通第一次任务 | [**`01_getting_started/`（领人入门）**](./01_getting_started/README.md) | 1. [核心思想与正反取舍](./01_getting_started/CORE_IDEAS.md)<br>2. [10 页实战教程（00–09）](./01_getting_started/tutorial/README.md) | 7 条跨框架原则、正反继承/躲避账本、一条可执行的 prompt 与端到端落地闭环 |
 | **正在搭自己的 Agent 工程体系**，想抄硬核机制、Fork 改造或做源码审计 | [**`02_hardcore/`（硬核深潜）**](./02_hardcore/README.md) | 1. [7 章深度机制手册](./02_hardcore/manual/README.md)<br>2. [源码级精确核对](./02_hardcore/audit/source.md) & [自动门禁](./02_hardcore/audit/checker.md)<br>3. [术语 / 映射 / 契约](./02_hardcore/meta/CONTEXT.md) | 分布式容错、四道防线、Patch-ID 状态机、`no-prose` 盲测消融、跨 Harness 映射与 11 道自动门禁 |
 | **手头正卡在某个操作决策上**（如“看不懂代码怎么验？”“什么时候该停？”） | [**`_faq_on_digested/`（操作者 FAQ）**](../_faq_on_digested/README.md) | 按 01–07 问题直接挑一问读 | 7 个高频判断的直接结论 + 13 张一图看懂决策图 |
-| **想查单个 skill 拆解、系统部件或外部实验印证** | [**`_digested/`（体系解剖）**](../_digested/README.md) | [系统总览](../_digested/system/README.md) · [外部图景](../_digested/landscape/README.md) · [36 个单 skill](../_digested/skills/README.md) | 每个部件的源码锚点、外部实验强度分级与反面批评（所有图解已按主题散入各子目录 `figures/`） |
+| **想查单个 skill 拆解、系统部件或外部实验印证** | [**`_digested/`（体系解剖）**](../_digested/README.md) | [系统总览](../_digested/01_system-architecture/README.md) · [外部图景](../_digested/06_comparisons-and-critiques/README.md) · [36 个单 skill](../_digested/05_skill-reference/README.md) | 每个部件的源码锚点、外部实验强度分级与反面批评（所有图解已按主题散入各子目录 `figures/`） |
 
 ---
 
@@ -78,7 +78,7 @@ _handbook_for_agent_engineering/
 | 随记 / 变更记录 | 记录了什么 | 和本手册哪部分对应 |
 |---|---|---|
 | [上游同步 0002（`0.15.25 → 0.15.51`）](../_digested/_change_log/0002-0.15.25-to-0.15.51.md) | 最近一次上游大版本演进：收紧 `skip` 逃生口、更新 `sharpen` / `no-prose` / `setup-pstack` 与模型面板 | [第 1 章](./02_hardcore/manual/intent.md) · [第 6 章](./02_hardcore/manual/environment.md) · [附录 A](./02_hardcore/audit/source.md) |
-| [外部印证随记（0003）](../_digested/_change_log/local/0003-external-corroboration.md) | ThinhDA 路由反例实验、EMNLP 自评偏好、Cognition 架构收敛等外部来源登记表 | [核心思想](./01_getting_started/CORE_IDEAS.md) · [`_digested/landscape/`](../_digested/landscape/README.md) |
+| [外部印证随记（0003）](../_digested/_change_log/local/0003-external-corroboration.md) | ThinhDA 路由反例实验、EMNLP 自评偏好、Cognition 架构收敛等外部来源登记表 | [核心思想](./01_getting_started/CORE_IDEAS.md) · [`_digested/06_comparisons-and-critiques/`](../_digested/06_comparisons-and-critiques/README.md) |
 | [同类框架对比随记（0009）](../_digested/_change_log/local/0009-spec-driven-landscape.md) | SpecKit / OpenSpec / Superpowers / grill-me / BMAD 横向拆解与来源强度 | [第 7 章：定位、争议与边界](./02_hardcore/manual/positioning.md) |
 | [手册定位与三层独立成册随记（0011 · 0012）](../_digested/_change_log/local/0011-handbook-positioning.md) | 为什么拆成 `_digested` / `_faq_on_digested` / `_handbook` 三层及各自边界（[0012](../_digested/_change_log/local/0012-self-contained-trees.md)） | [全书蓝图](./02_hardcore/meta/PLAN.md) · [维护约定](../_digested/MAINTAINING.md) |
 
@@ -87,5 +87,5 @@ _handbook_for_agent_engineering/
 ## 五、这本书怎么保证扎实且不自嗨
 
 1. **事实锚定真实源码。** 每条行为断言都能落回 `skills/`、`agents/` 或 `docs/guide/`；写不出源码出处的删掉（逐页对照见 [`PROVENANCE.md`](./02_hardcore/meta/PROVENANCE.md)）。
-2. **正反双视角，不写软文。** 每一项核心设计都同时给出“正面继承什么”和“反面躲避什么”，外部实验与社区批评统一溯源到 [`_digested/landscape/`](../_digested/landscape/README.md)。
-3. **脚本门禁兜底。** [`_digested/tools/check_docs.py`](../_digested/tools/check_docs.py) 自动校验下划线守卫、链接、锚点、计数、图位置与 SVG 内容（XML/禁用符号/计数）、事实、页面契约、禁用术语、交叉引用和覆盖；提交前必须 0 findings。
+2. **正反双视角，不写软文。** 每一项核心设计都同时给出“正面继承什么”和“反面躲避什么”，外部实验与社区批评统一溯源到 [`_digested/06_comparisons-and-critiques/`](../_digested/06_comparisons-and-critiques/README.md)。
+3. **脚本门禁兜底。** [`_digested/07_doc-checker/check_docs.py`](../_digested/07_doc-checker/check_docs.py) 自动校验下划线守卫、链接、锚点、计数、图位置与 SVG 内容（XML/禁用符号/计数）、事实、页面契约、禁用术语、交叉引用和覆盖；提交前必须 0 findings。

@@ -49,7 +49,7 @@
 
 ## 关联体系解剖、外部实证与最近随记
 
-- **系统部件与 36 个单 skill 逐页解剖**：[`_digested/system/README.md`](../../_digested/system/README.md) · [`_digested/patterns/README.md`](../../_digested/patterns/README.md) · [`_digested/skills/README.md`](../../_digested/skills/README.md)
-- **外部实验、同类对比与批评强度分级**：[`_digested/landscape/README.md`](../../_digested/landscape/README.md)
+- **系统部件与 36 个单 skill 逐页解剖**：[`_digested/01_system-architecture/README.md`](../../_digested/01_system-architecture/README.md) · [`_digested/02_core-mechanisms/README.md`](../../_digested/02_core-mechanisms/README.md) · [`_digested/05_skill-reference/README.md`](../../_digested/05_skill-reference/README.md)
+- **外部实验、同类对比与批评强度分级**：[`_digested/06_comparisons-and-critiques/README.md`](../../_digested/06_comparisons-and-critiques/README.md)
 - **最近上游同步与本地审订随记**：[`0002（0.15.25 → 0.15.51）`](../../_digested/_change_log/0002-0.15.25-to-0.15.51.md) · [`_change_log/` 总目录](../../_digested/_change_log/README.md) · [`local/` 历史研究随记](../../_digested/_change_log/local/README.md)
 - **操作者视角的高频问答**：[`_faq_on_digested/README.md`](../../_faq_on_digested/README.md)

@@ -9,7 +9,7 @@
 ## B.1 怎么跑
 
 ```bash
-python3 _digested/tools/check_docs.py
+python3 _digested/07_doc-checker/check_docs.py
 ```
 
 退出码 0 才算通过。`--no-git` 会跳过 `guard` 检查，并以退出码 2 结束，避免"跳过了守卫"被当成通过。
@@ -30,7 +30,7 @@ python3 _digested/tools/check_docs.py
 | cross | FAQ 编号断档 / 未进首页、playbook 选择表出现两份、`landscape/` 与 `_change_log/` 之外出现裸 URL |
 | coverage | 非 principle skill 没有单页，playbook / principle 没进索引 |
 
-源码：`_digested/tools/check_docs.py:1-12`（脚本自述）与各检查函数。
+源码：`_digested/07_doc-checker/check_docs.py:1-12`（脚本自述）与各检查函数。
 
 ## B.3 页面契约
 
@@ -53,15 +53,15 @@ python3 _digested/tools/check_docs.py
 
 ### 系统页 / 机制页 / skill 页
 
-- `_digested/system/*.md`：`## 一句话`、`## 边界`、`## 关键洞察`、`## 源码`。
-- `_digested/patterns/*.md`、`_digested/playbooks/*.md`、`_digested/principles/*.md`：`## 代价`（或 `## 边界`）、`## 关键洞察`。
-- `_digested/skills/*.md`：`## 一句话`、`## 它解决什么`、`## 核心机制`、`## 设计意图`、`## 依赖关系`、`## 使用边界`、`## 关键洞察`。
+- `_digested/01_system-architecture/*.md`：`## 一句话`、`## 边界`、`## 关键洞察`、`## 源码`。
+- `_digested/02_core-mechanisms/*.md`、`_digested/03_workflow-playbooks/*.md`、`_digested/04_engineering-principles/*.md`：`## 代价`（或 `## 边界`）、`## 关键洞察`。
+- `_digested/05_skill-reference/*.md`：`## 一句话`、`## 它解决什么`、`## 核心机制`、`## 设计意图`、`## 依赖关系`、`## 使用边界`、`## 关键洞察`。
 
 ## B.4 图
 
 允许三个归属模式（全部下沉到对应主题目录的 `figures/`，不再堆在顶层）：
 
-- `_digested/<子目录>/figures/*.svg`：各主题子目录（`system/`、`patterns/`、`playbooks/`、`principles/`、`landscape/` 等）自带的机制图，图旁即正文。
+- `_digested/<子目录>/figures/*.svg`：各主题子目录（`01_system-architecture/`、`02_core-mechanisms/`、`03_workflow-playbooks/`、`04_engineering-principles/`、`06_comparisons-and-critiques/` 等）自带的机制图，图旁即正文。
 - `_faq_on_digested/NN_slug/figures/*.svg`：每条 FAQ 自己的图。
 - `_handbook_for_agent_engineering/{01_getting_started,02_hardcore}/**/figures/*.svg`：手册双轨孙目录（`01_getting_started/figures/`、`01_getting_started/tutorial/figures/`、`02_hardcore/manual/figures/`、`02_hardcore/audit/figures/`）自带的教学与硬核图。手册顶层目录也由脚本强制锁死为且仅有两个子目录（`01_getting_started/` 与 `02_hardcore/`）。
 
@@ -89,7 +89,7 @@ python3 _digested/tools/check_docs.py
 3. **进索引。** 教程进 `01_getting_started/tutorial/README.md`；手册章进 `02_hardcore/manual/README.md`；硬核附录进 `02_hardcore/README.md`；总览图登记进顶层 `README.md`；FAQ 进 `_faq_on_digested/README.md`。
 4. **给源码。** 每一节末尾或页面末尾给相对路径；没有出处的断言删掉。
 5. **配图。** 图放允许目录，页面里引用；一个关系一张图。
-6. **跑检查。** `python3 _digested/tools/check_docs.py`，修到 0 findings。
+6. **跑检查。** `python3 _digested/07_doc-checker/check_docs.py`，修到 0 findings。
 7. **不写历史。** 上游变化改当前页；过程记录放 `_digested/_change_log/`。
 
 ## B.7 常见坑
@@ -103,7 +103,7 @@ python3 _digested/tools/check_docs.py
 
 ## 源码
 
-- [`_digested/tools/check_docs.py`](../../../_digested/tools/check_docs.py)
+- [`_digested/07_doc-checker/check_docs.py`](../../../_digested/07_doc-checker/check_docs.py)
 - [`_digested/MAINTAINING.md`](../../../_digested/MAINTAINING.md)
 - [`_handbook_for_agent_engineering/PLAN.md`](../meta/PLAN.md)
 - [`_handbook_for_agent_engineering/STYLE.md`](../meta/STYLE.md)

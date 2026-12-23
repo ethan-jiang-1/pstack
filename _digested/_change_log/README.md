@@ -57,7 +57,7 @@ git diff --stat <同步点> upstream/main -- pstack/   # 双保险：内容级�
 
 ## 与当前解读的边界
 
-`_change_log/` 回答"上游从什么变成什么、为什么需要改解读"；[`_digested/system/`](../system/README.md)、[`_digested/patterns/`](../patterns/README.md)、[`_digested/skills/`](../skills/README.md) 只描述当前行为与当前结构。
+`_change_log/` 回答"上游从什么变成什么、为什么需要改解读"；[`_digested/system/`](../01_system-architecture/README.md)、[`_digested/patterns/`](../02_core-mechanisms/README.md)、[`_digested/skills/`](../05_skill-reference/README.md) 只描述当前行为与当前结构。
 
 版本对比、旧行为、同步批次等时间性解释写在这里。同步完成后，当前解读页要改写成不依赖历史背景也能成立的说明。
 
