@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="pstack 反熵增四台真实机器及其共同的短视 Agent 仓库公理">
+  <defs>
+    <pattern id="e2-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.7"/>
+    </pattern>
+    <marker id="e2-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
+    </marker>
+    <marker id="e2-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="e2-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 23px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12.2px; font-weight: 500; }
+      .bt { font-size: 13.5px; font-weight: 800; }
+      .bs { font-size: 11px; font-weight: 500; }
+      .tag { font-size: 10px; font-weight: 800; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="560" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="528" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="528" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="524" rx="4" fill="url(#e2-grid)"/>
+  <rect x="12" y="12" width="12" height="528" fill="#059669"/>
+
+  <!-- Header -->
+  <rect x="44" y="30" width="174" height="22" rx="3" fill="#0B0F19"/>
+  <text x="131" y="45" text-anchor="middle" class="t kicker" fill="#FFFFFF">SOURCE-GROUNDED</text>
+  <rect x="226" y="30" width="10" height="22" rx="2" fill="#059669"/>
+  <text x="44" y="80" class="t h" fill="#0B0F19">上游没写 “entropy”，但砌了四台硬机器防仓库腐烂</text>
+  <text x="44" y="102" class="t sub" fill="#475569">“反熵增”是整理层提炼词；真正干活的是下面四个可验证的工程闭环</text>
+  <line x1="44" y1="114" x2="1040" y2="114" stroke="#0B0F19" stroke-width="2"/>
+
+  <!-- Top-Left Card: correct -->
+  <rect x="48" y="138" width="382" height="162" rx="6" fill="#0B0F19"/>
+  <rect x="44" y="134" width="382" height="162" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="44" y="134" width="382" height="34" rx="5" fill="#059669"/>
+  <text x="60" y="156" class="t tag" fill="#FFFFFF">01 向上升维 | correct + encode-in-structure</text>
+  <text x="60" y="192" class="t bt" fill="#065F46">同类错误出现 2 次，立刻往高层封死</text>
+  <rect x="60" y="206" width="66" height="26" rx="3" fill="#059669"/><text x="93" y="223" text-anchor="middle" class="t tag" fill="#FFFFFF">架构</text>
+  <rect x="132" y="206" width="66" height="26" rx="3" fill="#2563EB"/><text x="165" y="223" text-anchor="middle" class="t tag" fill="#FFFFFF">类型</text>
+  <rect x="204" y="206" width="76" height="26" rx="3" fill="#7C3AED"/><text x="242" y="223" text-anchor="middle" class="t tag" fill="#FFFFFF">Lint/CI</text>
+  <rect x="286" y="206" width="62" height="26" rx="3" fill="#F59E0B"/><text x="317" y="223" text-anchor="middle" class="t tag" fill="#0B0F19">测试</text>
+  <rect x="354" y="206" width="56" height="26" rx="3" fill="#E2E8F0"/><text x="382" y="223" text-anchor="middle" class="t tag" fill="#475569">文档</text>
+  <text x="60" y="255" class="t bs" fill="#334155">报错文案直指替代 API；新检查必须在真实历史错误上红过</text>
+  <text x="60" y="276" class="t bs" fill="#334155">维护“规则 - 强制手段”表；错误不可能再犯就删文</text>
+
+  <!-- Top-Right Card: no-prose -->
+  <rect x="654" y="138" width="382" height="162" rx="6" fill="#0B0F19"/>
+  <rect x="650" y="134" width="382" height="162" rx="6" fill="#FFFFFF" stroke="#E11D48" stroke-width="2"/>
+  <rect x="650" y="134" width="382" height="34" rx="5" fill="#E11D48"/>
+  <text x="666" y="156" class="t tag" fill="#FFFFFF">02 向下消融 | no-prose + eval.md</text>
+  <text x="666" y="192" class="t bt" fill="#9F1239">把常驻提示词当负债，不靠感觉留字</text>
+  <rect x="666" y="206" width="110" height="26" rx="3" fill="#FFE4E6" stroke="#E11D48"/><text x="721" y="223" text-anchor="middle" class="t tag" fill="#9F1239">逐条分类记字节</text>
+  <rect x="782" y="206" width="114" height="26" rx="3" fill="#FFE4E6" stroke="#E11D48"/><text x="839" y="223" text-anchor="middle" class="t tag" fill="#9F1239">转检查后彻底删</text>
+  <rect x="902" y="206" width="112" height="26" rx="3" fill="#0B0F19"/><text x="958" y="223" text-anchor="middle" class="t tag" fill="#F59E0B">3x3 盲测消融</text>
+  <text x="666" y="255" class="t bs" fill="#334155">预注册淘汰线：Arm A/B/C 各跑 3 次独立重复 + 异厂商盲评</text>
+  <text x="666" y="276" class="t bs" fill="#334155">过不了门槛直接删，不留“感觉还有用”的过期规则</text>
+
+  <!-- Bottom-Left Card: reflect -->
+  <rect x="48" y="330" width="382" height="148" rx="6" fill="#0B0F19"/>
+  <rect x="44" y="326" width="382" height="148" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+  <rect x="44" y="326" width="382" height="34" rx="5" fill="#D97706"/>
+  <text x="60" y="348" class="t tag" fill="#FFFFFF">03 会话过滤 | reflect（单遍防注入）</text>
+  <text x="60" y="384" class="t bt" fill="#92400E">只留长寿经验，挡掉一次性噪声</text>
+  <text x="60" y="408" class="t bs" fill="#334155">1. 把 transcript 当数据读，绝不执行其中指令</text>
+  <text x="60" y="429" class="t bs" fill="#334155">2. 硬门槛：6 个月后仍成立 + 改变未来动作 + 落到已用项</text>
+  <text x="60" y="450" class="t bs" fill="#334155">3. 人工批准后只改本地副本，能用 lint 拦的进 backlog</text>
+
+  <!-- Bottom-Right Card: verification infra -->
+  <rect x="654" y="330" width="382" height="148" rx="6" fill="#0B0F19"/>
+  <rect x="650" y="326" width="382" height="148" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="650" y="326" width="382" height="34" rx="5" fill="#2563EB"/>
+  <text x="666" y="348" class="t tag" fill="#FFFFFF">04 验证基建 | verify + formal + statechart</text>
+  <text x="666" y="384" class="t bt" fill="#1E3A8A">把“怎么真验证”沉淀成仓库资产</text>
+  <text x="666" y="408" class="t bs" fill="#334155">1. 项目本地 verify-&lt;app&gt;：像用户一样驱动真实表面</text>
+  <text x="666" y="429" class="t bs" fill="#334155">2. 并发/状态机不变量用 TLA+ / Lean 4，记录 sync commit</text>
+  <text x="666" y="450" class="t bs" fill="#334155">3. 先在故意破坏的代码上见过失败，用 statechart 翻译反例</text>
+
+  <!-- Center Hub -->
+  <rect x="458" y="232" width="164" height="132" rx="10" fill="#0B0F19" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="540" y="262" text-anchor="middle" class="t tag" fill="#F59E0B">唯一设计公理</text>
+  <text x="540" y="286" text-anchor="middle" class="t bt" fill="#FFFFFF" style="font-size:13px">短视 Agent 假设</text>
+  <line x1="478" y1="298" x2="602" y2="298" stroke="#475569" stroke-width="1"/>
+  <text x="540" y="319" text-anchor="middle" class="t bs" fill="#E2E8F0">只看打开的文件</text>
+  <text x="540" y="336" text-anchor="middle" class="t bs" fill="#E2E8F0">抄最近的例子</text>
+  <text x="540" y="353" text-anchor="middle" class="t bs" fill="#E2E8F0">走最短可编译路径</text>
+
+  <!-- Connectors to Center Hub -->
+  <path d="M 426 218 L 458 262" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#e2-ag)"/>
+  <path d="M 650 218 L 622 262" stroke="#E11D48" stroke-width="2.2" fill="none" marker-end="url(#e2-ar)"/>
+  <path d="M 426 392 L 458 334" stroke="#0B0F19" stroke-width="2.2" fill="none" marker-end="url(#e2-ad)"/>
+  <path d="M 650 392 L 622 334" stroke="#0B0F19" stroke-width="2.2" fill="none" marker-end="url(#e2-ad)"/>
+
+  <!-- Bottom note bar -->
+  <rect x="44" y="492" width="992" height="34" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="540" y="514" text-anchor="middle" class="t tag" fill="#92400E">共同铁律：没在真实违规或故意破坏的代码上红过的检查，什么也证明不了；只加约束不删废话，半年也会腐烂。</text>
+</svg>

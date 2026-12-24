@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" width="1080" height="620" role="img" aria-label="驾驭 AI 的四时机干预矩阵与四层高阶提示词跃迁阶梯">
+  <defs>
+    <pattern id="e4-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.7"/>
+    </pattern>
+    <marker id="e4-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12px; font-weight: 500; }
+      .bt { font-size: 13px; font-weight: 800; }
+      .bs { font-size: 10.7px; font-weight: 500; }
+      .tag { font-size: 9.7px; font-weight: 800; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="620" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="588" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="588" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="584" rx="4" fill="url(#e4-grid)"/>
+  <rect x="12" y="12" width="12" height="588" fill="#7C3AED"/>
+
+  <!-- Header -->
+  <rect x="44" y="28" width="186" height="22" rx="3" fill="#0B0F19"/>
+  <text x="137" y="43" text-anchor="middle" class="t kicker" fill="#FFFFFF">STEERING CALCULUS</text>
+  <rect x="238" y="28" width="10" height="22" rx="2" fill="#7C3AED"/>
+  <text x="44" y="76" class="t h" fill="#0B0F19">高阶驾驭 AI 的本质：在四个时机，精准干预四个不同的物理变量</text>
+  <text x="44" y="98" class="t sub" fill="#475569">普通人靠提高嗓门改文案；高手靠切换干预目标——先拉分布尾部，再控复杂度斜率，再改博弈裁判，最后锁状态空间</text>
+  <line x1="44" y1="110" x2="1040" y2="110" stroke="#0B0F19" stroke-width="2"/>
+
+  <!-- Stage 1 -->
+  <rect x="48" y="130" width="224" height="284" rx="6" fill="#0B0F19"/>
+  <rect x="44" y="126" width="224" height="284" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="44" y="126" width="224" height="36" rx="5" fill="#2563EB"/>
+  <text x="58" y="149" class="t bt" fill="#FFFFFF">01 问题定义态 · 开工前</text>
+  <rect x="56" y="172" width="188" height="24" rx="3" fill="#DBEAFE"/>
+  <text x="150" y="188" text-anchor="middle" class="t tag" fill="#1E3A8A">干预变量：条件分布尾部（SNR）</text>
+  <text x="56" y="216" class="t tag" fill="#475569">模型默认阻力</text>
+  <text x="56" y="233" class="t bs" fill="#0B0F19">顺着你的二手摘要滑向平庸解</text>
+  <text x="56" y="256" class="t tag" fill="#1D4ED8">高阶怎么操盘</text>
+  <text x="56" y="274" class="t bs" fill="#0B0F19">先禁执行；逼它直奔一手源码、</text>
+  <text x="56" y="290" class="t bs" fill="#0B0F19">答专家 4 问、找外部独立裁判，</text>
+  <text x="56" y="306" class="t bs" fill="#0B0F19">切开“可测的”与“人类偏好”，</text>
+  <text x="56" y="322" class="t bs" fill="#0B0F19">严守“更深，不要更大”</text>
+  <rect x="56" y="344" width="200" height="52" rx="4" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="66" y="362" class="m tag" fill="#1E3A8A">reframe / sharpen</text>
+  <text x="66" y="378" class="t bs" fill="#475569">禁句：“帮我想全一点”</text>
+  <text x="66" y="391" class="t bs" fill="#1D4ED8">（扩需求 = 稀释信噪比）</text>
+
+  <line x1="272" y1="266" x2="294" y2="266" stroke="#0B0F19" stroke-width="2.2" marker-end="url(#e4-ad)"/>
+
+  <!-- Stage 2 -->
+  <rect x="304" y="130" width="224" height="284" rx="6" fill="#0B0F19"/>
+  <rect x="300" y="126" width="224" height="284" rx="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+  <rect x="300" y="126" width="224" height="36" rx="5" fill="#7C3AED"/>
+  <text x="314" y="149" class="t bt" fill="#FFFFFF">02 生成演化态 · 执行中</text>
+  <rect x="312" y="172" width="196" height="24" rx="3" fill="#EDE9FE"/>
+  <text x="410" y="188" text-anchor="middle" class="t tag" fill="#5B21B6">干预变量：噪底与复杂度斜率</text>
+  <text x="312" y="216" class="t tag" fill="#475569">模型默认阻力</text>
+  <text x="312" y="233" class="t bs" fill="#0B0F19">局部贪心加层、对抖动过拟合</text>
+  <text x="312" y="256" class="t tag" fill="#6D28D9">高阶怎么操盘</text>
+  <text x="312" y="274" class="t bs" fill="#0B0F19">给复杂度设负斜率（偏向删除</text>
+  <text x="312" y="290" class="t bs" fill="#0B0F19">与最小 diff）；跑数前先钉死</text>
+  <text x="312" y="306" class="t bs" fill="#0B0F19">noise floor；把辩护注释视为</text>
+  <text x="312" y="322" class="t bs" fill="#0B0F19">坏味道，改代码或编码成检查</text>
+  <rect x="312" y="344" width="200" height="52" rx="4" fill="#F5F3FF" stroke="#C4B5FD"/>
+  <text x="322" y="362" class="m tag" fill="#5B21B6">laziness / no-comments</text>
+  <text x="322" y="378" class="m tag" fill="#5B21B6">explain-the-number</text>
+  <text x="322" y="391" class="t bs" fill="#475569">在芽期掐死局部熵增</text>
+
+  <line x1="528" y1="266" x2="550" y2="266" stroke="#0B0F19" stroke-width="2.2" marker-end="url(#e4-ad)"/>
+
+  <!-- Stage 3 -->
+  <rect x="560" y="130" width="224" height="284" rx="6" fill="#0B0F19"/>
+  <rect x="556" y="126" width="224" height="284" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+  <rect x="556" y="126" width="224" height="36" rx="5" fill="#D97706"/>
+  <text x="570" y="149" class="t bt" fill="#FFFFFF">03 验收集结态 · 合入前</text>
+  <rect x="568" y="172" width="188" height="24" rx="3" fill="#FEF3C7"/>
+  <text x="662" y="188" text-anchor="middle" class="t tag" fill="#92400E">干预变量：博弈与裁判结构</text>
+  <text x="568" y="216" class="t tag" fill="#475569">模型默认阻力</text>
+  <text x="568" y="233" class="t bs" fill="#0B0F19">同源老好人态，自评永远完美</text>
+  <text x="568" y="256" class="t tag" fill="#B45309">高阶怎么操盘</text>
+  <text x="568" y="274" class="t bs" fill="#0B0F19">物理切断生成者与裁判：文字</text>
+  <text x="568" y="290" class="t bs" fill="#0B0F19">过黑名单清 AI 腔，代码交给</text>
+  <text x="568" y="306" class="t bs" fill="#0B0F19">异厂商视角与真实运行面，</text>
+  <text x="568" y="322" class="t bs" fill="#0B0F19">只认基于运行证据的 verdict</text>
+  <rect x="568" y="344" width="200" height="52" rx="4" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="578" y="362" class="m tag" fill="#92400E">unslop / deslop / verify</text>
+  <text x="578" y="378" class="t bs" fill="#475569">禁句：“你觉得还有问题吗？”</text>
+  <text x="578" y="391" class="t bs" fill="#B45309">（别在同源上下文里要诚实）</text>
+
+  <line x1="784" y1="266" x2="806" y2="266" stroke="#0B0F19" stroke-width="2.2" marker-end="url(#e4-ad)"/>
+
+  <!-- Stage 4 -->
+  <rect x="816" y="130" width="224" height="284" rx="6" fill="#0B0F19"/>
+  <rect x="812" y="126" width="224" height="284" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="812" y="126" width="224" height="36" rx="5" fill="#059669"/>
+  <text x="826" y="149" class="t bt" fill="#FFFFFF">04 系统迭代态 · 复盘后</text>
+  <rect x="824" y="172" width="192" height="24" rx="3" fill="#D1FAE5"/>
+  <text x="920" y="188" text-anchor="middle" class="t tag" fill="#065F46">干预变量：合法状态空间（反熵）</text>
+  <text x="824" y="216" class="t tag" fill="#475569">模型默认阻力</text>
+  <text x="824" y="233" class="t bs" fill="#0B0F19">给最软反省（往文档加两行）</text>
+  <text x="824" y="256" class="t tag" fill="#047857">高阶怎么操盘</text>
+  <text x="824" y="274" class="t bs" fill="#0B0F19">倒置举证责任：错满 2 次往</text>
+  <text x="824" y="290" class="t bs" fill="#0B0F19">架构/类型/Lint/测试升维并先</text>
+  <text x="824" y="306" class="t bs" fill="#0B0F19">跑红；转检查删原散文，幸存</text>
+  <text x="824" y="322" class="t bs" fill="#0B0F19">规则过 3x3 盲测，不过直接删</text>
+  <rect x="824" y="344" width="200" height="52" rx="4" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="834" y="362" class="m tag" fill="#065F46">correct / no-prose / reflect</text>
+  <text x="834" y="378" class="t bs" fill="#475569">禁句：“反省一下怎么改进”</text>
+  <text x="834" y="391" class="t bs" fill="#047857">（把教训焊出对话层）</text>
+
+  <!-- Bottom: 4-Tier Cognitive Hierarchy -->
+  <rect x="48" y="432" width="992" height="150" rx="6" fill="#0B0F19"/>
+  <rect x="44" y="428" width="992" height="150" rx="6" fill="#0B0F19" stroke="#F59E0B" stroke-width="2"/>
+  <text x="64" y="454" class="t tag" fill="#F59E0B">高阶提示词能力的四层段位：从“挑玄词许愿”跃迁到“零 Token 结构提示词”</text>
+
+  <!-- L0 -->
+  <rect x="64" y="468" width="224" height="94" rx="4" fill="#1E293B" stroke="#64748B" stroke-width="1.2"/>
+  <text x="76" y="489" class="t bt" fill="#CBD5E1">L0 · 词汇层（许愿）</text>
+  <text x="76" y="509" class="t bs" fill="#94A3B8">堆“降熵/高信噪比/第一性”</text>
+  <text x="76" y="527" class="t bs" fill="#FDA4AF">掉进语义重力井，全靠抽卡</text>
+  <text x="76" y="549" class="t tag" fill="#94A3B8">控制力：几乎为零</text>
+
+  <!-- L1 -->
+  <rect x="304" y="468" width="228" height="94" rx="4" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1.4"/>
+  <text x="316" y="489" class="t bt" fill="#FFFFFF">L1 · 通道层（控 SNR）</text>
+  <text x="316" y="509" class="t bs" fill="#DBEAFE">管住单次注意力带宽：</text>
+  <text x="316" y="527" class="t bs" fill="#DBEAFE">一手源 + 黑名单 + 噪声地板</text>
+  <text x="316" y="549" class="t tag" fill="#93C5FD">拉高：这一次的输出上限</text>
+
+  <!-- L2 -->
+  <rect x="548" y="468" width="228" height="94" rx="4" fill="#581C87" stroke="#C084FC" stroke-width="1.5"/>
+  <text x="560" y="489" class="t bt" fill="#FFFFFF">L2 · 博弈层（换裁判）</text>
+  <text x="560" y="509" class="t bs" fill="#F3E8FF">不和同源模型兜圈子：</text>
+  <text x="560" y="527" class="t bs" fill="#F3E8FF">异厂商盲评 + 真实运行面判</text>
+  <text x="560" y="549" class="t tag" fill="#D8B4FE">打破：RLHF 老好人态</text>
+
+  <!-- L3 -->
+  <rect x="792" y="468" width="226" height="94" rx="4" fill="#065F46" stroke="#34D399" stroke-width="1.8"/>
+  <text x="804" y="489" class="t bt" fill="#FFFFFF">L3 · 环境层（零 Token）</text>
+  <text x="804" y="509" class="t bs" fill="#D1FAE5">最高级的提示词是不用写的：</text>
+  <text x="804" y="527" class="t bs" fill="#D1FAE5">沉进硬门禁 + 盲测删旧文</text>
+  <text x="804" y="549" class="t tag" fill="#6EE7B7">焊死：跨会话下限与复利</text>
+</svg>

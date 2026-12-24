@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" width="1080" height="620" role="img" aria-label="信息论与热力学的双轴定位及零 Token 提示词大一统桥">
+  <defs>
+    <pattern id="e1-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.7"/>
+    </pattern>
+    <marker id="e1-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
+    </marker>
+    <marker id="e1-ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="e1-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 22.5px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12px; font-weight: 500; }
+      .bt { font-size: 13.5px; font-weight: 800; }
+      .bs { font-size: 11px; font-weight: 500; }
+      .tag { font-size: 10px; font-weight: 800; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="620" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="588" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="588" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="584" rx="4" fill="url(#e1-grid)"/>
+  <rect x="12" y="12" width="12" height="588" fill="#0B0F19"/>
+
+  <!-- Header -->
+  <rect x="44" y="28" width="194" height="22" rx="3" fill="#0B0F19"/>
+  <text x="141" y="43" text-anchor="middle" class="t kicker" fill="#FFFFFF">FIRST PRINCIPLES MAP</text>
+  <rect x="246" y="28" width="10" height="22" rx="2" fill="#2563EB"/>
+  <rect x="260" y="28" width="10" height="22" rx="2" fill="#059669"/>
+  <rect x="274" y="28" width="10" height="22" rx="2" fill="#F59E0B"/>
+  <text x="44" y="76" class="t h" fill="#0B0F19">站在物理层看 AI 工程：信噪比管单次上限，反熵增管长期下限</text>
+  <text x="44" y="98" class="t sub" fill="#475569">大模型单次推理受限于注意力带宽（信息论），跨会话仓库受限于无记忆演化（热力学）——两者在硬门禁处合龙</text>
+  <line x1="44" y1="110" x2="1040" y2="110" stroke="#0B0F19" stroke-width="2"/>
+
+  <!-- Left Pillar: Shannon / SNR -->
+  <rect x="48" y="132" width="474" height="284" rx="6" fill="#0B0F19"/>
+  <rect x="44" y="128" width="474" height="284" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
+  <rect x="44" y="128" width="474" height="40" rx="5" fill="#2563EB"/>
+  <text x="62" y="153" class="t bt" fill="#FFFFFF">左柱 · 香农信息论：信噪比（SNR）决定单次上限</text>
+
+  <text x="62" y="192" class="t tag" fill="#1D4ED8">稀缺物理量</text>
+  <text x="146" y="192" class="t bs" fill="#0B0F19">单次上下文窗口里的有限注意力带宽（Attention Bandwidth）</text>
+
+  <text x="62" y="216" class="t tag" fill="#1D4ED8">操控对象</text>
+  <text x="146" y="216" class="t bs" fill="#0B0F19">条件概率分布 P(y | x) —— 把输出从统计平庸均值拽向专家尾部</text>
+
+  <text x="62" y="240" class="t tag" fill="#E11D48">真正敌人</text>
+  <text x="146" y="240" class="t bs" fill="#9F1239">注意力稀释 + 统计平庸（Slop / 二手摘要 / 辩护废话 / 假信号）</text>
+
+  <line x1="62" y1="258" x2="500" y2="258" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="62" y="280" class="t tag" fill="#1E3A8A">pstack 对应机制（纯化单次通道）</text>
+
+  <rect x="62" y="292" width="212" height="48" rx="4" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="74" y="311" class="m tag" fill="#1E3A8A">sharpen / reframe</text>
+  <text x="74" y="329" class="t bs" fill="#334155">去二手摘要，直奔一手源码与裁判</text>
+
+  <rect x="286" y="292" width="214" height="48" rx="4" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="298" y="311" class="m tag" fill="#1E3A8A">unslop / no-comments</text>
+  <text x="298" y="329" class="t bs" fill="#334155">砍 AI 腔、废注释与空泛隐喻</text>
+
+  <rect x="62" y="348" width="438" height="48" rx="4" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="74" y="367" class="m tag" fill="#1E3A8A">laziness-protocol / explain-the-number</text>
+  <text x="74" y="385" class="t bs" fill="#334155">最小 diff 拒绝多余抽象；先写噪声地板，抖动大于收益立即停手</text>
+
+  <!-- Right Pillar: Thermodynamics / Anti-entropy -->
+  <rect x="562" y="132" width="474" height="284" rx="6" fill="#0B0F19"/>
+  <rect x="558" y="128" width="474" height="284" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="2.2"/>
+  <rect x="558" y="128" width="474" height="40" rx="5" fill="#059669"/>
+  <text x="576" y="153" class="t bt" fill="#FFFFFF">右柱 · 热力学 / 控制论：反熵增决定长期下限</text>
+
+  <text x="576" y="192" class="t tag" fill="#047857">稀缺物理量</text>
+  <text x="660" y="192" class="t bs" fill="#0B0F19">仓库结构与规则跨 N 次会话的不变性（Invariance over Time）</text>
+
+  <text x="576" y="216" class="t tag" fill="#047857">操控对象</text>
+  <text x="660" y="216" class="t bs" fill="#0B0F19">合法状态空间 S_valid —— 让坏改动根本编不过或跑不绿</text>
+
+  <text x="576" y="240" class="t tag" fill="#E11D48">真正敌人</text>
+  <text x="660" y="240" class="t bs" fill="#9F1239">跨轮失忆 + 局部贪心（10 倍速架构分叉、死代码、规则通胀）</text>
+
+  <line x1="576" y1="258" x2="1014" y2="258" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="576" y="280" class="t tag" fill="#065F46">pstack 对应机制（对系统持续排熵）</text>
+
+  <rect x="576" y="292" width="212" height="48" rx="4" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="588" y="311" class="m tag" fill="#065F46">correct / encode-in-struct</text>
+  <text x="588" y="329" class="t bs" fill="#334155">错 2 次即升维进架构/类型/Lint</text>
+
+  <rect x="800" y="292" width="214" height="48" rx="4" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="812" y="311" class="m tag" fill="#065F46">no-prose + eval.md</text>
+  <text x="812" y="329" class="t bs" fill="#334155">转检查删双份 + 3x3 盲测砍废文</text>
+
+  <rect x="576" y="348" width="438" height="48" rx="4" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="588" y="367" class="m tag" fill="#065F46">reflect / verify-&lt;app&gt; / formal-verification</text>
+  <text x="588" y="385" class="t bs" fill="#334155">只留 6 个月长寿经验；把真实运行驱动与 TLA+/Lean 4 沉淀为资产</text>
+
+  <!-- Convergence Arrows -->
+  <path d="M 280 412 L 280 442 L 420 442" stroke="#2563EB" stroke-width="2.4" fill="none" marker-end="url(#e1-ab)"/>
+  <path d="M 796 412 L 796 442 L 656 442" stroke="#059669" stroke-width="2.4" fill="none" marker-end="url(#e1-ag)"/>
+
+  <!-- Grand Unified Bridge at Bottom -->
+  <rect x="48" y="454" width="988" height="128" rx="6" fill="#0B0F19"/>
+  <rect x="44" y="450" width="988" height="128" rx="6" fill="#0B0F19" stroke="#F59E0B" stroke-width="2.5"/>
+  <rect x="44" y="450" width="988" height="34" rx="5" fill="#F59E0B"/>
+  <text x="538" y="472" text-anchor="middle" class="t bt" fill="#0B0F19">大一统洞察：为什么“报错直指替代 API 的硬门禁”是全宇宙最高级的提示词？</text>
+
+  <!-- Left vs Right inside the Unified Box -->
+  <rect x="64" y="498" width="444" height="66" rx="4" fill="#1E293B" stroke="#E11D48" stroke-width="1.4"/>
+  <text x="78" y="518" class="t tag" fill="#FDA4AF">双输写法：把规矩塞进常驻 AGENTS.md</text>
+  <text x="78" y="537" class="t bs" fill="#E2E8F0">对信噪比：95% 任务用不到，每轮白白稀释注意力带宽。</text>
+  <text x="78" y="554" class="t bs" fill="#E2E8F0">对反熵增：跳过不报错，受软概率 p &lt; 1 支配，跑多必漏。</text>
+
+  <rect x="526" y="498" width="486" height="66" rx="4" fill="#064E3B" stroke="#34D399" stroke-width="1.6"/>
+  <text x="540" y="518" class="t tag" fill="#6EE7B7">双赢解法：升维进架构 / 类型 / Lint 并删掉原散文</text>
+  <text x="540" y="537" class="t bs" fill="#ECFDF5">对信噪比：平时占 0 token 零稀释，犯错那一毫秒在报错行精确弹出！</text>
+  <text x="540" y="554" class="t bs" fill="#ECFDF5">对反熵增：确定性剪枝非法状态，无论谁来改，错根本写不进去。</text>
+</svg>
