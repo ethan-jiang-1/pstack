@@ -3,14 +3,17 @@
     <pattern id="e2-grid" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.7"/>
     </pattern>
-    <marker id="e2-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
-    </marker>
     <marker id="e2-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
     </marker>
     <marker id="e2-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="e2-aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="e2-ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
     </marker>
     <style>
       .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
@@ -35,14 +38,14 @@
   <text x="131" y="45" text-anchor="middle" class="t kicker" fill="#FFFFFF">SOURCE-GROUNDED</text>
   <rect x="226" y="30" width="10" height="22" rx="2" fill="#059669"/>
   <text x="44" y="80" class="t h" fill="#0B0F19">上游没写 “entropy”，但砌了四台硬机器防仓库腐烂</text>
-  <text x="44" y="102" class="t sub" fill="#475569">“反熵增”是整理层提炼词；真正干活的是下面四个可验证的工程闭环</text>
+  <text x="44" y="102" class="t sub" fill="#475569">“反熵增”是整理层提炼词；真正干活的是从同一公理长出的四个可验证闭环</text>
   <line x1="44" y1="114" x2="1040" y2="114" stroke="#0B0F19" stroke-width="2"/>
 
   <!-- Top-Left Card: correct -->
   <rect x="48" y="138" width="382" height="162" rx="6" fill="#0B0F19"/>
   <rect x="44" y="134" width="382" height="162" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
   <rect x="44" y="134" width="382" height="34" rx="5" fill="#059669"/>
-  <text x="60" y="156" class="t tag" fill="#FFFFFF">01 向上升维 | correct + encode-in-structure</text>
+  <text x="60" y="156" class="t tag" fill="#FFFFFF">01 向上升维 | correct + encode-lessons-in-structure</text>
   <text x="60" y="192" class="t bt" fill="#065F46">同类错误出现 2 次，立刻往高层封死</text>
   <rect x="60" y="206" width="66" height="26" rx="3" fill="#059669"/><text x="93" y="223" text-anchor="middle" class="t tag" fill="#FFFFFF">架构</text>
   <rect x="132" y="206" width="66" height="26" rx="3" fill="#2563EB"/><text x="165" y="223" text-anchor="middle" class="t tag" fill="#FFFFFF">类型</text>
@@ -93,11 +96,11 @@
   <text x="540" y="336" text-anchor="middle" class="t bs" fill="#E2E8F0">抄最近的例子</text>
   <text x="540" y="353" text-anchor="middle" class="t bs" fill="#E2E8F0">走最短可编译路径</text>
 
-  <!-- Connectors to Center Hub -->
-  <path d="M 426 218 L 458 262" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#e2-ag)"/>
-  <path d="M 650 218 L 622 262" stroke="#E11D48" stroke-width="2.2" fill="none" marker-end="url(#e2-ar)"/>
-  <path d="M 426 392 L 458 334" stroke="#0B0F19" stroke-width="2.2" fill="none" marker-end="url(#e2-ad)"/>
-  <path d="M 650 392 L 622 334" stroke="#0B0F19" stroke-width="2.2" fill="none" marker-end="url(#e2-ad)"/>
+  <!-- Connectors radiating OUTWARD from Center Hub to the 4 derived machines -->
+  <path d="M 458 268 L 434 226" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#e2-ag)"/>
+  <path d="M 622 268 L 646 226" stroke="#E11D48" stroke-width="2.2" fill="none" marker-end="url(#e2-ar)"/>
+  <path d="M 458 330 L 434 382" stroke="#D97706" stroke-width="2.2" fill="none" marker-end="url(#e2-aa)"/>
+  <path d="M 622 330 L 646 382" stroke="#2563EB" stroke-width="2.2" fill="none" marker-end="url(#e2-ab)"/>
 
   <!-- Bottom note bar -->
   <rect x="44" y="492" width="992" height="34" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
