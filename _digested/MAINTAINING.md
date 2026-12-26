@@ -85,7 +85,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
    python3 _digested/07_doc-checker/check_docs.py
    ```
 
-   退出码 0 才能提交。脚本检查十项：下划线守卫、链接（含引用式）、锚点、计数、图与 SVG 有效性、事实（模型 slug 与 role line 取值）、页面必备小节（含 `_for_coding_agents/` 薄门禁卡/三文件/无 frontmatter/无 SVG/源码锚定校验）、手册禁止词、跨层连线与索引完整性、覆盖（非 principle skill ↔ 单页，playbook / principle ↔ 索引行）。`--no-git` 会跳过守卫并以退出码 2 结束，避免"跳过了守卫"被误当成通过。详见 [`_change_log/local/0002-0.15.25-validation.md`](./_change_log/local/0002-0.15.25-validation.md#新增的检查脚本)。
+   退出码 0 才能提交。脚本检查十项：下划线守卫、链接（含引用式）、锚点、计数、图与 SVG 有效性、事实（模型 slug 与 role line 取值）、页面必备小节（含 `_for_coding_agents/` 薄门禁卡/核心三文件与可选包内深挖页/无 frontmatter/无 SVG/源码锚定校验）、手册禁止词、跨层连线与索引完整性、覆盖（非 principle skill ↔ 单页，playbook / principle ↔ 索引行）。`--no-git` 会跳过守卫并以退出码 2 结束，避免"跳过了守卫"被误当成通过。详见 [`_change_log/local/0002-0.15.25-validation.md`](./_change_log/local/0002-0.15.25-validation.md#新增的检查脚本)。
 
 7. 提交并推送两条线。
 

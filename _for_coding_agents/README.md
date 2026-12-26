@@ -4,7 +4,7 @@
 
 ---
 
-## 一、按工作形态选包（4 个可整目录拷走的稳态包）
+## 一、按工作形态选包（5 个可整目录拷走的稳态包）
 
 | 稳态包 | 状态 | 适用什么工程任务 | 吸纳的 pstack 核心思想 | 给外部 Agent 的入口 |
 |---|---|---|---|---|
@@ -12,6 +12,7 @@
 | **[`02-verification-and-trust/`](02-verification-and-trust/README.md)** | `live-with-pending` | **独立验证、实跑证伪评审、性能口诀与七问、PR 守护、栈合入与形式验证** | 非作者 verdict / `prove-it-works` / `create-verification-skill` 与 `feature map` / `interrogate` / 性能七口诀与 `explain-the-number` / `babysit` 评论防注入 / `shipping`（`git patch-id` 与底部连续段）/ 形式验证与 `statechart` | [`BRIEF.md`](02-verification-and-trust/BRIEF.md) · [`深挖与追问`](02-verification-and-trust/ideas-and-source-map.md) |
 | **[`03-anti-entropy-and-harness/`](03-anti-entropy-and-harness/README.md)** | `live-with-pending` | **仓库长期防退化、根治重复错、瘦身 `AGENTS.md` / Skill、防泄题 Eval 与显式工作流** | `correct` 短视 Agent 公理与四阶升维 / `migrate-callers-then-delete-legacy-apis` / `no-prose` 注意力税与盲测消融 / `eval` 防泄题 / `reflect` / 显式路由与 `automate-me` | [`BRIEF.md`](03-anti-entropy-and-harness/BRIEF.md) · [`深挖与追问`](03-anti-entropy-and-harness/ideas-and-source-map.md) |
 | **[`04-delegation-and-autonomy/`](04-delegation-and-autonomy/README.md)** | `live-with-pending` | **多子代理委派、三并发拓扑、长程/过夜容错、双记录上下文召回与交接** | `guard-the-context-window` / `never-block-on-the-human` / `separate-before-serializing-shared-state` / Fresh 反沉没锚定 / `worker.md` 反官僚 / `swarm`·`arena`·`interrogate` 三拓扑 / `autopilot-full`·`autopilot-stack` / `hillclimb` / `show-me-your-work` / `recall` | [`BRIEF.md`](04-delegation-and-autonomy/BRIEF.md) · [`深挖与追问`](04-delegation-and-autonomy/ideas-and-source-map.md) |
+| **[`05-shape-data-and-evals/`](05-shape-data-and-evals/README.md)** | `live-with-pending` | **围绕两头数据、Schema 与验收做文章，放手中间的 How（开发智能体与数据驱动系统主脊）** | `prompting.md` 5 放 3 删 / `worker.md` 反官僚 / `boundary-discipline`·`type-system-discipline`·`model-the-domain`·`typescript-best-practices` 构造式建模与 Schema 单源派生 / `make-operations-idempotent` / `test-behavior-not-implementation` 双编辑标尺 / 零泄题 `eval` / `hillclimb`·`autonomous-run` 冻结谓词 / 只追加 `decisions.tsv` | [`BRIEF.md`](05-shape-data-and-evals/BRIEF.md) · [`左头`](05-shape-data-and-evals/input-data-and-schema.md) · [`右头`](05-shape-data-and-evals/output-behavior-and-evals.md) · [`中间与状态`](05-shape-data-and-evals/delegation-and-state-schema.md) · [`深挖与追问`](05-shape-data-and-evals/ideas-and-source-map.md) |
 
 ---
 
@@ -25,11 +26,12 @@
 
 | 用法 | 适用场景 | 做法 |
 |---|---|---|
-| **用法 A · 整包拷贝到目标仓（推荐）** | 目标业务仓会反复遇到这一类工程问题 | 直接拷贝整个 `<包名>/` 目录（3 个 MD，零越界本地链）；告诉对方 Agent：`BRIEF.md` 是立场、对策与红灯诊断镜，`ideas-and-source-map.md` 是边角细则、降级损失与反问刀，按需取用。 |
+| **用法 A · 整包拷贝到目标仓（推荐）** | 目标业务仓会反复遇到这一类工程问题 | 直接拷贝整个 `<包名>/` 目录（基础 3 个 MD + 可选同目录分支深挖页，零越界本地链）；告诉对方 Agent：先读 `BRIEF.md`，撞到具体分支再按指针拉同目录深挖页与 `ideas-and-source-map.md`。 |
 | **用法 B · 单文件拷贝 / 粘贴** | 一次性单任务，不想引入多余上下文 | 直接拷贝或粘贴目标包的 `BRIEF.md`，或 `focused-briefs/<slug>.md`。正文直接进判断，零外部依赖。 |
 
 ### 复合任务的常见拼装（避免重叠灌噪声）
 
+- **开发智能体或重塑数据/验收边界（戒掉抠中间 `How`）**：直接整包拷 `05-shape-data-and-evals/`；如还需仓库长期防退化，再配 `03-anti-entropy-and-harness/`。
 - **从零做高风险特性并安全合入**：拷 `01-design-and-execution/` + `02-verification-and-trust/`。
 - **反复出同类 Bug 且规则文档发胖**：整仓系统治理只拷 `03-anti-entropy-and-harness/`；轻量单刀只拷 `focused-briefs/stop-recurring-agentic-bugs.md` + `focused-briefs/prune-bloated-agent-docs.md`（二选一，勿叠加）。
 - **夜间多 PR 并行推进与栈落地**：拷 `04-delegation-and-autonomy/` + `02-verification-and-trust/`。

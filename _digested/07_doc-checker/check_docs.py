@@ -843,12 +843,17 @@ def check_for_coding_agents() -> None:
         pack_readme = os.path.join(d, "README.md")
         if os.path.normpath(pack_readme) not in root_links:
             add("cross", f"_for_coding_agents/{name}", "-", "pack README is not linked from _for_coding_agents/README.md")
-        allowed = set(FCA_PACK_FILES)
+        required_pack_files = set(FCA_PACK_FILES)
+        extra_pack_md: list[str] = []
         for entry in sorted(os.listdir(d)):
             if entry.startswith("."):
                 continue
-            if entry not in allowed or not os.path.isfile(os.path.join(d, entry)):
-                add("contract", f"_for_coding_agents/{name}/{entry}", "-", "unexpected file or subdir inside core pack")
+            full = os.path.join(d, entry)
+            if not os.path.isfile(full) or not entry.endswith(".md"):
+                add("contract", f"_for_coding_agents/{name}/{entry}", "-", "core pack only allows flat .md files")
+                continue
+            if entry not in required_pack_files:
+                extra_pack_md.append(full)
         for req in FCA_PACK_FILES:
             p = os.path.join(d, req)
             if not os.path.isfile(p):
@@ -858,6 +863,9 @@ def check_for_coding_agents() -> None:
             for sibling in ("BRIEF.md", "ideas-and-source-map.md"):
                 if os.path.normpath(os.path.join(d, sibling)) not in pr_links:
                     add("cross", f"_for_coding_agents/{name}/README.md", "-", f"pack README must link {sibling}")
+            for extra in extra_pack_md:
+                if os.path.normpath(extra) not in pr_links:
+                    add("cross", rel(extra), "-", f"pack deep-dive sheet is not linked from _for_coding_agents/{name}/README.md")
 
     # focused-briefs/ is required and flat: every non-README .md must be linked in focused-briefs/README.md
     fb_dir = os.path.join(fca_root, "focused-briefs")
@@ -929,7 +937,7 @@ def check_for_coding_agents() -> None:
                 add("contract", r, "-", f"standalone focused brief must not carry local relative link '{rel(tgt)}' (use self-contained prose or upstream GitHub URL)")
 
         is_agent_body = (
-            base in {"BRIEF.md", "ideas-and-source-map.md"}
+            (parent_norm in pack_dir_norms and base != "README.md")
             or (r.startswith("_for_coding_agents/focused-briefs/") and base != "README.md")
         )
         if is_agent_body and not has_upstream_source:

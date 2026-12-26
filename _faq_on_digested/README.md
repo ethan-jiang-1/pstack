@@ -36,7 +36,7 @@
 
 ## 看完还想深挖？去另外三层
 
-- **想把 pstack 的好思想直接喂给外部业务仓的 Coding Agent（无图、跨 harness、按状态或单任务取用）** → 进 [`_for_coding_agents/`](../_for_coding_agents/README.md)（4 个稳态包 + 持续生长的 `focused-briefs/`）
+- **想把 pstack 的好思想直接喂给外部业务仓的 Coding Agent（无图、跨 harness、按状态或单任务取用）** → 进 [`_for_coding_agents/`](../_for_coding_agents/README.md)（5 个稳态包 + 持续生长的 `focused-briefs/`）
 - **想按步骤系统跑通一次真实任务，或抄走分布式容错 / Patch-ID / 盲测消融** → 进 [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)（严格双轨：`01_getting_started/` 领人入门 + `02_hardcore/` 硬核深潜）
 - **想看 60 个 skill 怎么长出来的、查 36 个单 skill 源码拆解与外部实验强度** → 进 [`_digested/`](../_digested/README.md)（特别是 [为什么会有这么多 Skill](../_digested/05_skill-reference/why-skills.md)）
 - **想知道这套文档怎么用自动门禁防漂移** → 跑 `python3 _digested/07_doc-checker/check_docs.py`（规则见 [维护约定](../_digested/MAINTAINING.md)）
