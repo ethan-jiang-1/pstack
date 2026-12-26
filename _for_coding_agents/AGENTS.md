@@ -3,7 +3,7 @@
 > **裁决顺序**：上游 [`skills/`](../skills/) 与 [`agents/`](../agents/) 源码 > [`_digested/MAINTAINING.md`](../_digested/MAINTAINING.md) > 本页 > [`README.md`](README.md)。
 > **定位**：面向**外部业务仓 Coding Agent** 的**自包含、可直接拷走**的宪章级参考层——剥离 Cursor 外壳，把 pstack 最锋利的工程思想写透供自主取用。**必须鲜明、简洁、有启发；严禁四平八稳端水腔、一二三死板 SOP、YAML frontmatter、SVG 与裸外部 URL。**
 
-## 一、五稳态包 + 单刀增量池（落位边界）
+## 一、六稳态包 + 单刀增量池（落位边界）
 
 | 子目录 | 吸纳范围 | 严禁混入 |
 |---|---|---|
@@ -12,6 +12,7 @@
 | `03-anti-entropy-and-harness/` | 短视 Agent 公理、`correct` 四阶升维、散文盲测消融、防泄题 eval、会话过滤与显式路由 | 单次 PR 合并细节、过夜容错 |
 | `04-delegation-and-autonomy/` | 护上下文、先拆共享写、Fresh 子代理、worker 反官僚、三拓扑、过夜容错、双记录召回与 decision trail | 业务需求分析、代码风格去噪 |
 | `05-shape-data-and-evals/` | 传统软件边界/构造式建模 × 智能体四类 Schema 边界 + 确定性脚本杠杆 + 双编辑/盲测 Eval/冻结谓词，放手中间 `How` | 栈式 PR 合入、文档消融、日常重构全流 |
+| `06-progressive-disclosure-and-discoverability/` | 四层渐进装载与 Turn-0 防污染、反重型 Spec 校准、Fresh Agent 冷启动四短路径与冷读活地图、30 秒溯源尺与抽象/目录扁平边界 | 过夜多 PR 编排、文档 3×3 盲测消融细节、栈合入状态机 |
 | `focused-briefs/` | **持续新增内容主入口**：扁平单任务高频专项单页（可单文件拷走直投，免整包灌噪声） | 不抄整份 `SKILL.md`，不写步骤说明书 |
 
 ## 二、自包含可拷贝契约与文件分工

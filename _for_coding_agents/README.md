@@ -4,7 +4,7 @@
 
 ---
 
-## 一、按工作形态选包（5 个可整目录拷走的稳态包）
+## 一、按工作形态选包（6 个可整目录拷走的稳态包）
 
 | 稳态包 | 状态 | 适用什么工程任务 | 吸纳的 pstack 核心思想 | 给外部 Agent 的入口 |
 |---|---|---|---|---|
@@ -13,6 +13,7 @@
 | **[`03-anti-entropy-and-harness/`](03-anti-entropy-and-harness/README.md)** | `live-with-pending` | **仓库长期防退化、根治重复错、瘦身 `AGENTS.md` / Skill、防泄题 Eval 与显式工作流** | `correct` 短视 Agent 公理与四阶升维 / `migrate-callers-then-delete-legacy-apis` / `no-prose` 注意力税与盲测消融 / `eval` 防泄题 / `reflect` / 显式路由与 `automate-me` | [`BRIEF.md`](03-anti-entropy-and-harness/BRIEF.md) · [`深挖与追问`](03-anti-entropy-and-harness/ideas-and-source-map.md) |
 | **[`04-delegation-and-autonomy/`](04-delegation-and-autonomy/README.md)** | `live-with-pending` | **多子代理委派、三并发拓扑、长程/过夜容错、双记录上下文召回与交接** | `guard-the-context-window` / `never-block-on-the-human` / `separate-before-serializing-shared-state` / Fresh 反沉没锚定 / `worker.md` 反官僚 / `swarm`·`arena`·`interrogate` 三拓扑 / `autopilot-full`·`autopilot-stack` / `hillclimb` / `show-me-your-work` / `recall` | [`BRIEF.md`](04-delegation-and-autonomy/BRIEF.md) · [`深挖与追问`](04-delegation-and-autonomy/ideas-and-source-map.md) |
 | **[`05-shape-data-and-evals/`](05-shape-data-and-evals/README.md)** | `live-with-pending` | **同时覆盖传统软件与智能体系统：围绕两头 Data/Schema 与验收做文章，放手中间的 How** | 传统软件边界 Schema 与构造式建模 + 智能体四类核心 Schema（派活回执/工具运行面/上下文指针与内容绑定/只追加轨迹） / 短视 Agent 防投毒与守卫合法性 / `build-the-lever` 确定性进脚本 / 命名原则反口号审计 / 赢得信任 4 条件 / 双编辑标尺与 `explain-the-number` / 零泄题 `eval` 与冻结谓词 | [`BRIEF.md`](05-shape-data-and-evals/BRIEF.md) · [`左头`](05-shape-data-and-evals/input-data-and-schema.md) · [`右头`](05-shape-data-and-evals/output-behavior-and-evals.md) · [`中间与状态`](05-shape-data-and-evals/delegation-and-state-schema.md) · [`深挖与追问`](05-shape-data-and-evals/ideas-and-source-map.md) |
+| **[`06-progressive-disclosure-and-discoverability/`](06-progressive-disclosure-and-discoverability/README.md)** | `live-with-pending` | **渐进式披露、Fresh Agent 短路径发现、反重型 Spec 校准与抽象/目录扁平边界** | 四层按需装载与 Turn-0 防路由遮蔽（59/60 手动锁、`paths:`、`references/`、`scripts/`、主线程指针） / Poteto“代码即最优 Spec”源码校准与 `prototype`·`multi-phase-plan` 用完即删 / `/how`·`/why`·`/recall`·`session-pickup` 冷启动四短路径 / `verify-<app>` `feature map` 与形式验证同步 SHA 冷读活地图 / `minimize-reader-load` 30 秒溯源尺、反多余抽象与两层扁平索引边界 | [`BRIEF.md`](06-progressive-disclosure-and-discoverability/BRIEF.md) · [`渐进装载`](06-progressive-disclosure-and-discoverability/progressive-loading-and-harness.md) · [`反重型 Spec 与冷读地图`](06-progressive-disclosure-and-discoverability/code-over-spec-and-fresh-discovery.md) · [`抽象深度与布局`](06-progressive-disclosure-and-discoverability/abstraction-depth-and-layout.md) · [`深挖与追问`](06-progressive-disclosure-and-discoverability/ideas-and-source-map.md) |
 
 ---
 
@@ -32,6 +33,7 @@
 ### 复合任务的常见拼装（避免重叠灌噪声）
 
 - **开发智能体或重塑数据/验收边界（戒掉抠中间 `How`）**：直接整包拷 `05-shape-data-and-evals/`；如还需仓库长期防退化，再配 `03-anti-entropy-and-harness/`。
+- **给业务仓建低污染 Harness、砍掉重型 Spec 并让 Fresh Agent 短路径找准代码**：直接整包拷 `06-progressive-disclosure-and-discoverability/`；要做大刀阔斧的规则文档 3×3 盲测瘦身，再配 `03-anti-entropy-and-harness/`。
 - **从零做高风险特性并安全合入**：拷 `01-design-and-execution/` + `02-verification-and-trust/`。
 - **反复出同类 Bug 且规则文档发胖**：整仓系统治理只拷 `03-anti-entropy-and-harness/`；轻量单刀只拷 `focused-briefs/stop-recurring-agentic-bugs.md` + `focused-briefs/prune-bloated-agent-docs.md`（二选一，勿叠加）。
 - **夜间多 PR 并行推进与栈落地**：拷 `04-delegation-and-autonomy/` + `02-verification-and-trust/`。
