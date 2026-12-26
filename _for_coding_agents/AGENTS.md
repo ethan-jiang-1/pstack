@@ -1,7 +1,7 @@
 # _for_coding_agents/AGENTS.md（定位、自包含可拷贝与持续生长门禁）
 
 > **裁决顺序**：上游 [`skills/`](../skills/) 与 [`agents/`](../agents/) 源码 > [`_digested/MAINTAINING.md`](../_digested/MAINTAINING.md) > 本页 > [`README.md`](README.md)。
-> **定位**：面向**外部业务仓 Coding Agent** 的**自包含、可直接拷走**的开放思考参考层——剥离 Cursor 外壳，把 pstack 最可迁移的工程思想写深写透供自主取用。**严禁写成一二三死板 SOP，严禁加 YAML frontmatter、SVG 图与裸外部 URL。**
+> **定位**：面向**外部业务仓 Coding Agent** 的**自包含、可直接拷走**的宪章级思考参考层——剥离 Cursor 外壳，把 pstack 最锋利、可迁移的工程思想写深写透供自主取用。**必须鲜明、简洁、有启发；严禁四平八稳端水腔、严禁一二三死板 SOP、严禁加 YAML frontmatter、SVG 图与裸外部 URL。**
 
 ## 一、四稳态包 + 单刀增量池（落位边界）
 
@@ -22,7 +22,13 @@
 | `*/ideas-and-source-map.md` | 仅可链本包内文件，无 frontmatter/SVG | `§1` 深度细则与边角查漏（不复述 `BRIEF.md`，配公开上游 GitHub URL 深挖）· `§2` 跨 Harness 降级损失 · `§3` 权衡张力轴与启发式追问 |
 | `focused-briefs/<slug>.md` | **零本地相对链**（单文件可随时拷走），必挂 `focused-briefs/README.md` | 触发时机 + 底线 + 写透的开放式思路 + 主动留白 + 可选上游 GitHub URL 深挖（不写成死板表单模板） |
 
-## 三、持续新增、防腐化与提交前门禁
+## 三、内容质量标尺：宪章水准（鲜明、简洁、有启发，严禁四平八稳）
+
+1. **先亮立场，不端水**：开篇一句立住核心判断，敢直接点破常见工程精力错配与反常识取舍；严禁“一方面…另一方面…要平衡好…”这类谁都不得罪的教科书废话。
+2. **只留能改变下一步动作的高密度信号**：删掉模型默认就会的正确废话（如“写清晰可维护代码”“做好充分测试”）；每条规则落在具体诊断红灯、可证伪标尺或清晰分界上。
+3. **重启发而非灌步骤**：给反问刀、权衡张力轴与显式失灵边界（何时不该用），让外部 Coding Agent 面对陌生仓库能自己推导，不写机械表单或死板步骤。
+
+## 四、持续新增、防腐化与提交前门禁
 
 1. **新内容默认先落 `focused-briefs/`**：扁平建 `focused-briefs/<slug>.md` 并在 `focused-briefs/README.md` 挂唯一索引（根 `README.md` 不抄全表防漂移）；只有 ≥3 篇正交同主题单页反复被同时投喂时，才升格建新包。
 2. **深挖外链只指公开上游源码**：所有可拷贝内容如需深挖参考，使用 `https://github.com/cursor/plugins/blob/main/pstack/<path>` 命名链接（脚本自动反查本地源码存在性），且**不点外链正文也必须 100% 成立**。
