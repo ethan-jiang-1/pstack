@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 648" width="1080" height="648" role="img" aria-label="Skill 过量安装的五大污染面与 pstack 实测基线">
+  <defs>
+    <pattern id="p7-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.7"/>
+    </pattern>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12px; font-weight: 500; }
+      .bt { font-size: 13px; font-weight: 800; }
+      .bs { font-size: 11px; font-weight: 500; }
+      .tag { font-size: 10px; font-weight: 800; }
+    </style>
+  </defs>
+
+  <!-- Frame -->
+  <rect width="1080" height="648" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="616" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="616" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="612" rx="4" fill="url(#p7-grid)"/>
+  <rect x="12" y="12" width="12" height="616" fill="#E11D48"/>
+
+  <!-- Header -->
+  <rect x="44" y="28" width="196" height="22" rx="3" fill="#0B0F19"/>
+  <text x="142" y="43" text-anchor="middle" class="t kicker" fill="#FFFFFF">POLLUTION ANATOMY</text>
+  <rect x="248" y="28" width="10" height="22" rx="2" fill="#E11D48"/>
+  <rect x="262" y="28" width="10" height="22" rx="2" fill="#D97706"/>
+  <rect x="276" y="28" width="10" height="22" rx="2" fill="#2563EB"/>
+  <text x="44" y="75" class="t h" fill="#0B0F19">Skill 装多了到底脏在哪里？五大真实污染面 + pstack 实测基线</text>
+  <text x="44" y="97" class="t sub" fill="#475569">“渐进披露”只延迟正文加载，挡不住清单截断、选路崩塌、跨工具互扫与常驻规则残留</text>
+  <line x1="44" y1="109" x2="1036" y2="109" stroke="#0B0F19" stroke-width="2"/>
+
+  <!-- Row 1: 3 Cards (width 318 each, x = 44, 381, 718) -->
+  <!-- Card 01 -->
+  <rect x="48" y="129" width="318" height="164" rx="6" fill="#0B0F19"/>
+  <rect x="44" y="125" width="318" height="164" rx="6" fill="#FFFFFF" stroke="#E11D48" stroke-width="2"/>
+  <rect x="44" y="125" width="318" height="34" rx="5" fill="#E11D48"/>
+  <circle cx="62" cy="142" r="9" fill="#FFFFFF"/>
+  <text x="62" y="146" text-anchor="middle" class="m tag" fill="#E11D48">01</text>
+  <text x="79" y="147" class="t bt" fill="#FFFFFF">Turn-0 清单税与静默截断</text>
+  <text x="60" y="180" class="t bs" fill="#0B0F19">每条可自动发现的描述都常驻前缀：</text>
+  <text x="60" y="200" class="t bs" fill="#334155">- 吞噬提示预算并击穿 Prefix Cache</text>
+  <text x="60" y="220" class="t bs" fill="#334155">- Claude Code 约 1%-2% 列表预算上限</text>
+  <text x="60" y="240" class="t bs" fill="#9F1239">- 活跃项超 ~28-31 条后低频项静默丢弃</text>
+  <rect x="60" y="253" width="286" height="24" rx="3" fill="#FFF1F2" stroke="#FDA4AF"/>
+  <text x="70" y="269" class="m tag" fill="#9F1239">SLASH_COMMAND_TOOL_CHAR_BUDGET</text>
+
+  <!-- Card 02 -->
+  <rect x="385" y="129" width="318" height="164" rx="6" fill="#0B0F19"/>
+  <rect x="381" y="125" width="318" height="164" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+  <rect x="381" y="125" width="318" height="34" rx="5" fill="#D97706"/>
+  <circle cx="399" cy="142" r="9" fill="#FFFFFF"/>
+  <text x="399" y="146" text-anchor="middle" class="m tag" fill="#D97706">02</text>
+  <text x="416" y="147" class="t bt" fill="#FFFFFF">路由遮蔽与兄弟劫持</text>
+  <text x="397" y="180" class="t bs" fill="#0B0F19">基准实测：多装往往带来负增益：</text>
+  <text x="397" y="200" class="t bs" fill="#334155">- 重叠描述抢意图，误触发或干脆漏触发</text>
+  <text x="397" y="220" class="t bs" fill="#334155">- 200+ 规模下选路崩塌远重于 Token 费</text>
+  <text x="397" y="240" class="t bs" fill="#92400E">- “概念数”稀释注意力，重写描述也难救</text>
+  <rect x="397" y="253" width="286" height="24" rx="3" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="407" y="269" class="t tag" fill="#92400E">实证：SkillsBench + 路由对照实验</text>
+
+  <!-- Card 03 -->
+  <rect x="722" y="129" width="318" height="164" rx="6" fill="#0B0F19"/>
+  <rect x="718" y="125" width="318" height="164" rx="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+  <rect x="718" y="125" width="318" height="34" rx="5" fill="#7C3AED"/>
+  <circle cx="736" cy="142" r="9" fill="#FFFFFF"/>
+  <text x="736" y="146" text-anchor="middle" class="m tag" fill="#7C3AED">03</text>
+  <text x="753" y="147" class="t bt" fill="#FFFFFF">跨工具渗漏与第二安装面</text>
+  <text x="734" y="180" class="t bs" fill="#0B0F19">最隐蔽的副作用不在 skills 目录里：</text>
+  <text x="734" y="200" class="t bs" fill="#334155">- Cursor 默认互扫 ~/.claude 与 ~/.codex</text>
+  <text x="734" y="220" class="t bs" fill="#334155">- setup-pstack 写全局常驻 rules/ 文件</text>
+  <text x="734" y="240" class="t bs" fill="#5B21B6">- 删了目录却漏删规则，无关项目继续吃税</text>
+  <rect x="734" y="253" width="286" height="24" rx="3" fill="#F5F3FF" stroke="#C4B5FD"/>
+  <text x="744" y="269" class="m tag" fill="#5B21B6">~/.claude/rules/pstack-models.md</text>
+
+  <!-- Row 2: 2 Wide Cards (width 486 each, x = 44, 550) -->
+  <!-- Card 04 -->
+  <rect x="48" y="311" width="486" height="114" rx="6" fill="#0B0F19"/>
+  <rect x="44" y="307" width="486" height="114" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="44" y="307" width="486" height="32" rx="5" fill="#2563EB"/>
+  <circle cx="62" cy="323" r="9" fill="#FFFFFF"/>
+  <text x="62" y="327" text-anchor="middle" class="m tag" fill="#2563EB">04</text>
+  <text x="79" y="328" class="t bt" fill="#FFFFFF">子代理上下文继承（Subagent Bloat）</text>
+  <text x="60" y="360" class="t bs" fill="#0B0F19">全局未隔离的自动发现列表与 rules 会向下透传给派生的子代理与后台任务，</text>
+  <text x="60" y="380" class="t bs" fill="#334155">导致本该轻装只读检索或独立验证的 subagent 同样背上沉重无关工具包，</text>
+  <text x="60" y="400" class="t bs" fill="#1D4ED8">在多路 fan-out（swarm / arena）下，重复上下文税会被成倍放大。</text>
+
+  <!-- Card 05 -->
+  <rect x="554" y="311" width="486" height="114" rx="6" fill="#0B0F19"/>
+  <rect x="550" y="307" width="486" height="114" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+  <rect x="550" y="307" width="486" height="32" rx="5" fill="#334155"/>
+  <circle cx="568" cy="323" r="9" fill="#FFFFFF"/>
+  <text x="568" y="327" text-anchor="middle" class="m tag" fill="#334155">05</text>
+  <text x="585" y="328" class="t bt" fill="#FFFFFF">供应链提示词注入与僵尸漂移</text>
+  <text x="566" y="360" class="t bs" fill="#0B0F19">第三方 SKILL.md 与 scripts/ 直接进入高权限指令层，盲装大礼包风险极高；</text>
+  <text x="566" y="380" class="t bs" fill="#334155">Agent Skills 无统一版本锁与自动退场机制，只进不出很快长出互相打架的僵尸条目，</text>
+  <text x="566" y="400" class="t bs" fill="#475569">最终变成“没人敢删、但谁也不知道哪条在干扰模型”的黑盒环境。</text>
+
+  <!-- Bottom Dark Banner: pstack 0.15.51 Empirical Measurement -->
+  <rect x="48" y="443" width="992" height="168" rx="6" fill="#0B0F19"/>
+  <rect x="44" y="439" width="992" height="168" rx="6" fill="#0B0F19" stroke="#F59E0B" stroke-width="2.4"/>
+  <rect x="44" y="439" width="992" height="34" rx="5" fill="#F59E0B"/>
+  <text x="540" y="461" text-anchor="middle" class="t bt" fill="#0B0F19">pstack（0.15.51）源码一手实测：同样 60 个 skill，认不认手动锁，Turn-0 污染差 45 倍</text>
+
+  <!-- Left box: Enforced -->
+  <rect x="64" y="487" width="466" height="104" rx="4" fill="#064E3B" stroke="#34D399" stroke-width="1.6"/>
+  <text x="80" y="509" class="t tag" fill="#6EE7B7">严格执行 disable-model-invocation: true（Claude Code / Cursor）</text>
+  <text x="80" y="531" class="t bs" fill="#ECFDF5">60 个 skill 里 59 个被锁死为手动触发，不进入模型自动发现清单。</text>
+  <text x="80" y="551" class="t bs" fill="#ECFDF5">Turn-0 仅暴露 1/60（setup-pstack，描述 275 字符），开销极低。</text>
+  <text x="80" y="575" class="t tag" fill="#FDE68A">仍需防范：Cursor 跨工具互扫 + 全局 rules/pstack-models.* 常驻</text>
+
+  <!-- Right box: Ignored -->
+  <rect x="550" y="487" width="466" height="104" rx="4" fill="#4C0519" stroke="#FB7185" stroke-width="1.6"/>
+  <text x="566" y="509" class="t tag" fill="#FDA4AF">忽略该 frontmatter 字段（Codex / 旧版 OpenCode / 通用 Agent）</text>
+  <text x="566" y="531" class="t bs" fill="#FFF1F2">直接把 60 个目录丢进扫描路径 = 手动锁失效，全部描述整包灌入。</text>
+  <text x="566" y="551" class="t bs" fill="#FFF1F2">每轮对话白背约 12,291 字符描述（总 frontmatter 16,598 字符）。</text>
+  <text x="566" y="575" class="t tag" fill="#FDE68A">唯一解药：改走 L0 冷书库，或补齐平台自有禁用配置</text>
+</svg>

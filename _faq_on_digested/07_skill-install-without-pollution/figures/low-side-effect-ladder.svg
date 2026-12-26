@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 684" width="1080" height="684" role="img" aria-label="Skill 最小副作用五档安装阶梯（L0 到 L4）">
+  <defs>
+    <pattern id="l7-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.7"/>
+    </pattern>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12px; font-weight: 500; }
+      .bt { font-size: 12.8px; font-weight: 800; }
+      .bs { font-size: 10.6px; font-weight: 500; }
+      .tag { font-size: 9.8px; font-weight: 800; }
+      .code { font-size: 9.8px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <!-- Frame -->
+  <rect width="1080" height="684" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="652" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="652" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="648" rx="4" fill="url(#l7-grid)"/>
+  <rect x="12" y="12" width="12" height="652" fill="#059669"/>
+
+  <!-- Header -->
+  <rect x="44" y="28" width="218" height="22" rx="3" fill="#0B0F19"/>
+  <text x="153" y="43" text-anchor="middle" class="t kicker" fill="#FFFFFF">LOW-SIDE-EFFECT LADDER</text>
+  <rect x="270" y="28" width="10" height="22" rx="2" fill="#059669"/>
+  <rect x="284" y="28" width="10" height="22" rx="2" fill="#2563EB"/>
+  <rect x="298" y="28" width="10" height="22" rx="2" fill="#7C3AED"/>
+  <rect x="312" y="28" width="10" height="22" rx="2" fill="#D97706"/>
+  <text x="44" y="75" class="t h" fill="#0B0F19">最小副作用五档安装阶梯：从绝对 0 污染，到全套可控启用</text>
+  <text x="44" y="97" class="t sub" fill="#475569">不要一上来往 ~/ 全局目录灌全家桶——按真实使用频率逐档升级，能停在 L0/L1 就绝不升档</text>
+  <line x1="44" y1="109" x2="1036" y2="109" stroke="#0B0F19" stroke-width="2"/>
+
+  <!-- Column Headers -->
+  <text x="58" y="128" class="t tag" fill="#475569">档位与 Turn-0 污染度</text>
+  <text x="220" y="128" class="t tag" fill="#475569">怎么装 / 怎么调（核心动作）</text>
+  <text x="636" y="128" class="t tag" fill="#475569">最适合谁 / Harness</text>
+  <text x="840" y="128" class="t tag" fill="#475569">关键红线与代价</text>
+
+  <!-- L0 Row -->
+  <rect x="48" y="140" width="992" height="82" rx="6" fill="#0B0F19"/>
+  <rect x="44" y="136" width="992" height="82" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="44" y="136" width="162" height="82" rx="5" fill="#059669"/>
+  <text x="56" y="160" class="t bt" fill="#FFFFFF">L0 · 冷书库模式</text>
+  <rect x="56" y="170" width="114" height="18" rx="3" fill="#064E3B"/>
+  <text x="113" y="183" text-anchor="middle" class="t tag" fill="#6EE7B7">Turn-0 污染：0%</text>
+  <rect x="56" y="196" width="136" height="7" rx="3" fill="#064E3B"/>
+  <rect x="56" y="196" width="6" height="7" rx="3" fill="#A7F3D0"/>
+
+  <text x="220" y="159" class="m code" fill="#065F46">git clone ... ~/ai-skills-vault/pstack</text>
+  <text x="220" y="179" class="t bs" fill="#0B0F19">放进任何工具都不扫描的目录；用时贴路径或 @ 引用让 Agent 现读，</text>
+  <text x="220" y="198" class="t bs" fill="#047857">pstack 内部 ../&lt;name&gt;/SKILL.md 不断链，更新只需 git pull。</text>
+
+  <line x1="622" y1="146" x2="622" y2="208" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="636" y="160" class="t bs" fill="#0B0F19">犹豫者、低频借用者；</text>
+  <text x="636" y="179" class="t bs" fill="#0B0F19">不认手动锁的 Codex /</text>
+  <text x="636" y="198" class="t bs" fill="#0B0F19">OpenCode / Antigravity</text>
+
+  <line x1="826" y1="146" x2="826" y2="208" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="840" y="160" class="t bs" fill="#334155">代价：无 / 斜杠菜单。</text>
+  <text x="840" y="179" class="t bs" fill="#334155">补救：给常用 3-5 条配</text>
+  <text x="840" y="198" class="t bs" fill="#334155">短文本片段或路径别名。</text>
+
+  <!-- L1 Row -->
+  <rect x="48" y="232" width="992" height="82" rx="6" fill="#0B0F19"/>
+  <rect x="44" y="228" width="992" height="82" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="44" y="228" width="162" height="82" rx="5" fill="#2563EB"/>
+  <text x="56" y="252" class="t bt" fill="#FFFFFF">L1 · 项目级精选</text>
+  <rect x="56" y="262" width="124" height="18" rx="3" fill="#1E3A8A"/>
+  <text x="118" y="275" text-anchor="middle" class="t tag" fill="#93C5FD">仅限当前仓 · 极低</text>
+  <rect x="56" y="288" width="136" height="7" rx="3" fill="#1E3A8A"/>
+  <rect x="56" y="288" width="32" height="7" rx="3" fill="#93C5FD"/>
+
+  <text x="220" y="251" class="m code" fill="#1E3A8A">npx skills add backnotprop/pstack --skill unslop --skill sharpen</text>
+  <text x="220" y="271" class="t bs" fill="#0B0F19">默认绝不加 -g！只装入当前仓 .claude/skills 或 .cursor/skills；</text>
+  <text x="220" y="290" class="t bs" fill="#1D4ED8">私用不入库写进 .git/info/exclude；优先挑 11 项零引用单点。</text>
+
+  <line x1="622" y1="238" x2="622" y2="300" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="636" y="252" class="t bs" fill="#0B0F19">单仓高频用某几项单点，</text>
+  <text x="636" y="271" class="t bs" fill="#0B0F19">或团队希望随 Git 共享</text>
+  <text x="636" y="290" class="t bs" fill="#0B0F19">同一套验证与评审规范</text>
+
+  <line x1="826" y1="238" x2="826" y2="300" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="840" y="252" class="t bs" fill="#9F1239">红线：拆装须查依赖表</text>
+  <text x="840" y="271" class="t bs" fill="#334155">如 blast-radius 须连带</text>
+  <text x="840" y="290" class="t bs" fill="#334155">arena/how/why/unslop。</text>
+
+  <!-- L2 Row -->
+  <rect x="48" y="324" width="992" height="82" rx="6" fill="#0B0F19"/>
+  <rect x="44" y="320" width="992" height="82" rx="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+  <rect x="44" y="320" width="162" height="82" rx="5" fill="#7C3AED"/>
+  <text x="56" y="344" class="t bt" fill="#FFFFFF">L2 · 软链 Profile</text>
+  <rect x="56" y="354" width="124" height="18" rx="3" fill="#4C1D95"/>
+  <text x="118" y="367" text-anchor="middle" class="t tag" fill="#DDD6FE">按场景挂载 · 可控</text>
+  <rect x="56" y="380" width="136" height="7" rx="3" fill="#4C1D95"/>
+  <rect x="56" y="380" width="60" height="7" rx="3" fill="#DDD6FE"/>
+
+  <text x="220" y="343" class="m code" fill="#5B21B6">ln -s ~/ai-skills-vault/... .claude/skills/ | mv X X.disabled</text>
+  <text x="220" y="363" class="t bs" fill="#0B0F19">中央冷库统一存 + 按项目只软链 3-8 项；停用改后缀 .disabled；</text>
+  <text x="220" y="382" class="t bs" fill="#6D28D9">Cursor 必关“Include third-party Plugins, Skills”防跨界互扫。</text>
+
+  <line x1="622" y1="330" x2="622" y2="392" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="636" y="344" class="t bs" fill="#0B0F19">跨前端/后端/数据多仓，</text>
+  <text x="636" y="363" class="t bs" fill="#0B0F19">需要按场景快速切换不同</text>
+  <text x="636" y="382" class="t bs" fill="#0B0F19">工具组合的重度开发者</text>
+
+  <line x1="826" y1="330" x2="826" y2="392" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="840" y="344" class="t bs" fill="#9F1239">红线：勿整库软链 60 项</text>
+  <text x="840" y="363" class="t bs" fill="#334155">进自动发现目录，避免</text>
+  <text x="840" y="382" class="t bs" fill="#334155">撞穿 28-31 项截断上限。</text>
+
+  <!-- L3 Row -->
+  <rect x="48" y="416" width="992" height="82" rx="6" fill="#0B0F19"/>
+  <rect x="44" y="412" width="992" height="82" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+  <rect x="44" y="412" width="162" height="82" rx="5" fill="#D97706"/>
+  <text x="56" y="436" class="t bt" fill="#FFFFFF">L3 · 全局白名单</text>
+  <rect x="56" y="446" width="124" height="18" rx="3" fill="#78350F"/>
+  <text x="118" y="459" text-anchor="middle" class="t tag" fill="#FDE68A">严控数量 + 平台锁</text>
+  <rect x="56" y="472" width="136" height="7" rx="3" fill="#78350F"/>
+  <rect x="56" y="472" width="94" height="7" rx="3" fill="#FDE68A"/>
+
+  <text x="220" y="435" class="m code" fill="#92400E">disable-model-invocation: true | openai.yaml | opencode.json</text>
+  <text x="220" y="455" class="t bs" fill="#0B0F19">仅放跨仓天天用的个人元工具（总量 ≤ 5-10 项），不放业务规则；</text>
+  <text x="220" y="474" class="t bs" fill="#B45309">按平台补齐手动锁（Codex 写 openai.yaml，OpenCode 放 commands/）。</text>
+
+  <line x1="622" y1="422" x2="622" y2="484" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="636" y="436" class="t bs" fill="#0B0F19">每天在所有仓库都高频</text>
+  <text x="636" y="455" class="t bs" fill="#0B0F19">调用某几个核心命令</text>
+  <text x="636" y="474" class="t bs" fill="#0B0F19">（unslop / sharpen 等）</text>
+
+  <line x1="826" y1="422" x2="826" y2="484" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="840" y="436" class="t bs" fill="#9F1239">红线：两周未用退回 L0</text>
+  <text x="840" y="455" class="t bs" fill="#334155">装第三方条目必先审正文</text>
+  <text x="840" y="474" class="t bs" fill="#334155">并手动补上触发锁。</text>
+
+  <!-- L4 Row -->
+  <rect x="48" y="508" width="992" height="82" rx="6" fill="#0B0F19"/>
+  <rect x="44" y="504" width="992" height="82" rx="6" fill="#FFFFFF" stroke="#E11D48" stroke-width="2"/>
+  <rect x="44" y="504" width="162" height="82" rx="5" fill="#E11D48"/>
+  <text x="56" y="528" class="t bt" fill="#FFFFFF">L4 · 原生插件全套</text>
+  <rect x="56" y="538" width="124" height="18" rx="3" fill="#881337"/>
+  <text x="118" y="551" text-anchor="middle" class="t tag" fill="#FECDD3">60 项整包一键启停</text>
+  <rect x="56" y="564" width="136" height="7" rx="3" fill="#881337"/>
+  <rect x="56" y="564" width="124" height="7" rx="3" fill="#FECDD3"/>
+
+  <text x="220" y="527" class="m code" fill="#9F1239">/add-plugin pstack  |  /plugin install pstack@cursor-plugins</text>
+  <text x="220" y="547" class="t bs" fill="#0B0F19">跑完整 poteto-mode（22 份 playbook + 24 条 principle）走原生插件；</text>
+  <text x="220" y="566" class="t bs" fill="#9F1239">自带 /pstack: 命名空间与总开关，避免 60 个散目录撒满主目录。</text>
+
+  <line x1="622" y1="514" x2="622" y2="576" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="636" y="528" class="t bs" fill="#0B0F19">在 Cursor / Claude Code</text>
+  <text x="636" y="547" class="t bs" fill="#0B0F19">重度运行全套 poteto-mode</text>
+  <text x="636" y="566" class="t bs" fill="#0B0F19">与过夜多 PR 编排的用户</text>
+
+  <line x1="826" y1="514" x2="826" y2="576" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="840" y="528" class="t bs" fill="#9F1239">卸载必清第二安装面：</text>
+  <text x="840" y="547" class="t bs" fill="#334155">手删 rules/pstack-models.*</text>
+  <text x="840" y="566" class="t bs" fill="#334155">并定期用 no-prose 排熵。</text>
+
+  <!-- Bottom Golden Rule Banner -->
+  <rect x="48" y="604" width="992" height="46" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="600" width="992" height="46" rx="5" fill="#0B0F19" stroke="#F59E0B" stroke-width="2"/>
+  <text x="540" y="628" text-anchor="middle" class="t bt" fill="#FDE68A">黄金纪律：冷书库收藏可无限大 · 活跃视野严控 5-10 项 · 能沉进 Lint/类型/脚本就删掉 Skill</text>
+</svg>

@@ -77,6 +77,7 @@
 
 ## 继续阅读
 
+- **担心 Skill 装多了污染上下文或想找 0 副作用装法**：[07 问：Skill 装多了上下文污染严重，怎么装才能把副作用降到最低？](../07_skill-install-without-pollution/answer.md)（L0 冷书库到 L4 插件总开关）
 - 想跟着两条真实任务线从 00 走到 09 完整跑通一遍：[领人入门：15 分钟抓灵魂 + 10 页实战教程](../../_handbook_for_agent_engineering/01_getting_started/README.md)
 - 想查跨工具映射精确细节：[harness 可移植性](../../_digested/01_system-architecture/harness-portability.md) · [分发与安装](../../_digested/01_system-architecture/distribution.md)
 - 想直接挑那 5 个零依赖神 skill 看源码拆解：[`sharpen`](../../_digested/05_skill-reference/01_entry-and-communication/sharpen.md) · [`interrogate`](../../_digested/05_skill-reference/03_design-and-adversarial/interrogate.md) · [`no-comments`](../../_digested/05_skill-reference/04_build-and-deslop/no-comments.md) · [`correct`](../../_digested/05_skill-reference/06_evolve-and-automate/correct.md) · [`unslop`](../../_digested/05_skill-reference/04_build-and-deslop/unslop.md)
