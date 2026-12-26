@@ -1,29 +1,31 @@
 # 维护约定
 
-这份约定管的是本仓库的**消化层**：`_digested/`、`_faq_on_digested/`、`_handbook_for_agent_engineering/`。它不描述 pstack 本身的行为，只描述这些解释材料怎样与上游同步、怎样保持不自相矛盾。
+这份约定管的是本仓库的**消化层**：`_digested/`、`_faq_on_digested/`、`_handbook_for_agent_engineering/`、`_for_coding_agents/`。它不描述 pstack 本身的行为，只描述这些解释与迁移材料怎样与上游同步、怎样保持不自相矛盾。
 
 ## 一句话
 
-源码说当前行为，digest 说结构与理由，FAQ 说操作者的判断与动作，handbook 说 pstack 的概念与用法，change log 说历史。五者不能互相冒充。
+源码说当前行为，digest 说结构与理由，FAQ 说人类操作者的判断与动作，handbook 说 pstack 的概念与用法，`_for_coding_agents/` 把好思想敞开给外部 Coding Agent 自主取用，change log 说历史。六者不能互相冒充。
 
 ## 只改下划线目录
 
-**非 `_` 内容必须与 `origin/main` 一致。** `README.md`、`MIRROR.md`、`skills/`、`agents/`、`docs/`、`plugin.json` 等都属于上游内容，不改。本仓库只拥有三个下划线目录：
+**非 `_` 内容必须与 `origin/main` 一致。** `README.md`、`MIRROR.md`、`skills/`、`agents/`、`docs/`、`plugin.json` 等都属于上游内容，不改。本仓库只拥有四个下划线目录：
 
 - `_digested/`
 - `_faq_on_digested/`
 - `_handbook_for_agent_engineering/`
+- `_for_coding_agents/`
 
-需要入口说明时，写进 `_digested/` 或 handbook，不要改根 `README.md`。改动一律由 `07_doc-checker/check_docs.py` 的守卫检查：任何下划线目录以外的路径与 `origin/main` 不一致就报错。
+需要入口说明时，写进下划线目录内，不要改根 `README.md`。改动一律由 `07_doc-checker/check_docs.py` 的守卫检查：任何下划线目录以外的路径与 `origin/main` 不一致就报错。
 
-## 五层边界
+## 六层边界
 
 | 位置 | 回答什么 | 事实来源 | 允许写时间性内容 |
 |---|---|---|---|
 | `skills/**/SKILL.md`、`skills/poteto-mode/playbooks/`、`agents/`、`docs/guide/` | 今天实际会怎样 | 它们自己 | 只在自身的 CHANGELOG/历史里 |
 | [`_digested/`](./README.md) | 系统怎样组织、为什么这样拆 | 以上源码 | 否，只写当前态 |
-| [`_faq_on_digested/`](../_faq_on_digested/README.md) | 操作者该怎么想、怎么做 | 判断对齐源码 | 否，只写当前态 |
+| [`_faq_on_digested/`](../_faq_on_digested/README.md) | 人类操作者该怎么想、怎么做 | 判断对齐源码 | 否，只写当前态 |
 | [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md) | pstack 的概念、用法与源码级细节 | pstack 源码，逐页映射 | 否，只写当前态 |
+| [`_for_coding_agents/`](../_for_coding_agents/README.md) | 外部 Coding Agent 在不同工作状态下怎么吸纳 pstack 思想与跨 harness 落地 | 上游源码为主，消化层为辅 | 否，只写当前态 |
 | [`_change_log/`](./_change_log/README.md) | 上游从什么变成什么、为什么 | 上游 diff 与 PR | 是，历史只在这里；只记上游变化，本地修订不占号 |
 
 一条硬规则：**digest 与源码冲突时，改 digest，不改源码。** 如果源码本身可疑，在 `_change_log` 或 FAQ 里记为观察，不要把它写成"设计意图"。
@@ -37,7 +39,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
         │
         ├── main        本仓库的同步线，跟随 origin/main
         │
-        └── ethan       main + 三个下划线目录（digest / FAQ / handbook）
+        └── ethan       main + 四个下划线目录（digest / FAQ / handbook / for_coding_agents）
 ```
 
 > [`MIRROR.md`](../MIRROR.md) 仍按 `upstream` 分支写同步步骤，那是它设计时的拓扑，与现在仓库里的分支不符。读它的**规则**（不要直接把上游文件覆盖到 `main`、冲突时保留上游新语义再重放本地措辞、刷新 `comment-sicko` 后再扫一遍 Cursor-only 指令），不要照抄其中的 `git switch upstream`。实际做法是本仓库 `main` 上的同步提交。
@@ -73,7 +75,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
    git merge main
    ```
 
-4. 写一条变更记录。只有上游确实变了才有这一步：编号 = 第几次同步，本地修订不占号、不写进 change log（规则变化写进本文件或对应目录的说明）。复制 [`_change_log/_TEMPLATE.md`](./_change_log/_TEMPLATE.md)，填三张影响矩阵：`_digested`、`_faq_on_digested`、`_handbook_*`。
+4. 写一条变更记录。只有上游确实变了才有这一步：编号 = 第几次同步，本地修订不占号、不写进 change log（规则变化写进本文件或对应目录的说明）。复制 [`_change_log/_TEMPLATE.md`](./_change_log/_TEMPLATE.md)，填四张影响矩阵：`_digested`、`_faq_on_digested`、`_handbook_*`、`_for_coding_agents`。
 
 5. 按影响矩阵改页面。先改索引（`05_skill-reference/README.md`、`03_workflow-playbooks/README.md`、`04_engineering-principles/README.md`）和路由相关页（`01_system-architecture/mode-and-playbooks.md`），再改单页。
 
@@ -83,7 +85,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
    python3 _digested/07_doc-checker/check_docs.py
    ```
 
-   退出码 0 才能提交。脚本检查十项：下划线守卫、链接（含引用式）、锚点、计数、图、事实（模型 slug 与 role line 取值）、页面必备小节、手册禁止词、手册到另两层的连线、覆盖（非 principle skill ↔ 单页，playbook / principle ↔ 索引行）。`--no-git` 会跳过守卫并以退出码 2 结束，避免"跳过了守卫"被误当成通过。详见 [`_change_log/local/0002-0.15.25-validation.md`](./_change_log/local/0002-0.15.25-validation.md#新增的检查脚本)。
+   退出码 0 才能提交。脚本检查十项：下划线守卫、链接（含引用式）、锚点、计数、图与 SVG 有效性、事实（模型 slug 与 role line 取值）、页面必备小节（含 `_for_coding_agents/` 薄门禁卡/三文件/无 frontmatter/无 SVG/源码锚定校验）、手册禁止词、跨层连线与索引完整性、覆盖（非 principle skill ↔ 单页，playbook / principle ↔ 索引行）。`--no-git` 会跳过守卫并以退出码 2 结束，避免"跳过了守卫"被误当成通过。详见 [`_change_log/local/0002-0.15.25-validation.md`](./_change_log/local/0002-0.15.25-validation.md#新增的检查脚本)。
 
 7. 提交并推送两条线。
 
@@ -157,7 +159,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
 
 ### FAQ 页
 
-`_faq_on_digested/` 聚焦真实读者与一线 Agent 开发者最关心的**高频硬问题**（当前 01–04），一个子目录一个：`question.md` 写边界，`answer.md` 给直给结论、配图与可立刻抄走的干货；`README.md` 提供总索引与速选入口。
+`_faq_on_digested/` 聚焦真实读者与一线 Agent 开发者最关心的**高频硬问题**（当前 01–06），一个子目录一个：`question.md` 写边界，`answer.md` 给直给结论、配图与可立刻抄走的干货；`README.md` 提供总索引与速选入口。
 
 每问固定有 `## 直接回答` 与 `## 继续阅读`；`question.md` 固定有 `## 问题要解决什么`。`answer.md` 末尾的 `## 继续阅读` 要链回相邻问题与源码。图放在 `NN_slug/figures/`，每张至少被本条目引用一次；路径由 `07_doc-checker/check_docs.py` 验。
 
@@ -167,13 +169,17 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
 
 每个 `_handbook_for_agent_engineering/02_hardcore/manual/*.md`（`README.md` 除外）必须有 `## 背后的判断`、`## 代价与边界`、`### 它不解决什么`、`## 源码`。教程页（`01_getting_started/tutorial/`）不强制这四节，但每页至少有一句话判断、一个例子、一个动作和源码位置；硬核附录（`02_hardcore/audit/`）按页自定，但每页至少有一张图和源码位置。手册顶层只保留两个子目录（`01_getting_started/` 与 `02_hardcore/`），其余内容与 `figures/` 一律下沉至孙目录。
 
+### `_for_coding_agents/` 页
+
+`_for_coding_agents/` 是面向**外部业务仓 Coding Agent** 的可整包/单页拷走的自包含消费层，本身不放 SVG 图、不加 YAML frontmatter、不写成死板 SOP。为保证把任意稳态包目录或 `focused-briefs/<slug>.md` 直接拷贝到外部仓库后零断链，可拷贝包内严禁出现越界本地相对路径，单页 `focused-briefs/<slug>.md` 严禁任何本地相对路径；可选深挖溯源统一指向公开上游 GitHub URL，并由 `07_doc-checker/check_docs.py` 自动反查对应源码文件存在性。具体边界与持续生长契约见 [`_for_coding_agents/AGENTS.md`](../_for_coding_agents/AGENTS.md)。
+
 ## 写作约定
 
 - 正文以中文为主。关键术语第一次出现写作 `English（中文）`，例如 `verdict（结论）`；同页重复不再加注。pstack 自带的 skill、playbook、角色名和命令保留原写法，不加翻译。
 - 允许批评，但批评必须指向具体机制或代价，并给出证据位置。不写"感觉""可能不太好"。
 - 不复制 pstack 的行为规则。解释"为什么这样定"，规则本身让读者去读 `SKILL.md`。
 - 不把会变的东西写成永恒事实：skill 数、模型 slug、默认预算、上游版本都要带日期或版本号。**计数的权威值由脚本现算**：索引页写带基线的数字；机制页只有在数字本身是论点时才写（例如"60 个 skill 对 22 个 playbook"），否则写"多个"或指向索引页。任何写出的数字都会被 `07_doc-checker/check_docs.py` 对源码重数，不一致即失败。
-- **三层各自自说明。** 每个下划线目录必须能独立回答自己的问题；同一目录内部可以自由连接。跨目录链接只能作为延伸阅读，不能成为理解本页的前提。手册讲概念、用法与取舍，硬核附录给源码级细节；读者要知道"为什么会这样"或"我现在该怎么办"时可以有路可走，但不能只有那条路。
+- **四层各自自说明。** 每个下划线目录必须能独立回答自己的问题；同一目录内部可以自由连接。跨目录链接只能作为延伸阅读，不能成为理解本页的前提。手册讲概念、用法与取舍，硬核附录给源码级细节，`_for_coding_agents/` 提供可离线单贴或联仓按需探索的 Agent 简报与地图；读者要知道"为什么会这样"或"我现在该怎么办"时可以有路可走，但不能只有那条路。
 - 引用来源优先用相对链接指向源码文件；行号会漂移，页码内用小节名定位。
 - 外部来源只进 `_digested/06_comparisons-and-critiques/` 与 `_change_log/`。FAQ 与手册提到外部结论时写一句判断并链过去，不写 URL、不复制来源清单；`system/` 与 `patterns/` 同理，最多一句。
 

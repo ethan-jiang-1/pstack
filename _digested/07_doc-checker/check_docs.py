@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consistency checker for the three fork-owned doc trees.
+"""Consistency checker for the four fork-owned doc trees.
 
 Checks, in order:
   1. guard       non-underscore paths match origin/main
@@ -7,9 +7,9 @@ Checks, in order:
   3. anchors     every '#fragment' exists in its target (markdown + html id)
   4. counts      skill / principle / playbook / invocation counts quoted in docs
   5. facts       model slugs and role names quoted in docs exist in the source
-  6. contract    page section contracts from _digested/MAINTAINING.md
+  6. contract    page section contracts from _digested/MAINTAINING.md & _for_coding_agents/AGENTS.md
   7. terms       handbook banned terms from _handbook_for_agent_engineering/02_hardcore/meta/STYLE.md
-  8. cross       handbook links into _digested and _faq_on_digested
+  8. cross       handbook links into _digested and _faq_on_digested, plus _for_coding_agents index/pack integrity
   9. coverage    every non-principle skill / playbook / principle has a page or index row
  10. svg         every SVG parses as XML, has no emoji/symbol glyphs, and matches live repo counts
 
@@ -30,7 +30,12 @@ import xml.etree.ElementTree as ET
 from urllib.parse import unquote
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-DOC_ROOTS = ["_digested", "_faq_on_digested", "_handbook_for_agent_engineering"]
+DOC_ROOTS = [
+    "_digested",
+    "_faq_on_digested",
+    "_handbook_for_agent_engineering",
+    "_for_coding_agents",
+]
 
 findings: list[str] = []
 
@@ -214,19 +219,21 @@ def check_counts() -> None:
         "user_invoked": total - model_invoked,
     }
     for p in doc_files():
-        if "/_change_log/" in rel(p):
+        r = rel(p)
+        if "/_change_log/" in r:
             continue
         for i, line in enumerate(read(p).splitlines(), 1):
-            for pat, key in COUNT_PATTERNS:
-                for m in re.finditer(pat, line):
-                    n = int(m.group(1))
-                    okay = {expected[key]}
-                    if key == "skills" and re.search(r"里|中有|其中", line):
-                        # "54 个 skill 里 53 个…" — only inside such a sentence is a
-                        # subset count legitimate. A bare "30 个 skill" is not.
-                        okay |= {expected["user_invoked"], expected["model_invoked"]}
-                    if n not in okay:
-                        add("counts", rel(p), i, f"'{m.group(0)}' but repo has {expected[key]} {key}")
+            if not r.startswith("_for_coding_agents/") or "pstack" in line.lower():
+                for pat, key in COUNT_PATTERNS:
+                    for m in re.finditer(pat, line):
+                        n = int(m.group(1))
+                        okay = {expected[key]}
+                        if key == "skills" and re.search(r"里|中有|其中", line):
+                            # "54 个 skill 里 53 个…" — only inside such a sentence is a
+                            # subset count legitimate. A bare "30 个 skill" is not.
+                            okay |= {expected["user_invoked"], expected["model_invoked"]}
+                        if n not in okay:
+                            add("counts", r, i, f"'{m.group(0)}' but repo has {expected[key]} {key}")
             for m in re.finditer(r"(?<![\w.])(\d+)\s*/\s*(\d+)(?![\w.])", line):
                 n, d = int(m.group(1)), int(m.group(2))
                 if d != total or not 0 <= n <= d:
@@ -748,6 +755,195 @@ def check_cross() -> None:
         name = os.path.basename(d)
         if name not in faq_index:
             add("cross", f"_faq_on_digested/{name}", "-", "FAQ entry is not listed in _faq_on_digested/README.md")
+
+    check_for_coding_agents()
+
+
+FCA_PACK_FILES = ("README.md", "BRIEF.md", "ideas-and-source-map.md")
+FCA_AGENTS_MAX_LINES = 50
+FCA_AGENTS_MAX_CHARS = 3500
+FCA_PACK_DIR_RE = re.compile(r"^\d\d-[a-z0-9-]+$")
+FCA_UPSTREAM_RE = re.compile(r"^https://github\.com/cursor/plugins/(?:blob|tree)/main/pstack/([^#\s]+)")
+
+
+def non_fenced_lines(text: str):
+    fenced = False
+    for i, line in enumerate(text.splitlines(), 1):
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+            continue
+        if not fenced:
+            yield i, line
+
+
+def parsed_md_links(p: str) -> tuple[set[str], list[tuple[int, str]]]:
+    """Return (resolved local targets, [(line_no, external_url)]) outside code fences."""
+    local_targets: set[str] = set()
+    ext_urls: list[tuple[int, str]] = []
+    base_dir = os.path.dirname(p)
+    for ln, line in non_fenced_lines(read(p)):
+        for m in LINK.finditer(line):
+            raw = m.group(1)
+            if "<" in raw or "{" in raw:
+                continue
+            if raw.startswith(("http://", "https://", "mailto:")):
+                ext_urls.append((ln, raw))
+                continue
+            path = unquote(raw.partition("#")[0])
+            if not path:
+                continue
+            local_targets.add(os.path.normpath(os.path.join(base_dir, path)))
+    return local_targets, ext_urls
+
+
+def check_for_coding_agents() -> None:
+    """Validate _for_coding_agents/ portability, self-containment, gate card, pack layout, and upstream URLs."""
+    fca_root = os.path.join(ROOT, "_for_coding_agents")
+    if not os.path.isdir(fca_root):
+        return
+    agents_path = os.path.join(fca_root, "AGENTS.md")
+    readme_path = os.path.join(fca_root, "README.md")
+    if not os.path.isfile(agents_path):
+        add("contract", "_for_coding_agents/AGENTS.md", "-", "missing thin gate card AGENTS.md")
+    else:
+        agents_text = read(agents_path)
+        line_count = len(agents_text.splitlines())
+        char_count = len(agents_text)
+        if line_count > FCA_AGENTS_MAX_LINES:
+            add("contract", "_for_coding_agents/AGENTS.md", "-", f"{line_count} lines exceeds limit {FCA_AGENTS_MAX_LINES}")
+        if char_count > FCA_AGENTS_MAX_CHARS:
+            add("contract", "_for_coding_agents/AGENTS.md", "-", f"{char_count} chars exceeds limit {FCA_AGENTS_MAX_CHARS}")
+    if not os.path.isfile(readme_path):
+        add("contract", "_for_coding_agents/README.md", "-", "missing root router README.md")
+        root_links: set[str] = set()
+    else:
+        root_links, _ = parsed_md_links(readme_path)
+
+    # Whitelist top-level entries inside _for_coding_agents/ so stray files/dirs cannot slip past.
+    pack_dirs: list[str] = []
+    for entry in sorted(os.listdir(fca_root)):
+        if entry.startswith("."):
+            continue
+        full = os.path.join(fca_root, entry)
+        if entry in {"README.md", "AGENTS.md"} and os.path.isfile(full):
+            continue
+        if entry == "focused-briefs" and os.path.isdir(full):
+            continue
+        if os.path.isdir(full) and FCA_PACK_DIR_RE.fullmatch(entry):
+            pack_dirs.append(full)
+            continue
+        add("contract", f"_for_coding_agents/{entry}", "-", "unexpected top-level entry in _for_coding_agents/")
+
+    # Numbered core packs: 01-<slug>/ .. NN-<slug>/
+    nums = [int(os.path.basename(d)[:2]) for d in pack_dirs]
+    if nums and nums != list(range(1, len(nums) + 1)):
+        add("cross", "_for_coding_agents/README.md", "-", f"pack numbering has gaps or duplicates: {nums}")
+    for d in pack_dirs:
+        name = os.path.basename(d)
+        pack_readme = os.path.join(d, "README.md")
+        if os.path.normpath(pack_readme) not in root_links:
+            add("cross", f"_for_coding_agents/{name}", "-", "pack README is not linked from _for_coding_agents/README.md")
+        allowed = set(FCA_PACK_FILES)
+        for entry in sorted(os.listdir(d)):
+            if entry.startswith("."):
+                continue
+            if entry not in allowed or not os.path.isfile(os.path.join(d, entry)):
+                add("contract", f"_for_coding_agents/{name}/{entry}", "-", "unexpected file or subdir inside core pack")
+        for req in FCA_PACK_FILES:
+            p = os.path.join(d, req)
+            if not os.path.isfile(p):
+                add("contract", f"_for_coding_agents/{name}/{req}", "-", f"missing required pack file {req}")
+        if os.path.isfile(pack_readme):
+            pr_links, _ = parsed_md_links(pack_readme)
+            for sibling in ("BRIEF.md", "ideas-and-source-map.md"):
+                if os.path.normpath(os.path.join(d, sibling)) not in pr_links:
+                    add("cross", f"_for_coding_agents/{name}/README.md", "-", f"pack README must link {sibling}")
+
+    # focused-briefs/ is required and flat: every non-README .md must be linked in focused-briefs/README.md
+    fb_dir = os.path.join(fca_root, "focused-briefs")
+    if not os.path.isdir(fb_dir):
+        add("contract", "_for_coding_agents/focused-briefs", "-", "missing required focused-briefs/ directory")
+    else:
+        fb_readme = os.path.join(fb_dir, "README.md")
+        if not os.path.isfile(fb_readme):
+            add("contract", "_for_coding_agents/focused-briefs/README.md", "-", "missing focused-briefs/README.md")
+            fb_links: set[str] = set()
+        else:
+            fb_links, _ = parsed_md_links(fb_readme)
+            if os.path.normpath(fb_readme) not in root_links:
+                add("cross", "_for_coding_agents/README.md", "-", "root README must link focused-briefs/README.md")
+        for entry in sorted(os.listdir(fb_dir)):
+            if entry.startswith("."):
+                continue
+            full = os.path.join(fb_dir, entry)
+            if not os.path.isfile(full) or not entry.endswith(".md"):
+                add("contract", f"_for_coding_agents/focused-briefs/{entry}", "-", "focused-briefs/ only allows flat .md files")
+                continue
+            if entry == "README.md":
+                continue
+            if os.path.normpath(full) not in fb_links:
+                add("cross", rel(full), "-", "focused brief is not linked from _for_coding_agents/focused-briefs/README.md")
+
+    # Agent-native hygiene, copyable portability & section contracts across _for_coding_agents/
+    pack_dir_norms = {os.path.normpath(d) for d in pack_dirs}
+    for p in sorted(glob.glob(os.path.join(fca_root, "**", "*.md"), recursive=True)):
+        r = rel(p)
+        base = os.path.basename(p)
+        parent_norm = os.path.normpath(os.path.dirname(p))
+        text = read(p)
+        # Ban YAML frontmatter across the whole tree (including BOM / CRLF variants).
+        if text.lstrip("\ufeff").startswith(("---\n", "---\r\n")):
+            add("contract", r, 1, "_for_coding_agents/ docs must not carry YAML frontmatter")
+        # Ban actual SVG links/embeds and inline <svg> tags outside fenced code blocks.
+        for ln, line in non_fenced_lines(text):
+            for m in LINK.finditer(line):
+                tgt = m.group(1).split("#")[0].lower()
+                if tgt.endswith(".svg"):
+                    add("contract", r, ln, "agent-facing doc must not link SVG images")
+            if re.search(r"<img\b[^>]*\.svg\b|<svg\b", line, re.I):
+                add("contract", r, ln, "agent-facing doc must not embed SVG markup")
+
+        local_links, ext_urls = parsed_md_links(p)
+
+        # Verify every upstream cursor/plugins/pstack GitHub URL maps to a real file in this repo.
+        has_upstream_source = False
+        for ln, url in ext_urls:
+            um = FCA_UPSTREAM_RE.match(url)
+            if um:
+                up_rel = unquote(um.group(1)).rstrip("/")
+                if not os.path.exists(os.path.join(ROOT, up_rel)):
+                    add("links", r, ln, f"upstream pstack URL points to missing local path '{up_rel}'")
+                elif up_rel.startswith(("skills/", "agents/")):
+                    has_upstream_source = True
+
+        # Copyable portability:
+        #   - Any file inside a numbered pack (01-*/..NN-*/) must keep all local links inside that pack.
+        #   - Any standalone focused brief (focused-briefs/<slug>.md) must carry ZERO local links.
+        if parent_norm in pack_dir_norms:
+            pack_prefix = parent_norm + os.sep
+            for tgt in sorted(local_links):
+                if not tgt.startswith(pack_prefix):
+                    add("contract", r, "-", f"portable pack file has escaping local link '{rel(tgt)}' (use self-contained prose or upstream GitHub URL)")
+        elif r.startswith("_for_coding_agents/focused-briefs/") and base != "README.md":
+            for tgt in sorted(local_links):
+                add("contract", r, "-", f"standalone focused brief must not carry local relative link '{rel(tgt)}' (use self-contained prose or upstream GitHub URL)")
+
+        is_agent_body = (
+            base in {"BRIEF.md", "ideas-and-source-map.md"}
+            or (r.startswith("_for_coding_agents/focused-briefs/") and base != "README.md")
+        )
+        if is_agent_body and not has_upstream_source:
+            add("contract", r, "-", "agent-facing brief/map must anchor at least one upstream GitHub URL under skills/ or agents/")
+        if base == "BRIEF.md":
+            hs = headings(p)
+            if len(hs) < 4:
+                add("contract", r, "-", f"BRIEF.md must carry the 4-part open structure (found {len(hs)} H2 sections)")
+        if base == "ideas-and-source-map.md":
+            hs = headings(p)
+            if not any("Harness" in h or "降级" in h for h in hs):
+                add("contract", r, "-", "ideas-and-source-map.md missing cross-Harness degradation section")
+            if not any("思考" in h or "追问" in h for h in hs):
+                add("contract", r, "-", "ideas-and-source-map.md missing deep thinking / generative questions section")
 
 
 def relinks(text: str) -> bool:

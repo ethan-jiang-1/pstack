@@ -14,7 +14,8 @@
 |---|---|---|---|
 | **刚听说土豆姐 / pstack**，想 15 分钟抓灵魂、再跑通第一次任务 | [**`01_getting_started/`（领人入门）**](./01_getting_started/README.md) | 1. [核心思想与正反取舍](./01_getting_started/CORE_IDEAS.md)<br>2. [10 页实战教程（00–09）](./01_getting_started/tutorial/README.md) | 7 条跨框架原则、正反继承/躲避账本、一条可执行的 prompt 与端到端落地闭环 |
 | **正在搭自己的 Agent 工程体系**，想抄硬核机制、Fork 改造或做源码审计 | [**`02_hardcore/`（硬核深潜）**](./02_hardcore/README.md) | 1. [7 章深度机制手册](./02_hardcore/manual/README.md)<br>2. [源码级精确核对](./02_hardcore/audit/source.md) & [自动门禁](./02_hardcore/audit/checker.md)<br>3. [术语 / 映射 / 契约](./02_hardcore/meta/CONTEXT.md) | 分布式容错、四道防线、Patch-ID 状态机、`no-prose` 盲测消融、跨 Harness 映射与 11 道自动门禁 |
-| **刚刷到土豆姐，或正苦于 Agentic 边角 Bug 复发、想直接拿自包含协议抄作业** | [**`_faq_on_digested/`（4 个高频硬问）**](../_faq_on_digested/README.md) | 01 值不值 · 02 凭什么猛 · 03 怎么抄 · 04 根治 Agentic 重复 Bug | 4 个真实硬问题的直给结论 + 11 张视觉图 + 可跨仓库直接投喂的干货协议 |
+| **想把 pstack 的好思想直接递给外部业务仓 Coding Agent 自主取用** | [**`_for_coding_agents/`（面向 Coding Agent）**](../_for_coding_agents/README.md) | 按工作形态选 4 个稳态包，或按单任务直投 `focused-briefs/` | 无 SVG、脱离 Cursor 绑定的思考框架、状态对策、跨 harness 原语与克制边界 |
+| **刚刷到土豆姐，或正苦于 Agentic 边角 Bug 复发、想看高频硬问与图文解析** | [**`_faq_on_digested/`（6 个高频硬问）**](../_faq_on_digested/README.md) | 01 值不值 · 02 凭什么猛 · 03 怎么抄 · 04 根治重复 Bug · 05 熵与信噪比 · 06 高阶提示词 | 6 个真实硬问题的直给结论 + 图解 + 可跨仓库直接投喂的干货协议 |
 | **想查单个 skill 拆解、系统部件或外部实验印证** | [**`_digested/`（体系解剖）**](../_digested/README.md) | [系统总览](../_digested/01_system-architecture/README.md) · [外部图景](../_digested/06_comparisons-and-critiques/README.md) · [36 个单 skill](../_digested/05_skill-reference/README.md) | 每个部件的源码锚点、外部实验强度分级与反面批评（所有图解已按主题散入各子目录 `figures/`） |
 
 ---
