@@ -11,7 +11,7 @@
 | `02-verification-and-trust/` | 非作者 verdict、真表面验证基建、实跑证伪评审、性能口诀与七问、PR 防注入、栈合入与形式验证 | 普通日常编码规范、文档消融流程 |
 | `03-anti-entropy-and-harness/` | 短视 Agent 公理、`correct` 四阶升维、散文盲测消融、防泄题 eval、会话过滤与显式路由 | 单次 PR 合并细节、过夜容错 |
 | `04-delegation-and-autonomy/` | 护上下文、先拆共享写、Fresh 子代理、worker 反官僚、三拓扑、过夜容错、双记录召回与 decision trail | 业务需求分析、代码风格去噪 |
-| `05-shape-data-and-evals/` | 围绕两头数据/Schema/构造式建模与双编辑行为契约/防作弊 Eval/冻结谓词/只追加状态 Schema，放手中间 `How` | 栈式 PR 合入、文档消融、日常重构全流 |
+| `05-shape-data-and-evals/` | 传统软件边界/构造式建模 × 智能体四类 Schema 边界 + 确定性脚本杠杆 + 双编辑/盲测 Eval/冻结谓词，放手中间 `How` | 栈式 PR 合入、文档消融、日常重构全流 |
 | `focused-briefs/` | **持续新增内容主入口**：扁平单任务高频专项单页（可单文件拷走直投，免整包灌噪声） | 不抄整份 `SKILL.md`，不写步骤说明书 |
 
 ## 二、自包含可拷贝契约与文件分工
