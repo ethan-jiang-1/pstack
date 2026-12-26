@@ -1,78 +1,77 @@
-# 右头深挖：双编辑行为契约、零泄题 Eval 与冻结谓词闭环
+# 右头深挖：双编辑行为契约、`explain-the-number`、盲测 Eval 与冻结谓词
 
-> **核心判断**：放手中间的 `How` 只有一个前提——**右头的验收契约既抓得住真坏，又经得起重写，还防得住作弊**。把验收绑死在内部调用链上，每次重构都碎；把验收写得太软或泄了考场题，Agent 就会精准刷绿而把线上写坏。
+> **核心判断**：放手中间的 `How` 只有一个前提——**右头的验收既抓得住真坏，又经得起重写，还防得住作弊与自嗨**。把验收绑在内部调用链上，每次重构都碎；把代理信号、未解释的 Eval 分数或泄题考场当绿灯，Agent 就会精准刷绿而把线上写坏。
 
 ---
 
-## 一、双编辑标尺：把每条测试拷打到只留可观察行为
+## 一、双编辑标尺 + 宁要真命令、不要坏单测
 
-测试是对**调用方经公开接口能观察到的外部契约**作出的断言。先划清什么算“行为”、什么算“实现”：
-- **可观察行为（必须锁死）**：返回值、调用方用来分支的错误类型（**不是错误提示文案**）、调用方能读回的公开状态、以及**外部系统实际收到的请求/落盘/副作用**。
+先划清什么算“可观察行为”、什么算“内部实现”：
+- **可观察行为（必须锁死）**：返回值、调用方用来分支的错误类型（**不是错误提示文案**）、调用方可读回的公开状态、以及**外部系统实际收到的请求/落盘/副作用**。
 - **内部实现（严禁锁死）**：私有 helper、内部调用顺序、中间数据结构、临时缓存布局。
 
-对仓里每一条新建或存量测试，拿下面两刀逐一拷打——**两刀全过才保留，过不了直接重写或删除**：
+对每条新建或存量测试过下面两刀，**两刀全过才保留，过不了直接重写或删除**（`test-behavior-not-implementation`）：
 
-| 标尺 | 假设做出的改动 | 合格测试的反应 | 失败时的常见元凶与修法 |
+| 标尺 | 假设做出的改动 | 合格反应 | 常见元凶与修法 |
 |---|---|---|---|
-| **第一刀：破坏行为** | 改错返回值、跳过一次外部副作用、或把副作用发重两遍 | **必须变红**（不红等于白写） | ① 断言过松（只验 `toBeDefined` / HTTP 200）；② 期望值由被测代码自己算出来（循环论证）；③ 断言的是测试自己造出来的假数据。<br>**修法**：给具体公开输入，**从需求独立推导出期望值**；每写一条“这绝不发生”，必配一条“真实发生”的阳性用例 |
-| **第二刀：大改内部** | 拆合私有 helper、调换内部顺序、换掉中间数据结构，但外部可观察结果丝毫未变 | **必须全绿**（变红等于锁死了 `How`） | Mock 了内部 helper、`expect(fn).toHaveBeenCalledTimes(2)`、断言私有字段或错误文案。<br>**修法**：只经公开接口驱动；优先用框架自带真实测试原语（含资源/句柄泄漏检查），**只 Mock 本地确实跑不起来的外部系统**；UI 在真实构建上验 |
+| **第一刀：破坏行为** | 改错返回值、漏发一次外部副作用、或把副作用发重两遍 | **必须变红** | ① 断言过松；② 期望值由被测代码自算；③ 断言测试自己构造的假数据。<br>**修法**：给具体公开输入，**从需求独立推导出期望值**；每条“绝不发生”必配一条“真实发生”的阳性用例 |
+| **第二刀：大改内部** | 拆合私有 helper、调换内部顺序、更换中间结构，外部结果丝毫未变 | **必须全绿** | Mock 内部 helper、断言调用次数/顺序、锁私有字段或错误文案。<br>**修法**：只经公开接口驱动；优先用框架自带真实测试原语（含泄漏/资源回收检查），**只 Mock 本地真跑不起来的外部系统** |
+
+两条配套反教条纪律：
+- **宁可不加新测试，也绝不加坏测试（`tdd`）**：只有存在清晰廉价本地测试路径时才写先红后绿回归测；如果为了凑测试必须搭脆 Mock、依赖时序/全局状态、为小修架重基建，直接改用**最贴近真相的可执行命令、目标脚本、浏览器驱动或快照对拍**——真命令比假单测证据更硬。
+- **等价迁移显式声明 `bugs included`（`docs/guide/04-design.md`）**：把旧 UI、样式系统或核心引擎迁到新实现且需要逐字节/逐像素对拍时，在契约里明写**连原有 Bug 一并保真**，严禁途中顺手“修顺眼”导致新旧输出失去可比性。
 
 ---
 
-## 二、验收防作弊防线（Verification Integrity）
+## 二、防作弊验收防线 + `explain-the-number` 管一切数字（含 Eval！）
 
-“放手中间 `How`”翻车，九成不是因为模型自由度太高，而是验收本身漏了四道口子：
+### 1. 真表面验收四红线（`prove-it-works` + `create-verification-skill`）
+1. **代理信号零信用**：文件时间戳、构建日志、`tsc` 通过、缓存输出与作者自述全不算 verdict；检查失败时先怀疑观测方法，再判系统故障；能脚本化重跑绝不靠人工肉眼看一眼。
+2. **作者 ≠ 裁判**：高风险变更必须由未写码的新鲜上下文（关键改动跨厂商模型）在真实运行面对比基线与 head。
+3. **冷启动真表面四不准**：**不把端口监听或 DB 200 当真就绪**（须完成迁移、seed 且首条业务路径可服务）；**不凭名字信 `--dry-run`**（必实测它到底跳过了什么，有无暗发请求/写盘/改 git ref）；**seed 缺前置绝不削弱旅程凑绿**（报红并记 `Gotchas`）；**清理只杀自己启动的 PID 且绝不吞掉证据目录**。
+4. **故意破坏验活**：每条新检查、Lint 或形式模型落地后（以及业务大改后复用旧检查前），先**故意改坏目标逻辑的一处关键分支，确认立刻红在预期位置**再撤销破坏。
 
-1. **绝不把代理信号当 verdict（`prove-it-works`）**：文件时间戳、构建日志、`tsc` 通过、缓存输出、以及作者的口头总结全部不算验证。只认直接跑真实功能、读回真实存储值、打开看真实产物/diff；当检查失败时，先怀疑观测手段本身，再下结论判系统故障。能脚本化重跑的检查绝不靠人工看一眼。
-2. **作者与裁判物理隔离**：写代码的人测的是“我想建的东西”，不是“实际建出来的东西”。高风险变更的 verdict 必须来自未参与实现的新鲜上下文（关键改动跨模型厂商），在真实运行面对比基线与 head。
-3. **真表面防伪四条红线（`create-verification-skill`）**：
-   - **真就绪 ≠ 端口监听**：从空目录拉起服务直到迁移、seed 与首条业务请求真可服务才算就绪。
-   - **实测 `--dry-run`**：绝不凭参数名相信它安全，必须检查它到底跳过了什么、有没有偷偷写盘/发请求/改 git ref。
-   - **禁削弱旅程凑绿**：seed 缺前置导致真实路径跑不通时直接报红并记入 `Gotchas`，绝不改弱断言或绕开入口骗绿。
-   - **清理绝不吞证**：只杀自己启动的 PID（禁按名 `pkill`），清理后断言证据文件仍在约定目录完好。
-4. **故意破坏验活（Sabotage Check）**：每新增一条行为检查、Lint 规则或形式模型（或在业务代码大改后复用旧检查），都先**故意改坏被测逻辑的一处关键分支，确认检查能立刻红在预期位置**，再撤销破坏。没见过真红的绿灯毫无信用。
+### 2. `explain-the-number`：没解释清楚的数字就是噪声（性能与 Eval 通管）
+无论汇报提速、延迟、吞吐还是 **Eval 得分**，跑前与汇报前必过四关（`principle-explain-the-number` + `benchmark-checklist`）：
+1. **跑前写决策门槛与 `noise floor`**：先写明什么结果才会改变决策；一旦轮间波动大于宣称差距，立刻停手判无差异。
+2. **问“为什么不是两倍？”找真实 limiter**：性能必须从独立 profile/counters（而非读代码猜测）指出瓶颈并防压测端先打满；同时核对双边生产调优一致、未违背物理/Amdahl 上限、至少 5 轮 A/B 交替复现。
+3. **逐项排除“其实测到了别的东西”**：必须用证据排除报错拒单极快、未 await Promise / 未迭代生成器 / JIT 消除、缓存/跳过工作或占端到端份额过小。
+4. **Eval 分数专属三追问**：汇报任何 Eval 涨跌幅前必答——① **每次运行真的完成了任务吗？** ② **差距能跨多次独立试验与不同模型站住吗？** ③ **被测场景本身真的重要吗？** 数字必须连同 **`run count + spread + limiter`** 一并给出；缺 limiter、单侧未调优或未核报错与实际执行，一律判 `INCONCLUSIVE`。
 
 ---
 
-## 三、概率型 Agent / Prompt / Skill 改动：零泄题 Eval 设计
+## 三、概率型 Agent / Prompt / Skill 改动：零泄题盲测 Eval 与人类终审权
 
-确定性周边代码用类型、Lint 与双编辑行为测试锁死；真正涉及模型概率行为（Prompt、Skill、工具描述、模型切换）的改动，才上严谨 Eval——按规模裁剪，只加能改变合并决策的对照，但下面几条防污染铁律一步不让（`playbooks/eval.md`）：
+涉及模型概率行为（Prompt / Skill / 工具描述 / 模型切换）的改动，按规模裁剪实验、只加能改变合并决策的对照，但防污染与盲法零妥协（`playbooks/eval.md`）：
 
-### 1. 盲法去考场痕（零妥协清单）
-- **10 个考场禁词**：候选可见的任何目录名、文件名、slug 与 prompt 中，严禁出现 `eval`、`test`、`judge`、`experiment`、`rubric`、`score`、`compare`、`benchmark`、`candidate`、`arena`——全部改用真实项目名与自然文件名。
-- **自然用户提问**：prompt 写成真实用户会敲的话，只陈述目标，不透露你在测评什么；绝不告诉候选存在其他候选。
-- **禁链条诱导提问**：严禁追问“你用了哪些 skill、原则或文件”；只泛泛要设计说明，靠**实际打开的文件记录与产出代码形状**核验行为，绝不信自我报告。
-- **脱敏裁判标签**：裁判知道自己在评分，但只看脱敏标签与评分表，绝不看模型名或变体名。
+### 1. 去考场痕（抗观察者效应）
+- **10 个考场禁词**：候选可见的任何目录名、文件名、slug 与 prompt 中，严禁出现 `eval`、`test`、`judge`、`experiment`、`rubric`、`score`、`compare`、`benchmark`、`candidate`、`arena`——全部改用自然项目名。
+- **有机提问，禁链条诱导**：prompt 写成真实用户自然提问，绝不透露正在测评或存在其他候选；**严禁追问“你用了哪些 skill 或原则”**，改从真实打开的文件记录与产出代码形状核验遵循度。
+- **脱敏裁判**：裁判只见中性标签与评分表，绝不见模型名或变体名。
 
-### 2. 实验对照与防刷分流程（6 步）
-1. **事前预注册**：开跑前冻住待测变体、任务集、确定性检查、剔除规则与晋级门槛；每个变体在同一 `(task, model)` 格对拍未改基线。
-2. **配齐负向控制与消融**：只要改法可能过度触发或把无关任务写胖，必加**负向控制任务**；多条款改动做最小子集或**留一消融**，防止死条款搭便车混过关。
-3. **先做 1 次基线试跑（Pilot Baseline）**：放量前单跑 1 次基线，提前排查天花板效应（基线全满分，测不出提升）或地板效应（全零分，任务失配）。
-4. **独立多轮看方差**：当随机波动足以翻转胜负时，每格跑 `k >= 2` 次独立试验，报分布区间或 `pass^k`；差距落在噪声带内一律判 `INCONCLUSIVE`，绝不拿单次运气宣胜。
-5. **先确定性探针，后异厂商双序盲评**：硬行为先由自动化探针判定（能定胜负就别请裁判）；主观维度才写 3–6 条评分表（**藏着不给候选看**）交**另一厂商模型**单次同尺盲评。成对比较必跑**A/B 互换顺序两轮**（换序翻盘记平局，抵消位置偏置），并显式检查赢家是不是仅仅字数更长（长度偏置）；面向人类阅读的散文或判断类产出，额外附脱敏基线 vs 变体成对样本由人盲审。
-6. **只审本工作区 transcript，先报全量再报切片**：从当前工作区会话目录读原始 transcript（严禁跨项目全局 glob），核实实验组真的打开了变体文件、对照组绝没偷看兄弟变体/git 历史/其他运行记录。存在掉线或未遵循时，**先报全部已分配样本的 intention-to-treat 总结果**，再报按协议切片结果；主控必须通读全部候选产出并对照裁判结论，分歧往往暴露模型偏置或评分表含糊。
+### 2. 实验 6 步与反放弃品味铁律
+1. **事前预注册**：冻结待测变体、任务集、确定性检查、剔除规则与晋级线；同 `(task, model)` 格对拍未改基线。
+2. **负向控制 + 留一消融**：加**负向控制任务**专抓过度触发与无关膨胀；多条款改动跑最小子集或留一消融，踢掉搭车死条款。
+3. **1 次基线试跑（Pilot Baseline）**：放量前先试跑排除天花板效应（全满分）与地板效应（全零分）。
+4. **`k >= 2` 独立重复看方差**：随机波动可翻盘时跑多轮报分布区间或 `pass^k`，落在噪底内判 `INCONCLUSIVE`。
+5. **先确定性探针，后异厂商双序盲评**：硬行为由探针先裁决；主观维度才写 3–6 条隐藏评分表交**另一厂商模型**单次同尺盲评，成对比较跑 **A/B 互换顺序两轮**（换序翻盘记平局）并查长度偏置；给人读的散文/判断必附脱敏基线 vs 变体成对样本由人盲审。
+6. **只审本工作区 transcript，先报全量再报切片，且主控亲读全量产出**：从当前工作区会话目录读日志（禁跨项目全局 glob），核实实验组真读了变体且对照组未偷看兄弟变体/git 历史；存在掉线/未遵循时先报 **intention-to-treat** 全量结果再报按协议切片。**收口硬纪律：主控必须从头到尾亲读每一份候选产出；当你和裁判结论分歧时，先怀疑评分表含糊或模型偏置，再怀疑自己的判断。**（切忌在业务任务中途顺手硬改失常的 skill——单开 PR 独立评测。）
 
 ---
 
 ## 四、用冻结谓词与灵敏度校验驱动长程/指标闭环
 
-当目标明确、需要多轮探索中间 `How` 时（`autonomous-run` / `hillclimb`），只把右头焊死，放手让每轮独立提出假设：
+目标清晰、需要多轮探索中间 `How` 时（`autonomous-run` / `hillclimb`），只焊死右头，放手每轮单假设迭代：
 
-### 1. 开跑前先冻两样东西（冻完不准改口）
-- **二元可检退出谓词**：如“全部回归测试绿 + 复现消失 + 像素差为 0”；做指标冲刺（`hillclimb`）时，**必须把目标值与最少尝试轮数下限配对**（例如“比基线提升 ≥50% 且至少跑满 10 轮”），防止早期一次运气好就过早收工。
-- **经灵敏度验证的测量脚本**：冻结前必须拿**对比真实工作负载**实测，证明目标用例稳定复现了痛点、更轻的对照用例能拉开预期差距；如果脚本分不出好坏，立刻返工负载或指标。冻结前用 `benchmark-checklist` 过筛（脚本必打印错误数与实际完成工作量，测中位数而非单次跑，确认没有未 await / JIT 消除 / 错误拒单极快等假象），记录基线指标与回归门全绿基线。
-
-### 2. 循环内铁律：单假设 · 赢过噪声才留 · 败则全回滚
-- **每轮只验一个有架构机理依据的假设**：例如“把 X 移出启动路径因为它阻塞首屏”，禁止“随便加个 memoize 试试”。性能类假设按最便宜到最贵的七口诀顺序试（别做 → 别重复做 → 少做 → 晚做 → 后台做 → 并发 → 做得更便宜）。
-- **过门才提交，没过彻底回滚**：只有指标明显越过噪声带且回归门全绿，才按精确改动文件提交（`git add <files>`，严禁 `git add -A`）；其余改动**全量回滚**——“顺手改了也许有点用”的防御代码绝不留着搭车。
-- **正确性与简洁度高于数字**：任何破坏行为的“提速”立刻回滚；任何**保持数字不变但删掉复杂度**的简化直接保留。
-- **平台期不是终点（`A plateau is not a stop`）**：连败几轮时切换优化类别、组合准成功方案、重读底层源码或直接打前提；**绝不放宽退出谓词宣布胜利**；只有真正穷尽廉价假设或撞上物理硬墙时才上浮停手。
-- **途中顺手修挡路的坏基建**：遇到抖动验证器、坏脚本或漂移工具，开独立小 PR 修掉后立刻回到主谓词，绝不拿“工具不行”当借口停摆。
+1. **冻退出谓词 + 尝试轮数下限**：开跑前写死二元可检谓词；`hillclimb` 必把**目标值与最少尝试轮数下限配对**（如“比基线提升 ≥50% 且至少 10 轮”），防早期运气赢一轮收工。
+2. **先证灵敏度再冻结脚本**：拿对比真实工作负载实跑，证明目标用例复现痛点且轻对照能拉开预期差距，并用 `benchmark-checklist` 过筛（脚本必打印错误数与完成工作量、跑中位数而非单次跑），记下基线与全绿回归门后再冻结。
+3. **单假设 · 赢过噪声才留 · 败则全回滚**：每轮只改一个有架构机理依据的假设（性能类按性能七口诀由廉到贵排序：别做 → 别重复做 → 少做 → 晚做 → 后台做 → 并发 → 做得更便宜）。越过噪声且回归全绿才按精确文件提交（`git add <files>`，禁 `-A`），否则全量回滚——“也许有用”的微调绝不搭车。
+4. **正确性与简洁度压倒数字，平台期不认输**：破坏行为的“提速”必回滚，保持数字不变的简化直接留；连败时换类别、组合准成功、重读源码或打前提，**绝不放宽退出谓词宣胜**；途中挡路的坏工具/抖动验证器开独立小 PR 修完立刻回主谓词。
 
 ---
 
 ## 五、渐进深挖指针（上游源码）
 
-- **要核对双编辑标尺与真实产物验证的原始条款** → [`principle-test-behavior-not-implementation`](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-test-behavior-not-implementation/SKILL.md) · [`principle-prove-it-works`](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md) · [`create-verification-skill`](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md)
-- **要拿零泄题 Eval 完整 7 步与基准审计七问清单** → [`playbooks/eval.md`](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/eval.md) · [`benchmark-checklist`](https://github.com/cursor/plugins/blob/main/pstack/skills/benchmark-checklist/SKILL.md)
-- **要核对冻结谓词无人值守循环与指标爬山完整规则** → [`playbooks/autonomous-run.md`](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autonomous-run.md) · [`playbooks/hillclimb.md`](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/hillclimb.md)
+- **要核对双编辑标尺、宁要真命令不凑坏单测与迁移 `bugs included`** → [`test-behavior-not-implementation`](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-test-behavior-not-implementation/SKILL.md) · [`tdd`](https://github.com/cursor/plugins/blob/main/pstack/skills/tdd/SKILL.md) · [`docs/guide/04-design.md`](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/04-design.md)
+- **要核对 `explain-the-number`、七问基准审计与真表面验证四红线** → [`explain-the-number`](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-explain-the-number/SKILL.md) · [`benchmark-checklist`](https://github.com/cursor/plugins/blob/main/pstack/skills/benchmark-checklist/SKILL.md) · [`prove-it-works`](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md) · [`create-verification-skill`](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md)
+- **要拿零泄题 Eval、人类终审权、无人值守循环与指标爬山完整规则** → [`playbooks/eval.md`](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/eval.md) · [`docs/guide/09-make-it-yours.md`](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/09-make-it-yours.md) · [`playbooks/autonomous-run.md`](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autonomous-run.md) · [`playbooks/hillclimb.md`](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/hillclimb.md)
