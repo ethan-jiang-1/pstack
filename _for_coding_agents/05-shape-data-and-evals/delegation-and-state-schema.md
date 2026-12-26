@@ -29,6 +29,7 @@
 | **排障修复** | “我觉得是 `cache.ts` 没清导致导出为空，先看 `cache.ts` 加判空，再改 `export.ts` retry，跑单测告诉我。” | **Goal**：带筛选导出 CSV 返回空。<br>**Known**：复现 `pnpm cli export --filter active`，日志 `tmp/err.log`。<br>**Constraints**：先用自己的话复述并真表面复现，暂不改码。<br>**Done & Proof**：复现先红后绿，贴真实导出前 10 行与命令输出。 |
 | **结构重构** | “把 `OrderService` 拆成 `Validator`/`Pricer`/`Persister` 三个类并补全 Mock 单测。” | **Goal**：用单一显式状态机替换 `OrderService` 跨 4 文件同步的 3 个状态布尔。<br>**Constraints**：公开 HTTP/DB 行为零变更；先锚定行为再动结构。<br>**Done & Proof**：行为测与新旧输出对拍全绿，diff 净删分支而非仅增层数。 |
 | **过夜自主跑** | “今晚尽量把搜索优化快点，顺便把顺眼代码清了，明早写详细总结。” | **Goal**：`search` P95 较基线降 ≥40% 且至少 8 轮独立假设。<br>**Constraints**：独立 worktree 起步，每轮单假设、不放宽回归门、不必等我确认 commit；卡死 2 小时即停写阻塞。<br>**Done & Proof**：冻结脚本前后中位数、回归全绿、只追加 `decision.tsv` 路径。 |
+| **智能体 / Skill 改造** | “在 review skill 里加三段加粗 `MUST` 提醒检查数据库迁移，跑一遍问它有没有遵守，顺手改在当前业务分支里。” | **Goal**：更新评审 skill 使其稳定捕获漏写的数据库迁移，同时不拖慢无关 PR。<br>**Constraints**：单开独立 PR；按盲测 Eval 对拍未改基线 + 1 个无迁移负向控制任务，路径与 prompt 零考场词。<br>**Done & Proof**：确定性探针结果、异厂商双序盲评、脱敏成对样本与本工作区 transcript 读取核真。 |
 
 ### 3. 命名原则转向 + 反口号审计义务（`docs/guide/08-principles.md` + `poteto-mode/SKILL.md`）
 为什么 pstack 不用步骤规则管判断，而是把 24 条判断做成按需点名的原则？
@@ -58,7 +59,7 @@
 
 ## 四、用代码规划（无规划技能）：四条不该过早焊死两头的退路
 
-pstack **刻意不设抽象规划 skill（*"You plan through code"***，`docs/guide/04-design.md`）——纸面计划只会被评审员拿来发明现实里不发生的假想风险。遇到以下四境按规则切换：
+pstack **刻意不设抽象规划 skill**（*"You plan through code"*，`docs/guide/04-design.md`）——纸面计划只会被评审员拿来发明现实里不发生的假想风险。遇到以下四境按规则切换：
 
 | 处境 | 为什么不能硬焊两头 | 正确退路 |
 |---|---|---|

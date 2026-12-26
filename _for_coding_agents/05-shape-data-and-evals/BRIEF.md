@@ -1,6 +1,6 @@
 # 围绕两头的数据、Schema 与验收做文章，放手中间的 How
 
-> **核心判断**：无论开发**传统软件**还是**智能体系统**，决定上限与稳定性的都不是你把中间步骤教得多细，而是**左头的数据形状与 Schema 边界、右头的不可作弊验收、以及中间把确定性搬进脚本的底座**。在智能体开发里这条定律尤其残酷——**中间模型每 3–6 个月换代，手写的提示词步骤与编排胶水折旧最快，只有焊死在两头的 Data/Schema 与 Eval 跨代复利**；而 **Schema 只防“结构非法”、防不住“语义胡说”**，两头必须同时焊死，缺一头都会漏风。
+> **核心判断**：无论开发**传统软件**还是**智能体系统**，决定上限与稳定性的都不是你把中间步骤教得多细，而是**左头的数据形状与 Schema 边界、右头的不可作弊验收、以及中间把确定性搬进脚本的底座**。在智能体开发里这条定律尤其残酷——**模型持续升级，手写的提示词步骤与编排胶水最快过期，只有焊死在两头的 Data/Schema 与 Eval 跨代复利**；而 **Schema 只防“结构非法”、防不住“语义胡说”**，两头必须同时焊死，缺一头都会漏风。
 
 ---
 
@@ -13,34 +13,19 @@
 
 ---
 
-## 二、传统软件 × 智能体系统：同一条公理落在这两头
+## 二、传统软件 × 智能体系统：删掉中间 `How` 后，把文章做在这两头
 
-传统软件靠确定性代码跑中间，写脏了偶尔还能靠编译器和老员工经验硬扛；**一旦换成智能体系统（或让失忆的 Coding Agent 长期维护传统软件），中间变成概率型、失忆且善走捷径的执行者**，两头任何一道 Schema 或验收缝隙都会被成倍放大：
+传统软件靠确定性代码跑中间，写脏了偶尔还能靠编译器和老员工经验硬扛；**一旦换成智能体系统（或让失忆的 Coding Agent 长期维护传统软件），中间变成概率型、失忆且善走捷径的执行者**，两头任何一道 Schema 或验收缝隙都会被成倍放大。删掉中间 `How` 不是放任自流，而是精准迁往以下硬资产：
 
-| 工程面 | 传统软件（确定性代码仓）把文章做在哪 | 智能体系统（Agent / Tool / Harness / 多代理）把文章做在哪 | 放手什么中间 `How` |
-|---|---|---|---|
-| **左头：Data & Schema** | 外部输入（HTTP/RPC/CLI/配置/DB）唯一边界解析；权威 Schema 单源派生；构造式类型、状态机与幂等写消灭内部 `if/else` | 四道缝隙全焊 Schema：① 派活五项与结构化回执（`PASS/FAIL/ISSUES/BLOCKED` + 必报字段缺则丢弃）；② Tool 入出参与真表面 `feature map`；③ 上下文传路径指针、独立写目标与内容绑定（如 `git patch-id`）；④ 只追加 `decisions.tsv` 轨迹 | 内部 helper 拆分、具体算法实现、十步 CoT / 散文步骤编排与易过时的提示词微调 |
-| **中间底座** | 重复改写/核对/迁移抽成最小可重跑脚本（`build-the-lever`），新旧 API 一波迁清删旧 | 确定性步骤进脚本或只读 delegate skill，把 LLM 省给判断；判断靠命名原则 + “改变了哪个决定”审计；闭环前过 4 条信任前置且每阶段可拉停产线 | 靠 LLM 徒手重复确定性活、多级委派里子代理私自叠 gate/review 轮 |
-| **右头：验收与 Eval** | 双编辑标尺行为测（宁要真命令不要坏单测）、冷启动真表面验证、`benchmark-checklist` 性能七问 | Schema 合法仍可能语义胡说 → 叠加确定性探针 + 零泄题盲测 Eval（10 禁词/负向控制/异厂商双序盲评/transcript 核真）+ `explain-the-number` Eval 三追问 + 人类亲读终审 | 锁死内部调用顺序的脆 Mock、要求候选自述用了哪些原则/步骤 |
-
----
-
-## 三、把中间 `How` 删掉后，它到底迁去了哪？（总路由表）
-
-删掉中间的 `How` 不是放任自流，而是把六类脆弱的过程代码与散文，精准迁往对应的硬资产：
-
-| 你正在删掉的中间 `How` | 它精准迁去哪件硬资产（pstack 原语） | 按分支深挖（同目录） |
-|---|---|---|
-| 反复靠人或 LLM 重复做的确定性步骤 | **最小可重跑脚本 / codemod / 子代理不可改的 delegate skill**（`build-the-lever`） | [`delegation-and-state-schema.md`](delegation-and-state-schema.md) |
-| 跨文件 `if/else`、同步布尔、内部判空与旧兼容层 | **边界权威 Schema + 构造式类型 + 状态机/注册表 + 一波删旧 API**（`model-the-domain` + `correct`） | [`input-data-and-schema.md`](input-data-and-schema.md) |
-| 并发写同一文件/状态对象、崩溃后半成品残留 | **按执行者拆独立写入目标 + 幂等差量收敛 + 临时文件原子重命名** | [`input-data-and-schema.md`](input-data-and-schema.md) |
-| 派活里的十步 SOP、技能顺序与故障原因猜测 | **先钉 `named data shape` + 5 放 3 删契约 + 命名原则转向审计**（`prompting.md` + `feature.md`） | [`delegation-and-state-schema.md`](delegation-and-state-schema.md) |
-| 锁内部调用的脆 Mock、假 Eval 与人工逐行盯梢 | **双编辑行为测 + 零泄题盲测 Eval + `explain-the-number` + 冻结谓词循环** | [`output-behavior-and-evals.md`](output-behavior-and-evals.md) |
-| 长跑结束后的千字自我表扬报告 | **只追加 `decisions.tsv` / `decision.tsv` + transcript 核真 + 异厂商 `Attention`** | [`delegation-and-state-schema.md`](delegation-and-state-schema.md) |
+| 工程面 | 传统软件（确定性代码仓）迁往哪 | 智能体系统（Agent / Tool / Harness）迁往哪 | 放手什么中间 `How` | 同目录深挖 |
+|---|---|---|---|---|
+| **左头：Data & Schema** | 外部输入唯一边界解析；权威 Schema 单源派生；构造式类型、状态机、独立写目标与幂等差量收敛 | 四道缝隙全焊 Schema：派活五项与结构化回执（缺必报字段即丢弃）；Tool 解析与真表面 `feature map`；上下文传路径指针与内容绑定（`git patch-id`）；只追加 `decisions.tsv` | 内部 helper 拆分、跨文件防御判空、十步 CoT / 散文步骤编排与易过时提示词微调 | [`input-data-and-schema.md`](input-data-and-schema.md) |
+| **中间底座与派活** | 确定性重复改写/核对抽成最小可重跑脚本（`build-the-lever`）；新旧内部 API 一波迁清删旧 | 确定性进脚本或只读 delegate skill，LLM 只做判断；先钉 `named data shape` 再派码；判断靠命名原则 + “改变了哪个决定”审计；闭环前过 4 条信任前置且每阶段可拉停产线 | 靠 LLM 徒手重复确定性活、派活手写技能顺序、子代理私自叠 gate/review 轮 | [`delegation-and-state-schema.md`](delegation-and-state-schema.md) |
+| **右头：验收与 Eval** | 双编辑标尺行为测（宁要真命令不要坏单测）、冷启动真表面验证、`benchmark-checklist` 性能七问 | Schema 合法仍可能语义胡说 → 确定性探针 + 零泄题盲测 Eval（10 禁词/负向控制/异厂商双序盲评/transcript 核真）+ `explain-the-number` Eval 三追问 + 冻结谓词与人类亲读终审 | 锁死内部调用顺序的脆 Mock、要求候选自述用了哪些原则、长跑千字自夸作文 | [`output-behavior-and-evals.md`](output-behavior-and-evals.md) |
 
 ---
 
-## 四、最容易搞混的硬分界：放手“实现 How” vs 锁死“验收不失真”
+## 三、最容易搞混的硬分界：放手“实现 How” vs 锁死“验收不失真”
 
 | 维度 | 大胆放手：**实现怎么走（Implementation How）** | 绝不放手：**验收本身防作弊（Verification Integrity）** |
 |---|---|---|
@@ -50,7 +35,7 @@
 
 ---
 
-## 五、六个“正在中间 How 里空转”的红灯诊断镜
+## 四、六个“正在中间 How 里空转”的红灯诊断镜
 
 撞见下面任意一条，立刻停下来修两头或补脚本底座，别继续往中间糊泥巴：
 
@@ -63,7 +48,7 @@
 
 ---
 
-## 六、四道真实失灵边界与三笔真账（不神话银弹）
+## 五、四道真实失灵边界与三笔真账（不神话银弹）
 
 1. **探索期过早形式化**：访问模式与交互手感还没看清时，绝不提前焊死重型 Schema 与全套 Eval——pstack 刻意不设“纸面规划 skill”（**用代码规划**），先在独立 scratch 跑一次性丢弃 `prototype` 看清形状，扔掉后再焊死两头。
 2. **品味与无先例架构写不出可靠 Eval**：改用带统一切换器的原型凭观测拍板，或走 `arena` 盲评底座 + 手工嫁接亮点；**主控必须亲读每一份候选产出，与裁判分歧时先怀疑评分表而非先怀疑自己判断**。
@@ -72,7 +57,7 @@
 
 ---
 
-## 七、渐进深挖指针（撞到具体分支时按需打开）
+## 六、渐进深挖指针（撞到具体分支时按需打开）
 
 - **左头（防短视 Agent 投毒、守卫合法性、边界 Schema、构造式建模、并发幂等与多语言落点）** → [`input-data-and-schema.md`](input-data-and-schema.md)
 - **右头（双编辑标尺、宁要真命令不要坏单测、`explain-the-number` 管 Eval、盲测与冻结谓词）** → [`output-behavior-and-evals.md`](output-behavior-and-evals.md)

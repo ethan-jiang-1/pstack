@@ -50,9 +50,7 @@ const accountSchema: z.ZodType<Account> = z.object({ id: z.string(), name: z.str
 
 已有 `.proto`、OpenAPI、GraphQL 或 DB Migration 生成类型时，用 `Pick` / `Omit` / `Parameters` / `ReturnType` / `Awaited` / `typeof` 派生视图类型，禁止手抄一份平行接口。
 
----
-
-### 3. 构造式建模、收窄层级与“最简全函数”刹车
+### 3. 构造式建模：让非法状态根本构造不出来
 
 从类型零件上让非法值根本构造不出来，而不是靠注释祈祷或四处复制运行期检查：
 
@@ -75,8 +73,6 @@ const accountSchema: z.ZodType<Account> = z.object({ id: z.string(), name: z.str
 
 ---
 
----
-
 ## 三、智能体系统侧：必须焊死的四类核心 Data/Schema 边界
 
 开发智能体（Agent Runtime、Tool 链、Harness、多代理编排）时，数据形状不只是代码里的 TS/Python 类型——**智能体本身的每一个交互缝隙都是 Schema 边界**。pstack 自身作为一套智能体系统，把这四道缝隙全部做成了硬数据契约：
@@ -84,7 +80,7 @@ const accountSchema: z.ZodType<Account> = z.object({ id: z.string(), name: z.str
 | 智能体缝隙 | 烂形状（散文与黑盒） | 硬 Data/Schema 契约（pstack 真实原语） | 破损时的边界动作 |
 |---|---|---|---|
 | **1. 任务派活与子代理回执** | 口语交代“帮我看看”、子代理交一段“大概率没问题”的自由总结 | 输入锁 5 项契约（`goal` + `named data shape` + 二元 `done check` + `proof` + `real constraints`）；回执锁结构化枚举（`PASS / PASS+NOTES / FAIL` 或 `swarm` 的 `PASS / ISSUES / BLOCKED`）+ 必带字段（精确 SHA、采样方法与证据指针）+ 显式 `Dropped` 清单 | 回执漏报约定 SHA 或测量方法，在聚合边界直接**丢弃重派**（至多 1 次），二次缺失记 `gap`，**`gap` 永远不算 `PASS`** |
-| **2. LLM 输出、Tool 契约与运行面** | 工具返回长段自然语言、报错吞成空数组、靠模型瞎猜 UI 坐标或环境变量 | LLM JSON / Tool 入出参经权威 Schema 一次性解析，失败返回结构化错误而非吞错重试；真实应用驱动固化为固定五节（`Launch / Doctor / Drive / Evidence / Cleanup`）+ `feature map` 固定四节（`Sub-features / How to get to it / Driving it / Gotchas`） | 非法输出不靠盲目重试掩盖；seed 缺前置直接报红记 `Gotchas` 或拉停产线，绝不削弱校验凑绿 |
+| **2. LLM 输出、Tool 契约与运行面** | 工具返回长段自然语言、报错吞成空数组、靠模型瞎猜 UI 坐标或环境变量 | LLM JSON / Tool 入出参经权威 Schema 一次性解析，失败返回结构化错误而非吞错重试；真实应用驱动固化为固定六节（`Launch / Doctor / Drive / Evidence / Cleanup / Helpers`）+ `feature map` 固定四节（`Sub-features / How to get to it / Driving it / Gotchas`） | 非法输出不靠盲目重试掩盖；seed 缺前置直接报红记 `Gotchas` 或拉停产线，绝不削弱校验凑绿 |
 | **3. 上下文载荷、写隔离与身份绑定** | 把整份日志/大文件灌进主上下文；多代理共写 `state.json`；把验证结论绑在易变 commit SHA 或口头汇报上 | 主线程只传**文件路径指针与紧凑摘要**（`guard-the-context-window`）；并发写手按执行者拆独立 worktree/目录/文件；**把状态、缓存与 verdict 绑在不可伪造的内容标识上**（如 `shipping` 用双基线 `git patch-id` 而非 rebase 后即失效的 commit SHA） | 指针不可解析直接拒绝宣称；任何未受当前补丁内容哈希覆盖的 head 一律视为未验证 |
 | **4. 执行态、决策轨与 Eval 样本** | 长跑结束交 2,000 字自我表扬作文；Eval 凭印象挑几个问题顺手跑一遍 | 长程运行态写成只追加 6 列 `decisions.tsv`（或 9 列 `decision.tsv`），配 `phase=start` 跨会话区间界标与防公式注入转义；Eval 冻结任务集、负向控制、脱敏标签、确定性探针结果与 `run count + spread + limiter` | 错行只追加覆盖行绝不改删历史；Eval 缺对照或样本污染直接判 `INCONCLUSIVE` |
 

@@ -8,7 +8,7 @@
 
 | 文件 | 角色 | 什么时候读这份 |
 |---|---|---|
-| **[`BRIEF.md`](BRIEF.md)** | **主宪章简报（常驻/单贴入口）** | 每次任务先读：4 条立场、**传统软件 vs 智能体双对照表**、**删掉中间 `How` 后的 6 项精准迁徙表**、实现 How vs 验收防作弊硬分界、6 个红灯诊断镜与三笔定价账 |
+| **[`BRIEF.md`](BRIEF.md)** | **主宪章简报（常驻/单贴入口）** | 每次任务先读：4 条立场、**传统软件 × 智能体双对照迁徙总表**、实现 How vs 验收防作弊硬分界、6 个红灯诊断镜与三笔定价账 |
 | **[`input-data-and-schema.md`](input-data-and-schema.md)** | **左头深挖：传统软件数据建模 × 智能体四类核心 Schema 边界** | 写传统软件接外部脏数据/定 `named data shape`/构造式类型/状态机/幂等写，或开发智能体时锁死派活回执、工具运行面、上下文指针/身份绑定与只追加轨迹 Schema 时读 |
 | **[`output-behavior-and-evals.md`](output-behavior-and-evals.md)** | **右头深挖：传统软件行为契约 × 智能体语义防胡说 Eval** | 写或删双编辑行为测试（宁要真命令不要坏单测）、给“Schema 合法但语义可能胡说”的智能体搭零泄题 Eval、审 `explain-the-number` 分数、或冻住循环退出谓词时读 |
 | **[`delegation-and-state-schema.md`](delegation-and-state-schema.md)** | **中间底座与执行态：脚本杠杆、去 How 派活、命名原则审计与只追加日志** | 把确定性活抽成脚本、写 5 放 3 删派活与反官僚子代理 kickoff、检验“赢得信任 4 条件”、选探索退路、或搭 `decisions.tsv` 审计轨时读 |
