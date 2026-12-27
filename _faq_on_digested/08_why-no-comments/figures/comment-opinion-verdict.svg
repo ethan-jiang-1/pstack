@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 680" width="1080" height="680" role="img" aria-label="对无注释观点的正反拆评与四类注释务实取舍标尺">
+  <defs>
+    <pattern id="nc2-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.7"/>
+    </pattern>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12px; font-weight: 500; }
+      .bt { font-size: 13px; font-weight: 800; }
+      .bs { font-size: 11px; font-weight: 500; }
+      .tag { font-size: 10px; font-weight: 800; }
+      .sm { font-size: 10.5px; font-weight: 500; }
+    </style>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect width="1080" height="680" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="648" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="648" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="644" rx="4" fill="url(#nc2-grid)"/>
+  <rect x="12" y="12" width="12" height="648" fill="#0B0F19"/>
+
+  <!-- Header -->
+  <rect x="44" y="28" width="224" height="22" rx="3" fill="#0B0F19"/>
+  <text x="156" y="43" text-anchor="middle" class="t kicker" fill="#FFFFFF">CRITICAL OPINION AUDIT</text>
+  <rect x="276" y="28" width="10" height="22" rx="2" fill="#059669"/>
+  <rect x="290" y="28" width="10" height="22" rx="2" fill="#E11D48"/>
+  <rect x="304" y="28" width="10" height="22" rx="2" fill="#2563EB"/>
+  <text x="44" y="76" class="t h" fill="#0B0F19">把它当工程观点冷静拆评：哪里赢麻了、哪里藏着昂贵前提？</text>
+  <text x="44" y="98" class="t sub" fill="#475569">无注释派与 Ousterhout 契约注释派在 80% 地盘完全一致，真正分歧只落在中间 20% 的风险定价上</text>
+  <line x1="44" y1="110" x2="1036" y2="110" stroke="#0B0F19" stroke-width="2"/>
+
+  <!-- Left Panel: Why It Makes Deep Sense in AI Era -->
+  <rect x="48" y="130" width="480" height="332" rx="6" fill="#0B0F19"/>
+  <rect x="44" y="126" width="480" height="332" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="2.2"/>
+  <rect x="44" y="126" width="480" height="38" rx="5" fill="#059669"/>
+  <text x="62" y="150" class="t bt" fill="#FFFFFF">正方 · 为什么在 AI 时代特别有道理（3 条硬逻辑）</text>
+
+  <!-- Pro 1 -->
+  <rect x="62" y="178" width="444" height="82" rx="5" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <circle cx="84" cy="200" r="11" fill="#059669"/>
+  <text x="84" y="204" text-anchor="middle" class="m tag" fill="#FFFFFF">1</text>
+  <text x="104" y="204" class="t bt" fill="#064E3B">LLM 彻底反转了注释供需，引发“废话通胀”</text>
+  <text x="74" y="226" class="t bs" fill="#1E293B">人嫌写注释累，AI 却爱每三行配播音员旁白，更擅长用一段看似专业的</text>
+  <text x="74" y="244" class="t bs" fill="#1E293B">IMPORTANT 注释给绕路烂代码发免罪金牌。不设默认有罪阀，噪音必爆仓。</text>
+
+  <!-- Pro 2 -->
+  <rect x="62" y="270" width="444" height="82" rx="5" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <circle cx="84" cy="292" r="11" fill="#059669"/>
+  <text x="84" y="296" text-anchor="middle" class="m tag" fill="#FFFFFF">2</text>
+  <text x="104" y="296" class="t bt" fill="#064E3B">过时注释对 Agent 的毒性，远大于“没有注释”</text>
+  <text x="74" y="318" class="t bs" fill="#1E293B">模型对自然语言指令高度敏感。一句过时注释就像隐形 prompt 注入，把</text>
+  <text x="74" y="336" class="t bs" fill="#1E293B">失忆的新 Agent 锁死在错误前提上绕远路；没注释反而逼它读真代码求证。</text>
+
+  <!-- Pro 3 -->
+  <rect x="62" y="362" width="444" height="82" rx="5" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <circle cx="84" cy="384" r="11" fill="#059669"/>
+  <text x="84" y="388" text-anchor="middle" class="m tag" fill="#FFFFFF">3</text>
+  <text x="104" y="388" class="t bt" fill="#064E3B">把注释反转成“坏设计探测器（Code Smell Probe）”</text>
+  <text x="74" y="410" class="t bs" fill="#1E293B">删掉注释后如果代码突然看不懂，暴露的不是“缺文档”，而是命名、边界</text>
+  <text x="74" y="428" class="t bs" fill="#1E293B">或类型设计没到位。独立评审 + 反派人设则精准打掉作者的自证偏置。</text>
+
+  <!-- Right Panel: Hidden Assumptions & Where It Breaks -->
+  <rect x="560" y="130" width="480" height="332" rx="6" fill="#0B0F19"/>
+  <rect x="556" y="126" width="480" height="332" rx="6" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.2"/>
+  <rect x="556" y="126" width="480" height="38" rx="5" fill="#E11D48"/>
+  <text x="574" y="150" class="t bt" fill="#FFFFFF">反方 · 它悄悄依赖的 4 个前提与会翻车的盲区</text>
+
+  <!-- Con 1 -->
+  <rect x="574" y="178" width="444" height="60" rx="5" fill="#FFF1F2" stroke="#FDA4AF"/>
+  <circle cx="594" cy="197" r="10" fill="#E11D48"/>
+  <text x="594" y="201" text-anchor="middle" class="m tag" fill="#FFFFFF">1</text>
+  <text x="612" y="201" class="t bt" fill="#881337">昂贵底座前提：强类型 + 高覆盖测试 + 干净 git/PR 历史</text>
+  <text x="586" y="222" class="t sm" fill="#334155">在动态语言、遗留迁移仓或 squash 丢历史的团队里，删注释 = 销毁唯一组织记忆。</text>
+
+  <!-- Con 2 -->
+  <rect x="574" y="246" width="444" height="60" rx="5" fill="#FFF1F2" stroke="#FDA4AF"/>
+  <circle cx="594" cy="265" r="10" fill="#E11D48"/>
+  <text x="594" y="269" text-anchor="middle" class="m tag" fill="#FFFFFF">2</text>
+  <text x="612" y="269" class="t bt" fill="#881337">“编不了也删、只记报告”拆掉了代码现场警示牌</text>
+  <text x="586" y="290" class="t sm" fill="#334155">报告是瞬态的，代码是持久的。三个月后新 Agent 不会翻旧报告，围栏没建牌子先拆。</text>
+
+  <!-- Con 3 -->
+  <rect x="574" y="314" width="444" height="62" rx="5" fill="#FFF1F2" stroke="#FDA4AF"/>
+  <circle cx="594" cy="333" r="10" fill="#E11D48"/>
+  <text x="594" y="337" text-anchor="middle" class="m tag" fill="#FFFFFF">3</text>
+  <text x="612" y="337" class="t bt" fill="#881337">代码无法自证“负空间决策”与算法/并发不变量</text>
+  <text x="586" y="358" class="t sm" fill="#334155">为何“故意不加缓存”、lock-free 内存序或商业规则——不写短注，下个 AI 易好心改坏。</text>
+
+  <!-- Con 4 -->
+  <rect x="574" y="384" width="444" height="60" rx="5" fill="#FFF1F2" stroke="#FDA4AF"/>
+  <circle cx="594" cy="403" r="10" fill="#E11D48"/>
+  <text x="594" y="407" text-anchor="middle" class="m tag" fill="#FFFFFF">4</text>
+  <text x="612" y="407" class="t bt" fill="#881337">跨文件复杂状态机的冷启动考古税</text>
+  <text x="586" y="428" class="t sm" fill="#334155">单函数好自解释，跨 15 个文件的隐式协奏没有高层契约注，人机都得多花几倍阅读成本。</text>
+
+  <!-- Bottom Pragmatic 4-Tier Verdict Bar -->
+  <rect x="48" y="482" width="988" height="156" rx="6" fill="#0B0F19"/>
+  <rect x="44" y="478" width="988" height="156" rx="6" fill="#0F172A" stroke="#2563EB" stroke-width="2.2"/>
+  <rect x="44" y="478" width="988" height="32" rx="5" fill="#2563EB"/>
+  <text x="538" y="499" text-anchor="middle" class="t bt" fill="#FFFFFF">给一线团队的务实折中标尺：4 类注释各归其位（抄走 80% 精华，避开 20% 教条坑）</text>
+
+  <!-- 4 Mini Cards -->
+  <rect x="60" y="522" width="230" height="98" rx="4" fill="#1E293B" stroke="#F43F5E" stroke-width="1.4"/>
+  <text x="72" y="542" class="t tag" fill="#FDA4AF">全抄土豆姐 · 一律杀</text>
+  <text x="72" y="562" class="t bs" fill="#FFFFFF">旁白 / 死代码 / 烂设计辩解</text>
+  <text x="72" y="580" class="t sm" fill="#CBD5E1">以及挡真 bug 的 lint 抑制。</text>
+  <text x="72" y="598" class="t sm" fill="#94A3B8">发现长辩解先问：能重构掉吗？</text>
+
+  <rect x="302" y="522" width="230" height="98" rx="4" fill="#1E293B" stroke="#34D399" stroke-width="1.4"/>
+  <text x="314" y="542" class="t tag" fill="#6EE7B7">两派共识 · 放心留</text>
+  <text x="314" y="562" class="t bs" fill="#FFFFFF">外部怪癖 / 公开 API / 链接</text>
+  <text x="314" y="580" class="t sm" fill="#CBD5E1">OS/厂商/依赖坑、License、</text>
+  <text x="314" y="598" class="t sm" fill="#94A3B8">公共契约与 Issue/RFC 指针。</text>
+
+  <rect x="544" y="522" width="230" height="98" rx="4" fill="#1E293B" stroke="#FBBF24" stroke-width="1.4"/>
+  <text x="556" y="542" class="t tag" fill="#FDE68A">改良采纳 · 先编后删</text>
+  <text x="556" y="562" class="t bs" fill="#FFFFFF">约束型注释（do not remove）</text>
+  <text x="556" y="580" class="t sm" fill="#CBD5E1">能编成类型/测试/Lint 必删文；</text>
+  <text x="556" y="598" class="t sm" fill="#94A3B8">实在编不了，留短警牌+Issue号。</text>
+
+  <rect x="786" y="522" width="230" height="98" rx="4" fill="#1E293B" stroke="#60A5FA" stroke-width="1.4"/>
+  <text x="798" y="542" class="t tag" fill="#93C5FD">按领域克制留 · 防帮倒忙</text>
+  <text x="798" y="562" class="t bs" fill="#FFFFFF">负空间决策 &amp; 不变量证明</text>
+  <text x="798" y="580" class="t sm" fill="#CBD5E1">“为何故意不优化”、并发内存序、</text>
+  <text x="798" y="598" class="t sm" fill="#94A3B8">任意业务规则：写 2 行精准契约。</text>
+</svg>

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 680" width="1080" height="680" role="img" aria-label="土豆姐反影子散文三层一体图谱与 no-comments 注释命运分流机">
+  <defs>
+    <pattern id="nc1-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.7"/>
+    </pattern>
+    <marker id="nc1-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0F19"/>
+    </marker>
+    <marker id="nc1-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="nc1-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="nc1-aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+      .h { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+      .sub { font-size: 12px; font-weight: 500; }
+      .bt { font-size: 13px; font-weight: 800; }
+      .bs { font-size: 11px; font-weight: 500; }
+      .tag { font-size: 10px; font-weight: 800; }
+      .sm { font-size: 10.5px; font-weight: 500; }
+    </style>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect width="1080" height="680" fill="#E2E8F0"/>
+  <rect x="18" y="18" width="1048" height="648" rx="6" fill="#0B0F19"/>
+  <rect x="12" y="12" width="1048" height="648" rx="6" fill="#FAFAFA" stroke="#0B0F19" stroke-width="2"/>
+  <rect x="14" y="14" width="1044" height="644" rx="4" fill="url(#nc1-grid)"/>
+  <rect x="12" y="12" width="12" height="648" fill="#0B0F19"/>
+
+  <!-- Header -->
+  <rect x="44" y="28" width="248" height="22" rx="3" fill="#0B0F19"/>
+  <text x="168" y="43" text-anchor="middle" class="t kicker" fill="#FFFFFF">ANTI-SHADOW-PROSE ARCHITECTURE</text>
+  <rect x="300" y="28" width="10" height="22" rx="2" fill="#E11D48"/>
+  <rect x="314" y="28" width="10" height="22" rx="2" fill="#D97706"/>
+  <rect x="328" y="28" width="10" height="22" rx="2" fill="#059669"/>
+  <text x="44" y="76" class="t h" fill="#0B0F19">不只是反 Spec：土豆姐向“不可执行的影子散文”发起三层清剿</text>
+  <text x="44" y="98" class="t sub" fill="#475569">动码前砍重型 Spec、仓库级砍常驻规则、代码行级用 comment-sicko 剥掉坏代码的伪装——底层是同一条原则</text>
+  <line x1="44" y1="110" x2="1036" y2="110" stroke="#0B0F19" stroke-width="2"/>
+
+  <!-- Tier 1: Three Altitudes Strip -->
+  <text x="44" y="132" class="t tag" fill="#334155">第一层 · 同一套哲学在三个海拔上的同步落地</text>
+
+  <!-- Card A: Against Spec -->
+  <rect x="48" y="144" width="310" height="92" rx="5" fill="#0B0F19"/>
+  <rect x="44" y="140" width="310" height="92" rx="5" fill="#FFFFFF" stroke="#475569" stroke-width="1.8"/>
+  <rect x="44" y="140" width="310" height="26" rx="4" fill="#334155"/>
+  <text x="58" y="157" class="t tag" fill="#FFFFFF">海拔 1 · 动码前（Against Spec）</text>
+  <text x="58" y="182" class="t bs" fill="#0B0F19">砍掉：脱离运行的纸面规划与重型 Spec</text>
+  <text x="58" y="200" class="t bs" fill="#334155">换上：prototype 定案 / 调用方 README</text>
+  <text x="58" y="218" class="t bs" fill="#334155">以及“合完即删”的临时 multi-phase-plan</text>
+
+  <!-- Arrow A->B -->
+  <line x1="358" y1="186" x2="384" y2="186" stroke="#0B0F19" stroke-width="2" marker-end="url(#nc1-ad)"/>
+
+  <!-- Card B: No-Prose -->
+  <rect x="392" y="144" width="310" height="92" rx="5" fill="#0B0F19"/>
+  <rect x="388" y="140" width="310" height="92" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  <rect x="388" y="140" width="310" height="26" rx="4" fill="#2563EB"/>
+  <text x="402" y="157" class="t tag" fill="#FFFFFF">海拔 2 · 仓库级（no-prose + correct）</text>
+  <text x="402" y="182" class="t bs" fill="#0B0F19">砍掉：AGENTS.md / rules 里的常驻废话</text>
+  <text x="402" y="200" class="t bs" fill="#334155">换上：架构 / 类型 / Lint 封死后彻底删文</text>
+  <text x="402" y="218" class="t bs" fill="#334155">幸存规则必须过 3x3 盲测消融才准活</text>
+
+  <!-- Arrow B->C -->
+  <line x1="702" y1="186" x2="728" y2="186" stroke="#0B0F19" stroke-width="2" marker-end="url(#nc1-ad)"/>
+
+  <!-- Card C: No-Comments (Highlighted) -->
+  <rect x="736" y="144" width="304" height="92" rx="5" fill="#0B0F19"/>
+  <rect x="732" y="140" width="304" height="92" rx="5" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.2"/>
+  <rect x="732" y="140" width="304" height="26" rx="4" fill="#E11D48"/>
+  <text x="746" y="157" class="t tag" fill="#FFFFFF">海拔 3 · 代码行级（no-comments）最激进</text>
+  <text x="746" y="182" class="t bs" fill="#881337">砍掉：一切能重塑的自证注释与恐吓护身符</text>
+  <text x="746" y="200" class="t bs" fill="#881337">换上：重构自明 + 类型/测试编码 + /why</text>
+  <text x="746" y="218" class="t bs" fill="#881337">只给“无法重塑的外部怪癖”留 5 条窄缝</text>
+
+  <!-- Divider -->
+  <line x1="44" y1="252" x2="1036" y2="252" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+  <!-- Tier 2: Comment Sicko 4-Way Fate Router -->
+  <text x="44" y="274" class="t tag" fill="#334155">第二层 · /no-comments 如何拆解“评论区”：不是盲删，是按 4 类命运分流（默认有罪，举证留存）</text>
+
+  <!-- Left Input Box -->
+  <rect x="48" y="294" width="176" height="248" rx="6" fill="#0B0F19"/>
+  <rect x="44" y="290" width="176" height="248" rx="6" fill="#0B0F19" stroke="#E11D48" stroke-width="2"/>
+  <rect x="56" y="304" width="152" height="24" rx="3" fill="#E11D48"/>
+  <text x="132" y="320" text-anchor="middle" class="m tag" fill="#FFFFFF">comment-sicko</text>
+  <text x="132" y="348" text-anchor="middle" class="t bt" fill="#FFFFFF">独立陌生视角</text>
+  <text x="132" y="366" text-anchor="middle" class="t sm" fill="#CBD5E1">没写过这份代码</text>
+  <line x1="60" y1="380" x2="204" y2="380" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="400" class="t sm" fill="#FCA5A5">极端人设破老好人态</text>
+  <text x="60" y="418" class="t sm" fill="#E2E8F0">只删注释，绝不碰代码</text>
+  <text x="60" y="436" class="t sm" fill="#E2E8F0">不确定一律按死判</text>
+  <line x1="60" y1="452" x2="204" y2="452" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="472" class="t tag" fill="#FCD34D">主代理二次复核</text>
+  <text x="60" y="490" class="t sm" fill="#E2E8F0">对薄弱 IMPORTANT</text>
+  <text x="60" y="506" class="t sm" fill="#E2E8F0">先追符号 / 跑 /why</text>
+  <text x="60" y="522" class="t sm" fill="#E2E8F0">仅凭实证恢复白名单</text>
+
+  <!-- Routing Connectors -->
+  <path d="M 220 340 L 250 340 L 250 318 L 282 318" stroke="#E11D48" stroke-width="2" fill="none" marker-end="url(#nc1-ar)"/>
+  <path d="M 220 390 L 282 390" stroke="#E11D48" stroke-width="2" fill="none" marker-end="url(#nc1-ar)"/>
+  <path d="M 220 442 L 250 442 L 250 456 L 282 456" stroke="#D97706" stroke-width="2" fill="none" marker-end="url(#nc1-aa)"/>
+  <path d="M 220 492 L 250 492 L 250 518 L 282 518" stroke="#059669" stroke-width="2" fill="none" marker-end="url(#nc1-ag)"/>
+
+  <!-- Branch 1: Noise & Our-code Surprises -->
+  <rect x="290" y="290" width="746" height="54" rx="5" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6"/>
+  <rect x="290" y="290" width="160" height="54" rx="4" fill="#E11D48"/>
+  <text x="370" y="313" text-anchor="middle" class="t tag" fill="#FFFFFF">1. 旁白 &amp; 自家代码意外</text>
+  <text x="370" y="331" text-anchor="middle" class="t sm" fill="#FFE4E6">复述 / 尸体 / 长辩解</text>
+  <text x="466" y="313" class="t bs" fill="#0B0F19">动作：立即删除注释；自家反直觉逻辑与绕路标为 <tspan class="m" fill="#BE123C">MUST KILL</tspan></text>
+  <text x="466" y="332" class="t sm" fill="#475569">深意：长辩解不是文档，是坏设计的“供词”——拆掉止痛药，逼出重命名 / 抽离 / 根因重构</text>
+
+  <!-- Branch 2: Lint / TS Suppressions -->
+  <rect x="290" y="356" width="746" height="54" rx="5" fill="#FFF1F2" stroke="#FB7185" stroke-width="1.6"/>
+  <rect x="290" y="356" width="160" height="54" rx="4" fill="#BE123C"/>
+  <text x="370" y="379" text-anchor="middle" class="t tag" fill="#FFFFFF">2. 闭嘴指令（单审）</text>
+  <text x="370" y="397" text-anchor="middle" class="m sm" fill="#FFE4E6">eslint / @ts-ignore</text>
+  <text x="466" y="379" class="t bs" fill="#0B0F19">动作：逐条查原规则——抓真 bug 或保正确性/安全的，撕掉抑制并标 <tspan class="m" fill="#BE123C">MUST KILL</tspan></text>
+  <text x="466" y="398" class="t sm" fill="#475569">例外：仅 prettier-ignore 及确属规则本身有误/纯风格/迂腐的抑制才放行</text>
+
+  <!-- Branch 3: Constraint Comments -->
+  <rect x="290" y="422" width="746" height="58" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <rect x="290" y="422" width="160" height="58" rx="4" fill="#D97706"/>
+  <text x="370" y="446" text-anchor="middle" class="t tag" fill="#FFFFFF">3. 护身符约束注释</text>
+  <text x="370" y="465" text-anchor="middle" class="m sm" fill="#FEF3C7">do not remove / ask X</text>
+  <text x="466" y="445" class="t bs" fill="#0B0F19">动作：先跑 <tspan class="m" fill="#92400E">/why</tspan> 核真 → 提议编成最便宜的<tspan font-weight="800">类型 / 运行时 / 测试 / CI Lint</tspan> 后删注释</text>
+  <text x="466" y="465" class="t sm" fill="#78350F">最狠一刀：若未获批或编不了，<tspan font-weight="800">依然删掉</tspan>并记为未执行约束——宁可暴露风险，不留虚假安全感</text>
+
+  <!-- Branch 4: The 5-Item Whitelist -->
+  <rect x="290" y="492" width="746" height="54" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+  <rect x="290" y="492" width="160" height="54" rx="4" fill="#059669"/>
+  <text x="370" y="515" text-anchor="middle" class="t tag" fill="#FFFFFF">4. 仅有的 5 条白名单</text>
+  <text x="370" y="533" text-anchor="middle" class="t sm" fill="#D1FAE5">唯一缰绳（举证存活）</text>
+  <text x="466" y="514" class="t bs" fill="#064E3B">① 法律/许可头  ② <tspan font-weight="800">无法重塑的外部依赖/平台/厂商/协议怪癖</tspan>  ③ prettier/纯风格抑制</text>
+  <text x="466" y="533" class="t bs" fill="#064E3B">④ 定义公开 API 契约的文档注释  ⑤ 指向代码无法表达约束的 Issue / RFC 链接</text>
+
+  <!-- Bottom Dogfooding Empirical Strip -->
+  <rect x="48" y="562" width="988" height="82" rx="6" fill="#0B0F19"/>
+  <rect x="44" y="558" width="988" height="82" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <rect x="60" y="576" width="156" height="46" rx="4" fill="#0284C7"/>
+  <text x="138" y="596" text-anchor="middle" class="t tag" fill="#FFFFFF">本仓源码实测</text>
+  <text x="138" y="613" text-anchor="middle" class="m sm" fill="#E0F2FE">pstack 0.15.51</text>
+
+  <text x="234" y="584" class="t bt" fill="#FFFFFF">她自己真照做了吗？<tspan fill="#38BDF8">skills/statechart/scripts/</tspan> 共 71 个文件、18,154 行代码 → 仅存 2 处注释（共 3 行）</text>
+  <text x="234" y="606" class="t sm" fill="#CBD5E1">存活内容 100% 命中外部怪癖白名单：① macOS 僵尸进程组返回 EPERM；② TLC 静态字段未重置嵌套注释深度。</text>
+  <text x="234" y="625" class="t sm" fill="#94A3B8">而在 watch-pr/types.compile.ts 里，“非法合并态禁止组合”直接写成 4 个 @ts-expect-error 编译期负向测试，零恐吓散文。</text>
+</svg>
