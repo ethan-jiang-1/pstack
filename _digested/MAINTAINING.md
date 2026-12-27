@@ -85,7 +85,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
    python3 _digested/07_doc-checker/check_docs.py
    ```
 
-   退出码 0 才能提交。脚本检查十项：下划线守卫、链接（含引用式）、锚点、计数、图与 SVG 有效性、事实（模型 slug 与 role line 取值）、页面必备小节（含 `_for_coding_agents/` 薄门禁卡/核心三文件与可选包内深挖页/无 frontmatter/无 SVG/源码锚定校验）、手册禁止词、跨层连线与索引完整性、覆盖（非 principle skill ↔ 单页，playbook / principle ↔ 索引行）。`--no-git` 会跳过守卫并以退出码 2 结束，避免"跳过了守卫"被误当成通过。详见 [`_change_log/local/0002-0.15.25-validation.md`](./_change_log/local/0002-0.15.25-validation.md#新增的检查脚本)。
+   退出码 0 才能提交。脚本检查十一项：下划线守卫、链接（含引用式）、锚点、计数、图与 SVG 有效性、事实（模型 slug 与 role line 取值）、页面必备小节（含 `_for_coding_agents/` 薄门禁卡/核心三文件与可选包内深挖页/无 frontmatter/无 SVG/源码锚定校验）、手册禁止词、跨层连线与索引完整性、树间事实隔离（外树散文不得镜像他树内部清单与计数，跨树链接不受限）、覆盖（非 principle skill ↔ 单页，playbook / principle ↔ 索引行）。`--no-git` 会跳过守卫并以退出码 2 结束，避免"跳过了守卫"被误当成通过。详见 [`_change_log/local/0002-0.15.25-validation.md`](./_change_log/local/0002-0.15.25-validation.md#新增的检查脚本)。
 
 7. 提交并推送两条线。
 
@@ -159,7 +159,7 @@ origin/main          上游镜像线：Cursor 的 pstack 内容 + 镜像侧编�
 
 ### FAQ 页
 
-`_faq_on_digested/` 聚焦真实读者与一线 Agent 开发者最关心的**高频硬问题**（当前 01–06），一个子目录一个：`question.md` 写边界，`answer.md` 给直给结论、配图与可立刻抄走的干货；`README.md` 提供总索引与速选入口。
+`_faq_on_digested/` 聚焦真实读者与一线 Agent 开发者最关心的**高频硬问题**，编号连续、一问一目录：`question.md` 写边界，`answer.md` 给直给结论、配图与可立刻抄走的干货；`README.md` 提供总索引与速选入口。
 
 每问固定有 `## 直接回答` 与 `## 继续阅读`；`question.md` 固定有 `## 问题要解决什么`。`answer.md` 末尾的 `## 继续阅读` 要链回相邻问题与源码。图放在 `NN_slug/figures/`，每张至少被本条目引用一次；路径由 `07_doc-checker/check_docs.py` 验。
 

@@ -136,8 +136,8 @@ pstack 自带的 `docs/guide/` 是**操作教程**：英文，面向"今天要�
 
 姊妹目录：
 
-- [`_faq_on_digested/`](../_faq_on_digested/README.md)：面向真实读者与 Agent 开发者的 6 个高频硬问（值不值 / 凭什么猛 / 10 分钟怎么抄 / 根治 Agentic 重复 Bug / 熵与信噪比 / 高阶提示词驾驭）。
-- [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)：以 pstack 为样本的 Agent Engineering 手册（严格双轨：`01_getting_started/` 领人入门 + `02_hardcore/` 硬核深潜）。
+- [`_faq_on_digested/`](../_faq_on_digested/README.md)：面向真实读者与 Agent 开发者的真问直答，一问一目录，结论 + 图解 + 可直接抄走的干货。
+- [`_handbook_for_agent_engineering/`](../_handbook_for_agent_engineering/README.md)：以 pstack 为样本、按读者分众设门的 Agent Engineering 手册。
 - [`_for_coding_agents/`](../_for_coding_agents/README.md)：面向**外部业务仓 Coding Agent** 的无 SVG、跨 harness 思想地图与单刀专项简报（可直接联仓探索或离线单贴）。
 
 历史变化只在本目录的 [`_change_log/`](./_change_log/README.md) 里，不另设目录。

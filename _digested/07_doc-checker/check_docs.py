@@ -12,6 +12,7 @@ Checks, in order:
   8. cross       handbook links into _digested and _faq_on_digested, plus _for_coding_agents index/pack integrity
   9. coverage    every non-principle skill / playbook / principle has a page or index row
  10. svg         every SVG parses as XML, has no emoji/symbol glyphs, and matches live repo counts
+ 11. isolation   prose outside a tree must not mirror another tree's inventory (counts, subdirs, page lists)
 
 Usage: python3 _digested/07_doc-checker/check_docs.py [--no-git]
 Exit code 0 means every check passed. Each finding prints as
@@ -26,8 +27,9 @@ import os
 import re
 import subprocess
 import sys
-import xml.etree.ElementTree as ET
 from urllib.parse import unquote
+
+import defusedxml.ElementTree as ET
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DOC_ROOTS = [
@@ -50,8 +52,7 @@ def rel(p: str) -> str:
 
 def doc_files():
     for root in DOC_ROOTS:
-        for p in sorted(glob.glob(os.path.join(ROOT, root, "**", "*.md"), recursive=True)):
-            yield p
+        yield from sorted(glob.glob(os.path.join(ROOT, root, "**", "*.md"), recursive=True))
 
 
 def read(p: str) -> str:
@@ -329,8 +330,8 @@ def check_svg_contents() -> None:
         "user_invoked": total - model_invoked,
     }
     svgs = []
-    for root in DOC_ROOTS:
-        svgs.extend(sorted(glob.glob(os.path.join(ROOT, root, "**", "*.svg"), recursive=True)))
+    for root_dir in DOC_ROOTS:
+        svgs.extend(sorted(glob.glob(os.path.join(ROOT, root_dir, "**", "*.svg"), recursive=True)))
     for p in svgs:
         r = rel(p)
         try:
@@ -338,51 +339,64 @@ def check_svg_contents() -> None:
         except ET.ParseError as e:
             add("svg", r, "-", f"invalid XML: {e}")
             continue
-        text = read(p)
-        for i, line in enumerate(text.splitlines(), 1):
-            sym = SVG_SYMBOL_RE.search(line)
-            if sym:
-                add("svg", r, i, f"disallowed Unicode symbol '{sym.group(0)}' (use inline SVG vector icon)")
-        # Inspect visible text nodes for stale repo counts.
-        for elem in tree.getroot().iter():
-            tag = elem.tag.split("}")[-1]
-            if tag not in ("text", "tspan"):
+        root = tree.getroot() if tree is not None else None
+        if root is None:
+            add("svg", r, "-", "invalid XML: missing root element")
+            continue
+        scan_svg_symbol_lines(r, read(p))
+        scan_svg_text_counts(r, root, expected)
+
+
+def scan_svg_symbol_lines(r: str, text: str) -> None:
+    """Flag disallowed Unicode symbol glyphs in SVG source lines (vector icons only)."""
+    for i, line in enumerate(text.splitlines(), 1):
+        sym = SVG_SYMBOL_RE.search(line)
+        if sym:
+            add("svg", r, i, f"disallowed Unicode symbol '{sym.group(0)}' (use inline SVG vector icon)")
+
+
+def scan_svg_text_counts(r: str, root, expected: dict[str, int]) -> None:
+    """Inspect visible SVG text nodes for stale repo counts."""
+    total = expected["skills"]
+    model_invoked = expected["model_invoked"]
+    for elem in root.iter():
+        tag = elem.tag.split("}")[-1]
+        if tag not in ("text", "tspan"):
+            continue
+        s = (elem.text or "").strip()
+        if not s:
+            continue
+        for m in re.finditer(r"(\d+)\s*(?:份|个|条)?\s*(?:playbooks?\b|流程)", s, re.I):
+            n = int(m.group(1))
+            ctx = s[: m.start()]
+            if n == 1 and SVG_SINGLE_PB_CTX.search(ctx):
                 continue
-            s = (elem.text or "").strip()
-            if not s:
+            if n != expected["playbooks"]:
+                add("svg", r, "-", f"stale playbook count '{m.group(0)}' (repo has {expected['playbooks']})")
+        for m in re.finditer(r"(\d+)\s*(?:个|条)?\s*(?:principles?\b|原则|词汇)", s, re.I):
+            n = int(m.group(1))
+            if n == 1 and re.search(r"(?:用|每|任一|单|那|这)\s*$", s[: m.start()]):
                 continue
-            for m in re.finditer(r"(\d+)\s*(?:份|个|条)?\s*(?:playbooks?\b|流程)", s, re.I):
-                n = int(m.group(1))
-                ctx = s[: m.start()]
-                if n == 1 and SVG_SINGLE_PB_CTX.search(ctx):
-                    continue
-                if n != expected["playbooks"]:
-                    add("svg", r, "-", f"stale playbook count '{m.group(0)}' (repo has {expected['playbooks']})")
-            for m in re.finditer(r"(\d+)\s*(?:个|条)?\s*(?:principles?\b|原则|词汇)", s, re.I):
-                n = int(m.group(1))
-                if n == 1 and re.search(r"(?:用|每|任一|单|那|这)\s*$", s[: m.start()]):
-                    continue
-                if n != expected["principles"]:
-                    add("svg", r, "-", f"stale principle count '{m.group(0)}' (repo has {expected['principles']})")
-            for m in re.finditer(r"(\d+)\s*(?:个)?\s*skills?\b", s, re.I):
-                n = int(m.group(1))
-                okay = {expected["skills"], expected["nonprinciple"]}
-                if n == 1 and re.search(r"(?:用|每|单|只|唯一|那|这|1)\s*$", s[: m.start()]):
-                    continue
-                if re.search(r"里|中有|其中|禁用|仅人|手动|自动", s):
-                    okay |= {expected["user_invoked"], expected["model_invoked"]}
-                if n not in okay:
-                    add("svg", r, "-", f"stale skill count '{m.group(0)}' (repo has {expected['skills']})")
-            for m in re.finditer(r"(?<![\w.])(\d+)\s*/\s*(\d+)(?![\w.])", s):
-                n, d = int(m.group(1)), int(m.group(2))
-                if d == total and n not in (model_invoked, total - model_invoked):
-                    add("svg", r, "-", f"invalid fraction '{m.group(0)}' for {total} skills")
+            if n != expected["principles"]:
+                add("svg", r, "-", f"stale principle count '{m.group(0)}' (repo has {expected['principles']})")
+        for m in re.finditer(r"(\d+)\s*(?:个)?\s*skills?\b", s, re.I):
+            n = int(m.group(1))
+            okay = {expected["skills"], expected["nonprinciple"]}
+            if n == 1 and re.search(r"(?:用|每|单|只|唯一|那|这|1)\s*$", s[: m.start()]):
+                continue
+            if re.search(r"里|中有|其中|禁用|仅人|手动|自动", s):
+                okay |= {expected["user_invoked"], expected["model_invoked"]}
+            if n not in okay:
+                add("svg", r, "-", f"stale skill count '{m.group(0)}' (repo has {expected['skills']})")
+        for m in re.finditer(r"(?<![\w.])(\d+)\s*/\s*(\d+)(?![\w.])", s):
+            n, d = int(m.group(1)), int(m.group(2))
+            if d == total and n not in (model_invoked, total - model_invoked):
+                add("svg", r, "-", f"invalid fraction '{m.group(0)}' for {total} skills")
 
 
 # ---------------------------------------------------------------- 5. facts
 def check_facts() -> None:
     setup = read(os.path.join(ROOT, "skills/setup-pstack/SKILL.md"))
-    defaults = set(re.findall(r"[a-z]-?[a-z0-9.\-]*(?:claude|grok)-[a-z0-9.\-]+|\b(?:claude|grok)-[a-z0-9.\-]+", setup))
     source = setup + "\n" + repo_text(["skills/*/SKILL.md", "skills/*/references/*.md"])
     known_slugs = set(re.findall(r"\b(?:claude|grok|gemini)-[a-z0-9.\-]+", setup))
     # Slugs the setup budget table produces (e.g. `small` turns the default into medium).
@@ -465,7 +479,7 @@ def check_facts() -> None:
     why_pages = {os.path.normpath(p) for p in doc_files() if why_re.search(read(p))}
     for p in doc_files():
         r = rel(p)
-        if not (r.startswith("_digested/01_system-architecture/") or r.startswith("_digested/02_core-mechanisms/")):
+        if not r.startswith(("_digested/01_system-architecture/", "_digested/02_core-mechanisms/")):
             continue
         if os.path.basename(p) == "README.md":
             continue
@@ -626,7 +640,7 @@ FAQ_QUESTIONS_REQUIRED = ["问题要解决什么"]
 
 
 def headings(p: str) -> list[str]:
-    return [re.sub(r"^#+\s*", "", l).strip() for l in read(p).splitlines() if l.startswith("## ")]
+    return [re.sub(r"^#+\s*", "", line).strip() for line in read(p).splitlines() if line.startswith("## ")]
 
 
 SKILL_DEEP_PAGES = {"why-skills.md"}
@@ -1012,6 +1026,66 @@ def check_coverage() -> None:
         add("coverage", "_digested/04_engineering-principles/README.md", "-", f"index names '{name}', not in skills/")
 
 
+# --- 11. isolation: trees point at each other, but never copy each other's facts ---
+#
+# A change inside one tree (adding a pack, an FAQ entry, re-counting single-skill pages)
+# must never force an edit in a foreign tree. Cross-tree *links* stay legal: they are
+# validated by the links check, so they cannot rot silently. What rots silently is prose
+# that mirrors another tree's inventory: counts, subdirectory lists, page lists. Those
+# live only inside their home tree.
+TREE_ISOLATION_RULES: list[tuple[str, str, str]] = [
+    # (owner tree, kind, prose pattern banned outside that tree)
+    ("_for_coding_agents", "concept", r"稳态包|focused[-\s]briefs?"),
+    ("_faq_on_digested", "concept", r"高频硬问"),
+    ("_faq_on_digested", "count", r"\d+\s*个\s*(?:真实|真|硬)+问题"),
+    ("_handbook_for_agent_engineering", "concept", r"01_getting_started|02_hardcore"),
+    ("_digested", "count", r"\d+\s*个\s*单\s*skill|\d+\s*个\s*单页"),
+]
+# Historical records mirror the state of their time by nature; the contract file may name
+# concepts (rules must name their subjects) but still may not quote live counts.
+ISOLATION_SKIP_PREFIXES = ("_digested/_change_log/",)
+ISOLATION_CONCEPT_EXEMPT = ("_digested/MAINTAINING.md",)
+
+
+def check_tree_isolation() -> None:
+    """Flag prose in one tree that mirrors another tree's inventory.
+
+    Link targets are stripped before scanning: a link is a pointer kept honest by the
+    links check, while the surrounding prose is where mirrored facts rot unnoticed.
+    """
+    owner_of = {
+        "_faq_on_digested/": "_faq_on_digested",
+        "_handbook_for_agent_engineering/": "_handbook_for_agent_engineering",
+        "_for_coding_agents/": "_for_coding_agents",
+    }
+    for p in doc_files():
+        r = rel(p)
+        if any(r.startswith(s) for s in ISOLATION_SKIP_PREFIXES):
+            continue
+        owner = "_digested"
+        for prefix, name in owner_of.items():
+            if r.startswith(prefix):
+                owner = name
+                break
+        prose = re.sub(r"\]\([^)]*\)", "]()", read(p))
+        for line_no, line in enumerate(prose.splitlines(), 1):
+            for tree, kind, pattern in TREE_ISOLATION_RULES:
+                if tree == owner:
+                    continue
+                if kind == "concept" and r in ISOLATION_CONCEPT_EXEMPT:
+                    continue
+                m = re.search(pattern, line)
+                if m:
+                    add(
+                        "isolation",
+                        r,
+                        line_no,
+                        f"prose mirrors {tree} inventory (" + kind + " mirror): '"
+                        + m.group(0)
+                        + "'; describe the role and link instead",
+                    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument(
@@ -1032,6 +1106,7 @@ def main() -> int:
     check_terms()
     check_orphans()
     check_cross()
+    check_tree_isolation()
     check_coverage()
     for f in findings:
         print(f)

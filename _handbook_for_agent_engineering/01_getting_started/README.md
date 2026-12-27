@@ -55,4 +55,4 @@
 
 - **想把这些机制抄进你自己的团队/框架** → 进 [**硬核深潜 `02_hardcore/`**](../02_hardcore/README.md)（7 章机制拆解、分布式容错、盲测消融与源码核对）。
 - **想 5 分钟快速回看“值不值 / 凭什么猛 / 10 分钟怎么抄”与现成模板** → 进 [**灵魂三问 `_faq_on_digested/`**](../../_faq_on_digested/README.md)。
-- **想看这套体系的“味道”与 36 个单 skill 拆解** → 进 [**体系解读 `_digested/`**](../../_digested/README.md)。
+- **想看这套体系的“味道”与单 skill 逐页拆解** → 进 [**体系解读 `_digested/`**](../../_digested/README.md)。

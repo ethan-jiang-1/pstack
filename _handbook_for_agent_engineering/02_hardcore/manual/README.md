@@ -38,6 +38,6 @@
 ## 硬核附录与延伸阅读
 
 - 核对精确计数、角色/模型表、跨 Harness 映射与 `check_docs.py` 十项检查 → [硬核附录 A：源码级机制](../audit/source.md) · [B：检查器与维护](../audit/checker.md)
-- 系统级拆解与 36 个单 skill 索引 → [`_digested/01_system-architecture/README.md`](../../../_digested/01_system-architecture/README.md) · [`_digested/05_skill-reference/README.md`](../../../_digested/05_skill-reference/README.md)
+- 系统级拆解与单 skill 索引 → [`_digested/01_system-architecture/README.md`](../../../_digested/01_system-architecture/README.md) · [`_digested/05_skill-reference/README.md`](../../../_digested/05_skill-reference/README.md)
 - 外部实验、同类框架与批评来源强度 → [`_digested/06_comparisons-and-critiques/README.md`](../../../_digested/06_comparisons-and-critiques/README.md)
 - 操作者视角的高频问答 → [`_faq_on_digested/README.md`](../../../_faq_on_digested/README.md)
